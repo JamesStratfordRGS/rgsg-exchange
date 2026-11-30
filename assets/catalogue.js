@@ -118,7 +118,12 @@ window.EXCHANGE = {
     { subject: "economics", theme: 4, section: "4.3", title: "Malawi: from Level 2 to Level 3", type: "Improve an answer",
       desc: "Fix weak sentences paragraph by paragraph to lift a savings gap answer up to Level 3.",
       file: "activities/economics/malawi-level-2-to-level-3.html" },
-
+{ subject: "economics", theme: 1, section: "1.2", title: "Demand: from a class survey to shifting the line", type: "Diagram",
+  desc: "Plot a class survey on sixth-form café doughnuts as a demand curve, then work out what shifts it and why.",
+  file: "activities/business/demand-class-survey.html" },
+{ subject: "economics", theme: 1, section: "1.2", title: "Supply: from a class survey to shifting the line", type: "Diagram",
+  desc: "Plot a class survey on baking brownies for the Christmas fair as a supply curve, then work out what shifts it.",
+  file: "activities/business/supply-class-survey.html" },
     // ---------- BUSINESS ----------
     { subject: "business", theme: 1, section: "1.1", title: "Coffee Chain Market Maps", type: "Market map",
       desc: "Map seven UK coffee chains three times on different axes, then compare what each map shows and hides.",
