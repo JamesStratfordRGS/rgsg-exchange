@@ -1,0 +1,615 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#FFFDF7;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-4.html">← The RGSG Exchange</a><span>Economics · Theme 4 · <b>§ 4.3</b></span></div></nav>
+<title>Malawi Savings Gap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: fixed essay pane on top (paper, serif), scrolling activity pane below (sans, tool-like). */
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --paper:#fbfbf8; --ink:#17231e; --muted:#5b6a63; --line:#d5ddd9;
+  --green:#1f5e46; --green-soft:#e3efe9; --maize:#b7791f; --maize-soft:#f6ead6;
+  --good:#1d7a4a; --good-soft:#e2f3e9; --bad:#b23a2e; --bad-soft:#f8e4e1; --bad-pale:#fdf2f3; --bad-line:#eba7b0;
+  --f-display:"EB Garamond", Georgia, serif;
+  --f-body:"Source Serif 4", Georgia, serif;
+  --f-essay:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111816; --surface:#18211e; --paper:#1c2522; --ink:#e6ece9; --muted:#9aaba3; --line:#2f3c37;
+  --green:#6cc29b; --green-soft:#1f3a30; --maize:#e3a94e; --maize-soft:#3a2f1c;
+  --good:#5fcf8f; --good-soft:#1d3a2a; --bad:#f08a7e; --bad-soft:#3d2321; --bad-pale:#2b1c1f; --bad-line:#8c4f58; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#111816; --surface:#18211e; --paper:#1c2522; --ink:#e6ece9; --muted:#9aaba3; --line:#2f3c37;
+  --green:#6cc29b; --green-soft:#1f3a30; --maize:#e3a94e; --maize-soft:#3a2f1c;
+  --good:#5fcf8f; --good-soft:#1d3a2a; --bad:#f08a7e; --bad-soft:#3d2321; --bad-pale:#2b1c1f; --bad-line:#8c4f58; color-scheme:dark }
+html,body{height:100%}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,42%) minmax(0,1fr)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--green);color:#fff;border-bottom:1px solid var(--line)}
+:root header.top{color:var(--surface)}
+header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+header.top h1{font-family:var(--f-display);font-size:1.05rem;margin:0;font-weight:600;letter-spacing:.01em;flex:1 1 auto;min-width:0}
+header.top h1 small{display:block;font-family:var(--f-body);font-weight:400;font-size:.78rem;opacity:.85}
+.prog{flex:0 0 auto;font-size:.8rem;font-variant-numeric:tabular-nums;opacity:.9}
+.hbtn{font:inherit;font-size:.8rem;background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px;padding:4px 10px;cursor:pointer;opacity:.9}
+.hbtn:hover{opacity:1}
+.bar{height:3px;background:rgba(255,255,255,.25)}
+.bar i{display:block;height:100%;background:var(--maize);width:0;transition:width .3s}
+
+.answer{background:var(--paper);border-bottom:2px solid var(--line);overflow:auto}
+.answer .wrap{padding-block:14px 20px}
+.ahead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.ahead h2{font-family:var(--f-display);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0;flex:1}
+.ahead label{font-size:.8rem;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
+.q{font-family:var(--f-essay);font-style:italic;color:var(--muted);margin:0 0 10px;font-size:.98rem}
+.essay p{font-family:var(--f-essay);font-size:1.02rem;line-height:1.65;margin:0 0 12px;max-width:68ch}
+.essay .empty{color:var(--muted);font-style:italic}
+.seg{transition:background .6s}
+.seg.new{background:var(--maize-soft)}
+.chip{display:none;font-family:var(--f-body);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--green);background:var(--green-soft);border-radius:4px;padding:1px 5px;margin-right:4px;vertical-align:2px;font-style:normal}
+.chip.ev{color:var(--maize);background:var(--maize-soft)}
+.labels .chip{display:inline}
+.essay figure{margin:4px 0 12px;max-width:260px}
+.essay figure figcaption{font-size:.75rem;color:var(--muted)}
+
+.activity{overflow:auto}
+.activity .wrap{padding-block:18px 48px}
+.sect{font-family:var(--f-display);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--maize);font-weight:600;margin:0 0 4px}
+.activity h3{font-family:var(--f-display);font-size:1.25rem;margin:0 0 6px;text-wrap:balance}
+.instr{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt:focus-visible,.hbtn:focus-visible,.btn:focus-visible,.sent:focus-visible{outline:3px solid var(--maize);outline-offset:2px}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.opt .why{display:block;margin-top:8px;font-size:.88rem;color:var(--muted)}
+.opt.right .why,.opt.wrong .why{color:var(--ink)}
+.fb{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.92rem;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--good-soft);border-left:4px solid var(--good)}
+.fb.bad,.whybox{background:var(--bad-pale);border:1px solid var(--bad-line);border-left:4px solid var(--bad-line)}
+.whybox{padding:9px 13px;border-radius:8px;font-size:.9rem}
+.whybox b{color:var(--bad)}
+.optwrap{display:flex;flex-direction:column;gap:6px;min-width:0}
+.optwrap>.opt{width:100%}
+.reviewnote{margin:10px 0 0;font-size:.88rem;color:var(--muted)}
+.next{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;background:var(--green);color:var(--surface);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn[hidden]{display:none}
+
+.extract{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:var(--f-essay);font-size:1rem;line-height:1.65}
+.extract h4{font-family:var(--f-display);margin:0 0 6px;font-size:1rem}
+.sent{border-radius:3px;padding:1px 0}
+.pick .sent{cursor:pointer;background:linear-gradient(transparent 60%,var(--maize-soft) 60%)}
+.pick .sent:hover{background:var(--maize-soft)}
+.sent.hl-good{background:var(--good-soft)!important;outline:1px solid var(--good)}
+.sent.hl-bad{background:var(--bad-soft)!important}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.fig h4{font-family:var(--f-display);font-size:.95rem;margin:0 0 2px}
+.fig .src{font-size:.75rem;color:var(--muted);margin:6px 0 0}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-family:var(--f-body);font-size:11px}
+.chart .lbl{font-weight:600;font-size:12px}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .zero{stroke:var(--ink);stroke-width:1.2}
+.srcbox{margin-bottom:18px}
+.srcbox summary{cursor:pointer;font-weight:600;color:var(--green);margin-bottom:10px}
+
+.graphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.graphs{grid-template-columns:1fr}}
+.graphs .opt{padding:8px}
+.adas{width:100%;height:auto;display:block}
+.adas text{font-family:var(--f-body);font-size:11px;fill:var(--ink)}
+.adas .ax{stroke:var(--ink);stroke-width:1.5;fill:none}
+.adas .l1{stroke:var(--muted);stroke-width:2;fill:none}
+.adas .l2{stroke:var(--maize);stroke-width:2.4;fill:none}
+.adas .dash{stroke:var(--muted);stroke-dasharray:3 3;stroke-width:1;fill:none}
+.adas .t2{fill:var(--maize);font-weight:600}
+.olet{font-family:var(--f-display);font-weight:700;color:var(--green);margin-right:6px}
+
+.chain{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;counter-reset:c}
+.chain li{counter-increment:c;background:var(--good-soft);border-radius:8px;padding:8px 12px 8px 40px;position:relative}
+.chain li::before{content:counter(c);position:absolute;left:12px;top:8px;font-family:var(--f-display);font-weight:700;color:var(--good)}
+.chain .slot{background:transparent;border:1.5px dashed var(--line);color:var(--muted);font-style:italic}
+.chain .slot::before{color:var(--muted)}
+.pool .opt.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:4px;margin-bottom:4px}
+.tag.strong{background:var(--good-soft);color:var(--good)}
+.tag.ok{background:var(--maize-soft);color:var(--maize)}
+.qbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:var(--f-essay);font-size:1.1rem;line-height:1.75;margin:0 0 12px}
+.kw{border-radius:4px;padding:1px 3px;border-bottom:2px dotted var(--muted)}
+.kw.now{background:var(--maize-soft);border-bottom:2px solid var(--maize);font-weight:600}
+.kw.done{background:var(--good-soft);border-bottom:2px solid var(--good)}
+.decoded{display:grid;gap:6px;margin:0 0 14px;padding:0;list-style:none;font-size:.92rem}
+.decoded li::before{content:"\2713  ";color:var(--good);font-weight:700}
+.plan{background:var(--green-soft);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:.92rem}
+.dq{font-family:var(--f-display);font-size:1.05rem;font-weight:600;margin:0 0 10px}
+.final p{font-family:var(--f-essay);font-size:1.02rem;line-height:1.65;max-width:68ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:520px){.app{grid-template-rows:auto minmax(0,38%) minmax(0,1fr)}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="wrap">
+      <h1>Malawi and the savings gap<small>Building a 12-mark answer · Edexcel A Level Economics</small></h1>
+      <span class="prog" id="prog"></span>
+      <button class="hbtn" id="reset" type="button">Start again</button>
+    </div>
+    <div class="bar"><i id="barfill"></i></div>
+  </header>
+
+  <section class="answer" aria-label="Your answer so far">
+    <div class="wrap">
+      <div class="ahead">
+        <h2>Your answer so far</h2>
+        <label><input type="checkbox" id="showlabels" checked> Show labels</label>
+      </div>
+      <p class="q">Assess the extent to which a lack of savings is a constraint on economic growth and development in Malawi. (12 marks)</p>
+      <div class="essay labels" id="essay"></div>
+    </div>
+  </section>
+
+  <main class="activity" id="activity">
+    <div class="wrap" id="act"></div>
+  </main>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Data ---------- */
+var YEARS=[];for(var y=2005;y<=2024;y++)YEARS.push(y);
+var SAVE=[1.6,0.4,9.8,2.6,5.4,7.2,1.4,1.9,2.2,0.9,-3.7,-5.8,-5.9,-4.2,-4.7,-6.3,-6.2,-4.2,-5.5,-9.2];
+var INV=[11.0,12.8,15.7,13.3,12.6,13.3,7.5,8.9,8.7,7.9,8.5,7.3,9.6,7.9,7.9,7.5,9.1,13.4,11.8,12.7];
+var BARS=[["China",42.7,40.5],["Vietnam",36.7,30.6],["Kenya",14.5,16.8],["Ghana",11.4,10.0],["Malawi",-9.2,12.7]];
+
+var EXTRACT=[
+ "Most Malawians farm small plots of land, and for many families almost every kwacha they earn is spent on food and other essentials.",
+ "According to IMF data, gross national saving has been below zero in every year since 2015, falling to around −9% of GDP in 2024, while investment has stayed at roughly 7–13% of GDP.",
+ "The gap is filled from abroad, mainly through foreign aid, government borrowing and a small amount of foreign direct investment.",
+ "Even this is undermined by capital flight: wealthier Malawians and some firms move their savings into foreign bank accounts or property, often to protect them from a falling kwacha after a 44% devaluation in November 2023.",
+ "At household level, the picture is similar. When a harvest fails, families with no savings often sell livestock or take children out of school to cover the cost of food.",
+ "Primary education has been free since 1994, but at secondary level fees, uniforms and books remain out of reach for many families.",
+ "Economists warn that without higher saving, Malawi will struggle to build the roads, power supply and skills it needs to grow."
+];
+
+/* ---------- Steps ---------- */
+var STEPS=[
+ {type:"decode",key:"A",q:"Which part of the spec is this question testing?",opts:[
+   {t:"4.3.2 Factors influencing growth and development: the savings gap, the Harrod-Domar model and capital flight, which constrain growth and development.",ok:1,why:"Yes. A lack of savings is the savings gap, explained by the Harrod-Domar model, and capital flight makes it worse. These are constraints on growth and development."},
+   {t:"4.3.2 Factors influencing growth and development: primary product dependency and volatile commodity prices for a country’s exports.",ok:0,why:"Right spec point, wrong factor. That is the coffee question. This one is about a lack of savings."},
+   {t:"4.3.1 Measures of development: the Human Development Index, and the limitations of using GDP per capita to compare countries.",ok:0,why:"You will mention development, but this question isn’t asking how development is measured. It asks why a lack of savings holds Malawi back."}
+  ]},
+ {type:"decode",key:"B",q:"The question names both growth and development. What does that mean for each chain of reasoning?",opts:[
+   {t:"End each chain with two separate links: one to growth (real GDP and productive capacity) and one to development (living standards).",ok:1,why:"Right. Growth is a rise in real GDP. Development is about people’s living standards: health, education and income. Top answers link to both."},
+   {t:"Treat growth and development as the same thing, because a rise in real GDP always means that living standards improve too.",ok:0,why:"This confuses the two. GDP can rise while health, education and poverty barely change. You need a separate link to each."},
+   {t:"Pick just one of them to focus on, because examiners only expect you to analyse growth or development in a 12-mark answer.",ok:0,why:"The question names both, so the examiner expects both. Leaving one out caps your analysis marks."}
+  ]},
+ {type:"decode",key:"C",q:"The question says “in Malawi”. How do you show this in your answer?",opts:[
+   {t:"Use the charts and the extract to support each point, such as Malawi’s savings rate, and explain what they mean for Malawi.",ok:1,why:"Yes. Short, precise evidence that you then apply to Malawi earns application marks. You’ll use the savings figures and quotes from the extract."},
+   {t:"Write a general answer about developing countries, then mention Malawi once in your conclusion to show you read the question.",ok:0,why:"A general answer earns few application marks. Malawi’s data and context need to run through every point, not just the conclusion."},
+   {t:"Describe Malawi’s history and geography in your introduction, so the examiner can see that you know the country well.",ok:0,why:"Background description earns no marks. Evidence only counts when it’s used inside your argument to support a point."}
+  ]},
+ {type:"decode",key:"D",q:"“Assess the extent to which” and “12 marks” tell you how the marks are split. What does your answer need?",opts:[
+   {t:"8 marks for knowledge, application and analysis, and 4 marks for evaluation, so you must weigh up how far a lack of savings really holds Malawi back.",ok:1,why:"Right. A 12-mark answer is marked out of 8 for KAA and 4 for evaluation. “To what extent” means weighing it up: without evaluation, the most you can score is 8."},
+   {t:"12 marks for knowledge, application and analysis, so the more chains of reasoning you write, the more marks you will score.",ok:0,why:"Not quite. 4 of the 12 marks are for evaluation. With no counter-arguments, you can’t score more than 8."},
+   {t:"8 marks for analysis and 4 marks for a final judgement, so you only need a short conclusion in your last paragraph.",ok:0,why:"The 4 marks are for evaluation: counter-arguments and “it depends” points. A one-line conclusion won’t reach them."}
+  ]},
+ {type:"intro"},
+ /* Chain 1 */
+ {sec:"Chain 1 · The savings gap (macro)",title:"Make the point",type:"mcq",para:0,label:"Point",
+  instr:"Choose the opening sentence that makes the point for this chain.",
+  opts:[
+   {t:"A key constraint on Malawi’s growth and development is its very low savings ratio, because without domestic savings there are few funds available to finance investment.",ok:1,why:"Yes. This names the constraint and starts the Harrod-Domar logic: savings fund investment."},
+   {t:"A key constraint on Malawi’s growth is its high level of consumer spending, because strong consumption causes demand-pull inflation that discourages firms from investing.",ok:0,why:"Malawi’s households spend most of their income because they are poor, not because demand is booming. The problem is the lack of savings, not excess demand."},
+   {t:"A key constraint on Malawi’s growth is that households save too much of their income, which reduces consumption and keeps aggregate demand and output low.",ok:0,why:"This is the paradox of thrift, which applies to developed economies in a recession. Malawi’s problem is the opposite: savings are far too low."},
+   {t:"A key constraint on Malawi’s development is its low savings ratio, because low savings push up interest rates, which attracts hot money inflows and raises the exchange rate.",ok:0,why:"The chain goes the wrong way. Hot money and exchange rates are not the link here; low savings matter because they limit funds for investment."}
+  ]},
+ {sec:"Chain 1 · The savings gap (macro)",title:"Find the evidence",type:"hl",para:0,label:"Evidence",correct:1,
+  instr:"Click the sentence in the extract that gives the best evidence of Malawi’s savings gap.",
+  text:"According to IMF data, Malawi’s gross national saving has been below zero every year since 2015, falling to around −9% of GDP in 2024, while investment has stayed at roughly 7–13% of GDP.",
+  wrong:{3:"That sentence is about capital flight. Hold on to it, you’ll use it in a moment. For now, find the figures that show the gap itself.",2:"This explains how the gap is filled, which is useful for evaluation later. Find the sentence with the data on savings and investment.",0:"This explains why households can’t save, but it has no figures. Find the sentence with the data."},
+  wrongDefault:"Not this one. Look for the sentence with figures for both savings and investment."},
+ {sec:"Chain 1 · The savings gap (macro)",title:"Define the model",type:"mcq",para:0,label:"Definition",
+  instr:"Choose the accurate definition of the Harrod-Domar model.",
+  opts:[
+   {t:"The Harrod-Domar model states that the rate of growth depends on the savings ratio divided by the capital-output ratio, so higher savings fund more investment and faster growth.",ok:1,why:"Correct: g = s / k. More savings means more investment, a larger capital stock and more output."},
+   {t:"The Harrod-Domar model states that the rate of growth depends on the capital-output ratio divided by the savings ratio, so lower savings free up spending for faster growth.",ok:0,why:"The ratio is upside down. Growth = savings ratio ÷ capital-output ratio, so higher savings mean faster growth."},
+   {t:"The Harrod-Domar model states that growth depends on the level of exports relative to imports, so a trade surplus provides the funds for investment and faster growth.",ok:0,why:"That describes export-led growth. Harrod-Domar is about savings and the productivity of capital."},
+   {t:"The Harrod-Domar model states that long-run growth depends on technological progress rather than capital, so savings matter less than research and innovation.",ok:0,why:"This is closer to the Solow or endogenous growth view. Harrod-Domar puts savings and capital at the centre."}
+  ]},
+ {sec:"Chain 1 · The savings gap (macro)",title:"Add capital flight",type:"mcq",para:0,label:"Capital flight",
+  instr:"Capital flight makes the savings gap worse. Choose the sentence that defines it and links it to the gap correctly.",
+  opts:[
+   {t:"This savings gap is made worse by capital flight, where wealthier individuals and firms move their money out of Malawi, so even the little that is saved is not available for domestic investment.",ok:1,why:"Yes. Capital flight is the outflow of financial capital, usually by the wealthy, which shrinks domestic savings further."},
+   {t:"This savings gap is made worse by capital flight, where foreign aid donors withdraw their funding from Malawi, so the government has less money to spend on public services.",ok:0,why:"Aid being cut is a separate problem. Capital flight is money leaving the country, usually owned by wealthy residents and firms."},
+   {t:"This savings gap is made worse by capital flight, where skilled workers emigrate to richer countries, so Malawi loses the human capital it needs to raise productivity.",ok:0,why:"That is brain drain, which is about people, not money. Capital flight is financial capital leaving the country."},
+   {t:"This savings gap is reduced by capital flight, where foreign investors move their money into Malawi, so there are more funds available for local firms to borrow and invest.",ok:0,why:"That is a capital inflow, the opposite of capital flight. Capital flight widens the gap."}
+  ]},
+ {sec:"Chain 1 · The savings gap (macro)",title:"Choose the diagram",type:"graph",para:0,label:"Diagram",
+  instr:"Which AD/AS diagram shows the effect of Malawi’s low savings over time?",
+  text:"This can be shown on an AD/AS diagram. Low investment means AD shifts only slightly from AD1 to AD2, and because the capital stock grows slowly, LRAS shifts only slightly from LRAS1 to LRAS2, so real GDP rises only a little from Y1 to Y2.",
+  opts:[
+   {ad:16,lr:16,ok:1,why:"Correct. Investment is a component of AD, so a little investment gives a small AD shift. It also adds a little to the capital stock, so LRAS shifts out slightly too."},
+   {ad:62,lr:62,ok:0,why:"These shifts are large. That would show a high-saving economy like China, not Malawi."},
+   {ad:-30,lr:0,ok:0,why:"AD falling would show a recession. Malawi’s investment is low but still positive, so AD and LRAS both grow, just slowly."},
+   {ad:0,lr:16,ok:0,why:"Close, but investment is part of AD (C + I + G + X − M), so AD should shift as well as LRAS."}
+  ]},
+ {sec:"Chain 1 · The savings gap (macro)",title:"Build the chain of reasoning",type:"order",para:0,label:"Explanation",
+  instr:"Click the links in the right order to build the chain from low incomes to slow growth.",
+  links:[
+   "Most Malawians earn very low incomes, so almost all income is spent on essentials such as food and there is little left over to save.",
+   "Capital flight then takes much of what is saved abroad, so the pool of funds in Malawian banks available for lending is very small.",
+   "With few loanable funds, firms cannot borrow to buy machinery and the government cannot fund roads or power supply, so investment stays low.",
+   "In the short run, low investment means only a small rise in aggregate demand, as investment is a component of AD, so real GDP grows slowly.",
+   "In the long run, the capital stock barely grows, so productive capacity rises slowly and LRAS shifts out only a little.",
+   "Slow growth keeps incomes low, so households still cannot save, and the cycle repeats."
+  ]},
+ {sec:"Chain 1 · The savings gap (macro)",title:"Link to growth",type:"multi",para:0,label:"Link to growth",
+  instr:"There is more than one good answer. Pick the link to growth you want to use.",
+  opts:[
+   {t:"This means Malawi’s real GDP grows more slowly, so it falls further behind other low-income countries that are able to save and invest more.",ok:1,why:"Good choice. It compares Malawi with other countries, which adds application."},
+   {t:"This limits the growth of productive potential, so Malawi cannot raise output to meet rising demand without causing inflation.",ok:1,why:"Good choice. It links the slow LRAS shift to inflationary pressure."},
+   {t:"This means Malawi’s nominal GDP falls each year, because low investment causes deflation across the whole economy.",ok:0,why:"Low investment means slow growth, not falling GDP. Malawi has in fact had high inflation, not deflation."},
+   {t:"This means Malawi’s growth is faster in the short run, because money that is not invested is spent on consumption instead.",ok:0,why:"There is no money left unspent: households are not saving in the first place. Low investment holds AD back."}
+  ]},
+ {sec:"Chain 1 · The savings gap (macro)",title:"Link to development",type:"multi",para:0,label:"Link to development",
+  instr:"Again, more than one answer works. Pick the link to development you want to use.",
+  opts:[
+   {t:"With slower growth, the government collects less tax revenue, so it has less to spend on schools and hospitals, which holds back education and life expectancy.",ok:1,why:"Good choice. It links growth to the HDI components through public spending."},
+   {t:"With little investment, few formal jobs are created, so many people stay in low-paid subsistence farming and absolute poverty remains high.",ok:1,why:"Good choice. It links investment to jobs and poverty."},
+   {t:"With slower growth, inflation falls, so real incomes rise quickly and the HDI improves without the need for investment.",ok:0,why:"Slow growth from low savings doesn’t raise real incomes, and Malawi’s inflation has been high. This doesn’t follow."},
+   {t:"Low investment means less industrial pollution, so the environment improves, which outweighs the effect of lower incomes on living standards.",ok:0,why:"Possible in theory, but in Malawi the effect of low incomes on health and education is far larger. Not a strong link."}
+  ]},
+ /* Chain 2 */
+ {sec:"Chain 2 · The poverty trap (micro)",title:"Zoom in to households",type:"mcq",para:1,label:"Point",
+  instr:"Chain 1 was a macro argument. Choose the sentence that moves the answer down to the household level.",
+  opts:[
+   {t:"The Harrod-Domar argument works at the level of the whole economy, but a lack of savings also holds back development for individual households through a poverty trap.",ok:1,why:"Yes. It signals the shift from macro to micro and names the mechanism."},
+   {t:"The Harrod-Domar argument works at the level of the whole economy, and it also shows that individual households in Malawi save too much to spend on their children.",ok:0,why:"Households save too little, not too much."},
+   {t:"The Harrod-Domar argument only applies to individual households, because firms and governments do not need savings to fund investment in the economy.",ok:0,why:"Harrod-Domar is a macro model about the whole economy’s savings and investment."},
+   {t:"A lack of savings also affects individual households, but this has little effect on development because households can always borrow from banks when they need to.",ok:0,why:"Most poor Malawian households have little access to bank credit, so they cannot simply borrow."}
+  ]},
+ {sec:"Chain 2 · The poverty trap (micro)",title:"Find the evidence",type:"hl",para:1,label:"Evidence",correct:4,
+  instr:"Click the sentence in the extract that shows the effect of having no savings on a household.",
+  text:"The extract notes that when a harvest fails, families with no savings often sell livestock or take children out of school to cover the cost of food.",
+  wrong:{5:"This one is useful for evaluation later. Find the sentence about what happens to families with no savings.",0:"Close, but this explains why families can’t save. Find the sentence showing what happens when a shock hits.",1:"That is the macro data you used in chain 1. Look for the household example."},
+  wrongDefault:"Not this one. Look for a household example."},
+ {sec:"Chain 2 · The poverty trap (micro)",title:"Define the poverty trap",type:"mcq",para:1,label:"Definition",
+  instr:"Choose the accurate definition for this context.",
+  opts:[
+   {t:"A poverty trap is a self-reinforcing cycle where low income prevents people from saving or investing in education, which keeps their future income low.",ok:1,why:"Correct. The key idea is that it is self-reinforcing."},
+   {t:"A poverty trap is when people on benefits lose more in withdrawn support than they gain in wages, so they have little incentive to move into work.",ok:0,why:"That is the UK benefits poverty trap. In development economics, it means the self-reinforcing cycle of low income."},
+   {t:"A poverty trap is when a country’s debt repayments are larger than its export earnings, so it must keep borrowing to repay its existing loans.",ok:0,why:"That describes a debt trap, which is a different constraint on development."},
+   {t:"A poverty trap is when a country relies on a single primary commodity, so a fall in world prices pushes large numbers of people into absolute poverty.",ok:0,why:"That is primary product dependency, which you studied with Ethiopia and coffee."}
+  ]},
+ {sec:"Chain 2 · The poverty trap (micro)",title:"Build the chain of reasoning",type:"order",para:1,label:"Explanation",
+  instr:"Click the links in the right order to build the poverty trap.",
+  links:[
+   "Many Malawian households live in absolute poverty, so all their income goes on food and shelter and nothing is saved.",
+   "With no savings, a shock such as a failed harvest forces families to sell assets like livestock or take children out of school.",
+   "Even in good years, families cannot afford secondary school fees, uniforms or books, so children leave education early.",
+   "Children who leave school early have low skills, so as adults they can only find low-paid work, often in subsistence farming.",
+   "Their low income means they cannot save either, so the poverty trap passes to the next generation."
+  ]},
+ {sec:"Chain 2 · The poverty trap (micro)",title:"Link to growth",type:"multi",para:1,label:"Link to growth",
+  instr:"Pick the link to growth you want to use.",
+  opts:[
+   {t:"A low-skilled workforce has low labour productivity, so the economy’s productive capacity grows slowly and LRAS shifts out less.",ok:1,why:"Good choice. It connects the micro chain back to the macro diagram."},
+   {t:"Low household savings feed into the low national savings ratio, so the Harrod-Domar savings gap persists and growth stays slow.",ok:1,why:"Good choice. It ties the two chains together."},
+   {t:"Because children leave school early, the labour force grows faster, so Malawi’s growth will be stronger in the long run.",ok:0,why:"More workers, but with low skills and productivity. The long-run effect on growth is negative."},
+   {t:"When households sell livestock after a shock, they raise their spending, so the shock boosts short-run growth in AD.",ok:0,why:"Selling assets to buy food keeps families afloat; it doesn’t create new demand or output."}
+  ]},
+ {sec:"Chain 2 · The poverty trap (micro)",title:"Link to development",type:"multi",para:1,label:"Link to development",
+  instr:"Pick the link to development you want to use.",
+  opts:[
+   {t:"Lower education levels reduce the education component of the HDI, and lower lifetime earnings reduce GNI per capita.",ok:1,why:"Good choice. It names two HDI components."},
+   {t:"Families with no buffer against shocks go hungry after a poor harvest, which worsens health and lowers life expectancy.",ok:1,why:"Good choice. It links the lack of savings to the health component."},
+   {t:"Because children work instead of going to school, household incomes rise, so development improves in the long run.",ok:0,why:"Any short-run income gain is outweighed by lower skills and earnings for the rest of their lives."},
+   {t:"Lower education levels mean lower wage demands, so inflation falls and real incomes rise, improving development.",ok:0,why:"This chain doesn’t hold. Lower skills mean lower incomes, not higher real incomes."}
+  ]},
+ /* Evaluation */
+ {sec:"Evaluation",title:"Evaluate chain 1",type:"mcq",para:0,label:"Evaluation",ev:1,
+  instr:"Choose the best evaluation of the Harrod-Domar savings gap argument.",
+  opts:[
+   {t:"However, investment does not have to come from domestic savings. Foreign aid and FDI can fill the savings gap, although capital flight may cancel out part of these inflows.",ok:1,why:"Strong evaluation. It challenges the model and uses the extract, with a counter-point about capital flight."},
+   {t:"However, the savings gap does not matter because Malawi’s government can print money to fund investment, which raises AD without any negative effects on the economy.",ok:0,why:"Printing money to fund spending would add to Malawi’s already high inflation. This is not a credible evaluation."},
+   {t:"However, a low savings ratio is an advantage, because when households spend all their income, consumption rises and this is the main driver of long-run growth.",ok:0,why:"Consumption raises AD in the short run, but long-run growth needs investment to shift LRAS."},
+   {t:"However, the savings gap does not apply to Malawi, because its investment is higher than its savings, which proves that low savings do not hold investment back.",ok:0,why:"Investment is higher than savings only because foreign money fills the gap. That supports the argument rather than disproving it."}
+  ]},
+ {sec:"Evaluation",title:"Develop the evaluation of chain 1",type:"mcq",para:0,label:"Developed evaluation",ev:1,
+  instr:"A one-line counter-argument is only a start. Choose the sentence that develops it, explaining how Malawi could still develop despite low savings.",
+  opts:[
+   {t:"This means Malawi may be able to develop despite low domestic savings. Aid and FDI can fund essential infrastructure, such as roads, power and irrigation, which raises productivity and shifts LRAS outwards. As GDP and incomes rise, households and firms can save more, so domestic savings can gradually take over from foreign funding.",ok:1,why:"Strong development. It explains step by step how foreign funding could bridge the savings gap until Malawi’s own savings can take over."},
+   {t:"However, aid can be cut whenever donor priorities change, and some of it may leak straight back out of the country as capital flight, so foreign money is a far less reliable source of investment than Malawi’s own domestic savings would be.",ok:0,why:"A fair point, but it argues against your counter-argument before you have developed it. First explain how aid and FDI could help Malawi develop, step by step."},
+   {t:"This means a lack of savings is not really a constraint at all, because aid and FDI will always be large enough to pay for all the investment Malawi needs, so its households and firms will never need to save any more in the future.",ok:0,why:"This overclaims. Foreign funding can bridge the gap for a time, but the chart shows investment is still only around 8–13% of GDP, and the aim is for domestic savings to take over."}
+  ]},
+ {sec:"Evaluation",title:"Evaluate chain 2",type:"multi",para:1,label:"Evaluation",ev:1,id:"evc2",
+  instr:"Two of these are valid. Read the feedback and choose the one you think is stronger for Malawi.",
+  opts:[
+   {t:"However, the poverty trap can be broken without household savings. Primary education has been free in Malawi since 1994, so a lack of savings does not fully stop children going to school, although quality and secondary school costs still matter.",ok:1,tag:["strong","Stronger evaluation"],why:"The stronger choice. It uses evidence from the extract and challenges the chain directly."},
+   {t:"However, the Harrod-Domar model is simplistic, because higher savings do not guarantee growth. Growth also depends on how productively the money is invested, which is the capital-output ratio.",ok:1,tag:["ok","Valid but weaker"],why:"A fair criticism that examiners like, but it criticises the model in general rather than Malawi’s poverty trap specifically."},
+   {t:"However, the poverty trap does not apply to Malawi, because households can borrow cheaply from commercial banks to pay for schooling and to recover from shocks.",ok:0,why:"Few poor Malawian households have access to cheap bank credit, so this isn’t realistic."}
+  ]},
+ {type:"final"}
+];
+
+/* ---------- State ---------- */
+var KEY="malawi-savings-gap-v4";
+function shuffle(n,seed){var a=[];for(var i=0;i<n;i++)a.push(i);var s=seed;for(var j=n-1;j>0;j--){s=(s*9301+49297)%233280;var k=Math.floor(s/233280*(j+1));var t=a[j];a[j]=a[k];a[k]=t;}return a;}
+function fresh(){
+  var orders={};STEPS.forEach(function(st,i){
+    var n=st.opts?st.opts.length:(st.links?st.links.length:0);
+    if(n){var o=shuffle(n,Date.now()%233280+i*977);
+      if(st.links){var same=o.every(function(v,ix){return v===ix});if(same)o.reverse();}
+      orders[i]=o;}
+  });
+  return {idx:0,segs:{},orders:orders,done:{},placed:{}};
+}
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){S=null}
+if(!S||!S.orders||typeof S.idx!=="number")S=fresh();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- Charts ---------- */
+var NS="http://www.w3.org/2000/svg";
+function line1(){
+  var W=640,H=300,L=44,R=96,T=16,B=36,ymin=-12,ymax=18;
+  function X(i){return L+i*(W-L-R)/(YEARS.length-1)}
+  function Y(v){return T+(ymax-v)*(H-T-B)/(ymax-ymin)}
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Line chart of Malawi gross national saving and investment as a percentage of GDP, 2005 to 2024">';
+  for(var g=-10;g<=15;g+=5){s+='<line class="'+(g===0?"zero":"grid")+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g)+'" y2="'+Y(g)+'"/><text x="'+(L-6)+'" y="'+(Y(g)+4)+'" text-anchor="end">'+(g>0?g:g<0?"−"+(-g):"0")+'</text>';}
+  var poly="";for(var i=0;i<YEARS.length;i++)poly+=X(i)+","+Y(INV[i])+" ";for(i=YEARS.length-1;i>=0;i--)poly+=X(i)+","+Y(SAVE[i])+" ";
+  s+='<polygon points="'+poly+'" fill="var(--maize-soft)" opacity=".9"/><line class="zero" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/>';
+  function path(arr){var p="";arr.forEach(function(v,i){p+=(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)});return p}
+  s+='<path d="'+path(INV)+'" fill="none" stroke="var(--green)" stroke-width="2.5"/>';
+  s+='<path d="'+path(SAVE)+'" fill="none" stroke="var(--maize)" stroke-width="2.5"/>';
+  var n=YEARS.length-1;
+  s+='<circle cx="'+X(n)+'" cy="'+Y(INV[n])+'" r="3.5" fill="var(--green)"/><circle cx="'+X(n)+'" cy="'+Y(SAVE[n])+'" r="3.5" fill="var(--maize)"/>';
+  s+='<text class="lbl" x="'+(X(n)+8)+'" y="'+(Y(INV[n])+4)+'" style="fill:var(--green)">Investment</text>';
+  s+='<text class="lbl" x="'+(X(n)+8)+'" y="'+(Y(SAVE[n])+4)+'" style="fill:var(--maize)">Saving</text>';
+  s+='<text class="lbl" x="'+X(13.5)+'" y="'+(Y(4.4))+'" text-anchor="middle" style="fill:var(--ink)">Gap filled by</text><text class="lbl" x="'+X(13.5)+'" y="'+(Y(1.4))+'" text-anchor="middle" style="fill:var(--ink)">foreign aid and FDI</text>';
+  [2005,2010,2015,2020,2024].forEach(function(yr){var i=yr-2005;s+='<text x="'+X(i)+'" y="'+(H-14)+'" text-anchor="middle">'+yr+'</text>'});
+  s+='<text x="'+L+'" y="'+(T-4)+'">% of GDP</text></svg>';
+  return s;
+}
+function bars2(){
+  var W=640,rowH=52,T=34,L=90,R=60,H=T+BARS.length*rowH+26,xmin=-15,xmax=45,bh=17;
+  function X(v){return L+(v-xmin)*(W-L-R)/(xmax-xmin)}
+  function f(v){return (v<0?"−"+(-v).toFixed(1):v.toFixed(1))+"%"}
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bar chart comparing saving and investment as a percentage of GDP in 2024 for China, Vietnam, Kenya, Ghana and Malawi">';
+  s+='<rect x="'+L+'" y="6" width="12" height="12" rx="2" fill="var(--maize)"/><text x="'+(L+18)+'" y="16" style="fill:var(--ink)">Saving</text>';
+  s+='<rect x="'+(L+84)+'" y="6" width="12" height="12" rx="2" fill="var(--green)"/><text x="'+(L+102)+'" y="16" style="fill:var(--ink)">Investment</text>';
+  for(var g=-10;g<=40;g+=10){s+='<line class="'+(g===0?"zero":"grid")+'" x1="'+X(g)+'" x2="'+X(g)+'" y1="'+T+'" y2="'+(T+BARS.length*rowH)+'"/><text x="'+X(g)+'" y="'+(H-8)+'" text-anchor="middle">'+(g<0?"−"+(-g):g)+'</text>';}
+  BARS.forEach(function(b,i){
+    var y=T+i*rowH+8,mal=b[0]==="Malawi";
+    s+='<text x="'+(L-8)+'" y="'+(y+bh+4)+'" text-anchor="end" class="'+(mal?"lbl":"")+'" style="fill:var(--ink)">'+b[0]+'</text>';
+    [[b[1],"var(--maize)",y],[b[2],"var(--green)",y+bh+2]].forEach(function(d){
+      var v=d[0],x0=X(Math.min(0,v)),w=Math.abs(X(v)-X(0));
+      s+='<rect x="'+x0+'" y="'+d[2]+'" width="'+w+'" height="'+bh+'" rx="2" fill="'+d[1]+'"/>';
+      s+='<text x="'+(v<0?X(v)-5:X(v)+5)+'" y="'+(d[2]+bh-4)+'" text-anchor="'+(v<0?"end":"start")+'" class="lbl" style="fill:var(--ink)">'+f(v)+'</text>';
+    });
+  });
+  return s+'</svg>';
+}
+function sourcesHTML(pickable){
+  var h='<div class="fig"><h4>Malawi: saving and investment (% of GDP), 2005–2024</h4>'+line1()+'<p class="src">Source: IMF, Sub-Saharan Africa Regional Economic Outlook, via FRED (series MWINGSGDPPT and MWINIGDPPT).</p></div>';
+  h+='<div class="fig"><h4>Saving and investment compared (% of GDP), 2024</h4>'+bars2()+'<p class="src">Sources: World Bank, World Development Indicators (China, Vietnam); IMF Regional Economic Outlook via FRED (Kenya, Ghana, Malawi).</p></div>';
+  h+='<div class="extract'+(pickable?" pick":"")+'"><h4>Extract A: Malawi running to stand still</h4><p style="margin:0">';
+  EXTRACT.forEach(function(t,i){h+='<span class="sent" data-i="'+i+'"'+(pickable?' tabindex="0" role="button"':'')+'>'+t+'</span> '});
+  return h+'</p></div>';
+}
+
+/* ---------- AD/AS diagram ---------- */
+function adas(ad,lr,cls){
+  var ox=40,oy=172,L1=118,L2=L1+lr;
+  function ADy(x,sh){return 38+(x-58-sh)*0.8}
+  function seg(sh){var xa=Math.max(50,58+sh),xb=Math.min(250,58+sh+140);return 'M'+xa+','+ADy(xa,sh).toFixed(1)+'L'+xb+','+ADy(xb,sh).toFixed(1)}
+  var y1=ADy(L1,0),y2=ADy(L2,ad);
+  var s='<svg class="adas" viewBox="0 0 260 205" role="img" aria-label="AD/AS diagram">';
+  s+='<path class="ax" d="M'+ox+',12V'+oy+'H252"/>';
+  s+='<text x="'+(ox-4)+'" y="12" text-anchor="end">P</text><text x="250" y="'+(oy+26)+'" text-anchor="end">Real GDP</text>';
+  s+='<path class="dash" d="M'+ox+','+y1+'H'+L1+'"/>';
+  s+='<path class="l1" d="M'+L1+',22V'+oy+'"/><text x="'+(L1-2)+'" y="18" text-anchor="end">LRAS1</text>';
+  s+='<path class="l1" d="'+seg(0)+'"/>';
+  s+='<text x="'+(58+140+4)+'" y="'+(ADy(58+140,0)+12)+'">AD1</text>';
+  s+='<text x="'+(L1)+'" y="'+(oy+13)+'" text-anchor="middle">Y1</text>';
+  if(lr){s+='<path class="l2" d="M'+L2+',22V'+oy+'"/><text class="t2" x="'+(L2+2)+'" y="18">LRAS2</text><text class="t2" x="'+(L2+(lr<20?6:0))+'" y="'+(oy+13)+'" text-anchor="'+(lr<20?"start":"middle")+'">Y2</text>';}
+  if(ad){var ex=Math.min(250,58+ad+140);s+='<path class="l2" d="'+seg(ad)+'"/><text class="t2" x="'+(ex+4)+'" y="'+(ADy(ex,ad)-4)+'">AD2</text>';}
+  if(ad||lr){s+='<path class="dash" d="M'+ox+','+y2.toFixed(1)+'H'+L2+(lr?'V'+oy:'')+'"/><circle cx="'+L2+'" cy="'+y2.toFixed(1)+'" r="3" fill="var(--maize)"/>';}
+  s+='<circle cx="'+L1+'" cy="'+y1.toFixed(1)+'" r="3" fill="var(--muted)"/>';
+  s+='<text x="'+(ox-4)+'" y="'+(y1+4)+'" text-anchor="end">P1</text>';
+  if(Math.abs(y2-y1)>6)s+='<text class="t2" x="'+(ox-4)+'" y="'+(y2+4)+'" text-anchor="end">P2</text>';
+  return s+'</svg>';
+}
+
+/* ---------- Rendering: essay ---------- */
+var essay=document.getElementById("essay"),act=document.getElementById("act"),actPane=document.getElementById("activity");
+var ORDER=[["Point","Evidence","Definition","Capital flight","Diagram","Explanation","Link to growth","Link to development","Evaluation","Developed evaluation"],["Point","Evidence","Definition","Explanation","Link to growth","Link to development","Evaluation","Developed evaluation"]];
+var EVL=["Evaluation","Developed evaluation"];
+var lastAdded=null;
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function renderEssay(){
+  var any=false,h="",evh="";
+  [0,1].forEach(function(p){
+    var parts=[],evp=[],fig="";
+    ORDER[p].forEach(function(lab){var k=p+"|"+lab,v=S.segs[k];if(!v)return;any=true;
+      var cls="seg"+(k===lastAdded?" new":"");
+      (EVL.indexOf(lab)>-1?evp:parts).push('<span class="'+cls+'"><span class="chip'+(EVL.indexOf(lab)>-1?" ev":"")+'">'+lab+'</span>'+esc(v)+'</span>');
+      if(lab==="Diagram")fig='<figure>'+adas(16,16)+'<figcaption>Small shifts in AD and LRAS: slow growth from low savings.</figcaption></figure>';
+    });
+    if(parts.length)h+='<p>'+parts.join(" ")+'</p>'+fig;
+    if(evp.length)evh+='<p>'+evp.join(" ")+'</p>';
+  });
+  h+=evh;
+  essay.innerHTML=any?h:'<p class="empty">Your answer will build up here as you complete each step below.</p>';
+  if(lastAdded){var n=essay.querySelector(".seg.new");if(n){n.scrollIntoView({block:"nearest",behavior:"smooth"});setTimeout(function(){n.classList.remove("new")},1600);}lastAdded=null;}
+}
+function setSeg(p,lab,text){S.segs[p+"|"+lab]=text;lastAdded=p+"|"+lab;save();renderEssay();}
+
+/* ---------- Rendering: steps ---------- */
+var BUILD=[],DEC=[];STEPS.forEach(function(s,i){if(s.type==="decode")DEC.push(i);else if(s.type!=="intro"&&s.type!=="final")BUILD.push(i);});
+function progress(){
+  var i=S.idx,t=STEPS[i].type,lab;
+  if(t==="decode")lab="Question key word "+(DEC.indexOf(i)+1)+" of "+DEC.length;
+  else if(t==="intro")lab="Sources";else if(t==="final")lab="Finished";
+  else lab="Step "+(BUILD.indexOf(i)+1)+" of "+BUILD.length;
+  document.getElementById("prog").textContent=lab;
+  document.getElementById("barfill").style.width=(i/(STEPS.length-1)*100)+"%";
+}
+function head(st){return '<p class="sect">'+st.sec+'</p><h3>'+st.title+'</h3><p class="instr">'+st.instr+'</p>'}
+function nextBtns(show){return '<div class="next"><button class="btn" id="nextbtn" type="button"'+(show?"":" hidden")+'>Next step</button></div>'}
+function go(i){S.idx=i;save();render();actPane.scrollTop=0;}
+function render(){
+  progress();
+  var st=STEPS[S.idx],i=S.idx,done=!!S.done[i],h="";
+  if(st.variants){var fi=STEPS.findIndex(function(x){return x.id===st.from});var ch=S.done[fi]?S.done[fi].k:0;st=Object.assign({},st,st.variants[ch]||st.variants[0]);}
+  if(st.type==="decode"){renderDecode(st,i);return;}
+  if(st.type==="intro"){
+    h='<p class="sect">Before you start</p><h3>Read the sources</h3><p class="instr">Study both charts and the extract. You will build a two-chain answer step by step, and it will appear in the top half of the screen as you go. You can come back to the sources at any time.</p>'+sourcesHTML(false)+'<div class="next"><button class="btn" id="nextbtn" type="button">Start building</button></div>';
+    act.innerHTML=h;document.getElementById("nextbtn").onclick=function(){S.done[i]=1;go(i+1)};return;
+  }
+  if(st.type==="final"){renderFinal();return;}
+  var srcs=(st.type==="hl")?"":'<details class="srcbox"><summary>Show the sources</summary>'+sourcesHTML(false)+'</details>';
+  h=srcs+head(st);
+  if(st.type==="mcq"||st.type==="multi"){
+    h+='<div class="opts">';
+    S.orders[i].forEach(function(k){var o=st.opts[k];
+      h+='<div class="optwrap"><button class="opt" type="button" data-k="'+k+'">'+(o.tag?'<span class="tag '+o.tag[0]+'" hidden>'+o.tag[1]+'</span><br hidden>':'')+esc(o.t)+(o.ok?'<span class="why" hidden>'+esc(o.why)+'</span>':'')+'</button>'+(o.ok?'':'<div class="whybox" hidden><b>Why this is wrong:</b> '+esc(o.why)+'</div>')+'</div>';});
+    h+='</div>'+nextBtns(done);
+  } else if(st.type==="hl"){
+    h+=sourcesHTML(true)+'<div class="fb" id="fb"></div><div class="fb" id="fbw"></div>'+nextBtns(done);
+  } else if(st.type==="graph"){
+    h+='<div class="graphs">';
+    S.orders[i].forEach(function(k,pos){var o=st.opts[k];
+      h+='<div class="optwrap"><button class="opt" type="button" data-k="'+k+'"><span class="olet">'+"ABCD"[pos]+'</span>'+adas(o.ad,o.lr)+(o.ok?'<span class="why" hidden>'+esc(o.why)+'</span>':'')+'</button>'+(o.ok?'':'<div class="whybox" hidden><b>Why this is wrong:</b> '+esc(o.why)+'</div>')+'</div>';});
+    h+='</div>'+nextBtns(done);
+  } else if(st.type==="order"){
+    h+='<ol class="chain" id="chain"></ol><div class="opts pool" id="pool"></div><div class="fb" id="fb"></div><div class="fb" id="fbw"></div>'+nextBtns(done);
+  }
+  act.innerHTML=h;
+  var nb=document.getElementById("nextbtn");nb.onclick=function(){go(i+1)};
+  if(st.type==="mcq"||st.type==="multi"||st.type==="graph")wireOpts(st,i);
+  if(st.type==="hl")wireHL(st,i);
+  if(st.type==="order")wireOrder(st,i);
+}
+var QPARTS=[["Assess the extent to which","D"],[" ",""],["a lack of savings","A"],[" is a constraint on economic ",""],["growth and development","B"],[" ",""],["in Malawi","C"],[". ",""],["(12 marks)","D"]];
+var DECODED={
+ A:"<b>a lack of savings</b>: spec 4.3.2, the savings gap, the Harrod-Domar model and capital flight",
+ B:"<b>growth and development</b>: each chain ends with a link to growth and a separate link to development",
+ C:"<b>in Malawi</b>: use the charts and the extract, and apply them to Malawi",
+ D:"<b>Assess the extent to which</b> + <b>12 marks</b>: 8 marks for knowledge, application and analysis, and 4 marks for evaluation"};
+var seenWrong={};
+function renderDecode(st,i){
+  var done=DEC.filter(function(j){return S.done[j]&&(j<i||j===i)}).map(function(j){return STEPS[j].key});
+  var qh=QPARTS.map(function(p){if(!p[1])return esc(p[0]);var c=done.indexOf(p[1])>-1?" done":(p[1]===st.key?" now":"");return '<span class="kw'+c+'">'+esc(p[0])+'</span>'}).join("");
+  var last=DEC.indexOf(i)===DEC.length-1,solved=!!S.done[i];
+  var h='<p class="sect">Before you start</p><h3>Break down the question</h3><p class="instr">Before you write anything, work out exactly what the question is asking for.</p>';
+  h+='<div class="qbox">'+qh+'</div>';
+  if(done.length)h+='<ul class="decoded">'+done.map(function(k){return "<li>"+DECODED[k]+"</li>"}).join("")+'</ul>';
+  h+='<p class="dq">'+st.q+'</p><div class="opts">';
+  var sw=seenWrong[i]||(seenWrong[i]={});
+  S.orders[i].forEach(function(k){var o=st.opts[k],picked=solved&&S.done[i].k===k,seen=sw[k];
+    h+='<div class="optwrap"><button class="opt'+(picked?" right":seen?" wrong":"")+'" type="button" data-k="'+k+'"'+(picked||seen?" disabled":"")+'>'+esc(o.t)+(picked?'<span class="why">'+esc(o.why)+'</span>':'')+'</button>'+(seen?'<div class="whybox"><b>Why this is wrong:</b> '+esc(o.why)+'</div>':'')+'</div>';});
+  h+='</div>';
+  if(solved)h+='<p class="reviewnote">Tap any other option to read why it is wrong.</p>';
+  if(solved&&last)h+='<div class="plan"><b>Your plan:</b> two chains of reasoning. First a macro chain: the Harrod-Domar savings gap, made worse by capital flight, shown on an AD/AS diagram. Then a micro chain: the household poverty trap. Each chain uses evidence from Malawi and links to growth and to development, and each is followed by an evaluation point.</div>';
+  h+='<div class="next"><button class="btn" id="nextbtn" type="button"'+(solved?"":" hidden")+'>'+(last?"Read the sources":"Next key word")+'</button></div>';
+  act.innerHTML=h;
+  document.getElementById("nextbtn").onclick=function(){go(i+1)};
+  [].forEach.call(act.querySelectorAll(".opt"),function(b){b.onclick=function(){
+    var k=+b.dataset.k,o=st.opts[k];
+    if(o.ok){if(!solved){S.done[i]={k:k};save();}}else sw[k]=1;
+    var y=actPane.scrollTop;renderDecode(st,i);actPane.scrollTop=y;
+  }});
+}
+function reveal(btn,cls){btn.classList.add(cls);if(cls==="wrong"){var wb=btn.parentNode.querySelector(".whybox");if(wb)wb.hidden=false;}else{var w=btn.querySelector(".why");if(w)w.hidden=false;}btn.querySelectorAll(".tag,br").forEach(function(e){e.hidden=false});}
+function wireOpts(st,i){
+  var btns=[].slice.call(act.querySelectorAll(".opt")),nb=document.getElementById("nextbtn");
+  var chosen=S.done[i]?S.done[i].k:null;
+  function lock(){if(st.type==="multi")return;btns.forEach(function(x){if(st.opts[+x.dataset.k].ok)x.disabled=true;});
+    var box=act.querySelector(".opts,.graphs");if(box&&!act.querySelector(".reviewnote")){var n=document.createElement("p");n.className="reviewnote";n.textContent="Tap any other option to read why it is wrong.";box.parentNode.insertBefore(n,box.nextSibling);}}
+  if(chosen!=null){btns.forEach(function(b){if(+b.dataset.k===chosen)reveal(b,"right");});lock();}
+  btns.forEach(function(b){b.onclick=function(){
+    var k=+b.dataset.k,o=st.opts[k];
+    if(o.ok){
+      if(st.type==="multi"){btns.forEach(function(x){if(x.classList.contains("right")){x.classList.remove("right");x.querySelector(".why").hidden=true;x.querySelectorAll(".tag,br").forEach(function(e){e.hidden=true});}});}
+      reveal(b,"right");
+      lock();
+      S.done[i]={k:k};setSeg(st.para,st.label,st.type==="graph"?st.text:o.t);nb.hidden=false;
+      if(st.type==="multi"&&st.opts.filter(function(x){return x.ok}).length>1){
+        nb.textContent="Use this one → next step";
+      }
+    } else {reveal(b,"wrong");b.disabled=true;}
+  }});
+  if(st.type==="multi"&&chosen!=null)nb.textContent="Use this one → next step";
+}
+function wireHL(st,i){
+  var fb=document.getElementById("fb"),fbw=document.getElementById("fbw"),nb=document.getElementById("nextbtn");
+  var sents=[].slice.call(act.querySelectorAll(".extract .sent"));
+  if(S.done[i]){sents[st.correct].classList.add("hl-good");fb.className="fb show good";fb.textContent="Added to your answer. You can tap the other sentences to see why they don't fit.";}
+  sents.forEach(function(sp){
+    function pick(){
+      var k=+sp.dataset.i;sents.forEach(function(x){x.classList.remove("hl-bad")});
+      if(k===st.correct){fbw.className="fb";if(S.done[i])return;sp.classList.add("hl-good");fb.className="fb show good";fb.textContent="Good evidence. It has been added to your answer, phrased as a quote from the source.";S.done[i]={k:k};setSeg(st.para,st.label,st.text);nb.hidden=false;}
+      else{sp.classList.add("hl-bad");fbw.className="fb show bad";fbw.textContent=(st.wrong&&st.wrong[k])||st.wrongDefault;}
+    }
+    sp.onclick=pick;sp.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}};
+  });
+}
+function wireOrder(st,i){
+  var chain=document.getElementById("chain"),pool=document.getElementById("pool"),fb=document.getElementById("fb"),fbw=document.getElementById("fbw"),nb=document.getElementById("nextbtn");
+  var placed=S.placed[i]||0;
+  function draw(){
+    var h="";for(var j=0;j<st.links.length;j++){h+=j<placed?'<li>'+esc(st.links[j])+'</li>':'<li class="slot">Link '+(j+1)+'</li>';}
+    chain.innerHTML=h;
+    var p="";S.orders[i].forEach(function(k){if(k>=placed)p+='<button class="opt" type="button" data-k="'+k+'">'+esc(st.links[k])+'</button>'});
+    pool.innerHTML=p;
+    [].forEach.call(pool.querySelectorAll(".opt"),function(b){b.onclick=function(){
+      var k=+b.dataset.k;
+      if(k===placed){placed++;S.placed[i]=placed;save();fbw.className="fb";
+        if(placed===st.links.length){S.done[i]={k:0};setSeg(st.para,st.label,st.links.join(" "));nb.hidden=false;fb.className="fb show good";fb.textContent="Chain complete. It has been added to your answer.";}
+        draw();
+      } else {b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");fbw.className="fb show bad";fbw.textContent=placed===0?"Not the first link. Where does the problem start?":"Not yet. What has to happen straight after link "+placed+"?";}
+    }});
+  }
+  draw();
+}
+function plain(){
+  var out=[],evs=[];[0,1].forEach(function(p){
+    var a=[],e=[];ORDER[p].forEach(function(l){var v=S.segs[p+"|"+l];if(v)(EVL.indexOf(l)>-1?e:a).push(v)});
+    if(a.length)out.push(a.join(" "));if(e.length)evs.push(e.join(" "));
+  });return out.concat(evs).join("\n\n");
+}
+function renderFinal(){
+  var h='<p class="sect">Finished</p><h3>Your finished answer</h3><p class="instr">Here is the full answer you built, with each part labelled. Copy it into your notes, then try writing the next question without the scaffolding.</p>';
+  h+='<div class="final essay labels">'+essay.innerHTML+'</div>';
+  h+='<div class="next"><button class="btn" id="copy" type="button">Copy answer</button><button class="btn ghost" id="back" type="button">Back to last step</button></div><div class="fb" id="fb"></div>';
+  act.innerHTML=h;
+  document.getElementById("back").onclick=function(){go(S.idx-1)};
+  document.getElementById("copy").onclick=function(){
+    var t=plain(),fb=document.getElementById("fb");
+    function fallback(){var ta=document.createElement("textarea");ta.value=t;ta.style.width="100%";ta.rows=10;fb.className="fb show good";fb.textContent="Select the text below and copy it:";fb.appendChild(ta);ta.select();}
+    try{navigator.clipboard.writeText(t).then(function(){fb.className="fb show good";fb.textContent="Copied to your clipboard."},fallback);}catch(e){fallback();}
+  };
+}
+
+/* ---------- Controls ---------- */
+document.getElementById("showlabels").onchange=function(e){essay.classList.toggle("labels",e.target.checked);var f=act.querySelector(".final");if(f)f.classList.toggle("labels",e.target.checked)};
+var resetArmed=false,rb=document.getElementById("reset");
+rb.onclick=function(){
+  if(!resetArmed){resetArmed=true;rb.textContent="Tap again to clear";setTimeout(function(){resetArmed=false;rb.textContent="Start again"},3000);return;}
+  resetArmed=false;rb.textContent="Start again";S=fresh();save();renderEssay();render();actPane.scrollTop=0;
+};
+
+renderEssay();render();
+})();
+</script>
+
+<link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--bg:#FAF6EC!important;--surface:#FFFDF7!important;--paper:#FFFDF7!important;--ink:#1A1714!important;--muted:#5E574B!important;--line:#DCD1BA!important;--green:#1D4A36!important;--green-soft:#E4EEE6!important;--good:#1F6B3A!important;--good-soft:#E3F0E5!important;--bad:#A8191F!important;--bad-soft:#F8E6E4!important}</style></body></html>

@@ -1,0 +1,216 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#FFFDF7;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-4.html">← The RGSG Exchange</a><span>Economics · Theme 4 · <b>§ 4.3</b></span></div></nav>
+<title>Harrod–Domar Growth Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: formula strip, chart, then one control card per country. Each country keeps one colour across chart and card. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --sunk:#e9ebef; --line:#d0d4db; --grid:#e3e6eb; --fg:#1a1d23; --muted:#5a616e; --axis:#2f343c;
+  --accent:#0f5e8c; --accent-soft:#e1eef6;
+  --sg:#c2253a; --br:#1d8a4e; --mw:#b86a00; --bad:#b4232a;
+  --display:"EB Garamond", Georgia, serif;
+  --body:"Source Serif 4", Georgia, serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171c; --surface:#1d2128; --sunk:#181b21; --line:#353b46; --grid:#2a2f38; --fg:#e9ebef; --muted:#a2a9b6; --axis:#c5cad3;
+  --accent:#6cb6e4; --accent-soft:#18303f; --sg:#f2737f; --br:#5fcf8f; --mw:#f0b04a; --bad:#f07a7f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171c; --surface:#1d2128; --sunk:#181b21; --line:#353b46; --grid:#2a2f38; --fg:#e9ebef; --muted:#a2a9b6; --axis:#c5cad3;
+  --accent:#6cb6e4; --accent-soft:#18303f; --sg:#f2737f; --br:#5fcf8f; --mw:#f0b04a; --bad:#f07a7f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,5.5vw,46px);line-height:1.03;margin:6px 0 10px;text-wrap:balance}
+.lede{font-size:16px;max-width:68ch;color:var(--muted)}
+.formula{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.formula .eq{font-family:var(--display);font-weight:600;font-size:24px;white-space:nowrap}
+.formula .eq i{font-style:normal;color:var(--accent)}
+.formula dl{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;font-size:14px}
+.formula dt{display:inline;font-weight:600}
+.formula dd{display:inline;margin:0 0 0 4px;color:var(--muted)}
+.chartcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.seg{display:flex;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{font:600 13.5px var(--body);border:0;background:none;color:var(--muted);padding:7px 13px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.horizon{display:flex;align-items:center;gap:10px;font-size:14px}
+.horizon output{font-family:var(--mono);font-variant-numeric:tabular-nums;min-width:5ch}
+.chartwrap{overflow-x:auto}
+svg{display:block;width:100%;min-width:520px;height:auto}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0;color:var(--c)}
+.card .note{font-size:13px;color:var(--muted)}
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500}
+.ctl output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ctl small{font-size:12px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--c)}
+input[type=range]:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{background:var(--sunk);border-radius:10px;padding:8px 10px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-family:var(--mono);font-size:17px;font-variant-numeric:tabular-nums}
+.stat .v.neg{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 13px var(--body);border-radius:9px;padding:7px 11px;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn:focus-visible,.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sources{font-size:12.5px;color:var(--muted);max-width:90ch}
+.sources a{color:var(--accent)}
+.ax{stroke:var(--axis);stroke-width:1.25}
+.gl{stroke:var(--grid);stroke-width:1}
+.tk{fill:var(--muted);font:500 12px var(--mono)}
+.at{fill:var(--fg);font:600 13px var(--body)}
+.end{font:700 13px var(--body)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">A Level Economics · Development</div>
+    <h1>The Harrod–Domar model</h1>
+    <p class="lede">The model says a country grows faster if it saves and invests more of its income, and if that investment is used productively. In 1965, the year Singapore became independent, it was only about twice as rich as Brazil. Run the model to 2025 and compare it with what actually happened, shown as hollow circles. Then move the sliders.</p>
+  </header>
+
+  <div class="formula">
+    <div class="eq">g = <i>s</i> ÷ <i>k</i></div>
+    <dl>
+      <div><dt>g</dt><dd>growth rate of real GDP</dd></div>
+      <div><dt>s</dt><dd>savings ratio, the share of GDP saved and invested</dd></div>
+      <div><dt>k</dt><dd>capital–output ratio, the investment needed for $1 of extra output</dd></div>
+      <div><dt>g − n</dt><dd>growth of GDP per head, after population growth n</dd></div>
+    </dl>
+  </div>
+
+  <section class="chartcard" aria-label="Projected growth">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Chart view">
+        <button id="vLevel" aria-pressed="true">GDP per head (US$)</button>
+        <button id="vIndex" aria-pressed="false">Index (start = 100)</button>
+      </div>
+      <div class="horizon"><label for="years">Run the model to</label><input type="range" id="years" min="20" max="80" step="5" value="60"><output id="yearsOut">2025</output></div>
+    </div>
+    <div class="chartwrap"><svg id="chart" viewBox="0 0 760 380" role="img" aria-label="Projected GDP per head for three countries"></svg></div>
+  </section>
+
+  <div class="cards" id="cards"></div>
+
+  <p class="sources"><strong>Starting values are estimates</strong> of 1965–2025 averages, rounded for teaching, and set so the model roughly lands on each country's actual 2025 figure. GDP per head in 1965 is shown in today's prices. For Singapore ($517) and Brazil ($268), I adjusted the 1965 dollar figures for US inflation (about ×10.6). For Malawi, I used the World Bank's constant-price series, which shows real GDP per head rising about 1.9 times since 1965. In an open economy, savings and investment differ, so s here uses each country's <em>investment</em> rate. Malawi's domestic savings averaged only about 2.75% of GDP over 1980–2025, so most of its investment is funded by aid and foreign inflows. k is estimated as the investment rate divided by real GDP growth. Sources: <a href="https://historysaid.com/malawi/gross-savings/average" target="_blank" rel="noopener">Malawi gross savings</a>, <a href="https://www.theglobaleconomy.com/Brazil/Capital_investment/" target="_blank" rel="noopener">Brazil capital investment</a>, <a href="https://georank.org/economy/malawi/singapore" target="_blank" rel="noopener">Malawi and Singapore GDP per head and investment</a>, <a href="https://georank.org/economy/brazil/singapore" target="_blank" rel="noopener">Brazil GDP per head</a>, <a href="https://fred.stlouisfed.org/data/NYGDPPCAPKDMWI" target="_blank" rel="noopener">Malawi real GDP per head (FRED)</a>, <a href="https://officialdata.org/us/inflation/1965?amount=1" target="_blank" rel="noopener">US inflation since 1965</a>. Growth and population rates are approximate World Bank long-run averages.</p>
+</div>
+
+<script>
+/* start = GDP per head in 1965, in today's prices. actual = GDP per head in 2025. */
+const Y0=1965, ACTUAL_YEAR=2025;
+const C=[
+  {id:'sg',name:'Singapore',start:5480,actual:98814,s:32,k:4.6,n:2.0,
+   note:'Pushed its savings and investment rate from around a fifth of GDP to over a third, through compulsory pension savings and heavy public investment.'},
+  {id:'br',name:'Brazil',start:2840,actual:10713,s:20,k:5.4,n:1.5,
+   note:'Started at about half Singapore’s level, but invested a smaller share of GDP and got less extra output from it.'},
+  {id:'mw',name:'Malawi',start:352,actual:672,s:15,k:3.9,n:2.8,dom:3,
+   note:'Investment is mostly funded by aid and foreign inflows. Fast population growth eats into growth per head.'}
+];
+C.forEach(c=>c.def={s:c.s,k:c.k,n:c.n});
+let view='level', years=60;
+const $=id=>document.getElementById(id);
+const fmt$=v=>v>=1e6?'$'+(v/1e6).toFixed(2)+'m':v>=1e4?'$'+Math.round(v/1e3)+'k':'$'+Math.round(v).toLocaleString('en-GB');
+const pct=v=>(v>=0?'':'−')+Math.abs(v).toFixed(1)+'%';
+
+function cardHTML(c){
+  return `<article class="card" style="--c:var(--${c.id})" aria-labelledby="h-${c.id}">
+    <h2 id="h-${c.id}">${c.name}</h2>
+    <p class="note">${c.note}</p>
+    <div class="ctl"><label for="${c.id}-s">Savings ratio, s <output id="${c.id}-so"></output></label>
+      <input type="range" id="${c.id}-s" min="0" max="50" step="0.5" data-c="${c.id}" data-k="s"><small>Share of GDP saved and invested</small></div>
+    <div class="ctl"><label for="${c.id}-k">Capital–output ratio, k <output id="${c.id}-ko"></output></label>
+      <input type="range" id="${c.id}-k" min="2" max="12" step="0.1" data-c="${c.id}" data-k="k"><small>Lower k = capital used more productively</small></div>
+    <div class="ctl"><label for="${c.id}-n">Population growth, n <output id="${c.id}-no"></output></label>
+      <input type="range" id="${c.id}-n" min="0" max="4" step="0.1" data-c="${c.id}" data-k="n"><small>Per year</small></div>
+    <div class="stats">
+      <div class="stat"><div class="k">GDP growth, g = s ÷ k</div><div class="v" id="${c.id}-g"></div></div>
+      <div class="stat"><div class="k">Growth per head, g − n</div><div class="v" id="${c.id}-pc"></div></div>
+      <div class="stat"><div class="k">Years to double GDP per head</div><div class="v" id="${c.id}-dbl"></div></div>
+      <div class="stat"><div class="k">Model GDP per head in <span data-endyear></span></div><div class="v" id="${c.id}-end"></div></div>
+      <div class="stat"><div class="k">GDP per head in 1965</div><div class="v">${fmt$(c.start)}</div></div>
+      <div class="stat"><div class="k">Actual GDP per head in 2025</div><div class="v">${fmt$(c.actual)}</div></div>
+    </div>
+    <div class="row"><button class="btn" data-reset="${c.id}">Reset to estimates</button>${c.dom?`<button class="btn" data-dom="${c.id}">Domestic savings only (s = ${c.dom}%)</button>`:''}</div>
+  </article>`;
+}
+$('cards').innerHTML=C.map(cardHTML).join('');
+
+function sync(){
+  C.forEach(c=>{
+    $(c.id+'-s').value=c.s; $(c.id+'-k').value=c.k; $(c.id+'-n').value=c.n;
+    $(c.id+'-so').textContent=c.s.toFixed(1)+'%'; $(c.id+'-ko').textContent=c.k.toFixed(1); $(c.id+'-no').textContent=c.n.toFixed(1)+'%';
+    const g=c.s/c.k, pc=g-c.n;
+    $(c.id+'-g').textContent=pct(g);
+    const pe=$(c.id+'-pc'); pe.textContent=pct(pc); pe.classList.toggle('neg',pc<0);
+    $(c.id+'-dbl').textContent=pc>0.05?Math.round(Math.log(2)/Math.log(1+pc/100))+' years':'Never';
+    $(c.id+'-end').textContent=fmt$(c.start*Math.pow(1+pc/100,years));
+  });
+  document.querySelectorAll('[data-endyear]').forEach(el=>el.textContent=Y0+years);
+  $('yearsOut').textContent=Y0+years;
+  draw();
+}
+
+function draw(){
+  const W=760,H=380,L=74,R=118,T=20,B=48,pw=W-L-R,ph=H-T-B;
+  const series=C.map(c=>{const pc=(c.s/c.k-c.n)/100;return Array.from({length:years+1},(_,t)=>(view==='level'?c.start:100)*Math.pow(1+pc,t));});
+  const at=ACTUAL_YEAR-Y0, showActual=at<=years;
+  const actualVal=c=>view==='level'?c.actual:100*c.actual/c.start;
+  const all=series.flat().concat(showActual?C.map(actualVal):[]);
+  const X=t=>L+t/years*pw;
+  let Y, ticks=[], tl;
+  if(view==='level'){
+    const lo=Math.log10(Math.min(...all)*0.8), hi=Math.log10(Math.max(...all)*1.25);
+    Y=v=>T+ph-(Math.log10(v)-lo)/(hi-lo)*ph;
+    for(let e=Math.floor(lo);e<=Math.ceil(hi);e++)[1,3].forEach(m=>{const v=m*10**e;if(Math.log10(v)>=lo&&Math.log10(v)<=hi)ticks.push(v);});
+    tl=fmt$;
+  } else {
+    const hi=Math.max(...all)*1.08, lo=Math.min(0,...all);
+    const step=[25,50,100,200,500,1000,2000].find(s=>hi/s<=6)||5000;
+    Y=v=>T+ph-(v-lo)/(hi-lo)*ph;
+    for(let v=0;v<=hi;v+=step) ticks.push(v);
+    tl=v=>String(v);
+  }
+  let o='';
+  ticks.forEach(v=>{o+=`<line class="gl" x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tk" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${tl(v)}</text>`;});
+  const xs=years<=30?5:10;
+  for(let t=0;t<=years;t+=xs) o+=`<text class="tk" x="${X(t)}" y="${T+ph+18}" text-anchor="middle">${Y0+t}</text>`;
+  o+=`<line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}"/><line class="ax" x1="${L}" x2="${L+pw}" y1="${T+ph}" y2="${T+ph}"/>`;
+  o+=`<text class="at" x="${L+pw/2}" y="${H-8}" text-anchor="middle">Year</text>`;
+  o+=`<text class="at" x="14" y="${T+ph/2}" text-anchor="middle" transform="rotate(-90 14 ${T+ph/2})">${view==='level'?'GDP per head, US$ (log scale)':'Index, start = 100'}</text>`;
+  /* end labels, nudged apart so they never overlap */
+  const ends=C.map((c,i)=>({c,y:Y(series[i][years]),v:series[i][years]})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<ends.length;i++) if(ends[i].y-ends[i-1].y<30) ends[i].y=ends[i-1].y+30;
+  C.forEach((c,i)=>{o+=`<path d="M${series[i].map((v,t)=>`${X(t).toFixed(1)} ${Y(v).toFixed(1)}`).join('L')}" fill="none" style="stroke:var(--${c.id})" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(years)}" cy="${Y(series[i][years])}" r="4.5" style="fill:var(--${c.id})"/>`;});
+  if(showActual){
+    o+=`<line x1="${X(at)}" x2="${X(at)}" y1="${T}" y2="${T+ph}" stroke="var(--muted)" stroke-dasharray="3 4" stroke-width="1"/><text class="tk" x="${X(at)-6}" y="${T+ph-8}" text-anchor="end">Actual 2025</text>`;
+    C.forEach(c=>{o+=`<circle cx="${X(at)}" cy="${Y(actualVal(c))}" r="7" fill="none" style="stroke:var(--${c.id})" stroke-width="2.5"/>`;});
+  }
+  ends.forEach(e=>{o+=`<text class="end" x="${L+pw+10}" y="${e.y-2}" style="fill:var(--${e.c.id})">${e.c.name}</text><text class="tk" x="${L+pw+10}" y="${e.y+13}">${view==='level'?fmt$(e.v):Math.round(e.v)}</text>`;});
+  $('chart').innerHTML=o;
+}
+
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='years'){years=+el.value; $('yearsOut').textContent=years; sync(); return;}
+  if(el.dataset.c){const c=C.find(x=>x.id===el.dataset.c); c[el.dataset.k]=+el.value; sync();}
+});
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-reset]'), d=e.target.closest('[data-dom]');
+  if(r){const c=C.find(x=>x.id===r.dataset.reset); Object.assign(c,c.def); sync();}
+  if(d){const c=C.find(x=>x.id===d.dataset.dom); c.s=c.dom; sync();}
+});
+$('vLevel').onclick=()=>{view='level';$('vLevel').setAttribute('aria-pressed','true');$('vIndex').setAttribute('aria-pressed','false');draw();};
+$('vIndex').onclick=()=>{view='index';$('vIndex').setAttribute('aria-pressed','true');$('vLevel').setAttribute('aria-pressed','false');draw();};
+sync();
+</script>
+
+<link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--bg:#FAF6EC!important;--surface:#FFFDF7!important;--sunk:#F1EBDC!important;--line:#DCD1BA!important;--grid:#E8E0CD!important;--fg:#1A1714!important;--muted:#5E574B!important;--axis:#2E2A24!important;--accent:#1D4A36!important;--accent-soft:#E4EEE6!important;--bad:#A8191F!important}</style></body></html>

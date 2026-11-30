@@ -1,0 +1,697 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#FFFDF7;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-4.html">← The RGSG Exchange</a><span>Economics · Theme 4 · <b>§ 4.3</b></span></div></nav>
+<title>Building a 12-Mark Answer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the screen splits in two. Top: "Your answer", which grows sentence by sentence. Bottom: the activity for the current step. Coffee brown is the accent; each part of the answer has its own label colour. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --sunk:#e9ebef; --line:#d0d4db; --fg:#1a1d23; --muted:#5a616e; --axis:#2f343c;
+  --accent:#7a4320; --accent-soft:#f4e9e1; --new:#fff3c4;
+  --good:#1d7a3e; --good-soft:#e2f4e8; --bad:#b4232a; --bad-soft:#fbe5e6; --why-bad:#fdf2f5; --why-bad-edge:#f2a7b8;
+  --l-point:#1f5fbf; --l-evid:#a86200; --l-diag:#7c3aed; --l-expl:#0f7d72; --l-chain:#1d7a3e; --l-eval:#be185d; --l-judge:#2f343c; --l-growth:#4d7c0f; --l-dev:#0e7490;
+  --dem:#1f5fbf; --sup:#c2410c;
+  --p1:#7a4320; --p2:#d1495b; --p3:#e0a526; --p4:#6c4ab6; --p5:#2e9e5b; --p6:#8a96a8;
+  --t1:#ffffff; --t2:#ffffff; --t3:#1a1d23; --t4:#ffffff; --t5:#ffffff; --t6:#1a1d23;
+  --display:"EB Garamond", Georgia, serif;
+  --body:"Source Serif 4", Georgia, serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171c; --surface:#1d2128; --sunk:#181b21; --line:#353b46; --fg:#e9ebef; --muted:#a2a9b6; --axis:#c5cad3;
+  --accent:#e0a57c; --accent-soft:#33261d; --new:#3d3418;
+  --good:#5fcf86; --good-soft:#163222; --bad:#f07a7f; --bad-soft:#3a1a1c; --why-bad:#2a1d22; --why-bad-edge:#b8606f;
+  --l-point:#6fa3f2; --l-evid:#f0b04a; --l-diag:#b794f6; --l-expl:#4fc4b6; --l-chain:#5fcf86; --l-eval:#f472b6; --l-judge:#c5cad3; --l-growth:#a3d65c; --l-dev:#5cc8e0;
+  --dem:#6fa3f2; --sup:#f2895a;
+  --p1:#b8794d; --p2:#ef6f80; --p3:#f2c14e; --p4:#9b7ee0; --p5:#4fc98a; --p6:#a3adbd;
+  --t1:#1a1d23; --t2:#1a1d23; --t3:#1a1d23; --t4:#1a1d23; --t5:#1a1d23; --t6:#1a1d23; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171c; --surface:#1d2128; --sunk:#181b21; --line:#353b46; --fg:#e9ebef; --muted:#a2a9b6; --axis:#c5cad3;
+  --accent:#e0a57c; --accent-soft:#33261d; --new:#3d3418;
+  --good:#5fcf86; --good-soft:#163222; --bad:#f07a7f; --bad-soft:#3a1a1c; --why-bad:#2a1d22; --why-bad-edge:#b8606f;
+  --l-point:#6fa3f2; --l-evid:#f0b04a; --l-diag:#b794f6; --l-expl:#4fc4b6; --l-chain:#5fcf86; --l-eval:#f472b6; --l-judge:#c5cad3; --l-growth:#a3d65c; --l-dev:#5cc8e0;
+  --dem:#6fa3f2; --sup:#f2895a;
+  --p1:#b8794d; --p2:#ef6f80; --p3:#f2c14e; --p4:#9b7ee0; --p5:#4fc98a; --p6:#a3adbd;
+  --t1:#1a1d23; --t2:#1a1d23; --t3:#1a1d23; --t4:#1a1d23; --t5:#1a1d23; --t6:#1a1d23; color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;overflow:hidden}
+p{margin:0}
+.app{height:100%;display:flex;flex-direction:column}
+.half{overflow-y:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1000px;margin:0 auto}
+
+/* Top: the answer */
+.answer{flex:0 0 46%;background:var(--surface);border-bottom:2px solid var(--line);padding-block:16px 18px}
+@media (max-width:640px){.answer{flex-basis:42%}}
+.answer .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:8px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.answer h1{font-family:var(--display);font-weight:800;font-size:clamp(20px,3vw,26px);line-height:1.1;margin:2px 0 0}
+.question{font-size:14.5px;color:var(--muted);margin-bottom:12px;max-width:80ch}
+.question strong{color:var(--fg)}
+.score{font-family:var(--mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.score b{color:var(--fg)}
+.essay{display:flex;flex-direction:column;gap:12px;font-size:15.5px;line-height:1.65;max-width:80ch}
+.essay .empty{color:var(--muted);font-style:italic}
+.essay p{margin:0}
+.sent{border-radius:4px;transition:background 1.6s ease}
+.sent.fresh{background:var(--new)}
+.tag{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:1px 5px;margin-right:4px;vertical-align:2px;border:1px solid currentColor}
+.tag.point{color:var(--l-point)} .tag.evid{color:var(--l-evid)} .tag.diag{color:var(--l-diag)} .tag.expl{color:var(--l-expl)}
+.tag.chain{color:var(--l-chain)} .tag.growth{color:var(--l-growth)} .tag.dev{color:var(--l-dev)} .tag.eval{color:var(--l-eval)} .tag.judge{color:var(--l-judge)}
+.hide-tags .tag{display:none}
+.essay figure{margin:2px 0;display:flex;gap:12px;align-items:center;background:var(--sunk);border-radius:10px;padding:8px 12px;width:fit-content;max-width:100%}
+.essay figure svg{width:180px;height:auto;flex:none}
+.essay figcaption{font-size:13px;color:var(--muted);max-width:28ch}
+
+/* Bottom: the activity */
+.activity{flex:1 1 auto;padding-block:18px 40px}
+.stepbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.prog{display:flex;gap:4px}
+.prog i{width:14px;height:5px;border-radius:3px;background:var(--line)}
+.prog i.done{background:var(--good)} .prog i.now{background:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:14px;max-width:1000px}
+.q{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:14.5px;max-width:75ch}
+.tip{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.tip strong{color:var(--accent)}
+.opts{display:grid;gap:8px}
+.opt{font:500 15px var(--body);text-align:left;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt:disabled{cursor:default}
+.optwrap{display:flex;flex-direction:column;gap:4px}
+.opt.also{border-color:var(--good);border-style:dashed}
+.why{border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.5}
+.why.bad{background:var(--why-bad);border-left:3px solid var(--why-bad-edge)}
+.why.good{background:var(--good-soft);border-left:3px solid var(--good)}
+.why strong{font-weight:600}
+.opt.donepick{opacity:.55}
+.opt:focus-visible,.btn:focus-visible,.gopt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fb{border-radius:10px;padding:10px 14px;font-size:14.5px}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.good{background:var(--good-soft);border-left:3px solid var(--good)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:600 14px var(--body);border-radius:10px;padding:10px 16px;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#20140c}}
+:root[data-theme="dark"] .btn.primary{color:#20140c}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* Pie */
+.pie{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.pie svg{width:250px;height:250px;flex:none;max-width:100%}
+.legend{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px 10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend .v{font-family:var(--mono);font-size:13px;text-align:right}
+.legend .m{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:right}
+.src{font-size:12.5px;color:var(--muted)}
+.src a{color:var(--accent)}
+
+/* Extract */
+.extract{background:var(--sunk);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.75;max-width:75ch}
+.extract h3{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.extract.picking{user-select:none;-webkit-user-select:none;touch-action:none;cursor:text}
+.w{border-radius:3px;padding:1px 0}
+.extract.picking .w:hover{background:var(--accent-soft)}
+.w.on{background:var(--accent);color:var(--surface)}
+.w.anchor{outline:2px solid var(--accent);outline-offset:1px}
+.qstatus{font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.qstatus .count{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.qstatus .count.long{color:var(--bad)}
+.chosen{font-style:italic}
+details.ex summary{cursor:pointer;color:var(--accent);font-weight:600;width:max-content}
+details.ex .extract{margin-top:8px}
+
+/* Graph choice */
+.graphs{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.graphs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gopt{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;color:var(--fg);font:600 13px var(--body)}
+.gopt svg{width:100%;height:auto}
+.gopt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.gopt.right{border-color:var(--good);background:var(--good-soft)}
+.gopt:disabled{cursor:default}
+.ga{stroke:var(--axis);stroke-width:1.5;fill:none}
+.gt{fill:var(--muted);font:500 10px var(--body)}
+.gl{font:700 10.5px var(--body)}
+.gd{stroke:var(--dem);stroke-width:2.5;fill:none;stroke-linecap:round}
+.gs{stroke:var(--sup);stroke-width:2.5;fill:none;stroke-linecap:round}
+.gs2{stroke:var(--sup);stroke-width:2.5;fill:none;stroke-dasharray:6 4;stroke-linecap:round}
+.gdot{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.gx{stroke:var(--l-diag);stroke-width:2.5;fill:none;stroke-linecap:round}
+.gdemfill{fill:var(--dem)} .gsupfill{fill:var(--sup)} .gxfill{fill:var(--l-diag)}
+
+/* Final */
+.checklist{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.checklist label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.checklist input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.result{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.result .big{font-family:var(--display);font-weight:800;font-size:48px;line-height:1;color:var(--good);background:var(--good-soft);border-radius:14px;padding:14px 18px;font-variant-numeric:tabular-nums}
+.result>div:last-child{flex:1;min-width:220px;display:flex;flex-direction:column;gap:4px}
+.bands{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.bands{grid-template-columns:minmax(0,1fr)}}
+.band{border:1px solid var(--line);border-top:4px solid var(--good);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.bandtop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.bandname{font-weight:600}
+.bandmark{font-family:var(--mono);font-size:20px;color:var(--good);font-variant-numeric:tabular-nums}
+.lvl{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.band p,.ao p{font-size:14.5px;line-height:1.6}
+.aos{display:flex;flex-direction:column;gap:12px;max-width:85ch}
+.ao h3{font-family:var(--display);font-weight:600;font-size:17px;margin:0 0 4px}
+/* Final step: the whole page scrolls and the answer panel is no longer squeezed into the top half. */
+body.finished{overflow:auto;height:auto}
+body.finished .app{height:auto}
+body.finished .half{overflow:visible}
+body.finished .answer{flex:none}
+.qbox{background:var(--sunk);border-radius:12px;padding:14px 16px;font-size:17px;line-height:1.75;max-width:75ch}
+.kw{border-radius:4px;padding:1px 3px;border-bottom:2px dotted var(--muted)}
+.kw.now{background:var(--new);border-bottom:2px solid var(--accent);font-weight:600}
+.kw.done{background:var(--good-soft);border-bottom:2px solid var(--good)}
+.decoded{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:14.5px}
+.decoded li::before{content:"✓ ";color:var(--good);font-weight:700}
+.transfer{border:2px dashed var(--accent);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+@media (prefers-reduced-motion:reduce){.sent{transition:none}}
+</style>
+
+<div class="app">
+  <section class="half answer" id="answerPane" aria-label="Your answer">
+    <div class="inner">
+      <div class="top">
+        <div><div class="eyebrow">Your answer · builds as you go</div><h1>Ethiopia and coffee: a 12-mark answer</h1></div>
+        <div class="row"><span class="score" id="score"></span><button class="btn" id="tagToggle" style="padding:5px 10px;font-size:12.5px">Hide labels</button></div>
+      </div>
+      <p class="question"><strong>Question:</strong> Discuss the problems for Ethiopia of dependency on coffee for a large proportion of their exports. Refer to the extracts in your answer. (12 marks)</p>
+      <div class="essay" id="essay" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="half activity" id="actPane" aria-label="Activity">
+    <div class="inner">
+      <div class="stepbar"><span class="section" id="secName"></span><span class="prog" id="prog"></span></div>
+      <div class="card" id="card"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ---------------- Content ---------------- */
+const PIE=[
+  {name:'Coffee (unroasted)',pct:48.0,usd:1752.6},
+  {name:'Fresh cut roses',pct:9.9,usd:360.1},
+  {name:'Sesame seeds',pct:9.7,usd:352.6},
+  {name:'Dried kidney beans',pct:4.0,usd:145.8},
+  {name:'Fresh vegetables',pct:3.4,usd:124.7},
+  {name:'Everything else',pct:25.0,usd:914.3}
+];
+const EXTRACT='Ethiopia is often called the birthplace of coffee, and the crop is still at the heart of its economy. Coffee makes up nearly half of the country’s export earnings. Almost all of it is exported as raw beans, and roasted coffee is only a tiny share of exports. Most is grown by smallholder farmers on small plots of land. World coffee prices are set on global markets and can change sharply, often because of the weather in major producers such as Brazil. In 2022, for example, the world coffee price fell by about a quarter in nine months, from around $2.11 a pound in February to $1.57 in November. Ethiopia’s export volumes have also swung sharply: they fell by 19% in 2022/23, then rose by 43% the following year. Coffee is an important source of foreign currency and provides about a tenth of government revenue, money that can be spent on roads, power and schools. All of Ethiopia’s coffee is arabica, and its best beans are sought after by specialty buyers abroad.';
+const WORDS=EXTRACT.split(' ');
+
+/* Each step: sec = section name, para = which paragraph of the answer it adds to, tag = label. */
+const S={};
+const QPARTS=[['Discuss','D'],[' the ',''],['problems','A'],[' for Ethiopia of ',''],['dependency on coffee','B'],[' for a large proportion of their exports. ',''],['Refer to the extracts','C'],[' in your answer. ',''],['(12 marks)','D']];
+const KEYS=['A','B','C','D'];
+const DECODED={
+  A:'<strong>problems</strong> (plural): two separate problems, each with its own chain of reasoning',
+  B:'<strong>dependency on coffee</strong>: spec 4.3.2, primary product dependency and volatile commodity prices, which are constraints on growth and development',
+  C:'<strong>Refer to the extracts</strong>: short quotes and statistics from the extract and the chart, applied to Ethiopia',
+  D:'<strong>Discuss</strong> + <strong>12 marks</strong>: 8 marks for knowledge, application and analysis, and 4 marks for evaluation'};
+S.k1={sec:'0 · Break down the question',type:'decode',key:'A',q:'The question says “problems”, not “problem”. What does the plural tell you to do?',opts:[
+  {t:'Explain two separate problems, each developed in its own paragraph with its own chain of reasoning.',ok:true,
+   fb:'Right. “Problems” is plural, so one problem is not enough. Two well-developed chains score far higher than one, and far higher than a list of undeveloped ones.'},
+  {t:'List as many different problems as you can think of, so the examiner sees the full range of your knowledge.',
+   fb:'A list earns very few analysis marks, because nothing is developed. Two problems, each explained step by step, is what reaches the top level.'},
+  {t:'Explain one problem in as much depth as possible, because one detailed point always beats two shorter ones.',
+   fb:'Depth matters, but “problems” is plural. With only one problem, you can’t reach the top of the mark scheme.'}]};
+S.k2={sec:'0 · Break down the question',type:'decode',key:'B',
+  q:'Which part of the spec is this question testing?',opts:[
+  {t:'4.3.2 Factors influencing growth and development: primary product dependency and volatile commodity prices, which constrain growth and development.',ok:true,
+   fb:'Yes. Dependency on coffee is primary product dependency, and both your problems are constraints on growth and development. So each chain must end with a link to growth and a link to development.'},
+  {t:'4.3.1 Measures of development: the Human Development Index, and the limitations of using GDP per capita to compare countries.',
+   fb:'You will mention development, but this question isn’t asking how development is measured. It asks why depending on coffee holds Ethiopia back.'},
+  {t:'4.3.2 Factors influencing growth and development: the savings gap, the Harrod-Domar model and capital flight out of the country.',
+   fb:'Right spec point, wrong factors. Those are different constraints. Here the factor is dependency on one primary product: coffee.'}]};
+S.k3={sec:'0 · Break down the question',type:'decode',key:'C',q:'What does “Refer to the extracts” require you to do?',opts:[
+  {t:'Back up each point with short quotes or statistics from the extract and the chart, then explain what they show about Ethiopia.',ok:true,
+   fb:'Yes. Short, precise evidence that you then apply to Ethiopia earns application marks. You’ll use the 48% from the chart and a statistic from the extract.'},
+  {t:'Start your answer by summarising what the extract says, then write the rest using your own knowledge of economics.',
+   fb:'A summary earns no marks. Evidence only counts when it’s used inside your argument to support a point.'},
+  {t:'Copy out the longest relevant passages from the extract, so the examiner can see you have read all of it carefully.',
+   fb:'Long quotes waste time and earn no extra marks. Pick the few words, or the one statistic, that proves your point.'}]};
+S.k4={sec:'0 · Break down the question',type:'decode',key:'D',q:'“Discuss” and “12 marks” tell you how the marks are split. What does your answer need?',opts:[
+  {t:'8 marks for knowledge, application and analysis, and 4 marks for evaluation, so you need counter-arguments as well as your two chains.',ok:true,
+   fb:'Right. A 12-mark answer is marked out of 8 for KAA and 4 for evaluation. “Discuss” means you must weigh up the problems: without evaluation, the most you can score is 8.'},
+  {t:'12 marks for knowledge, application and analysis, so the more chains of reasoning you write, the more marks you will score.',
+   fb:'Not quite. 4 of the 12 marks are for evaluation. With no counter-arguments, you can’t score more than 8.'},
+  {t:'8 marks for analysis and 4 marks for a final judgement, so you only need a short conclusion in your last paragraph.',
+   fb:'The 4 marks are for evaluation: counter-arguments and “it depends” points. A one-line conclusion won’t reach them.'}]};
+S.pie={sec:'1 · The data',type:'pie',q:'Roughly what share of Ethiopia’s export earnings comes from coffee?',opts:[
+  {t:'About a tenth',fb:'Look at the biggest slice. It’s far more than a tenth.'},
+  {t:'About a quarter',fb:'Bigger than that. Compare the coffee slice with the whole circle.'},
+  {t:'Nearly half',ok:true,fb:'Right: coffee is 48% of Ethiopia’s exports, about $1.75bn out of $3.65bn. That one figure is your evidence that Ethiopia depends on a primary product.'}]};
+S.read={sec:'2 · The extract',type:'read'};
+/* fixed: the opening options keep this order (best answer third). */
+S.open={sec:'3 · First problem (short run)',type:'mc',fixed:true,para:0,tag:['point','Point'],q:'Choose the best opening for your first paragraph. Read each one carefully: they look similar.',opts:[
+  {t:'Ethiopia relies heavily on coffee, which makes up nearly half of its export earnings, so its economy is very exposed to what happens in the world coffee market, where it has little control over the price. One problem is that coffee prices are volatile because both demand and supply are price inelastic in the short run.',
+   fb:'A clear, focused point, but it never defines primary product dependency. That loses you knowledge marks. Which option defines the key term AND makes one clear point?'},
+  {t:'Primary product dependency causes several problems for Ethiopia, since coffee makes up nearly half of its exports: coffee prices are volatile, its terms of trade are likely to fall over time, farmers’ incomes are low and unstable, and the economy struggles to diversify, leaving it vulnerable in both the short run and the long run.',
+   fb:'This lists four problems at once, so none of them can be developed, and it uses the key term without defining it. One focused point, fully explained, scores higher than several undeveloped ones.'},
+  {t:'Primary product dependency is when a country relies on one or a few unprocessed goods, such as crops or minerals, for most of its export earnings, and Ethiopia fits this, as coffee makes up nearly half of its exports. One problem is that coffee prices are volatile because both demand and supply are price inelastic in the short run.',ok:true,
+   fb:'This defines primary product dependency, which earns knowledge marks. It then makes ONE clear point and names the theory you’ll use to explain it: price inelasticity.'},
+  {t:'Primary product dependency is when a country relies on one or a few unprocessed goods, such as crops or minerals, for most of its export earnings, and Ethiopia fits this, as coffee makes up nearly half of its exports. This dependence causes many different problems for Ethiopia and its people, which are bad for the economy as a whole.',
+   fb:'The definition is spot on, but the second sentence is vague: it doesn’t say which problem, or what theory explains it. Compare it with the option that names one problem and the theory behind it.'}]};
+S.quote={sec:'3 · First problem (short run)',type:'quote'};
+S.apply={sec:'3 · First problem (short run)',type:'mc',para:0,tag:['evid','Evidence + application'],q:'Now use your quote. Which sentence applies it best?',dyn:true};
+S.graph={sec:'3 · First problem (short run)',type:'graph',para:0};
+S.explain={sec:'3 · First problem (short run)',type:'mc',para:0,tag:['expl','Explain the diagram'],
+  pre:'<strong>Remember:</strong> a diagram only earns credit if you explain it. Refer to its labels so the examiner can follow what happens.',
+  q:'Which sentence explains your diagram best?',opts:[
+  {t:'Because demand and supply for coffee are price inelastic in the short run, a good harvest in Brazil shifts world supply from S1 to S2, causing a large fall in price from P1 to P2 but only a small rise in quantity from Q1 to Q2.',ok:true,
+   fb:'This names the cause, describes the shift (S1 to S2) and uses the labels (P1, P2, Q1, Q2) to show the big price change. The examiner can see exactly how the diagram supports your point.'},
+  {t:'The diagram shows supply shifting and the price of coffee changing, which will cause Ethiopia’s real GDP to fall, unemployment to rise and its current account deficit to widen as export earnings drop.',
+   fb:'The macro effects may well be true, but none of them is shown on this diagram, so they don’t explain it. It also uses no labels and gives no cause. Explain what the diagram actually shows: which way price moves (P1 to P2), and how much compared with quantity (Q1 to Q2).'},
+  {t:'As shown in the diagram, coffee prices are volatile because demand and supply are inelastic, which is a major problem for Ethiopia since coffee makes up 48% of its exports.',
+   fb:'“As shown in the diagram” does no work here. The sentence repeats your point but never says what happens on the diagram. Use the labels to show the shift and the large change in price.'}]};
+S.chain={sec:'3 · First problem (short run)',type:'mc',para:0,tag:['chain','Chain of reasoning'],q:'Finish the chain. What is the consequence for Ethiopia?',opts:[
+  {t:'Since coffee is nearly half of Ethiopia’s exports, this large price fall cuts export revenue sharply, which means lower incomes for the smallholder farmers who grow most of the coffee. With less export revenue and less spending by farming households, aggregate demand falls, slowing Ethiopia’s economic growth.',ok:true,
+   parts:[{tag:['chain','Chain of reasoning'],text:'Since coffee is nearly half of Ethiopia’s exports, this large price fall cuts export revenue sharply, which means lower incomes for the smallholder farmers who grow most of the coffee.'},
+          {tag:['growth','Link to growth'],text:'With less export revenue and less spending by farming households, aggregate demand falls, slowing Ethiopia’s economic growth.'}],
+   fb:'This finishes the chain: price falls, so export revenue falls, so farm incomes fall. It then links to growth: lower exports and lower spending reduce aggregate demand. Each link follows from the last, so the examiner sees developed analysis.'},
+  {t:'Since coffee is nearly half of Ethiopia’s exports, the fall in price means more coffee is sold, so export revenue rises and smallholder farmers earn more. With higher incomes, farming households spend more, so aggregate demand rises and Ethiopia’s economic growth speeds up.',
+   fb:'This gets the revenue effect wrong. With price-inelastic demand, a fall in price raises the quantity sold only a little, so total revenue FALLS. Because the first link is wrong, the rest of the chain runs the wrong way.'},
+  {t:'This means Ethiopia earns less money from coffee, which is a problem because coffee is such an important export, so the government and the country as a whole will be worse off.',
+   fb:'True, but it goes round in circles: it says Ethiopia is worse off without explaining how. Follow the chain: export revenue, then farm incomes, then spending and aggregate demand.'},
+  {t:'This means Ethiopia’s economy will collapse, as falling coffee prices cause a deep recession, mass unemployment and a currency crisis, since the whole country depends on coffee.',
+   fb:'This is exaggerated: coffee is nearly half of exports, not the whole economy. It also jumps straight to the end without the links in between. Build the chain one step at a time.'}]};
+/* Link to development: three valid links (one strongest) and one wrong. Students keep whichever valid link they prefer. */
+S.dev={sec:'3 · First problem (short run)',type:'mc',fixed:true,para:0,tag:['dev','Link to development'],
+  pre:'<strong>Growth isn’t the same as development.</strong> Growth is a rise in real GDP. Development is about living standards: health, education and income for people. Top answers link to both.',
+  q:'Take the chain one step further. Choose your link to development. More than one is valid: pick the one you think is strongest.',opts:[
+  {t:'With less foreign currency, Ethiopia can import fewer capital goods such as machinery and equipment, which limits investment in infrastructure and slows the country’s long-run development.',ok:true,label:'✓ Valid, but not the strongest:',
+   fb:'This is a fair development link, but it is the macro, whole-economy version, and it says little about people’s living standards. The education link follows straight on from the farmers in your chain and shows the poverty trap.'},
+  {t:'This means Ethiopia’s real GDP will fall, so the country will become less developed, because development simply means having a higher GDP than other countries.',
+   fb:'This confuses growth with development. A fall in GDP is about growth. Development is about living standards: health, education and income, as in the Human Development Index (HDI).'},
+  {t:'As a result, poorer farming families may not be able to afford to keep their children in school, which limits improvements in education and keeps the next generation in low-paid farm work, perpetuating the poverty trap.',ok:true,best:true,label:'✓ The strongest link:',
+   fb:'This follows directly from lower farm incomes in your chain and shows how the problem passes to the next generation: less schooling, lower future incomes and a poverty trap. Education is a key part of development (HDI).'},
+  {t:'Lower export earnings and tax revenue mean the government has less to spend on medicines and on building the capacity of health services and schools, which slows improvements in health and living standards.',ok:true,label:'✓ Valid, but not the strongest:',
+   fb:'This is a valid development link, since health is part of HDI. But it jumps from farmers’ incomes to government spending, so it’s less tightly linked to your chain than the education point.'}]};
+S.link={sec:'4 · Second problem (long run)',type:'mc',para:1,tag:['point','Point'],q:'Start your second paragraph. Which sentence introduces a new problem best?',opts:[
+  {t:'A second, long-run problem is that Ethiopia’s terms of trade are likely to deteriorate over time, as the Prebisch-Singer hypothesis suggests.',ok:true,
+   fb:'“A second, long-run problem” tells the examiner you’re starting a new, separate point, and naming Prebisch-Singer shows the theory before you explain it.'},
+  {t:'A second problem is that coffee prices will stay volatile in the long run as well, because demand and supply for coffee remain price inelastic, so Ethiopia’s export revenue keeps swinging from year to year.',
+   fb:'This is your first point again, just stretched over a longer period. Your second paragraph needs a genuinely different problem, with different theory.'},
+  {t:'Ethiopia’s terms of trade, the ratio of its export prices to its import prices, are likely to worsen, because coffee prices are set on world markets that Ethiopia cannot control.',
+   fb:'A good definition of the terms of trade, but nothing tells the examiner this is a new point, and the reason is weak: lots of prices are set on world markets. The long-run theory you need is the Prebisch-Singer hypothesis.'}]};
+S.theory={sec:'4 · Second problem (long run)',type:'mc',para:1,tag:['chain','Theory'],q:'Explain why the terms of trade fall.',opts:[
+  {t:'The Prebisch-Singer hypothesis argues that primary product prices tend to fall over time relative to manufactured goods. This is because demand for coffee is income inelastic, so as world incomes rise, demand for it grows only slowly, while demand for more income-elastic manufactured goods grows faster. Ethiopia’s export prices therefore rise more slowly than its import prices, so its terms of trade fall.',ok:true,
+   fb:'This names the Prebisch-Singer hypothesis, says what it predicts, then explains it with the right concept for the long run: income elasticity of demand (YED). That shows both knowledge and analysis.'},
+  {t:'The Prebisch-Singer hypothesis states that the prices of primary products are volatile because their demand and supply are price inelastic. As a result, Ethiopia’s terms of trade rise and fall sharply from year to year, depending on the size of the coffee harvest in Brazil, which makes it hard for Ethiopia to plan how much it can afford to import.',
+   fb:'This uses the name but describes the wrong theory. Price volatility from inelastic demand and supply is your short-run point. Prebisch-Singer is about a long-run FALL in primary product prices relative to manufactured goods, explained by low income elasticity of demand.'},
+  {t:'This is because, over time, consumers in rich countries are switching from coffee to tea and energy drinks, so world demand for coffee is falling every year. As demand falls, coffee prices are pushed down while the prices of Ethiopia’s imports keep rising with inflation, so its terms of trade fall further each year.',
+   fb:'There’s no evidence that demand for coffee is falling. The real mechanism is that demand still grows, but only slowly as incomes rise. Which elasticity describes that?'}]};
+S.tot={sec:'4 · Second problem (long run)',type:'mc',para:1,tag:['chain','Consequence'],q:'Finish the chain. What does this mean for Ethiopia?',opts:[
+  {t:'As a result, Ethiopia must export more coffee to buy the same quantity of imports, which makes it harder to earn the foreign currency needed to import capital goods, limiting long-run growth and development.',ok:true,
+   fb:'This links falling terms of trade to a real consequence for development. A shorter chain is fine here: one well-explained diagram, in your first paragraph, is enough for the top level.'},
+  {t:'This is bad for Ethiopia because worsening terms of trade mean its economy becomes less successful than other countries, so over time it will become poorer and fall further behind the developed world.',
+   fb:'This says it’s bad but never explains why. What happens to the amount of imports each tonne of coffee can buy?'},
+  {t:'As a result, coffee will no longer be worth exporting, so Ethiopia will have to stop exporting it and switch to producing manufactured goods instead, which will take many years.',
+   fb:'That doesn’t follow. Ethiopia still exports coffee, but each tonne buys fewer imports. The consequence is lost purchasing power, not an end to coffee exports.'}]};
+S.evalPick={sec:'5 · Evaluation',type:'evalPick'};
+const EVAL_OPTS=[
+  {id:'A',t:'However, coffee is a reliable source of revenue that the government could reinvest.',strong:true,
+   fb:'Strong: the extract hints that coffee earns foreign currency and government revenue. Let’s develop it.',
+   first:'However, in the short run coffee is a reliable source of export revenue and foreign currency for Ethiopia, and it provides about a tenth of government revenue.'},
+  {id:'B',t:'However, Ethiopia’s arabica coffee could earn premium prices in specialty markets.',strong:true,
+   fb:'Strong: the extract mentions arabica and specialty buyers. Let’s develop it.',
+   first:'However, Ethiopia grows only arabica coffee, a higher-quality bean that can sell in premium, specialty markets.'},
+  {id:'W1',t:'However, coffee prices are volatile, which causes large swings in export revenue and makes it hard for the government to plan its spending.',fb:'This repeats a problem from your analysis. Evaluation needs a counter-argument: a reason the problems may be less serious.'},
+  {id:'W2',t:'However, coffee is one of the most popular drinks in the world, so there will always be people who want to buy it.',fb:'True, but it doesn’t reduce the problems and has no link to the extract. Ask: why might depending on coffee be less of a problem?'},
+  {id:'W3',t:'However, Ethiopia could simply stop growing coffee and move its farmland and workers into making cars and electronics for export.',fb:'This is unrealistic in the short run and ignores Ethiopia’s comparative advantage in coffee. It also has no link to the extract.'}
+];
+const BRANCH={
+ A:[
+  {type:'mc',tag:['chain','Chain'],q:'How could this revenue help Ethiopia?',opts:[
+    {t:'If the government reinvests this revenue wisely, for example in roads, power and education, it can help Ethiopia develop other industries and diversify over time.',ok:true,
+     fb:'This develops the point with a clear condition, “if the government reinvests it wisely”, and links it to diversification, which tackles the problem at its root.'},
+    {t:'This means the government has more money, which it can spend on the things the country needs, making Ethiopia better off overall.',fb:'True, but it stays vague. What exactly could the government spend it on, and how would that reduce Ethiopia’s dependence on coffee?'},
+    {t:'This means Ethiopia doesn’t need to diversify, because as long as coffee keeps earning revenue, the economy can rely on it indefinitely.',fb:'This contradicts your analysis: you’ve just shown why relying on coffee is risky. The revenue matters because it can FUND diversification.'}]},
+  {type:'mc',tag:['chain','Extension'],q:'Extend the point. How could Ethiopia get more value from coffee itself?',opts:[
+    {t:'Ethiopia could also build on its comparative advantage in coffee by roasting and processing more at home, moving into the secondary sector and selling a product with more value added than raw beans, which earns more export revenue per tonne.',ok:true,
+     fb:'This builds on comparative advantage and explains why roasting helps: more value added per tonne, and a move into the secondary sector. The hint in the extract was that almost all coffee is exported as raw beans.'},
+    {t:'Ethiopia should roast its coffee before exporting it, because roasted coffee looks and tastes better to consumers in other countries, so they would be happy to buy more of it from Ethiopia.',fb:'The right idea, but the wrong reason. The economics is value added: roasting moves Ethiopia into the secondary sector and earns more per tonne.'},
+    {t:'Ethiopia should stop selling coffee abroad and encourage its own people to drink it instead, so that the money stays inside the country and Ethiopian households benefit directly from their own crop.',fb:'That would remove its main source of foreign currency. Think about how to earn MORE from each tonne exported.'}]}
+ ],
+ B:[
+  {type:'mc',tag:['chain','Chain'],q:'Why does specialty coffee help?',opts:[
+    {t:'Demand for this differentiated specialty coffee is less price sensitive, so Ethiopia can earn a price premium and may be less exposed to swings in the world price of mass-market coffee.',ok:true,
+     fb:'This explains the mechanism: differentiated products have less price-sensitive demand, so they’re partly shielded from swings in the world price.'},
+    {t:'This means Ethiopia’s coffee is better than coffee from other countries, so more people around the world will want to buy it.',fb:'Better how? Explain what a higher-quality, differentiated product means for how price sensitive buyers are, and the price Ethiopia can charge.'},
+    {t:'This means Ethiopia’s coffee is completely protected from changes in the world coffee price, so the problem of volatility disappears.',fb:'This overclaims. Specialty coffee is less exposed to price swings, not immune to them.'}]},
+  {type:'mc',tag:['eval','Depends on'],q:'What does this benefit depend on?',opts:[
+    {t:'However, this depends on how much of Ethiopia’s crop actually reaches premium markets, rather than being sold as an ordinary bean at the world price.',ok:true,
+     fb:'A “depends on” sentence shows judgement: the benefit is only as big as the share of the crop that actually reaches premium markets.'},
+    {t:'However, this depends on lots of different things, such as the economy, the weather and what happens in other countries.',fb:'Too vague. Name the ONE factor that decides how much this helps Ethiopia.'},
+    {t:'So Ethiopia has no real problems at all, because specialty coffee will always sell for a high price whatever happens in the world market.',fb:'This throws away your whole analysis. Good evaluation qualifies the counter-argument; it doesn’t replace your argument.'}]}
+ ]
+};
+S.final={sec:'6 · Your finished answer',type:'final'};
+const MARKING={
+  kaa:`The answer contains two well-developed, fully contextualised analytical chains supported by an accurate and well-explained diagram. The first chain — from a Brazil supply shock through price inelasticity, export revenue, household income, aggregate demand, growth, and human capital — is thorough and logically sequenced. The second, applying Prebisch-Singer to Ethiopia's long-run terms of trade, is accurate and well-integrated. Both points are firmly anchored to the extract. This comfortably meets the criteria for the top of Level 3.`,
+  ev:`Both evaluative points directly engage with the preceding analysis and are contextualised to Ethiopia. The arabica/specialty argument is a focused counter to the price volatility point, with a sensible qualifier about market access. The second evaluation challenges the overall negative framing with a nuanced point about coffee as a development-enabling revenue stream, extended into the value-added processing argument. Together these represent two well-grounded evaluative insights that meet the top of Level 2.`,
+  ao:[
+   ['Knowledge & Understanding (AO1)',`The answer demonstrates strong knowledge throughout. Accurate use of primary product dependency, price inelasticity of supply and demand, the Prebisch-Singer hypothesis, income inelasticity, terms of trade, comparative advantage, and value-added concepts all contribute meaningfully to the analysis rather than being merely defined. Knowledge is embedded within chains of reasoning rather than stated in isolation, which is exactly what AO1 credit requires at this level.`],
+   ['Application (AO2)',`Application to Ethiopia is consistent and well-focused. The answer draws directly on the extract, referencing the fall of about a quarter in world coffee prices in 2022, the 48% share of exports, smallholder farmers, Brazil as a supply-side factor, the 10% share of government revenue, and the absence of processed coffee exports. These references are integrated into the analysis rather than bolted on, keeping the answer firmly anchored to the specific context of the question.`],
+   ['Analysis (AO3)',`Two extended chains of reasoning are developed clearly. The first traces a commodity price fall (via a Brazil supply shift) through export revenue, farming household incomes, aggregate demand, growth, and human capital — a logically sequenced and well-sustained chain. The second applies Prebisch-Singer to Ethiopia's long-run terms of trade deterioration, linking it to import capacity and capital goods. The diagram is accurate, relevant, and explicitly explained. Both chains are contextualised throughout.`],
+   ['Evaluation (AO4)',`Two evaluative points are offered. The first challenges the price volatility argument by noting Ethiopia's arabica/specialty niche, with an appropriate caveat about how much of the crop actually reaches premium buyers — this is concise but contextually grounded. The second qualifies the negative framing by noting coffee's role as a stable revenue source, with extension into value-added processing as a development pathway. Both evaluations engage directly with the preceding analysis and are tied to the Ethiopian context.`]
+  ]
+};
+
+/* Shuffle answer options so the best one isn't always first. */
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* The correct answer goes in a set position for each step, spread so it is only occasionally the top option. The wrong options around it are shuffled. */
+function placeRight(opts,pos){const right=opts.find(o=>o.ok), rest=shuf(opts.filter(o=>o!==right)); rest.splice(Math.min(pos,rest.length),0,right); opts.splice(0,opts.length,...rest);}
+const POS={k1:1,k2:2,k3:0,k4:2,pie:1,explain:0,chain:2,link:1,theory:2,tot:0};
+Object.entries(S).forEach(([k,s])=>{if(s.opts&&!s.fixed) placeRight(s.opts,POS[k]??1);});
+const BPOS={A:[1,2],B:[2,1]};
+Object.entries(BRANCH).forEach(([k,b])=>b.forEach((s,j)=>placeRight(s.opts,BPOS[k][j])));
+{const strong=shuf(EVAL_OPTS.filter(o=>o.strong)), weak=shuf(EVAL_OPTS.filter(o=>!o.strong)); EVAL_OPTS.splice(0,EVAL_OPTS.length,weak[0],strong[0],weak[1],strong[1],weak[2]);}
+const APPLY_ORDER=[...shuf([1,2]),0];
+
+/* ---------------- State ---------------- */
+const START=['k1','k2','k3','k4','pie','read','open','quote','apply','graph','explain','chain','dev','link','theory','tot','evalPick','final'];
+let queue=[...START];
+const _old=['pie','read','open','quote','apply','graph','explain','chain','dev','link','theory','tot','evalPick','final'];
+let pos=0, score={right:0,total:0}, tries=0, wrong=new Set(), fb=null, solved=false;
+let quote='', sel={a:null,b:null}, essay=[], evalDone=[], evalCount=0, freshId=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function stepDef(){
+  const k=queue[pos];
+  if(typeof k==='string') return S[k];
+  return k;
+}
+function credit(){score.total++; if(tries===0) score.right++;}
+function addSentence(para,tag,text,extra){
+  const id='s'+essay.length; essay.push({id,para,tag,text,...extra}); freshId=id;
+}
+
+/* ---------------- Diagrams ---------------- */
+function graphSVG(kind){
+  const X=q=>30+q*20, Y=p=>172-p*14.5;
+  const line=(f,q0,q1)=>{let d='';for(let i=0;i<=20;i++){const q=q0+(q1-q0)*i/20,p=f(q);d+=(i?'L':'M')+X(q).toFixed(1)+' '+Y(p).toFixed(1);}return d;};
+  const axes=(yl,xl)=>`<path class="ga" d="M30 14V172H232"/><text class="gt" x="34" y="12">${yl}</text><text class="gt" x="232" y="190" text-anchor="end">${xl}</text>`;
+  let o='';
+  if(kind==='inelastic'||kind==='elastic'){
+    const inel=kind==='inelastic';
+    const D=inel?q=>15-2.5*q:q=>6-0.4*q, S1=inel?q=>2.5*(q-3):q=>1+0.4*q, sh=inel?1.4:3, S2=q=>S1(q-sh);
+    const e1q=inel?4.5:6.25, e2q=inel?5.2:7.75, e1p=D(e1q), e2p=D(e2q);
+    const rng=f=>{const a=[];for(let q=0.1;q<=10;q+=0.05){const p=f(q);if(p>=0.3&&p<=10.5)a.push(q);}return [a[0],a.at(-1)];};
+    const [d0,d1]=rng(D),[s0,s1]=rng(S1),[t0,t1]=rng(S2);
+    o+=axes('Price of coffee','Quantity');
+    o+=`<path class="gdot" d="M30 ${Y(e1p)}H${X(e1q)}V172M30 ${Y(e2p)}H${X(e2q)}V172"/>`;
+    o+=`<path class="gd" d="${line(D,d0,d1)}"/><path class="gs" d="${line(S1,s0,s1)}"/><path class="gs2" d="${line(S2,t0,t1)}"/>`;
+    o+=`<text class="gl gdemfill" x="${X(d1)+3}" y="${Y(D(d1))+2}">D</text><text class="gl gsupfill" x="${X(s1)-20}" y="${Y(S1(s1))+4}">S1</text><text class="gl gsupfill" x="${X(t1)+3}" y="${Y(S2(t1))+10}">S2</text>`;
+    const gap=Y(e2p)-Y(e1p), nudge=gap<12?(12-gap)/2:0;
+    o+=`<text class="gt" x="26" y="${Y(e1p)+3-nudge}" text-anchor="end">P1</text><text class="gt" x="26" y="${Y(e2p)+3+nudge}" text-anchor="end">P2</text>`;
+    o+=`<text class="gt" x="${X(e1q)-(inel?5:0)}" y="184" text-anchor="middle">Q1</text><text class="gt" x="${X(e2q)+(inel?5:0)}" y="184" text-anchor="middle">Q2</text>`;
+  } else if(kind==='adas'){
+    o+=axes('Price level','Real GDP');
+    o+=`<path class="gd" d="M60 40L210 150"/><path class="gs" d="M60 150L210 40"/><path class="gx" d="M150 22V170"/>`;
+    o+=`<text class="gl gdemfill" x="196" y="166">AD</text><text class="gl gsupfill" x="186" y="38">SRAS</text><text class="gl gxfill" x="154" y="24">LRAS</text>`;
+  } else {
+    o+=axes('Capital goods','Consumer goods');
+    o+=`<path class="gx" d="M30 34A182 138 0 0 1 212 172"/><text class="gl gxfill" x="150" y="64">PPF</text>`;
+  }
+  return `<svg viewBox="0 0 240 196" role="img" aria-label="${{inelastic:'Supply and demand with steep, price-inelastic curves and a supply shift',elastic:'Supply and demand with flat, price-elastic curves and a supply shift',adas:'AD/AS diagram',ppf:'Production possibility frontier'}[kind]}">${o}</svg>`;
+}
+function pieSVG(){
+  /* A full pie with each percentage inside its slice. Thin slices get their label turned along the radius so it fits. */
+  const c=125, R=120;
+  let a=-Math.PI/2, o='', labels='';
+  const pt=(r,t)=>`${(c+r*Math.cos(t)).toFixed(2)} ${(c+r*Math.sin(t)).toFixed(2)}`;
+  PIE.forEach((s,i)=>{
+    const b=a+s.pct/100*Math.PI*2, large=b-a>Math.PI?1:0, mid=(a+b)/2;
+    o+=`<path d="M${c} ${c}L${pt(R,a)}A${R} ${R} 0 ${large} 1 ${pt(R,b)}Z" style="fill:var(--p${i+1});stroke:var(--surface);stroke-width:2"/>`;
+    const big=s.pct>=8, r=big?(s.pct>30?R*0.55:R*0.66):R*0.72;
+    const x=c+r*Math.cos(mid), y=c+r*Math.sin(mid);
+    let deg=mid*180/Math.PI; if(deg>90&&deg<270) deg-=180;
+    const fs=s.pct>30?22:big?15:12.5;
+    labels+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" ${big?'':`transform="rotate(${deg.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"`} style="fill:var(--t${i+1});font:700 ${fs}px var(--body)">${s.pct.toFixed(1)}%</text>`;
+    a=b;
+  });
+  return `<svg viewBox="0 0 250 250" role="img" aria-label="Ethiopia's exports by product, 2024. Coffee is 48%.">${o}${labels}</svg>`;
+}
+
+/* ---------------- The answer panel ---------------- */
+function renderEssay(){
+  const box=$('essay');
+  if(!essay.length){box.innerHTML='<p class="empty">Your answer will appear here, one sentence at a time, as you complete each step below.</p>';return;}
+  const paras=[0,1,2,3,4].map(p=>essay.filter(s=>s.para===p)).filter(a=>a.length);
+  box.innerHTML=paras.map(ss=>{
+    let html='', inP=[];
+    const flush=()=>{if(inP.length){html+=`<p>${inP.join(' ')}</p>`;inP=[];}};
+    ss.forEach(s=>{
+      if(s.diagram){flush(); html+=`<figure class="sent${s.id===freshId?' fresh':''}" data-id="${s.id}"><span class="tag diag">Diagram</span>${graphSVG('inelastic')}<figcaption>Price-inelastic demand and supply for coffee: a good harvest in Brazil shifts S1 to S2.</figcaption></figure>`;}
+      else inP.push(`<span class="sent${s.id===freshId?' fresh':''}" data-id="${s.id}"><span class="tag ${s.tag[0]}">${s.tag[1]}</span>${s.html||esc(s.text)}</span>`);
+    });
+    flush(); return html;
+  }).join('');
+  const f=box.querySelector('.fresh');
+  if(f){ f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); setTimeout(()=>f.classList.remove('fresh'),1800); }
+  freshId=null;
+}
+
+/* ---------------- The activity ---------------- */
+function applyOpts(){
+  const q=`“${quote}”`;
+  const all=[
+    {t:`For example, the extract notes that ${q}, and since coffee makes up 48% of Ethiopia’s exports, sharp swings like these feed straight into its export revenue, so a fall in world coffee prices would sharply cut its foreign currency earnings.`,ok:true,
+     fb:'This weaves your quote into the argument and adds context: the 48% figure shows why swings matter so much for Ethiopia in particular. That’s application.'},
+    {t:`The extract says that ${q}. This quote is about Ethiopia’s coffee exports, and it shows that coffee is a very important part of the Ethiopian economy.`,fb:'This drops the quote in without using it. On its own, a quote earns no application marks. Explain what it means for Ethiopia.'},
+    {t:`For example, the extract notes that ${q}, which shows that when coffee prices recover, Ethiopia earns far more foreign currency, so it can afford more imports and its coffee farmers enjoy higher incomes.`,fb:'This uses the quote, but it focuses on the good years, when prices recover. Your paragraph is about the PROBLEMS of dependency, so your evidence needs to support the downside: what happens to Ethiopia’s revenue when prices fall.'}];
+  return APPLY_ORDER.map(i=>all[i]);
+}
+function extractHTML(picking){
+  return `<div class="extract${picking?' picking':''}" id="extract"><h3>Extract: Ethiopia and coffee</h3>${WORDS.map((w,i)=>`<span class="w" data-i="${i}">${esc(w)}</span>`).join(' ')}</div>`;
+}
+/* Each option shows its reason underneath only once clicked. After the right answer, options stay clickable, so students can still check why the others are weaker. */
+const whyHTML=(ok,text)=>`<div class="why ${ok?'good':'bad'}"><strong>${ok?'✓ Why this is best:':'✗ Why not:'}</strong> ${text}</div>`;
+const exploreNote=()=>solved?'<p class="sub">Curious? Click any other option to see why it’s weaker.</p>':'';
+/* picked = the option the student kept. Steps can have more than one valid option (link to development). */
+let picked=null;
+function optsHTML(opts){
+  return `<div class="opts">${opts.map((o,i)=>{
+    const isPicked=solved&&picked===i, seen=wrong.has(i);
+    const cls=isPicked?' right':seen?(o.ok?' also':' wrong'):'';
+    const why=(isPicked||seen)?(o.ok?`<div class="why good"><strong>${isPicked?(o.label||'✓ Why this is best:'):'Also valid: '+(o.label||'').replace('✓ ','')}</strong> ${o.fb}${!isPicked?`<div class="row" style="margin-top:8px"><button class="btn" data-swap="${i}" style="padding:6px 12px;font-size:13px">Use this one in my answer instead</button></div>`:''}</div>`:whyHTML(false,o.fb)):'';
+    return `<div class="optwrap"><button class="opt${cls}" data-opt="${i}">${esc(o.t)}</button>${why}</div>`;
+  }).join('')}</div>${exploreNote()}`;
+}
+const GRAPH_FB={
+  inelastic:'Steep (price-inelastic) curves mean a shift in supply causes a big change in price but only a small change in quantity. That’s exactly why coffee prices are volatile.',
+  elastic:'With flat (price-elastic) curves, the same kind of supply shift barely changes the price. That shows the opposite of your point.',
+  adas:'This is a macro diagram for the whole economy’s price level and output. Your point is about the market for one product, so you need a micro diagram.',
+  ppf:'A PPF shows the trade-off between two types of goods. It doesn’t show prices, so it can’t explain price volatility.'};
+let pickedEval=null;
+const fbHTML=()=>fb?`<div class="fb ${fb.type}" role="status">${fb.text}</div>`:'';
+const nextBtn=(label='Next step')=>solved?`<div class="row"><button class="btn primary" data-act="next">${label}</button></div>`:'';
+
+function renderCard(){
+  const st=stepDef(), card=$('card');
+  $('secName').textContent=st.sec;
+  const total=queue.length;
+  $('prog').innerHTML=queue.map((_,i)=>`<i class="${i<pos?'done':i===pos?'now':''}"></i>`).join('');
+  $('score').innerHTML=`Right first time: <b>${score.right}</b> of ${score.total}`;
+  let h='';
+  if(st.type==='decode'){
+    const ki=KEYS.indexOf(st.key), done=KEYS.slice(0,ki+(solved?1:0));
+    const qh=QPARTS.map(([t,k])=>!k?esc(t):`<span class="kw${done.includes(k)?' done':k===st.key?' now':''}">${esc(t)}</span>`).join('');
+    h=`<p class="q">Before you write anything, break down the question.</p>
+      <div class="qbox">${qh}</div>
+      ${done.length?`<ul class="decoded">${done.map(k=>`<li>${DECODED[k]}</li>`).join('')}</ul>`:''}
+      ${st.pre?`<div class="tip">${st.pre}</div>`:''}<p class="q" style="font-size:18px">${st.q}</p>${optsHTML(st.opts)}${fbHTML()}
+      ${solved&&st.key==='D'?'<div class="tip"><strong>Your plan:</strong> two problems, a short-run one (volatile coffee prices) and a long-run one (falling terms of trade). Each gets evidence from the extracts, a chain of reasoning, and links to growth and development. Then two evaluation points.</div>':''}
+      ${nextBtn(st.key==='D'?'Look at the data':'Next key word')}`;
+  } else if(st.type==='pie'){
+    h=`<p class="q">Start with the data: what does Ethiopia export?</p>
+      <div class="pie">${pieSVG()}<div class="legend">${PIE.map((s,i)=>`<i style="background:var(--p${i+1})"></i><span>${s.name}</span><span class="v">${s.pct.toFixed(1)}%</span><span class="m">$${Math.round(s.usd).toLocaleString('en-GB')}m</span>`).join('')}</div></div>
+      <p class="src">Ethiopia's goods exports, 2024: total $3,650m. Source: <a href="https://ttd.wto.org/en/profiles/ethiopia" target="_blank" rel="noopener">WTO trade profile for Ethiopia</a>.</p>
+      <p class="q" style="font-size:18px">${st.q}</p>${optsHTML(st.opts,solved)}${fbHTML()}${nextBtn('Read the extract')}`;
+  } else if(st.type==='read'){
+    h=`<p class="q">Read the extract</p><p class="sub">Read it once now. You’ll come back to it to pick out a short quote.</p>${extractHTML(false)}
+      <div class="row"><button class="btn primary" data-act="next">Start building my answer</button></div>`;
+  } else if(st.type==='mc'){
+    const opts=st.dyn?applyOpts():st.opts;
+    h=`${st.pre?`<div class="tip">${st.pre}</div>`:''}<p class="q">${st.q}</p>${optsHTML(opts,solved)}${fbHTML()}${nextBtn()}
+      ${st.dyn||st.para===0?`<details class="ex"><summary>Show the extract</summary>${extractHTML(false)}</details>`:''}`;
+  } else if(st.type==='quote'){
+    const n=sel.a===null?0:Math.abs(sel.b-sel.a)+1;
+    h=`<p class="q">Back up your point with a short quote.</p>
+      <p class="sub">Drag across the words in the extract that give a <strong>statistic</strong> showing world coffee <strong>prices</strong> are volatile. You can also tap the first word, then the last. Aim for under 15 words: examiners reward the right evidence, not the longest quote.</p>
+      ${extractHTML(!solved)}
+      <div class="qstatus"><span>Your quote: <span class="count${n>15?' long':''}">${n} word${n===1?'':'s'}</span></span>${n?`<span class="chosen">“${esc(currentQuote())}”</span>`:''}</div>
+      ${solved?'':`<div class="row"><button class="btn primary" data-act="useQuote" ${n?'':'disabled'}>Use this quote</button><button class="btn" data-act="clearQuote" ${n?'':'disabled'}>Clear</button></div>`}
+      ${fbHTML()}${nextBtn()}`;
+  } else if(st.type==='graph'){
+    if(!st.order) st.order=['adas','inelastic','ppf','elastic'];
+    h=`<p class="q">Which diagram would best support your point that coffee prices are volatile in the short run?</p>
+      <div class="graphs">${st.order.map((k,i)=>`<button class="gopt${solved&&k==='inelastic'?' right':(wrong.has(k)?' wrong':'')}" data-graph="${k}">${graphSVG(k)}Diagram ${i+1}</button>`).join('')}</div>
+      <div class="opts">${st.order.map((k,i)=>(wrong.has(k)||(solved&&k==='inelastic'))?`<div class="why ${k==='inelastic'?'good':'bad'}"><strong>Diagram ${i+1}${k==='inelastic'?' ✓ Why this is best:':' ✗ Why not:'}</strong> ${GRAPH_FB[k]}</div>`:'').join('')}</div>
+      ${exploreNote()}${nextBtn()}`;
+  } else if(st.type==='evalPick'){
+    const n=evalDone.length;
+    h=`<p class="q">${n===0?'Now evaluate. Choose a “However” point to develop.':'Good. Now choose your second “However” point.'}</p>
+      <p class="sub">There are two strong points here. You need both, in either order. Look back at the extract for hints.</p>
+      <div class="opts">${EVAL_OPTS.map((o,i)=>{
+        const done=evalDone.includes(o.id)&&pickedEval!==i, picked=pickedEval===i&&solved;
+        const show=!done&&(wrong.has(i)||picked);
+        const cls=done?' donepick':picked?' right':(wrong.has(i)?' wrong':'');
+        return `<div class="optwrap"><button class="opt${cls}" data-eval="${i}" ${done?'disabled':''}>${done?'✓ Already developed: ':''}${esc(o.t)}</button>${show?whyHTML(o.strong,o.fb):''}</div>`;}).join('')}</div>
+      ${exploreNote()}${nextBtn('Develop this point')}
+      <details class="ex"><summary>Show the extract</summary>${extractHTML(false)}</details>`;
+  } else if(st.type==='final'){
+    h=`<div class="result"><div class="big">12/12</div><div><p class="q">Your answer is complete, and it scores full marks.</p><p class="sub">Read the whole answer above, then see how it would be marked.</p></div></div>
+      <div class="bands">
+        <div class="band"><div class="bandtop"><span class="bandname">KAA (Knowledge, Application &amp; Analysis)</span><span class="bandmark">8/8</span></div><div class="lvl">Level 3 (6–8 marks)</div><p><strong>Rationale:</strong> ${MARKING.kaa}</p></div>
+        <div class="band"><div class="bandtop"><span class="bandname">Evaluation</span><span class="bandmark">4/4</span></div><div class="lvl">Level 2 (3–4 marks)</div><p><strong>Rationale:</strong> ${MARKING.ev}</p></div>
+      </div>
+      <div class="aos">${MARKING.ao.map(([h,t])=>`<div class="ao"><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
+      <p class="sub">Each label in your answer shows the job that sentence does: point, evidence and application, diagram, explanation, chain of reasoning, links to growth and development, and evaluation.</p>
+      <div class="row"><button class="btn primary" data-act="copy">Copy my answer</button><button class="btn" data-act="restart">Start again</button><span class="src" id="copied" role="status"></span></div>
+      <div class="transfer"><div class="section">Now try it yourself</div>
+        <p class="q" style="font-size:18px">Using the extract, assess the problems for Côte d’Ivoire of being dependent on cocoa. (12 marks)</p>
+        <p class="sub">Use the same structure. Tick each step off as you write.</p>
+        <ul class="checklist">${['Define primary product dependency, then make one clear point and name the theory','Use a short quote (under 15 words) and apply it with data','Draw the right diagram: price-inelastic demand and supply for cocoa','Explain the diagram using its labels (S1, S2, P1, P2, Q1, Q2)','Finish the chain, then link it to growth and to development','Second problem: falling terms of trade (Prebisch-Singer, low YED)','Two evaluation points, each developed into a short chain'].map((t,i)=>`<li><label><input type="checkbox" id="chk${i}">${t}</label></li>`).join('')}</ul>
+      </div>`;
+  }
+  card.innerHTML=h;
+  document.body.classList.toggle('finished',st.type==='final');
+}
+function render(){renderEssay(); renderCard();}
+function goNext(){pos++; tries=0; wrong=new Set(); fb=null; solved=false; pickedEval=null; picked=null; renderCard(); $('actPane').scrollTop=0; if(stepDef().type==='final'){$('answerPane').scrollTop=0; window.scrollTo(0,0);}}
+
+/* ---------------- Answers ---------------- */
+function chooseMC(i){
+  const st=stepDef(), opts=st.dyn?applyOpts():st.opts, o=opts[i];
+  if(solved){ if(i!==picked){wrong.add(i); renderCard();} return; }
+  if(o.ok){
+    credit(); solved=true; fb=null; picked=i;
+    if(st.type==='mc'){
+      const para=st.para!==undefined?st.para:(st.branchPara);
+      if(o.parts) o.parts.forEach(p=>addSentence(para,p.tag,p.text));
+      else {
+        const html=st.dyn?esc(o.t).replace(esc(`“${quote}”`),`<strong>${esc(`“${quote}”`)}</strong>`):null;
+        addSentence(para,st.tag,o.t,html?{html}:{});
+      }
+    }
+    render();
+  } else {tries++; wrong.add(i); fb=null; renderCard();}
+}
+function chooseGraph(k){
+  if(solved){ if(k!=='inelastic'){wrong.add(k); renderCard();} return; }
+  const msg=GRAPH_FB[k];
+  if(k==='inelastic'){credit(); solved=true; fb={type:'good',text:msg}; addSentence(0,['diag','Diagram'],'[Diagram: price-inelastic demand and supply for coffee, with supply shifting from S1 to S2]',{diagram:true}); render();}
+  else {tries++; wrong.add(k); fb={type:'bad',text:msg}; renderCard();}
+}
+function chooseEval(i){
+  const o=EVAL_OPTS[i];
+  if(solved){ if(!o.strong){wrong.add(i); renderCard();} return; }
+  if(o.strong){
+    credit(); solved=true; fb=null; pickedEval=i;
+    const para=2+evalDone.length;
+    evalDone.push(o.id);
+    addSentence(para,['eval','Evaluation'],o.first);
+    const steps=BRANCH[o.id].map(s=>({...s,sec:'5 · Evaluation',branchPara:para}));
+    const after=evalDone.length<2?[S.evalPick]:[];
+    queue.splice(pos+1,0,...steps,...after);
+    render();
+  } else {tries++; wrong.add(i); fb=null; renderCard();}
+}
+
+/* ---------------- Quote picking ---------------- */
+function currentQuote(){
+  if(sel.a===null) return '';
+  const a=Math.min(sel.a,sel.b), b=Math.max(sel.a,sel.b);
+  return WORDS.slice(a,b+1).join(' ').replace(/^[“"(]+/,'').replace(/[.,:;”")]+$/,'');
+}
+function paintSel(){
+  const ex=$('extract'); if(!ex) return;
+  const a=sel.a===null?-1:Math.min(sel.a,sel.b), b=sel.a===null?-2:Math.max(sel.a,sel.b);
+  ex.querySelectorAll('.w').forEach(w=>{const i=+w.dataset.i; w.classList.toggle('on',i>=a&&i<=b); w.classList.toggle('anchor',tapAnchor!==null&&i===tapAnchor);});
+  const n=sel.a===null?0:b-a+1;
+  const st=document.querySelector('.qstatus');
+  if(st) st.innerHTML=`<span>Your quote: <span class="count${n>15?' long':''}">${n} word${n===1?'':'s'}</span></span>${n?`<span class="chosen">“${esc(currentQuote())}”</span>`:''}`;
+  document.querySelectorAll('[data-act="useQuote"],[data-act="clearQuote"]').forEach(b=>b.disabled=!n);
+}
+let dragQ=null, tapAnchor=null;
+function wordAt(x,y){const el=document.elementFromPoint(x,y); return el&&el.classList&&el.classList.contains('w')&&el.closest('.extract.picking')?+el.dataset.i:null;}
+document.addEventListener('pointerdown',e=>{
+  const w=e.target.closest('.extract.picking .w'); if(!w) return;
+  e.preventDefault(); dragQ={start:+w.dataset.i,moved:false,pid:e.pointerId};
+});
+document.addEventListener('pointermove',e=>{
+  if(!dragQ||e.pointerId!==dragQ.pid) return;
+  const i=wordAt(e.clientX,e.clientY); if(i===null) return;
+  if(i!==dragQ.start) dragQ.moved=true;
+  if(dragQ.moved){tapAnchor=null; sel={a:dragQ.start,b:i}; fb=null; paintSel();}
+});
+document.addEventListener('pointerup',e=>{
+  if(!dragQ||e.pointerId!==dragQ.pid) return;
+  const d=dragQ; dragQ=null;
+  if(d.moved) return;
+  if(tapAnchor===null){tapAnchor=d.start; sel={a:d.start,b:d.start};}
+  else {sel={a:tapAnchor,b:d.start}; tapAnchor=null;}
+  paintSel();
+});
+function judgeQuote(){
+  const q=currentQuote(), n=q.split(' ').length, low=q.toLowerCase();
+  const price=low.includes('quarter')||low.includes('2.11')||low.includes('1.57');
+  if(n>15){tries++; fb={type:'bad',text:`That’s ${n} words. Long quotes waste time and earn no extra marks. Trim it to the few words that prove your point.`}; renderCard(); paintSel(); return;}
+  if(price){
+    credit(); solved=true; quote=q; tapAnchor=null;
+    fb={type:'good',text:`Short and precise: ${n} words, with a statistic showing the world coffee price fell by about a quarter in nine months. That proves prices are volatile. Now use it.`};
+    renderCard(); paintSel(); return;
+  }
+  tries++;
+  fb={type:'bad',text:low.includes('nearly half')?'That’s good evidence of dependence, which you used in your opening. For this point about volatile prices, find a statistic showing the price changing.':low.includes('19%')||low.includes('43%')?'Close, but those figures are about export volumes, not prices. Find the statistic that shows the world coffee price itself changing.':low.includes('change sharply')?'That says prices can change, but it’s a general claim. Find the statistic that proves it.':'Those words don’t show volatile prices. Look for a statistic showing the world coffee price changing.'};
+  renderCard(); paintSel();
+}
+
+/* ---------------- Events ---------------- */
+document.addEventListener('click',e=>{
+  const sw=e.target.closest('[data-swap]');
+  if(sw){
+    /* Swap the kept sentence for another valid option on the same step. */
+    const st=stepDef(), i=+sw.dataset.swap, opt=st.opts[i], prev=st.opts[picked];
+    const s=essay.find(x=>x.text===prev.t&&x.tag===st.tag);
+    if(s){s.text=opt.t; freshId=s.id;}
+    wrong.add(picked); wrong.delete(i); picked=i; render(); return;
+  }
+  const o=e.target.closest('[data-opt]'); if(o) return chooseMC(+o.dataset.opt);
+  const g=e.target.closest('[data-graph]'); if(g) return chooseGraph(g.dataset.graph);
+  const ev=e.target.closest('[data-eval]'); if(ev) return chooseEval(+ev.dataset.eval);
+  const a=e.target.closest('[data-act]'); if(!a) return;
+  const act=a.dataset.act;
+  if(act==='next') return goNext();
+  if(act==='useQuote') return judgeQuote();
+  if(act==='clearQuote'){sel={a:null,b:null}; tapAnchor=null; fb=null; renderCard(); return;}
+  if(act==='copy'){
+    const text=[0,1,2,3,4].map(p=>essay.filter(s=>s.para===p).map(s=>s.diagram?'\n[Diagram: price-inelastic demand and supply for coffee, supply shifts from S1 to S2]\n':s.text).join(' ')).filter(Boolean).join('\n\n');
+    const done=()=>{$('copied').textContent='Copied';};
+    try{navigator.clipboard.writeText(text).then(done,()=>{$('copied').textContent='Copy didn’t work here. Select the answer at the top and copy it instead.';});}catch(err){$('copied').textContent='Copy didn’t work here. Select the answer at the top and copy it instead.';}
+    return;
+  }
+  if(act==='restart'){
+    queue=[...START];
+    pos=0; score={right:0,total:0}; tries=0; wrong=new Set(); fb=null; solved=false; quote=''; sel={a:null,b:null}; tapAnchor=null; essay=[]; evalDone=[];
+    render(); $('answerPane').scrollTop=0; $('actPane').scrollTop=0;
+  }
+});
+$('tagToggle').addEventListener('click',()=>{const on=$('essay').classList.toggle('hide-tags'); $('tagToggle').textContent=on?'Show labels':'Hide labels';});
+render();
+</script>
+
+<link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--bg:#FAF6EC!important;--surface:#FFFDF7!important;--sunk:#F1EBDC!important;--line:#DCD1BA!important;--fg:#1A1714!important;--muted:#5E574B!important;--axis:#2E2A24!important;--accent:#1D4A36!important;--accent-soft:#E4EEE6!important;--good:#1F6B3A!important;--good-soft:#E3F0E5!important;--bad:#A8191F!important;--bad-soft:#F8E6E4!important;--why-bad:#FBEDEE!important}</style></body></html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why are they winning?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE everyday learning: clear, friendly, focused on the task
+   IDEA a high street: two rival shopfronts, and the one with the queue is winning
+   PICTURE each case opens with the two shops drawn side by side, a queue outside the winner
+   COLOUR black and white, one field of mint #b8f5d0 for the winner and correct answers; muted red only for wrong
+   TYPE Space Grotesk 700 for titles, Inter for text
+   LAYOUT laptop: tabs, then picture and story side by side, steps in one column below; phone: title, picture, story, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1110);--ink:light-dark(#111312,#eef1ef);--mut:light-dark(#5b625e,#a3aba6);--rule:light-dark(#dfe3e0,#2c312e);--panel:light-dark(#f4f6f5,#181b19);--mint:#b8f5d0;--mintd:light-dark(#1f7a4a,#8fe6b4);--mintbg:light-dark(#e3fbec,#163324);--red:light-dark(#b3372b,#ff8a7a);--redbg:light-dark(#fbe9e6,#3a1d19);--amb:light-dark(#8a5a00,#f0c060);--ambbg:light-dark(#fdf3dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4", Georgia, serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{padding-block:28px 10px}
+h1,h2,h3{font-family:"EB Garamond","Source Serif 4", Georgia, serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:20px;margin-bottom:8px}
+.lead{color:var(--mut);margin:10px 0 0;max-width:68ch}
+.prog{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:600;font-size:15px}
+.bar{flex:0 1 260px;height:10px;border-radius:5px;background:var(--panel);border:1px solid var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mint);width:0;transition:width .4s}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:14px;border-bottom:1px solid var(--rule)}
+.tab{font:600 15px "Source Serif 4", Georgia, serif;padding:10px 14px;min-height:44px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab.done::after{content:" ✓";color:var(--mintd)}
+.tab[aria-selected=true].done::after{color:var(--mint)}
+.tab.big{border-style:dashed}
+.tab:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--mintd);outline-offset:2px}
+main section{padding-block:26px 40px}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center}
+.scene{background:var(--mint);border-radius:14px;padding:14px 14px 0;display:flex;align-items:flex-end}
+.scene svg{width:100%;height:auto;display:block}
+.story h2{margin-bottom:12px}
+.story p{margin:0 0 12px;max-width:62ch}
+.quote{border-left:4px solid var(--mint);padding-left:12px;font-style:italic;color:var(--mut)}
+.steps{max-width:780px;margin-top:30px;display:grid;gap:18px}
+.step{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;background:var(--panel)}
+.step[hidden]{display:none}
+.step .n{font:700 14px "Source Serif 4", Georgia, serif;color:var(--mut);margin-bottom:4px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt{font:16px/1.35 "Source Serif 4", Georgia, serif;text-align:left;padding:12px 14px;min-height:48px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{background:var(--mintbg);border-color:var(--mintd);font-weight:600}
+.opt.no{background:var(--redbg);border-color:var(--red);text-decoration:line-through;opacity:.8}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:16px}
+.fb:empty{display:none}
+.fb.ok{background:var(--mintbg)}.fb.no{background:var(--redbg)}.fb.near{background:var(--ambbg)}
+.def{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--rule)}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.slots li{counter-increment:s;display:flex;gap:10px;align-items:stretch}
+.slots li::before{content:counter(s);font:700 16px "EB Garamond", Georgia, serif;width:30px;height:30px;flex:none;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;margin-top:9px}
+.slot{flex:1;min-height:48px;border:2px dashed var(--rule);border-radius:10px;padding:10px 12px;font:15px/1.35 "Source Serif 4", Georgia, serif;background:transparent;color:var(--mut);text-align:left}
+.slot.full{border-style:solid;border-color:var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.slot.ok{border-color:var(--mintd);background:var(--mintbg)}.slot.no{border-color:var(--red);background:var(--redbg)}
+.pool{display:grid;gap:8px;align-content:start}
+.card{font:15px/1.35 "Source Serif 4", Georgia, serif;text-align:left;padding:10px 12px;min-height:48px;border-radius:10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.card[hidden]{display:none}
+.lbl{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.go{font:700 16px "Source Serif 4", Georgia, serif;padding:12px 20px;min-height:46px;border-radius:24px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;margin-top:14px}
+.go:disabled{opacity:.35;cursor:default}
+.real{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--mint);color:#111312;border-radius:14px;padding:16px 20px}
+.real b{font-family:"EB Garamond", Georgia, serif;font-size:19px}
+.tick{width:46px;height:46px;border-radius:50%;background:#111312;color:var(--mint);display:grid;place-items:center;font:700 24px "EB Garamond", Georgia, serif}
+.next{margin-top:14px}
+.teach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:16px}
+.teach p{margin:0 0 12px}
+.term{background:var(--mint);color:#111312;border-radius:14px;padding:20px 22px}
+.term h3{font-size:24px}
+.term p{margin:0 0 10px}
+.vbar{display:flex;height:56px;border-radius:10px;overflow:hidden;margin:12px 0 6px;font:700 15px "Source Serif 4", Georgia, serif}
+.vbar span{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.vin{background:#111312;color:#fff;flex:0 0 14%}
+.vadd{background:#FFFDF7;color:#111312;flex:1;border:2px solid #111312;border-left:0;border-radius:0 10px 10px 0}
+.small{font-size:14px}
+.calc{display:grid;gap:12px;margin-top:8px}
+.calc label{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.calc input{font:16px "Source Serif 4", Georgia, serif;width:7.5em;padding:10px 12px;border-radius:10px;border:1px solid var(--mut);background:var(--bg);color:var(--ink)}
+.sort{display:grid;gap:8px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--rule)}
+.row.ok{border-color:var(--mintd);background:var(--mintbg)}.row.no{border-color:var(--red);background:var(--redbg)}
+.row b{font-size:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 14px "Source Serif 4", Georgia, serif;padding:8px 12px;min-height:44px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{margin-top:4px;font-size:14px;grid-column:1/-1}
+.note:empty{display:none}
+footer{color:var(--mut);font-size:14px;padding-block:10px 30px;border-top:1px solid var(--rule)}
+@media(max-width:860px){.top,.teach{grid-template-columns:1fr}.scene{min-height:0}}
+@media(max-width:600px){.chain{grid-template-columns:1fr}.row{grid-template-columns:1fr}.tab{padding:8px 12px;font-size:14px}.step{padding:14px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../business-theme-1.html">← The RGSG Exchange</a><span>Business · Theme 1 · <b>§ 1.1</b></span></div></nav>
+<header class="wrap">
+  <h1>Why are they winning?</h1>
+  <p class="lead">Eight high streets, eight pairs of rivals. In each one, one business is pulling customers away from the other. Work out why, find the business term for it, then build the chain of reasoning.</p>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 of 10 done</span></div>
+</header>
+<div class="wrap"><nav id="nav" aria-label="Cases"></nav></div>
+<main class="wrap" id="main"></main>
+<footer class="wrap">All businesses in the cases are made up. The real-world examples at the end of each case are real firms. <button class="tab" id="reset" type="button" style="margin-left:8px">Start again</button></footer>
+
+<script>
+{
+const M={
+ price:{n:"Price",d:"Charging a lower price than competitors, often achieved through cost efficiencies or economies of scale."},
+ innovation:{n:"Innovation",d:"Developing new products, production processes, or ways of delivering a service."},
+ reliability:{n:"Reliability",d:"Offering products or services that consistently perform as promised."},
+ quality:{n:"Quality",d:"Meeting or exceeding customer expectations through product durability, design, materials, or performance."},
+ reputation:{n:"Reputation / image",d:"The public perception of the business, often built over time through positive customer experiences or ethical practices."},
+ branding:{n:"Advertising, marketing and branding",d:"Using promotion to communicate a clear message about what makes the product special. Branding builds identity and recognition."},
+ convenience:{n:"Convenience",d:"Making products easy to buy or use, such as through location, online access, or delivery options."},
+ service:{n:"Customer service",d:"Providing helpful, responsive, and personal service before, during, and after a sale."}
+};
+const KEYS=Object.keys(M);
+const PAIRS={
+ "quality|reliability":"These two are easy to mix up. Quality is about how well something is made: materials, design, how long it lasts. Reliability is about doing exactly what was promised, every single time.",
+ "branding|reputation":"These two are easy to mix up. Branding is the image a firm creates for itself through logos, adverts and sponsorship. Reputation is earned over years from what the firm actually does.",
+ "convenience|service":"These two are easy to mix up. Customer service is about people helping you. Convenience is about how easy it is to buy or use, even if you never speak to anyone.",
+ "reliability|service":"Close. Reliability is about the job being done as promised. Customer service is about how staff treat you before, during and after you buy.",
+ "innovation|quality":"Close. Quality means doing the usual thing really well. Innovation means doing something new that nobody else does yet."
+};
+const CASES=[
+{id:"gyms",tab:"The gyms",title:"The gym war",a:"IRON WORKS",b:"FLEXBOX",win:"b",ans:"price",
+ story:["Iron Works has been the town's gym for twenty years. Membership is £45 a month and includes a pool, a sauna, fitness classes and fresh towels.","Last year FlexBox opened round the corner. It has rows of machines and weights and nothing else: no pool, no classes, no reception desk. It has 240 gyms across the country and buys all its equipment in bulk. Membership is £18 a month.","Since FlexBox opened, Iron Works has lost a third of its members, mostly students and young workers."],
+ quote:"“It’s got everything I actually use, and it leaves me money for going out.”",
+ q:"Why are people switching to FlexBox?",
+ opts:[["It costs far less, and for many customers that matters most",1],["Its equipment is better made","Both gyms have the same kind of machines, and FlexBox has fewer extras. What is the biggest difference in the story?"],["Everyone has seen its adverts","There’s nothing about advertising in the story. Look at the numbers."],["Its staff are more helpful","FlexBox doesn’t even have a reception desk. What does it offer that Iron Works doesn’t?"]],
+ chain:["Buys in bulk and cuts the extras (economies of scale)","Lower costs let it charge less than its rivals","Price-sensitive customers switch to it","It gains market share, and rivals struggle to match its costs"],
+ bad:"Customers see it as premium and happily pay more",
+ real:"Aldi and PureGym use this approach: keep costs low and pass the savings on as lower prices."},
+{id:"bottles",tab:"The water bottles",title:"The bottle that sold out",a:"AQUASTEEL",b:"HYDRA",win:"b",ans:"innovation",
+ story:["AquaSteel makes good steel water bottles for £20. So do a dozen other brands.","Hydra has launched a bottle with a filter built into the lid that cleans tap water as you drink, and a light that glows when you haven’t drunk for an hour. Nothing like it exists, and Hydra has patented the design.","At £45 it is more than twice the price of an AquaSteel, but every batch sells out within days."],
+ quote:"“Every other bottle is basically the same. This one actually does something different.”",
+ q:"Why is Hydra selling so well?",
+ opts:[["It’s selling something nobody else makes",1],["It’s cheaper than other bottles","Hydra costs more than twice as much. Customers are paying extra for something."],["People have trusted the brand for years","Hydra has only just launched. What makes it stand out on the shelf?"],["Its staff give great advice","The story is all about the product itself. What can it do that others can’t?"]],
+ chain:["Develops a product nobody else makes","It has a unique selling point (USP)","It stands out, and customers can’t get it from rivals","It can charge a higher price and still win sales"],
+ bad:"It cuts costs so it can charge less than rivals",
+ real:"Dyson’s bagless vacuum cleaner redefined the market. No other vacuum worked like it when it launched."},
+{id:"repairs",tab:"The phone repairs",title:"The queue at FixPoint",a:"QUICKFIX",b:"FIXPOINT",win:"b",ans:"reliability",
+ story:["QuickFix and FixPoint both replace cracked phone screens for £79, and both buy their parts from the same supplier.","FixPoint promises your phone back the same day, and in three years it has never missed. At QuickFix you often hear “come back tomorrow” or “the part hasn’t arrived yet”.","Last month FixPoint put its price up by £10. It didn’t lose a single regular customer."],
+ quote:"“I know that if I drop it off at nine, I’ll have it back by five. Every time.”",
+ q:"Why do customers keep choosing FixPoint, even at a higher price?",
+ opts:[["It always does exactly what it promises",1],["It uses better parts","Both shops use the same supplier. What does FixPoint do every single time?"],["It’s cheaper","FixPoint has just become the more expensive shop, and it kept its customers."],["Its staff are friendlier","Close, but the story isn’t about how staff treat you. It’s about whether the job gets done when promised."]],
+ chain:["Delivers exactly what it promised, every time","Customers learn they can trust it","Fewer complaints, more repeat visits and recommendations","Customers stay loyal even when prices rise"],
+ bad:"It launches a brand-new repair technology",
+ real:"Toyota has long been known for cars that rarely break down, which keeps owners coming back to the brand."},
+{id:"coats",tab:"The winter coats",title:"The £180 coat",a:"NORTHLINE",b:"RIDGEWAY",win:"b",ans:"quality",
+ story:["Online, Northline’s £60 coat and Ridgeway’s £180 coat look almost the same.","Ridgeway’s coats have waterproof taped seams, real down filling and zips that don’t snap. They’re tested at −20°C and owners say they last ten winters or more. Northline coats often start leaking after one season.","Ridgeway does almost no advertising, but it sells out every winter."],
+ quote:"“I paid three times as much, but I’ve had it six years and it still keeps me dry.”",
+ q:"Why will people pay three times as much for a Ridgeway coat?",
+ opts:[["It’s better made and performs better",1],["It’s a famous brand people want to be seen in","Ridgeway hardly advertises. What do owners keep talking about?"],["It’s easier to buy","Nothing in the story is about how you buy it. What is different about the coat itself?"],["It’s cheaper in the long run because it’s on sale","Ridgeway costs £180. Why is it worth that much to its buyers?"]],
+ chain:["Uses better materials and design","The product performs better and lasts longer","Customers see it as worth paying more for","It can charge a premium price and builds a strong reputation"],
+ bad:"It cuts its price to attract price-sensitive buyers",
+ real:"Le Creuset’s cast-iron pans are known for lasting decades, which is why people pay far more for them than for ordinary pans."},
+{id:"drinks",tab:"The energy drinks",title:"Same drink, double the price",a:"VOLT",b:"SURGE",win:"b",ans:"branding",
+ story:["Volt and Surge are energy drinks with almost identical ingredients. In blind taste tests, people can’t tell them apart.","Surge sponsors esports teams and extreme sports events, pays influencers to post with it, and has a bold lightning-bolt logo that everyone recognises. Volt has a plain can and does no promotion.","Surge costs £1.80 a can and Volt costs 90p, yet Surge outsells Volt five to one."],
+ quote:"“Volt is fine, I guess. It’s just a bit embarrassing to carry around.”",
+ q:"Why does Surge outsell a cheaper drink that tastes the same?",
+ opts:[["Its image makes people want to be seen with it",1],["It tastes better","People can’t tell them apart in blind taste tests. So what are they really buying?"],["People have trusted it for decades","Close, but Surge’s image comes from what it says about itself: sponsorship, influencers and its logo. It isn’t a track record built up over years."],["It’s cheaper","Surge costs twice as much as Volt."]],
+ chain:["Spends on sponsorship, influencers and a strong logo","Customers recognise it and feel connected to it","Brand loyalty: they choose it over near-identical rivals","It can charge more and keep its market share"],
+ bad:"It improves the recipe so it tastes better",
+ real:"Nike: its swoosh, athlete sponsorships and adverts let it charge more than rivals for similar trainers."},
+{id:"coffee",tab:"The coffee shops",title:"The café that never advertises",a:"BEAN THERE",b:"GRIND",win:"a",ans:"reputation",
+ story:["Bean There has been on the high street for fifteen years. It pays coffee farmers a fair price, treats its staff well and gives leftover food to a local shelter. It has never paid for an advert.","Last spring, a big chain called Grind opened across the road with cheaper coffee and a month of half-price launch offers.","Grind was packed for that month. When the offer ended, most regulars drifted back to Bean There."],
+ quote:"“Everyone in town knows they do things properly. You feel good spending your money there.”",
+ q:"Why did customers go back to Bean There?",
+ opts:[["Over the years, people have come to trust and respect it",1],["Its coffee is cheaper","Grind is the cheaper one. Bean There won anyway."],["It has clever advertising","Bean There has never paid for an advert. How has its image been built up?"],["It has invented a new type of coffee","There’s nothing new on the menu. What has Bean There built up over fifteen years?"]],
+ chain:["Years of good experiences and ethical choices","The public sees it as a business it can trust","Customers keep coming back and will pay a bit more","New rivals find it hard to win customers away (a barrier to entry)"],
+ bad:"It runs a big TV advertising campaign",
+ real:"John Lewis built its reputation over many decades for treating customers fairly, and that trust brings shoppers back."},
+{id:"pizza",tab:"The pizza places",title:"Two taps to pizza",a:"MARIO’S",b:"SLICE CLUB",win:"b",ans:"convenience",
+ story:["Mario’s and Slice Club charge the same prices, and online reviewers say their pizzas are about as good as each other.","Slice Club has an app that saves your usual order, so you can reorder in two taps. It delivers in 25 minutes, stays open until 2am and has a collection point at the station. Mario’s only takes orders by phone, accepts cash only and closes at 10pm.","Slice Club now takes three times as many orders as Mario’s."],
+ quote:"“I’m not going to ring up and find cash at 11pm. I just tap the app.”",
+ q:"Why is Slice Club taking so many more orders?",
+ opts:[["It’s quicker and easier to buy from",1],["Its staff are more helpful","Close, but the story isn’t about staff. It’s about how easy ordering is."],["Its pizza is better","Reviewers say the pizzas are about as good as each other. So what’s different?"],["It’s cheaper","The prices are the same."]],
+ chain:["Makes buying easy with an app, fast delivery and late opening","Saves customers time and effort","Busy customers choose it and are more satisfied","More sales, and convenience becomes its USP"],
+ bad:"It uses premium ingredients so the pizzas taste better",
+ real:"Amazon Prime’s one-day delivery made convenience the reason many people shop there first."},
+{id:"laptops",tab:"The laptop shops",title:"Same laptop, different shop",a:"TECHHUT",b:"CIRCUIT",win:"b",ans:"service",
+ story:["TechHut and Circuit sell exactly the same laptops at exactly the same prices.","At Circuit, staff ask what you’ll use the laptop for and help you choose. They set it up for free and phone you a week later to check it’s working. At TechHut, it’s hard to find anyone to ask, and when you do, they tell you to check the website.","Parents in town now tell each other: “Go to Circuit.”"],
+ quote:"“They spent twenty minutes helping my daughter choose, then sorted out all the settings for her.”",
+ q:"Why are people recommending Circuit?",
+ opts:[["Its staff help you before, during and after you buy",1],["It always does exactly what it promises","Close, but the difference here is people: how staff look after you, from choosing to setting up to checking in afterwards."],["It’s quicker to order online","The story isn’t about ordering online. What happens when you walk into Circuit?"],["It sells better laptops","The laptops are identical. So what is Circuit adding?"]],
+ chain:["Helpful, personal service before, during and after a sale","Customers have a better experience","They come back and recommend it to others","It stands out even though the products are identical"],
+ bad:"It sells the laptops for less",
+ real:"Apple’s Genius Bar offers free in-store help and repairs, so the service is part of what customers are buying."}
+];
+const AV={id:"value",tab:"Adding value"},PD={id:"diff",tab:"Product differentiation"};
+const PAGES=[...CASES,AV,PD];
+let st={};try{st=JSON.parse(localStorage.getItem("ca-v1")||"{}")}catch(e){}
+st=Object.assign({done:{},cur:0},window.claude?.hot?.data||{},st);
+const save=()=>{try{localStorage.setItem("ca-v1",JSON.stringify(st))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>st);
+const $=(s,r=document)=>r.querySelector(s),nav=$("#nav"),main=$("#main");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function people(x,n,seed){let s=seed,o="";const r=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<n;i++){const h=40+r()*16,px=x+i*24+r()*4,tone=r()>.5?"var(--ink)":"#3c4a42";
+  o+=`<g><circle cx="${px}" cy="${268-h-9}" r="8.5" fill="${tone}"/><rect x="${px-9}" y="${268-h}" width="18" height="${h}" rx="8" fill="${tone}"/></g>`}return o}
+function shop(x,name,winner){const aw=winner?"#111312":"#7d8781",sg=winner?"#111312":"#5b625e";
+ let stripes="";for(let i=0;i<8;i++)stripes+=`<rect x="${x+8+i*31}" y="96" width="15.5" height="30" fill="${winner?"#ffffff":"#c9cfcb"}" opacity="${winner?.9:.7}"/>`;
+ return `<rect x="${x}" y="30" width="264" height="240" fill="#ffffff" stroke="#111312" stroke-width="3"/>
+ <rect x="${x+20}" y="44" width="224" height="42" rx="4" fill="${sg}"/>
+ <text x="${x+132}" y="72" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" letter-spacing="1">${name}</text>
+ <path d="M${x+4} 96h256l-8 30h-240z" fill="${aw}"/>${stripes}
+ <rect x="${x+22}" y="144" width="120" height="92" fill="${winner?"#e3fbec":"#eef1ef"}" stroke="#111312" stroke-width="3"/>
+ <rect x="${x+168}" y="144" width="66" height="126" fill="#111312"/><circle cx="${x+222}" cy="210" r="4" fill="#ffffff"/>`}
+function scene(c){const A=c.win==="a";
+ return `<svg viewBox="0 0 620 290" role="img" aria-label="${esc(c.a)} and ${esc(c.b)} side by side. ${esc(A?c.a:c.b)} has a long queue outside."><rect x="0" y="268" width="620" height="22" fill="#111312"/>
+ ${shop(14,c.a,A)}${shop(342,c.b,!A)}
+ ${A?people(96,7,7+c.id.length)+people(470,1,3):people(426,7,11+c.id.length)+people(130,1,5)}</svg>`}
+
+function mcq(box,opts,onOk){const fb=$(".fb",box);const wrap=$(".opts",box);
+ wrap.innerHTML=opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.t)}</button>`).join("");
+ wrap.onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const o=opts[b.dataset.i];
+  if(o.ok){b.classList.add("ok");[...wrap.children].forEach(x=>x.disabled=true);fb.className="fb ok";fb.innerHTML=o.fb||"Yes, that’s it.";onOk()}
+  else{b.classList.add("no");b.disabled=true;fb.className="fb "+(o.near?"near":"no");fb.innerHTML=o.fb}}}
+
+function renderCase(i,sec){const c=CASES[i];const winName=c.win==="a"?c.a:c.b;
+ sec.innerHTML=`<div class="top"><div class="scene">${scene(c)}</div>
+ <div class="story"><h2>${esc(c.title)}</h2>${c.story.map(p=>`<p>${esc(p)}</p>`).join("")}<p class="quote">${esc(c.quote)}</p></div></div>
+ <div class="steps">
+ <div class="step s1"><div class="n">Step 1 of 3</div><h3>${esc(c.q)}</h3><div class="opts"></div><div class="fb"></div></div>
+ <div class="step s2" hidden><div class="n">Step 2 of 3</div><h3>What’s the business term for this?</h3><p class="small" style="margin:0;color:var(--mut)">This is a way of gaining a <b>competitive advantage</b>: something that makes customers choose one business over its rivals.</p><div class="opts grid"></div><div class="fb"></div></div>
+ <div class="step s3" hidden><div class="n">Step 3 of 3</div><h3>Build the chain: how does ${esc(M[c.ans].n.toLowerCase())} help ${esc(winName)} win?</h3>
+  <p class="small" style="margin:0;color:var(--mut)">Tap the cards in order to build the chain. One card doesn’t belong. Tap a placed card to send it back.</p>
+  <div class="chain"><div><div class="lbl">Your chain</div><ol class="slots">${[0,1,2,3].map(k=>`<li><button class="slot" data-k="${k}" disabled>Empty</button></li>`).join("")}</ol></div>
+  <div><div class="lbl">Cards</div><div class="pool"></div></div></div>
+  <button class="go chk" disabled>Check my chain</button><div class="fb"></div></div>
+ <div class="real" hidden><div class="tick" aria-hidden="true">✓</div><div><b>Case complete. In the real world:</b><br>${esc(c.real)}</div></div>
+ <div class="next" hidden><button class="go nx">${i<CASES.length-1?"Next case →":"On to adding value →"}</button></div></div>`;
+ const s1=$(".s1",sec),s2=$(".s2",sec),s3=$(".s3",sec);
+ mcq(s1,shuffle(c.opts.map(o=>o[1]===1?{t:o[0],ok:1,fb:"Yes, that’s it. Now let’s give it its proper name."}:{t:o[0],fb:o[1],near:/^Close/.test(o[1])})),()=>{s2.hidden=false;s2.scrollIntoView({behavior:"smooth",block:"nearest"})});
+ mcq(s2,KEYS.map(k=>{if(k===c.ans)return{t:M[k].n,ok:1,fb:`<b>${M[k].n}.</b> ${M[k].d}`};const pk=[k,c.ans].sort().join("|");
+   return PAIRS[pk]?{t:M[k].n,near:1,fb:`<b>Close, but not quite.</b> ${PAIRS[pk]}`}:{t:M[k].n,fb:`<b>Not this one.</b> ${M[k].n} means: “${M[k].d}” Is that what makes the difference in this story?`}}),
+  ()=>{s3.hidden=false;s3.scrollIntoView({behavior:"smooth",block:"nearest"})});
+ const cards=shuffle([...c.chain.map((t,k)=>({t,k})),{t:c.bad,k:-1}]);const placed=[null,null,null,null];
+ const pool=$(".pool",s3),slots=[...s3.querySelectorAll(".slot")],chk=$(".chk",s3),fb=$(".fb",s3);let locked=false;
+ pool.innerHTML=cards.map((o,j)=>`<button class="card" data-j="${j}">${esc(o.t)}</button>`).join("");
+ const draw=()=>{slots.forEach((b,k)=>{const j=placed[k];b.className="slot"+(j!=null?" full":"");b.disabled=j==null||locked;b.textContent=j!=null?cards[j].t:"Empty"});
+  [...pool.children].forEach(b=>b.hidden=placed.includes(+b.dataset.j));chk.disabled=placed.includes(null)||locked;fb.className="fb";if(!locked)fb.innerHTML=""};
+ pool.onclick=e=>{const b=e.target.closest(".card");if(!b||locked)return;const k=placed.indexOf(null);if(k<0)return;placed[k]=+b.dataset.j;draw()};
+ s3.querySelector(".slots").onclick=e=>{const b=e.target.closest(".slot");if(!b||locked)return;placed[+b.dataset.k]=null;draw()};
+ chk.onclick=()=>{const right=placed.map((j,k)=>cards[j].k===k);const n=right.filter(Boolean).length;
+  slots.forEach((b,k)=>b.classList.add(right[k]?"ok":"no"));
+  if(n===4){locked=true;slots.forEach(b=>b.disabled=true);chk.disabled=true;fb.className="fb ok";fb.innerHTML="That’s the full chain of reasoning. Read it from top to bottom: each step causes the next.";finish(i,sec)}
+  else{fb.className="fb no";fb.innerHTML=`${n} of 4 in the right place.`+(placed.some(j=>cards[j].k===-1)?" One of your cards doesn’t belong in this chain at all.":"")+" Tap a red card to send it back and try again."}};
+ draw();$(".nx",sec).onclick=()=>go(i+1);
+ if(st.done[c.id]){s1.querySelectorAll(".opt").forEach(b=>{if(c.opts.find(o=>o[0]===b.textContent&&o[1]===1))b.click()});s2.querySelectorAll(".opt").forEach(b=>{if(b.textContent===M[c.ans].n)b.click()});
+  c.chain.forEach((t,k)=>placed[k]=cards.findIndex(o=>o.k===k));draw();chk.click();sec.scrollTop=0}}
+function finish(i,sec){$(".real",sec).hidden=false;$(".next",sec).hidden=false;mark(PAGES[i].id)}
+function mark(id){if(!st.done[id]){st.done[id]=1;save()}progress()}
+
+function sorter(box,items,choices,answer,note,onOk){const pick={};
+ $(".sort",box).innerHTML=items.map(k=>`<div class="row" data-k="${k}"><b>${esc(M[k].n)}</b><div class="seg">${choices.map((c,j)=>`<button data-c="${j}" aria-pressed="false">${esc(c)}</button>`).join("")}</div><div class="note small"></div></div>`).join("");
+ const chk=$(".chk",box),fb=$(".fb",box);let locked=false;
+ $(".sort",box).onclick=e=>{const b=e.target.closest(".seg button");if(!b||locked)return;const row=b.closest(".row");pick[row.dataset.k]=+b.dataset.c;
+  row.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));row.classList.remove("ok","no");$(".note",row).textContent="";chk.disabled=Object.keys(pick).length<items.length};
+ chk.onclick=()=>{let n=0;box.querySelectorAll(".row").forEach(r=>{const k=r.dataset.k,ok=pick[k]===answer[k];n+=ok;r.classList.toggle("ok",ok);r.classList.toggle("no",!ok);$(".note",r).textContent=ok?"":note[k]||""});
+  if(n===items.length){locked=true;chk.disabled=true;fb.className="fb ok";fb.innerHTML="All correct.";onOk()}else{fb.className="fb no";fb.innerHTML=`${n} of ${items.length} correct. Read the notes on the red rows, change your answers and check again.`}};
+ return {fill:()=>{items.forEach(k=>{const b=box.querySelector(`.row[data-k="${k}"] button[data-c="${answer[k]}"]`);b.click()});chk.click()}}}
+
+function renderValue(sec){sec.innerHTML=`<h2>The big idea: adding value</h2>
+ <div class="teach"><div><p>You’ve just seen eight ways a business can win customers. Look back at them and something stands out: in seven of the eight cases, the winner was <b>not</b> the cheapest. Customers paid the same or more, because they felt they were getting something worth more.</p>
+ <p>That is what <b>adding value</b> means. A business buys in inputs (ingredients, materials, parts), turns them into something customers want, and sells it for more than the inputs cost. The bigger that gap, the more value it has added.</p>
+ <p>So there are really two routes to a competitive advantage: <b>be cheaper</b> than your rivals, or <b>add value</b> so customers will happily pay more.</p></div>
+ <div class="term"><h3>Added value</h3><p>The difference between the selling price of a product and the cost of the bought-in materials and inputs used to make it.</p>
+ <p><b>Added value = selling price − cost of inputs</b></p><div class="vbar" aria-label="A £3.50 coffee: 45p of inputs, £3.05 of added value"><span class="vin">45p</span><span class="vadd">£3.05 added value</span></div>
+ <p class="small">A £3.50 latte uses about 45p of coffee, milk and cup. The café adds £3.05 of value through the barista’s skill, the setting, the convenience and the brand.</p></div></div>
+ <div class="steps"><div class="step c1"><div class="n">Task 1</div><h3>Calculate the added value</h3>
+  <div class="calc"><label for="v1">A plain hoodie uses £12 of fabric, thread and print, and sells for £40. Added value: £<input id="v1" inputmode="decimal" autocomplete="off"></label>
+  <label for="v2">A brand puts its famous logo on the same hoodie and sells it for £65. Added value: £<input id="v2" inputmode="decimal" autocomplete="off"></label></div>
+  <button class="go chk">Check</button><div class="fb"></div></div>
+ <div class="step c2"><div class="n">Task 2</div><h3>Which route does each method take?</h3><p class="small" style="margin:0;color:var(--mut)">For each method, choose whether it wins customers by being cheaper or by adding value so customers will pay more.</p>
+  <div class="sort"></div><button class="go chk" disabled>Check</button><div class="fb"></div></div>
+ <div class="real" hidden><div class="tick" aria-hidden="true">✓</div><div><b>Page complete.</b><br>Seven of the eight methods are ways of adding value. Price is the other route: keep costs low and win on price. (Even a low price can add some value, through affordability.)</div></div>
+ <div class="next" hidden><button class="go nx">On to product differentiation →</button></div></div>`;
+ const c1=$(".c1",sec),c2=$(".c2",sec);let a=false,b=false;
+ const done=()=>{if(a&&b){$(".real",sec).hidden=false;$(".next",sec).hidden=false;mark("value")}};
+ $(".chk",c1).onclick=()=>{const v=id=>parseFloat(($("#"+id,sec).value||"").replace(/[£,\s]/g,""));const r1=v("v1")===28,r2=v("v2")===53,fb=$(".fb",c1);
+  if(r1&&r2){fb.className="fb ok";fb.innerHTML="Correct: £28 and £53. Same inputs, but the logo adds £25 more value, because customers will pay more for the brand.";a=true;done()}
+  else{fb.className="fb no";fb.innerHTML=(r1?"The first is right. ":"")+"Remember: selling price minus the cost of inputs."}};
+ const items=["price","innovation","reliability","quality","reputation","branding","convenience","service"],ans={},note={};
+ items.forEach(k=>ans[k]=k==="price"?0:1);note.price="Price wins by being cheaper, not by making customers willing to pay more.";
+ items.slice(1).forEach(k=>note[k]="Think back to the case: did the winner charge less, or did customers pay the same or more because they valued it?");
+ const s=sorter(c2,items,["Be cheaper","Add value"],ans,note,()=>{b=true;done()});$(".nx",sec).onclick=()=>go(PAGES.length-1);
+ if(st.done.value){$("#v1",sec).value="28";$("#v2",sec).value="53";$(".chk",c1).click();s.fill()}}
+
+function renderDiff(sec){sec.innerHTML=`<h2>Product differentiation</h2>
+ <div class="teach"><div><p>When products are all the same, customers just compare prices, and the cheapest wins. Most firms don’t want that fight. Instead they try to make their product <b>different</b> from their rivals’, so customers want <i>that one</i> rather than any version of it.</p>
+ <p>Sometimes the difference is <b>real</b>: the product or service actually is better, newer, easier or more helpful. Sometimes it is about <b>image</b>: the product is much the same, but customers see it differently because of its brand or reputation. Remember Volt and Surge.</p>
+ <p>A difference that only your business offers is called a <b>unique selling point (USP)</b>.</p></div>
+ <div class="term"><h3>Product differentiation</h3><p>Making a product or service different from those of competitors, in reality or in customers’ minds, so it stands out and is not just compared on price.</p>
+ <p class="small">Most of the methods you have met are ways of differentiating. That is also how they add value.</p></div></div>
+ <div class="steps"><div class="step d1"><div class="n">Task 1</div><h3>How does each method differentiate?</h3><p class="small" style="margin:0;color:var(--mut)">Choose: a real difference in the product or service, a difference in image (how customers see it), or not differentiation at all.</p>
+  <div class="sort"></div><button class="go chk" disabled>Check</button><div class="fb"></div></div>
+ <div class="step d2" hidden><div class="n">Task 2</div><h3>Why do firms want to be differentiated?</h3><div class="opts"></div><div class="fb"></div></div>
+ <div class="real" hidden><div class="tick" aria-hidden="true">✓</div><div><b>Page complete.</b><br>Differentiation and added value go together. The more a product stands out from its rivals, the more customers will pay for it, and the more value the firm adds.</div></div></div>`;
+ const d1=$(".d1",sec),d2=$(".d2",sec);
+ const items=["price","innovation","reliability","quality","reputation","branding","convenience","service"],ans={price:2,innovation:0,reliability:0,quality:0,convenience:0,service:0,reputation:1,branding:1};
+ const note={price:"FlexBox offered the same kind of gym, just cheaper. That’s competing on price, not on being different.",innovation:"Hydra’s bottle really does something no other bottle does.",reliability:"FixPoint really does deliver every time. That is a real difference in the service.",quality:"Ridgeway’s coats really are better made.",convenience:"Slice Club’s app and delivery really do make buying easier.",service:"Circuit’s staff really do help more. The laptops are identical, but the service isn’t.",reputation:"Reputation lives in people’s minds: how the public sees the firm.",branding:"Surge and Volt taste the same. The difference is all image."};
+ const s=sorter(d1,items,["Real difference","Image","Not differentiation"],ans,note,()=>{d2.hidden=false;d2.scrollIntoView({behavior:"smooth",block:"nearest"})});
+ mcq(d2,shuffle([{t:"Customers see fewer close substitutes, so they are less sensitive to price and the firm can charge more",ok:1,fb:"Exactly. Differentiation makes demand less price-sensitive, so the firm can raise prices without losing many customers."},{t:"It always means the firm’s costs fall",fb:"Differentiating often costs more (better materials, advertising, staff training). The gain is in what customers will pay."},{t:"It means the firm doesn’t need any customers who care about price",fb:"Not quite. The point is that customers compare less on price, so the firm can charge more."},{t:"It makes the product identical to rivals’ so customers trust it",fb:"That’s the opposite of differentiation."}]),()=>{$(".real",sec).hidden=false;mark("diff")});
+ if(st.done.diff){s.fill();d2.querySelectorAll(".opt").forEach(b=>{if(/fewer close substitutes/.test(b.textContent))b.click()})}}
+
+function progress(){const n=PAGES.filter(p=>st.done[p.id]).length;$("#pbar").style.width=n/PAGES.length*100+"%";$("#ptxt").textContent=`${n} of ${PAGES.length} done`;
+ [...nav.children].forEach((b,j)=>b.classList.toggle("done",!!st.done[PAGES[j].id]))}
+function go(i){st.cur=i;save();[...nav.children].forEach((b,j)=>b.setAttribute("aria-selected",String(j===i)));[...main.children].forEach((s,j)=>s.hidden=j!==i);nav.scrollIntoView({behavior:"smooth",block:"start"})}
+PAGES.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="tab"+(i>=CASES.length?" big":"");b.textContent=p.tab;b.onclick=()=>go(i);nav.appendChild(b);
+ const s=document.createElement("section");s.setAttribute("aria-label",p.tab);main.appendChild(s)});
+CASES.forEach((c,i)=>renderCase(i,main.children[i]));renderValue(main.children[CASES.length]);renderDiff(main.children[CASES.length+1]);
+$("#reset").onclick=()=>{st={done:{},cur:0};save();location.reload()};
+progress();const start=st.cur||0;[...nav.children].forEach((b,j)=>b.setAttribute("aria-selected",String(j===start)));[...main.children].forEach((s,j)=>s.hidden=j!==start);
+}
+</script>
+<link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--bg:#FAF6EC!important;--ink:#1A1714!important;--mut:#5E574B!important;--rule:#DCD1BA!important;--panel:#F1EBDC!important;--mint:#CFE3D4!important;--mintd:#1F6B3A!important;--mintbg:#E3F0E5!important;--red:#A8191F!important;--redbg:#F8E6E4!important}</style></body>
+</html>

@@ -1,0 +1,467 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#FFFDF7;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-2.html">← The RGSG Exchange</a><span>Economics · Theme 2 · <b>§ 2.6</b></span></div></nav>
+<title>Fiscal Policy Card Sort</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a header strip, the unsorted pile, then the drop zones in a grid. Treasury red is the one accent. */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --sunk:#e8eaee; --line:#cfd3da; --fg:#1b1f27; --muted:#5b6270;
+  --accent:#a3211c; --accent-soft:#f6e3e1;
+  --rev:#1f6f5c; --rev-soft:#e1f1ec; --spend:#2c4f8f; --spend-soft:#e3eaf7;
+  --good:#1d7a3e; --good-soft:#e2f4e8; --bad:#b4232a; --bad-soft:#fbe5e6;
+  --display:"EB Garamond", Georgia, serif;
+  --body:"Source Serif 4", Georgia, serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171c; --surface:#1d2128; --sunk:#181b21; --line:#353b46; --fg:#e9ebef; --muted:#a2a9b6;
+  --accent:#e0625a; --accent-soft:#3a1e1d;
+  --rev:#5cc3a6; --rev-soft:#173129; --spend:#86a8ea; --spend-soft:#1c2840;
+  --good:#5fcf86; --good-soft:#163222; --bad:#f07a7f; --bad-soft:#3a1a1c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171c; --surface:#1d2128; --sunk:#181b21; --line:#353b46; --fg:#e9ebef; --muted:#a2a9b6;
+  --accent:#e0625a; --accent-soft:#3a1e1d;
+  --rev:#5cc3a6; --rev-soft:#173129; --spend:#86a8ea; --spend-soft:#1c2840;
+  --good:#5fcf86; --good-soft:#163222; --bad:#f07a7f; --bad-soft:#3a1a1c; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.05;margin:4px 0 0;text-wrap:balance}
+.stages{display:flex;gap:6px;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:4px}
+.stages button{font:600 14px var(--body);border:0;background:none;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer}
+.stages button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.stages .n{font-family:var(--mono);margin-right:6px;color:var(--accent)}
+.task{margin:0;max-width:65ch;color:var(--muted)}
+.task strong{color:var(--fg)}
+
+.pile{background:var(--surface);border:1.5px dashed var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.zone-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.zone-head h2{font-family:var(--display);font-weight:600;font-size:18px;margin:0}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cards{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;align-content:flex-start}
+.empty{color:var(--muted);font-size:13px;align-self:center}
+
+.zones{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.zones.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:620px){.zones,.zones.four{grid-template-columns:minmax(0,1fr)}}
+.zone{border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent;min-height:180px;cursor:default;transition:border-color .12s,background .12s}
+.zone .sub{font-size:13px;color:var(--muted);margin:-6px 0 0}
+.zone.rev{background:var(--rev-soft)} .zone.rev h2{color:var(--rev)}
+.zone.spend{background:var(--spend-soft)} .zone.spend h2{color:var(--spend)}
+.zone.hot,.pile.hot{border-color:var(--accent);border-style:solid}
+.armed .zone,.armed .pile{cursor:pointer}
+.armed .zone:hover{border-color:var(--line)}
+
+.card{font:500 14px var(--body);color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;
+  padding:9px 12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 1px 0 var(--line)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card.sel{border-color:var(--accent);background:var(--accent-soft)}
+.card.lift{opacity:.3}
+.card.right{border-color:var(--good);background:var(--good-soft)}
+.card.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.card .mark{font-family:var(--mono);font-size:12px}
+.card.right .mark{color:var(--good)} .card.wrong .mark{color:var(--bad)}
+.ghost{position:fixed;z-index:50;pointer-events:none;cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.22);transform:rotate(-2deg)}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 14px var(--body);border-radius:10px;padding:10px 16px;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn[hidden]{display:none}
+.feedback{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.feedback p{margin:0}
+.feedback .score{font-family:var(--display);font-weight:600;font-size:18px}
+.feedback ul{margin:0;padding-left:18px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.feedback li strong{color:var(--fg)}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.sortview,.rankview{display:flex;flex-direction:column;gap:20px}
+.sortview[hidden],.rankview[hidden]{display:none}
+.stages{flex-wrap:wrap;border-radius:18px}
+.ranks{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:720px){.ranks{grid-template-columns:minmax(0,1fr)}}
+.rank-col{border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rank-col.rev{background:var(--rev-soft)} .rank-col.rev h2{color:var(--rev)}
+.rank-col.spend{background:var(--spend-soft)} .rank-col.spend h2{color:var(--spend)}
+.rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rank-item{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 8px 8px 10px;
+  display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:4px 10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.rank-item.lift{opacity:.35}
+.rank-item.right{border-color:var(--good);background:var(--good-soft)}
+.rank-item.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.rank-item .pos{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.rank-item .nm{font-weight:500;font-size:14px;min-width:0}
+.rank-item .nm small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rank-item .moves{display:flex;gap:4px}
+.rank-item .moves button{font:600 13px var(--body);width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--sunk);color:var(--fg);cursor:pointer}
+.rank-item .moves button:disabled{opacity:.35;cursor:default}
+.rank-item .moves button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.rank-item .fig{grid-column:2 / 4;display:flex;align-items:center;gap:10px}
+.rank-item .fig[hidden]{display:none}
+.rank-item .track{flex:1;height:8px;background:var(--sunk);border-radius:4px;overflow:hidden;min-width:40px}
+.rank-item .track i{display:block;height:100%;border-radius:4px}
+.rev .rank-item .track i{background:var(--rev)} .spend .rank-item .track i{background:var(--spend)}
+.rank-item .num{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank-item .mark{font-family:var(--mono);font-size:13px}
+.rank-item.right .mark{color:var(--good)} .rank-item.wrong .mark{color:var(--bad)}
+.rank-ghost{position:fixed;z-index:50;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.source{font-size:12.5px;color:var(--muted);margin:0;max-width:75ch}
+.source a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.ghost{transform:none}}
+</style>
+
+<div class="wrap" id="app">
+  <header>
+    <div>
+      <div class="eyebrow">Fiscal policy · Lower Sixth</div>
+      <h1>Where does the money go?</h1>
+    </div>
+    <div class="stages" role="group" aria-label="Stage">
+      <button id="tab1" aria-pressed="true"><span class="n">1</span>Revenue or spending</button>
+      <button id="tab2" aria-pressed="false"><span class="n">2</span>Split it further</button>
+      <button id="tab3" aria-pressed="false"><span class="n">3</span>Rank by size</button>
+    </div>
+  </header>
+
+  <p class="task" id="task"></p>
+
+  <section id="rankView" class="rankview" hidden>
+    <div class="ranks">
+      <div class="rank-col rev">
+        <div class="zone-head"><h2>Revenue</h2><span class="count">Total £1,304bn</span></div>
+        <ol class="rank-list" id="rank-rev"></ol>
+      </div>
+      <div class="rank-col spend">
+        <div class="zone-head"><h2>Spending</h2><span class="count">Total £1,419bn</span></div>
+        <ol class="rank-list" id="rank-spend"></ol>
+      </div>
+    </div>
+    <div class="bar">
+      <button class="btn primary" id="check3">Check my ranking</button>
+      <button class="btn" id="reveal3">Show the figures</button>
+      <button class="btn" id="shuffle3">Shuffle and start again</button>
+    </div>
+    <p class="hint">Drag the rows into order, or use the arrow buttons. Biggest goes at the top.</p>
+    <div class="feedback" id="fb3" hidden></div>
+    <p class="source">Figures are UK forecasts for 2026-27, from ICAEW's breakdown of the government's budget, based on Office for Budget Responsibility (OBR) forecasts. Stamp duty covers property in England plus shares. Percentages are each item's share of total revenue or total spending. <a href="https://www.icaew.com/insights/viewpoints-on-the-news/2026/apr-2026/chart-of-the-week-the-start-of-a-new-fiscal-year" target="_blank" rel="noopener">Source: ICAEW</a></p>
+  </section>
+
+  <div id="sortView" class="sortview">
+  <section class="pile" id="pile" data-zone="pool" aria-label="Cards to sort">
+    <div class="zone-head"><h2>Cards to sort</h2><span class="count" id="poolCount"></span></div>
+    <div class="cards" id="poolCards"></div>
+  </section>
+
+  <section class="zones" id="zones"></section>
+
+  <div class="bar">
+    <button class="btn primary" id="check">Check my answers</button>
+    <button class="btn" id="reveal">Show answers</button>
+    <button class="btn" id="reset">Start this stage again</button>
+    <button class="btn primary" id="next" hidden>Go to stage 2</button>
+  </div>
+  <p class="hint">Drag a card into a box. On a tablet or phone you can also tap a card, then tap the box.</p>
+
+  <div class="feedback" id="feedback" hidden></div>
+  </div>
+</div>
+
+<script>
+const CARDS = [
+  {id:'income', name:'Income tax', type:'rev', sub:'direct', why:'Taken straight from people’s income, so it is a direct tax.'},
+  {id:'vat', name:'VAT', type:'rev', sub:'indirect', why:'Added to the price of goods and services, so it is an indirect tax on spending.'},
+  {id:'corp', name:'Corporation tax', type:'rev', sub:'direct', why:'A tax on company profits, paid directly by the firm.'},
+  {id:'ni', name:'National Insurance contributions', type:'rev', sub:'direct', why:'Taken from earnings, so it is a direct tax.'},
+  {id:'fuel', name:'Fuel duty', type:'rev', sub:'indirect', why:'Part of the price at the pump, so it is an indirect tax.'},
+  {id:'stamp', name:'Stamp duty', type:'rev', sub:'indirect', alt:'direct', why:'Usually treated as indirect (a tax on a transaction), but some textbooks class it as direct. Be ready to justify your choice.'},
+  {id:'inherit', name:'Inheritance tax', type:'rev', sub:'direct', why:'A tax on wealth, paid directly from the estate.'},
+  {id:'sin', name:'Alcohol and tobacco duties', type:'rev', sub:'indirect', why:'Built into the price of the product, so they are indirect taxes.'},
+  {id:'pension', name:'State pension', type:'spend', sub:'current', why:'Paid out every week, so it is current spending. It is also a transfer payment.'},
+  {id:'nhs', name:'NHS running costs', type:'spend', sub:'current', why:'Day-to-day costs of running a service, so it is current spending.'},
+  {id:'uc', name:'Universal Credit', type:'spend', sub:'current', why:'A regular benefit payment, so it is current spending. It is also a transfer payment.'},
+  {id:'road', name:'Building a new motorway', type:'spend', sub:'capital', why:'Long-term investment in infrastructure, so it is capital spending.'},
+  {id:'teach', name:'Teachers’ salaries', type:'spend', sub:'current', why:'Wages are a day-to-day cost, so they are current spending.'},
+  {id:'hosp', name:'Building a new hospital', type:'spend', sub:'capital', why:'A new long-lasting asset, so it is capital spending.'},
+  {id:'defence', name:'Defence spending', type:'spend', sub:'current', why:'Mostly wages and running costs, so mostly current spending. New equipment can count as capital.'},
+  {id:'interest', name:'Interest on the national debt', type:'spend', sub:'current', why:'Interest is a regular cost of past borrowing, so it is current spending, even though it buys nothing new.'}
+];
+const STAGES = {
+  1:{task:'<strong>Stage 1.</strong> Is each card money the government <strong>collects</strong> or money it <strong>spends</strong>?',
+     zones:[{id:'rev',name:'Government revenue',sub:'Money coming in',tone:'rev'},{id:'spend',name:'Government spending',sub:'Money going out',tone:'spend'}],
+     answer:c=>[c.type]},
+  2:{task:'<strong>Stage 2.</strong> Split the taxes into <strong>direct</strong> and <strong>indirect</strong>, and the spending into <strong>current</strong> and <strong>capital</strong>.',
+     zones:[{id:'direct',name:'Direct taxes',sub:'On income or wealth, paid straight to the government',tone:'rev'},
+            {id:'indirect',name:'Indirect taxes',sub:'On spending, collected by the seller',tone:'rev'},
+            {id:'current',name:'Current spending',sub:'Day-to-day costs, used up within the year',tone:'spend'},
+            {id:'capital',name:'Capital spending',sub:'Long-term investment in assets',tone:'spend'}],
+     answer:c=>c.alt?[c.sub,c.alt]:[c.sub]}
+};
+
+/* Stage 3 figures: 2026-27 forecasts, ICAEW (based on OBR). £bn. */
+const RANK = {
+  rev:{total:1304, items:[
+    {id:'income', name:'Income tax', v:360},
+    {id:'vat', name:'VAT', v:220},
+    {id:'ni', name:'National Insurance contributions', note:'Employers £155bn, employees and self-employed £57bn', v:212},
+    {id:'corp', name:'Corporation tax', v:102},
+    {id:'stamp', name:'Stamp duty', note:'Property (England) and shares', v:25},
+    {id:'fuel', name:'Fuel duty', v:24},
+    {id:'sin', name:'Alcohol and tobacco duties', note:'Alcohol £13bn, tobacco £7bn', v:20},
+    {id:'inherit', name:'Inheritance tax', v:9}
+  ]},
+  spend:{total:1419, items:[
+    {id:'welfare', name:'Welfare', note:'Includes the state pension and Universal Credit', v:401},
+    {id:'health', name:'Health', note:'Includes NHS running costs and new hospitals', v:294},
+    {id:'edu', name:'Education', note:'Includes teachers’ salaries', v:151},
+    {id:'interest', name:'Interest on the national debt', v:131},
+    {id:'defence', name:'Defence and security', note:'About £70bn', v:70},
+    {id:'transport', name:'Transport', note:'Includes building new motorways', v:69}
+  ]}
+};
+let rankOrder = {rev:[], spend:[]}, rankMarks = null, rankShown = false;
+
+let stage = 1, place = {}, order = [], selected = null, checked = false;
+const $ = id => document.getElementById(id);
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startStage(n){
+  stage=n; checked=false; selected=null; place={};
+  [1,2,3].forEach(k=>$('tab'+k).setAttribute('aria-pressed',n===k));
+  $('sortView').hidden = n===3; $('rankView').hidden = n!==3;
+  if(n===3){ startRank(); return; }
+  order=shuffle(CARDS.map(c=>c.id)); order.forEach(id=>place[id]='pool');
+  $('task').innerHTML=STAGES[n].task;
+  const z=$('zones'); z.className='zones'+(n===2?' four':''); z.innerHTML='';
+  STAGES[n].zones.forEach(s=>{
+    const el=document.createElement('section'); el.className='zone '+s.tone; el.dataset.zone=s.id;
+    el.innerHTML=`<div class="zone-head"><h2>${s.name}</h2><span class="count" data-count="${s.id}"></span></div><p class="sub">${s.sub}</p><div class="cards" data-cards="${s.id}"></div>`;
+    z.appendChild(el);
+  });
+  $('next').hidden=true; $('feedback').hidden=true;
+  render();
+}
+function cardById(id){return CARDS.find(c=>c.id===id);}
+function zoneCards(zid){return zid==='pool'?$('poolCards'):document.querySelector(`[data-cards="${zid}"]`);}
+function render(){
+  const zones=['pool',...STAGES[stage].zones.map(z=>z.id)];
+  zones.forEach(z=>zoneCards(z).innerHTML='');
+  order.forEach(id=>{
+    const c=cardById(id), el=document.createElement('div');
+    el.className='card'; el.tabIndex=0; el.dataset.id=id; el.setAttribute('role','button');
+    el.setAttribute('aria-label',c.name+(selected===id?', selected':''));
+    let mark='';
+    if(checked && place[id]!=='pool'){
+      const ok=STAGES[stage].answer(c).includes(place[id]);
+      el.classList.add(ok?'right':'wrong'); mark=`<span class="mark" aria-hidden="true">${ok?'✓':'✗'}</span>`;
+    }
+    if(selected===id) el.classList.add('sel');
+    el.innerHTML=`<span>${c.name}</span>${mark}`;
+    zoneCards(place[id]).appendChild(el);
+  });
+  zones.forEach(z=>{
+    const n=order.filter(id=>place[id]===z).length;
+    if(z==='pool'){ $('poolCount').textContent=n+' left'; if(!n) zoneCards('pool').innerHTML='<span class="empty">All cards placed. Check your answers.</span>'; }
+    else document.querySelector(`[data-count="${z}"]`).textContent=n;
+  });
+  $('app').classList.toggle('armed',!!selected);
+}
+function move(id,zone){
+  if(!zone) return;
+  place[id]=zone; order=order.filter(x=>x!==id); order.push(id);
+  selected=null; if(checked){checked=false; $('feedback').hidden=true;}
+  render();
+}
+function check(){
+  checked=true; render();
+  const placed=order.filter(id=>place[id]!=='pool');
+  const wrong=placed.filter(id=>!STAGES[stage].answer(cardById(id)).includes(place[id]));
+  const right=placed.length-wrong.length, left=CARDS.length-placed.length;
+  const fb=$('feedback'); fb.hidden=false;
+  let html=`<p class="score">${right} of ${CARDS.length} correct</p>`;
+  if(left) html+=`<p>${left} card${left>1?'s':''} still to sort.</p>`;
+  if(wrong.length){
+    html+=`<p>Have another look at the cards marked ✗. Move them and check again.</p>`;
+  } else if(!left){
+    html+= stage===1?`<p>All sorted. Now split each side further in stage 2.</p>`:`<p>All sorted. Which card did your group argue about most? Next, rank them by how much money is involved.</p>`;
+    showNext();
+  }
+  const stamp=cardById('stamp');
+  if(stage===2 && place.stamp!=='pool') html+=`<ul><li><strong>Stamp duty:</strong> ${stamp.why}</li></ul>`;
+  fb.innerHTML=html;
+}
+function reveal(){
+  const s=STAGES[stage];
+  order.forEach(id=>place[id]=s.answer(cardById(id))[0]);
+  check();
+  const fb=$('feedback');
+  fb.innerHTML=`<p class="score">Answers shown</p><ul>${order.map(id=>{const c=cardById(id);return `<li><strong>${c.name}:</strong> ${stage===1?(c.type==='rev'?'Revenue.':'Spending.'):c.why}</li>`;}).join('')}</ul>`;
+  showNext();
+}
+function showNext(){ const b=$('next'); b.hidden=false; b.textContent= stage===1?'Go to stage 2':'Go to stage 3'; }
+
+/* Stage 3: rank by size */
+function startRank(){
+  $('task').innerHTML='<strong>Stage 3.</strong> How much money is involved? Rank each list from <strong>biggest</strong> to <strong>smallest</strong>, then check. The figures appear once you get it right, or when you choose to see them.';
+  rankOrder.rev=shuffle(RANK.rev.items.map(i=>i.id));
+  rankOrder.spend=shuffle(RANK.spend.items.map(i=>i.id));
+  rankMarks=null; rankShown=false; $('fb3').hidden=true;
+  renderRank();
+}
+const rankItem=(side,id)=>RANK[side].items.find(i=>i.id===id);
+const pct=(side,v)=>(v/RANK[side].total*100).toFixed(1);
+function renderRank(focus){
+  ['rev','spend'].forEach(side=>{
+    const list=$('rank-'+side), max=Math.max(...RANK[side].items.map(i=>i.v)), n=rankOrder[side].length;
+    list.innerHTML='';
+    rankOrder[side].forEach((id,i)=>{
+      const it=rankItem(side,id), li=document.createElement('li');
+      li.className='rank-item'; li.dataset.id=id; li.dataset.side=side;
+      const m=rankMarks&&rankMarks[side][i];
+      if(m!==undefined&&m!==null) li.classList.add(m?'right':'wrong');
+      li.innerHTML=`<span class="pos">${i+1}</span>
+        <span class="nm">${it.name}${it.note?`<small>${it.note}</small>`:''}</span>
+        <span class="moves">${m!==undefined&&m!==null?`<span class="mark" aria-hidden="true">${m?'✓':'✗'}</span>`:''}
+          <button data-move="-1" aria-label="Move ${it.name} up" ${i===0?'disabled':''}>↑</button>
+          <button data-move="1" aria-label="Move ${it.name} down" ${i===n-1?'disabled':''}>↓</button></span>
+        <span class="fig" ${rankShown?'':'hidden'}><span class="track"><i style="width:${(it.v/max*100).toFixed(1)}%"></i></span>
+          <span class="num">£${it.v}bn · ${pct(side,it.v)}%</span></span>`;
+      list.appendChild(li);
+    });
+  });
+  if(focus){const b=document.querySelector(`.rank-item[data-id="${focus.id}"] [data-move="${focus.dir}"]`)||document.querySelector(`.rank-item[data-id="${focus.id}"] [data-move]:not(:disabled)`); b&&b.focus();}
+}
+function rankCorrect(side){
+  const sorted=RANK[side].items.map(i=>i.v).sort((a,b)=>b-a);
+  /* Items within £2bn of each other can go in either order. */
+  return rankOrder[side].map((id,i)=>Math.abs(rankItem(side,id).v-sorted[i])<=2);
+}
+function checkRank(){
+  rankMarks={rev:rankCorrect('rev'),spend:rankCorrect('spend')};
+  const right=rankMarks.rev.filter(Boolean).length+rankMarks.spend.filter(Boolean).length;
+  const total=rankMarks.rev.length+rankMarks.spend.length;
+  const all=right===total; if(all) rankShown=true;
+  renderRank();
+  const fb=$('fb3'); fb.hidden=false;
+  fb.innerHTML= all
+    ? `<p class="score">All ${total} in the right place</p>${rankSummary()}`
+    : `<p class="score">${right} of ${total} in the right place</p><p>Move the rows marked ✗ and check again.</p>`;
+}
+function revealRank(){
+  ['rev','spend'].forEach(side=>rankOrder[side]=RANK[side].items.slice().sort((a,b)=>b.v-a.v).map(i=>i.id));
+  rankMarks=null; rankShown=true; renderRank();
+  const fb=$('fb3'); fb.hidden=false;
+  fb.innerHTML=`<p class="score">Figures shown</p>${rankSummary()}`;
+}
+function rankSummary(){
+  const top3=RANK.rev.items.slice(0,3).reduce((s,i)=>s+i.v,0);
+  return `<ul>
+    <li><strong>The big three taxes</strong> (income tax, VAT and National Insurance) raise £${top3}bn, about ${pct('rev',top3)}% of all revenue.</li>
+    <li><strong>The government spends £${RANK.spend.total-RANK.rev.total}bn more than it raises.</strong> That gap is the budget deficit, and it has to be borrowed.</li>
+    <li><strong>Interest on the national debt</strong> (£131bn) costs more than defence and transport put together.</li>
+  </ul>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-move]'); if(!b) return;
+  const li=b.closest('.rank-item'), side=li.dataset.side, id=li.dataset.id, d=+b.dataset.move;
+  const arr=rankOrder[side], i=arr.indexOf(id), j=i+d; if(j<0||j>=arr.length) return;
+  [arr[i],arr[j]]=[arr[j],arr[i]]; rankMarks=null; renderRank({id,dir:d});
+});
+let rdrag=null;
+document.addEventListener('pointerdown',e=>{
+  const li=e.target.closest('.rank-item'); if(!li||e.target.closest('button')||e.button>0) return;
+  rdrag={li,list:li.parentElement,x:e.clientX,y:e.clientY,pid:e.pointerId,moved:false};
+});
+document.addEventListener('pointermove',e=>{
+  if(!rdrag||e.pointerId!==rdrag.pid) return;
+  if(!rdrag.moved&&Math.hypot(e.clientX-rdrag.x,e.clientY-rdrag.y)<6) return;
+  if(!rdrag.moved){
+    rdrag.moved=true; const r=rdrag.li.getBoundingClientRect(); rdrag.oy=rdrag.y-r.top; rdrag.ox=rdrag.x-r.left;
+    rdrag.ghost=rdrag.li.cloneNode(true); rdrag.ghost.classList.add('rank-ghost'); rdrag.ghost.style.width=r.width+'px';
+    document.body.appendChild(rdrag.ghost); rdrag.li.classList.add('lift');
+  }
+  e.preventDefault();
+  rdrag.ghost.style.left=(e.clientX-rdrag.ox)+'px'; rdrag.ghost.style.top=(e.clientY-rdrag.oy)+'px';
+  const sibs=[...rdrag.list.children].filter(x=>x!==rdrag.li);
+  const before=sibs.find(s=>{const r=s.getBoundingClientRect();return e.clientY<r.top+r.height/2;});
+  rdrag.list.insertBefore(rdrag.li,before||null);
+},{passive:false});
+function endRankDrag(e){
+  if(!rdrag||e.pointerId!==rdrag.pid) return;
+  const d=rdrag; rdrag=null; if(!d.moved) return;
+  d.ghost.remove(); d.li.classList.remove('lift');
+  const side=d.li.dataset.side; rankOrder[side]=[...d.list.children].map(x=>x.dataset.id);
+  rankMarks=null; renderRank();
+}
+document.addEventListener('pointerup',endRankDrag);
+document.addEventListener('pointercancel',endRankDrag);
+
+/* Drag with pointer events (mouse, touch, pen), plus tap-to-select. */
+let drag=null;
+function zoneAt(x,y){const el=document.elementFromPoint(x,y);const z=el&&el.closest('[data-zone]');return z?z.dataset.zone:null;}
+function setHot(zone){document.querySelectorAll('[data-zone]').forEach(z=>z.classList.toggle('hot',z.dataset.zone===zone));}
+document.addEventListener('pointerdown',e=>{
+  const card=e.target.closest('.card'); if(!card||e.button>0) return;
+  drag={id:card.dataset.id,el:card,x:e.clientX,y:e.clientY,moved:false,ghost:null,pid:e.pointerId};
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.pid) return;
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(!drag.moved && Math.hypot(dx,dy)<6) return;
+  if(!drag.moved){
+    drag.moved=true; const r=drag.el.getBoundingClientRect();
+    drag.ox=drag.x-r.left; drag.oy=drag.y-r.top;
+    drag.ghost=drag.el.cloneNode(true); drag.ghost.classList.add('ghost'); drag.ghost.style.width=r.width+'px';
+    document.body.appendChild(drag.ghost); drag.el.classList.add('lift');
+  }
+  e.preventDefault();
+  drag.ghost.style.left=(e.clientX-drag.ox)+'px'; drag.ghost.style.top=(e.clientY-drag.oy)+'px';
+  setHot(zoneAt(e.clientX,e.clientY));
+},{passive:false});
+function endDrag(e,cancel){
+  if(!drag||e.pointerId!==drag.pid) return;
+  const d=drag; drag=null; setHot(null);
+  if(d.moved){
+    d.ghost.remove(); d.el.classList.remove('lift');
+    if(!cancel) move(d.id,zoneAt(e.clientX,e.clientY));
+  } else if(!cancel){
+    selected = selected===d.id?null:d.id; render();
+    const again=document.querySelector(`.card[data-id="${d.id}"]`); again&&again.focus();
+  }
+}
+document.addEventListener('pointerup',e=>endDrag(e,false));
+document.addEventListener('pointercancel',e=>endDrag(e,true));
+document.addEventListener('click',e=>{
+  if(!selected||e.target.closest('.card')) return;
+  const z=e.target.closest('[data-zone]'); if(z) move(selected,z.dataset.zone);
+});
+/* Keyboard: Enter/Space selects a card; number keys send it to a box (0 = back to the pile). */
+document.addEventListener('keydown',e=>{
+  const card=e.target.closest&&e.target.closest('.card');
+  if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selected=selected===card.dataset.id?null:card.dataset.id;render();document.querySelector(`.card[data-id="${card.dataset.id}"]`).focus();return;}
+  if(selected&&/^[0-4]$/.test(e.key)){
+    const zs=STAGES[stage].zones, k=+e.key;
+    if(k===0) move(selected,'pool'); else if(zs[k-1]) move(selected,zs[k-1].id);
+  }
+  if(e.key==='Escape'&&selected){selected=null;render();}
+});
+
+$('tab1').onclick=()=>startStage(1);
+$('tab2').onclick=()=>startStage(2);
+$('tab3').onclick=()=>startStage(3);
+$('next').onclick=()=>{startStage(stage+1);window.scrollTo({top:0,behavior:'smooth'});};
+$('check3').onclick=checkRank;
+$('reveal3').onclick=revealRank;
+$('shuffle3').onclick=startRank;
+$('check').onclick=check;
+$('reveal').onclick=reveal;
+$('reset').onclick=()=>startStage(stage);
+startStage(1);
+</script>
+
+<link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--bg:#FAF6EC!important;--surface:#FFFDF7!important;--sunk:#F1EBDC!important;--line:#DCD1BA!important;--fg:#1A1714!important;--muted:#5E574B!important;--accent:#A8191F!important;--accent-soft:#F6E3DF!important;--good:#1F6B3A!important;--good-soft:#E3F0E5!important;--bad:#A8191F!important;--bad-soft:#F8E6E4!important}</style></body></html>

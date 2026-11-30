@@ -1,0 +1,407 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#FFFDF7;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../business-theme-4.html">← The RGSG Exchange</a><span>Business · Theme 4 · <b>§ 4.4</b></span></div></nav>
+<title>Stakeholder Conflicts in MNCs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: classroom board. Sticky round tabs, one round per view, big tap targets for projection. */
+:root{
+  --bg:#F2F5F6; --surface:#FFFFFF; --sunk:#E7ECEE; --ink:#14232B; --muted:#55656D; --line:#D3DCE0;
+  --accent:#0E6B74; --accent-ink:#FFFFFF;
+  --int:#2457A0; --int-bg:#E2EBF7; --ext:#74419B; --ext-bg:#F0E7F6;
+  --good:#1B7340; --good-bg:#E0F2E6; --bad:#B3261E; --bad-bg:#FBE5E2; --warn:#8A5A00; --warn-bg:#FAF0D6;
+  --font-head:"EB Garamond", Georgia, serif; --font-body:"Source Serif 4", Georgia, serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F181C; --surface:#17232A; --sunk:#1E2C33; --ink:#E6EEF1; --muted:#9AABB3; --line:#2E3F47;
+  --accent:#4FB3BC; --accent-ink:#0B1A1E;
+  --int:#8DB4EE; --int-bg:#1C2B42; --ext:#C9A2E6; --ext-bg:#2C2038;
+  --good:#6FD39A; --good-bg:#16301F; --bad:#FF8A80; --bad-bg:#3A1A18; --warn:#F0C25E; --warn-bg:#352A12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F181C; --surface:#17232A; --sunk:#1E2C33; --ink:#E6EEF1; --muted:#9AABB3; --line:#2E3F47;
+  --accent:#4FB3BC; --accent-ink:#0B1A1E;
+  --int:#8DB4EE; --int-bg:#1C2B42; --ext:#C9A2E6; --ext-bg:#2C2038;
+  --good:#6FD39A; --good-bg:#16301F; --bad:#FF8A80; --bad-bg:#3A1A18; --warn:#F0C25E; --warn-bg:#352A12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-block:12px}
+h1{font-family:var(--font-head);font-size:1.35rem;margin:0;letter-spacing:-.01em}
+.spec{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+nav.tabs button{font:600 .92rem var(--font-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+nav.tabs button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+main .wrap{padding-block:22px 48px;display:flex;flex-direction:column;gap:18px}
+h2{font-family:var(--font-head);font-size:1.6rem;margin:0;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:600 1rem var(--font-body);padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible,.card:focus-visible,.zone:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.score{font:700 1.1rem var(--font-head);font-variant-numeric:tabular-nums;margin-left:auto}
+.msg{min-height:1.5em;color:var(--muted);font-size:.95rem}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.key .ki::before{background:var(--int)} .key .ke::before{background:var(--ext)}
+
+/* Round 1 */
+.r1{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.zone{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:150px;cursor:pointer}
+.zone.int{border-top:6px solid var(--int)} .zone.ext{border-top:6px solid var(--ext)}
+.zone.over{border-color:var(--accent);background:var(--sunk)}
+.zone h3{margin:0;font:700 1.05rem var(--font-head);display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.zone h3 small{font:500 .72rem var(--font-body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hint{font:500 .78rem var(--font-body);background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-align:left;text-decoration:underline}
+.deck{background:var(--sunk);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;max-height:78vh;overflow:auto;position:sticky;top:90px}
+.deck h3{margin:0;font:700 1rem var(--font-head)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.92rem;line-height:1.35;cursor:grab;user-select:none;position:relative}
+.card.def{font-style:italic;border-style:dashed}
+.card.def::before{content:"Definition";display:block;font:600 .66rem var(--font-body);font-style:normal;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.card.sel{outline:3px solid var(--accent);outline-offset:1px}
+.card.ok{background:var(--good-bg);border-color:var(--good);cursor:default}
+.card.ok::after{content:"✓";position:absolute;right:8px;top:6px;color:var(--good);font-weight:700}
+.card.ok{padding-right:24px}
+.card.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.card.wrong::after{content:"✗";position:absolute;right:8px;top:6px;color:var(--bad);font-weight:700}
+
+/* Round 2 / 3 */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;max-width:820px}
+.pair{font:700 1.7rem var(--font-head);text-wrap:balance;margin:0}
+.pair .vs{color:var(--muted);font-weight:500;padding:0 .3em}
+textarea{width:100%;min-height:90px;font:1rem var(--font-body);padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+label.lbl{font-weight:600;font-size:.95rem}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice .btn{min-width:160px;font-size:1.1rem;padding:14px 20px}
+.reveal{border-radius:10px;padding:12px 14px;font-size:1rem}
+.reveal.good{background:var(--good-bg);border:1px solid var(--good)}
+.reveal.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.reveal.info{background:var(--sunk);border:1px solid var(--line)}
+.reveal b{display:block;margin-bottom:2px}
+.progress{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ladder div{border-radius:10px;padding:10px;background:var(--sunk);font-size:.95rem}
+.ladder strong{display:block;font-family:var(--font-head)}
+
+/* Round 4 */
+.case{max-width:900px}
+.case .summary{font-size:1.08rem;margin:0}
+.case h3{font:700 1.5rem var(--font-head);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .95rem var(--font-body);padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--sunk)}
+.chip.hit{border-color:var(--good);background:var(--good-bg)}
+.chip.miss{border-style:dashed;border-color:var(--warn);background:var(--warn-bg)}
+.chip.extra{opacity:.55;text-decoration:line-through}
+.wl{display:flex;flex-direction:column;gap:8px}
+.wlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--sunk)}
+.wlrow .who{font-weight:600;min-width:170px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:600 .9rem var(--font-body);border:0;background:var(--surface);color:var(--ink);padding:7px 12px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.col{border-radius:10px;padding:10px;background:var(--sunk);display:flex;flex-direction:column;gap:6px}
+.col h4{margin:0;font:700 1rem var(--font-head)}
+.col .item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:.92rem}
+.col .item b{display:block}
+.col .item .tag{font-size:.78rem;font-weight:600}
+.tag.ok{color:var(--good)} .tag.no{color:var(--bad)}
+.stepper{display:flex;gap:8px;flex-wrap:wrap}
+.stepper button{font:600 .9rem var(--font-body);padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.stepper button[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.stepper button.done::after{content:" ✓";color:var(--good)}
+.disc{font-weight:600}
+.big{font:700 3rem var(--font-head);font-variant-numeric:tabular-nums;margin:0}
+@media (max-width:980px){.r1{grid-template-columns:1fr}.deck{position:static;max-height:none}.zones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.zones,.cols,.ladder{grid-template-columns:1fr}nav.tabs{margin-left:0}.wlrow .who{min-width:0;width:100%}}
+@media (prefers-reduced-motion:no-preference){.card,.chip,.btn{transition:background .15s,border-color .15s}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div><h1>Stakeholder Conflicts in MNCs</h1><div class="spec">Edexcel A Level Business · 4.4.2(a)</div></div>
+  <nav class="tabs" aria-label="Rounds">
+    <button data-tab="1">1 · Who wants what?</button>
+    <button data-tab="2">2 · Complement or clash</button>
+    <button data-tab="3">3 · It depends</button>
+    <button data-tab="4">4 · Who wins?</button>
+    <button data-tab="5">Finish</button>
+  </nav>
+</div></header>
+<main><div class="wrap" id="view"></div></main>
+
+<script>
+// ===== EDIT THE ACTIVITY TEXT HERE =====
+const STAKEHOLDERS = [
+ {id:"sh", name:"Shareholders", type:"int", def:"Own shares in the company and receive a share of the profits",
+  obj:["High dividends","Rising share price","Long-term profit growth","Protecting the value of their investment"]},
+ {id:"mg", name:"Managers and directors", type:"int", def:"Run the business day to day and set its strategy",
+  obj:["Business growth and market share","Performance bonuses and share options","Job security and status","Meeting targets set by the board"]},
+ {id:"em", name:"Employees", type:"int", def:"Work for the MNC, in the home country or overseas",
+  obj:["High pay and a living wage","Safe working conditions","Job security","Benefits such as pensions, sick pay and training"]},
+ {id:"cu", name:"Customers", type:"ext", def:"Buy the MNC's goods or services",
+  obj:["Low prices","Good quality and reliability","Ethically made products","Honest labelling and advertising"]},
+ {id:"su", name:"Suppliers", type:"ext", def:"Provide materials, components or finished goods, often from overseas factories",
+  obj:["Large, regular orders","Fair prices for what they supply","Prompt payment","A long-term contract"]},
+ {id:"lc", name:"Local community", type:"ext", def:"People living near the MNC's factories, offices or stores",
+  obj:["Local jobs","Low pollution and safe waste disposal","Investment in local facilities","Support for local businesses"]},
+ {id:"hg", name:"Host government", type:"ext", def:"The government of the country where the MNC operates",
+  obj:["Job creation","Tax revenue","Inward FDI","Technology and skills transfer"]},
+ {id:"pg", name:"Pressure groups and NGOs", type:"ext", def:"Organisations campaigning on issues such as worker rights or the environment",
+  obj:["No exploitation or child labour","Lower emissions","Transparent supply chains"]},
+ {id:"ln", name:"Lenders and banks", type:"ext", def:"Lend money to the business",
+  obj:["Loans repaid on time","Interest payments","Low risk of default"]}
+];
+
+const PAIRS = [
+ {a:"Shareholders", b:"Managers", ans:"complement", why:"Both benefit from profit growth: managers' bonuses and share options rise with the share price."},
+ {a:"Employees", b:"Local community", ans:"complement", why:"Both want local jobs and safe, well-paid work in the area."},
+ {a:"Host government", b:"Local community", ans:"complement", why:"Both want employment and investment in the area."},
+ {a:"Customers", b:"Pressure groups", ans:"complement", why:"Ethically minded customers support what NGOs campaign for, such as fair pay and no child labour."},
+ {a:"Shareholders", b:"Employees", ans:"clash", why:"Higher wages and better conditions raise costs and reduce profit."},
+ {a:"Customers", b:"Suppliers", ans:"clash", why:"Customers want low prices, which squeezes what the MNC pays suppliers and, in turn, suppliers' workers."},
+ {a:"Shareholders", b:"Pressure groups", ans:"clash", why:"Cleaner production and fair pay raise costs in the short run."},
+ {a:"Host government", b:"Managers", ans:"clash", why:"The government wants tax revenue; managers may use transfer pricing to move profit to low-tax countries."},
+ {a:"Customers", b:"Employees", ans:"clash", why:"Customers want low prices, but fair pay in the supply chain pushes prices up."}
+];
+
+const DEPENDS = {
+ a:"Shareholders", b:"Pressure groups",
+ model:"In the short run they clash: what NGOs demand, such as a living wage or cleaner production, raises costs and cuts profit. In the long run they may complement: ethical behaviour protects the brand, reduces the risk of a costly scandal or boycott, and attracts ethically minded customers and ESG investors. It depends on how long-term the shareholders are, how much customers care about ethics, and how likely bad practice is to be exposed."
+};
+
+// Round 4. Outcomes: "W" winner, "L" loser, "M" mixed.
+const CASES = [
+ {title:"Tax avoidance: Starbucks UK (2012)",
+  summary:"A 2012 Reuters investigation found Starbucks had paid only £8.6 million in UK corporation tax over 14 years, despite more than £3 billion of UK sales. Payments to other parts of the group, such as royalties for using the brand, reduced its UK profit. It was legal. After protests and boycotts, Starbucks agreed to pay £20 million voluntarily.",
+  involved:{sh:["W","Lower tax means higher profit after tax and higher dividends."],
+            hg:["L","The UK government lost tax revenue it would otherwise have collected."],
+            lc:["L","Less tax means less money for local public services."],
+            cu:["M","Customers still got their coffee, but many felt misled and some boycotted."],
+            pg:["M","Campaigners such as UK Uncut won publicity and a voluntary payment, but the law did not change straight away."]},
+  q:"Starbucks acted legally. Did it act ethically?"},
+ {title:"Factory closure: Cadbury and Kraft (2010)",
+  summary:"US food giant Kraft bought Cadbury in 2010 for about £11.5 billion. During the takeover Kraft suggested it could keep Cadbury's Somerdale factory near Bristol open, but within weeks confirmed it would close, with production moving to Poland and around 400 jobs lost.",
+  involved:{em:["L","Around 400 Somerdale workers lost their jobs."],
+            lc:["L","Keynsham lost a major employer, hurting local shops and suppliers."],
+            sh:["W","Cadbury's shareholders received a takeover premium, and Kraft's gained from lower production costs."],
+            hg:["M","The UK lost jobs and tax revenue, but Poland, as the new host country, gained them. UK takeover rules were tightened afterwards."]},
+  q:"Should a new owner be held to promises made during a takeover?"},
+ {title:"Executive pay",
+  summary:"A large MNC awards its chief executive a pay package worth hundreds of times the average worker's wage, in the same year it freezes staff pay to protect profit margins.",
+  involved:{mg:["W","The chief executive gains a very large reward."],
+            em:["L","Staff pay falls in real terms, and morale and trust can fall too."],
+            sh:["M","High pay may attract top talent, but it is a cost, and shareholders can vote against the pay report."],
+            pg:["M","Campaigners such as the High Pay Centre gain a strong example, but can't change the decision directly."]},
+  q:"Is a large gap between top and bottom pay unethical, or just the market rate for talent?"},
+ {title:"Data privacy: Facebook and Cambridge Analytica (2018)",
+  summary:"In 2018 it emerged that data from up to 87 million Facebook users had been collected through a personality quiz app and passed to the political consultancy Cambridge Analytica without users' consent. Facebook's chief executive was questioned by the US Congress, and the US regulator later fined the company $5 billion.",
+  involved:{cu:["L","Users lost control of their personal data, which was used to target political adverts."],
+            sh:["M","The share price fell sharply and the firm was fined, but its profits and share price later recovered."],
+            mg:["L","Senior managers faced public hearings and damaged reputations."],
+            hg:["M","Regulators collected fines, but the case raised concerns about elections and democracy."]},
+  q:"Users don't pay for Facebook. Does that make their data the price of using it?"}
+];
+// ===== END OF EDITABLE TEXT =====
+
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const byId = Object.fromEntries(STAKEHOLDERS.map(s=>[s.id,s]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// ---------- state ----------
+const ALLCARDS = [];
+STAKEHOLDERS.forEach(s=>{ALLCARDS.push({id:s.id+"-d",owner:s.id,text:s.def,def:true});s.obj.forEach((t,i)=>ALLCARDS.push({id:s.id+"-"+i,owner:s.id,text:t,def:false}))});
+const S = {tab:1,
+  r1:{order:shuffle(ALLCARDS.map(c=>c.id)), place:{}, locked:{}, wrong:{}, sel:null, checks:0, msg:""},
+  r2:{order:shuffle(PAIRS.map((_,i)=>i)), i:0, answered:{}, notes:{}},
+  r3:{text:"", shown:false},
+  r4:{i:0, picks:CASES.map(()=>({})), checked:CASES.map(()=>false), wl:CASES.map(()=>({})), revealed:CASES.map(()=>false)}
+};
+const cardById = Object.fromEntries(ALLCARDS.map(c=>[c.id,c]));
+
+// ---------- nav ----------
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab;render();window.scrollTo({top:0})});
+function render(){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.tab===S.tab)));
+  ({1:r1,2:r2,3:r3,4:r4,5:fin})[S.tab]();
+}
+
+// ---------- Round 1 ----------
+function r1score(){return Object.keys(S.r1.locked).length}
+function r1(){
+  const R=S.r1, v=$("#view");
+  const deck = R.order.filter(id=>!R.place[id]);
+  v.innerHTML = `
+  <h2>Round 1: Who are they, and what do they want?</h2>
+  <p class="lead">Sort every card into a stakeholder group: one definition card and up to four objectives for each. Drag a card, or tap it and then tap a group. Press Check when you're ready.</p>
+  <div class="bar">
+    <button class="btn primary" id="chk">Check</button>
+    <button class="btn" id="rst">Reset</button>
+    <div class="key"><span class="ki">Internal</span><span class="ke">External</span></div>
+    <div class="score" aria-live="polite">${r1score()} of ${ALLCARDS.length} correct</div>
+  </div>
+  <div class="msg" aria-live="polite">${esc(R.msg)}</div>
+  <div class="r1">
+    <div class="zones">${STAKEHOLDERS.map(s=>{
+      const inZone = R.order.filter(id=>R.place[id]===s.id).sort((a,b)=>(cardById[b].def?1:0)-(cardById[a].def?1:0));
+      const defLocked = R.locked[s.id+"-d"];
+      return `<div class="zone ${s.type}" data-zone="${s.id}" tabindex="0" role="button" aria-label="Place card in ${esc(s.name)}">
+        <h3>${esc(s.name)} <small>${s.type==="int"?"Internal":"External"}</small></h3>
+        ${defLocked?"":`<button class="hint" data-hint="${s.id}">Show definition</button>`}
+        ${inZone.map(id=>cardHTML(id)).join("")}
+      </div>`}).join("")}</div>
+    <div class="deck" data-zone="">
+      <h3>Cards left: ${deck.length}</h3>
+      ${deck.map(id=>cardHTML(id)).join("") || "<p class='msg'>All cards placed. Press Check.</p>"}
+    </div>
+  </div>`;
+  v.querySelectorAll(".card").forEach(el=>{
+    const id=el.dataset.id;
+    if(R.locked[id]) return;
+    el.draggable=true;
+    el.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",id);R.sel=id});
+    el.addEventListener("click",e=>{e.stopPropagation();R.sel=R.sel===id?null:id;R.msg="";r1()});
+    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}});
+  });
+  v.querySelectorAll("[data-zone]").forEach(z=>{
+    z.addEventListener("dragover",e=>{e.preventDefault();z.classList.add("over")});
+    z.addEventListener("dragleave",()=>z.classList.remove("over"));
+    z.addEventListener("drop",e=>{e.preventDefault();place(e.dataTransfer.getData("text/plain"),z.dataset.zone)});
+    z.addEventListener("click",()=>{if(R.sel)place(R.sel,z.dataset.zone)});
+    z.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===z){e.preventDefault();if(R.sel)place(R.sel,z.dataset.zone)}});
+  });
+  v.querySelectorAll("[data-hint]").forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.hint+"-d";
+    // move any wrong card out of the way is not needed; just place and lock the definition
+    R.place[id]=b.dataset.hint;R.locked[id]=true;delete R.wrong[id];R.msg="Definition revealed for "+byId[b.dataset.hint].name+".";r1()});
+  $("#chk").onclick=()=>{
+    let right=0,wrong=0;R.wrong={};
+    Object.entries(R.place).forEach(([id,z])=>{if(R.locked[id])return;
+      if(cardById[id].owner===z){R.locked[id]=true;right++}else{R.wrong[id]=true;delete R.place[id];wrong++}});
+    R.checks++;
+    R.msg = (right||wrong) ? `${right} newly correct. ${wrong?wrong+" card"+(wrong>1?"s":"")+" went back to the pile (marked ✗) — try again.":""}` : "Place some cards first.";
+    if(r1score()===ALLCARDS.length) R.msg="All "+ALLCARDS.length+" cards correct. Move on to Round 2.";
+    R.sel=null;r1();
+  };
+  $("#rst").onclick=()=>{S.r1={order:shuffle(ALLCARDS.map(c=>c.id)),place:{},locked:{},wrong:{},sel:null,checks:0,msg:""};r1()};
+}
+function cardHTML(id){
+  const c=cardById[id],R=S.r1;
+  const cls=["card",c.def?"def":"",R.locked[id]?"ok":"",R.wrong[id]?"wrong":"",R.sel===id?"sel":""].join(" ");
+  return `<div class="${cls}" data-id="${id}" tabindex="${R.locked[id]?-1:0}">${esc(c.text)}</div>`;
+}
+function place(id,zone){
+  const R=S.r1; if(!id||R.locked[id])return;
+  if(zone){
+    const inZone=Object.entries(R.place).filter(([k,z])=>z===zone&&k!==id).map(([k])=>cardById[k]);
+    if(cardById[id].def && inZone.some(c=>c.def)){R.msg="That group already has a definition card. Move it out first.";R.sel=null;return r1()}
+    if(!cardById[id].def && inZone.filter(c=>!c.def).length>=4){R.msg="That group already has four objective cards.";R.sel=null;return r1()}
+    R.place[id]=zone;
+  } else delete R.place[id];
+  delete R.wrong[id];R.sel=null;R.msg="";r1();
+}
+
+// ---------- Round 2 ----------
+function r2score(){return Object.values(S.r2.answered).filter(a=>a.correct).length}
+function r2(){
+  const R=S.r2,v=$("#view");
+  if(R.i>=PAIRS.length){
+    v.innerHTML=`<h2>Round 2: Complement or clash?</h2>
+    <div class="panel"><p class="big">${r2score()} / ${PAIRS.length}</p><p class="lead">Round complete. Look back at the clashes: which do you think matter most for an MNC operating in a low-income country?</p>
+    <div class="bar"><button class="btn" id="again">Try again</button><button class="btn primary" id="next3">Go to Round 3</button></div></div>`;
+    $("#again").onclick=()=>{S.r2={order:shuffle(PAIRS.map((_,i)=>i)),i:0,answered:{},notes:{}};r2()};
+    $("#next3").onclick=()=>{S.tab=3;render()};
+    return;
+  }
+  const pi=R.order[R.i],p=PAIRS[pi],a=R.answered[pi];
+  v.innerHTML=`<h2>Round 2: Complement or clash?</h2>
+  <p class="lead">Do these two stakeholders usually want the same thing, or do their objectives pull against each other? Jot your reason first, then choose.</p>
+  <div class="panel">
+    <div class="bar"><span class="progress">Pair ${R.i+1} of ${PAIRS.length}</span><span class="score">${r2score()} correct</span></div>
+    <p class="pair">${esc(p.a)}<span class="vs">and</span>${esc(p.b)}</p>
+    <label class="lbl" for="note">Your reason (optional)</label>
+    <textarea id="note" placeholder="They complement / clash because…">${esc(R.notes[pi]||"")}</textarea>
+    <div class="choice">
+      <button class="btn ${a&&a.pick==="complement"?"primary":""}" data-pick="complement" ${a?"disabled":""}>Complement</button>
+      <button class="btn ${a&&a.pick==="clash"?"primary":""}" data-pick="clash" ${a?"disabled":""}>Clash</button>
+    </div>
+    ${a?`<div class="reveal ${a.correct?"good":"bad"}"><b>${a.correct?"✓ Correct":"✗ Not quite"}: they usually ${p.ans==="clash"?"clash":"complement"}.</b>${esc(p.why)}</div>
+    <div class="bar"><button class="btn primary" id="nxt">Next pair</button></div>`:""}
+  </div>`;
+  $("#note").oninput=e=>R.notes[pi]=e.target.value;
+  v.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{R.answered[pi]={pick:b.dataset.pick,correct:b.dataset.pick===p.ans};r2()});
+  const n=$("#nxt"); if(n){n.onclick=()=>{R.i++;r2()};n.focus()}
+}
+
+// ---------- Round 3 ----------
+function r3(){
+  const R=S.r3,v=$("#view");
+  v.innerHTML=`<h2>Round 3: It depends</h2>
+  <p class="lead">Some pairings don't fit neatly into one pile. Explain when these two would clash, when they might complement each other, and what it depends on.</p>
+  <div class="panel">
+    <p class="pair">${esc(DEPENDS.a)}<span class="vs">and</span>${esc(DEPENDS.b)}</p>
+    <div class="ladder"><div><strong>Clash when…</strong>short run, costs rise</div><div><strong>Complement when…</strong>long run, brand protected</div><div><strong>It depends on…</strong>the conditions you name</div></div>
+    <label class="lbl" for="dep">Your answer</label>
+    <textarea id="dep" style="min-height:150px" placeholder="In the short run they clash because… However, in the long run… It depends on…">${esc(R.text)}</textarea>
+    <div class="bar"><button class="btn primary" id="show">${R.shown?"Hide":"Show"} model answer</button></div>
+    ${R.shown?`<div class="reveal info"><b>Model answer</b>${esc(DEPENDS.model)}</div>`:""}
+  </div>`;
+  $("#dep").oninput=e=>R.text=e.target.value;
+  $("#show").onclick=()=>{R.shown=!R.shown;r3()};
+}
+
+// ---------- Round 4 ----------
+const OUT={W:"Winners",L:"Losers",M:"Mixed"};
+function r4(){
+  const R=S.r4,v=$("#view"),c=CASES[R.i],picks=R.picks[R.i],checked=R.checked[R.i],wl=R.wl[R.i],rev=R.revealed[R.i];
+  const done=R.revealed.filter(Boolean).length;
+  const inv=Object.keys(c.involved);
+  v.innerHTML=`<h2>Round 4: Who wins and who loses?</h2>
+  <p class="lead">Real stakeholder conflicts before we move on. These cases aren't core spec content; they're here to get you thinking. Read the case, pick the stakeholders involved, then decide who wins and who loses.</p>
+  <div class="bar"><nav class="stepper" aria-label="Cases">${CASES.map((k,i)=>`<button data-case="${i}" aria-current="${i===R.i}" class="${R.revealed[i]?"done":""}">Case ${i+1}</button>`).join("")}</nav>
+    <span class="score">Cases completed: ${done} of ${CASES.length}</span></div>
+  <div class="panel case">
+    <h3>${esc(c.title)}</h3>
+    <p class="summary">${esc(c.summary)}</p>
+    <div><b>Step 1.</b> Which stakeholders are involved?</div>
+    <div class="chips">${STAKEHOLDERS.map(s=>{
+      let cls="chip"; if(checked){ if(inv.includes(s.id)) cls+= picks[s.id]?" hit":" miss"; else if(picks[s.id]) cls+=" extra"; }
+      return `<button class="${cls}" data-sh="${s.id}" aria-pressed="${!!picks[s.id]}" ${checked?"disabled":""}>${esc(s.name)}</button>`}).join("")}</div>
+    ${checked?`<div class="reveal info">${inv.filter(id=>picks[id]).length} of ${inv.length} found. ${inv.some(id=>!picks[id])?"Dashed chips are ones you missed. ":""}${Object.keys(picks).some(id=>picks[id]&&!inv.includes(id))?"Crossed-out chips aren't central to this case.":""}</div>`
+      :`<div class="bar"><button class="btn primary" id="chk4">Check</button></div>`}
+    ${checked?`<div><b>Step 2.</b> For each stakeholder involved, decide: winner, loser, or mixed?</div>
+    <div class="wl">${inv.map(id=>`<div class="wlrow"><span class="who">${esc(byId[id].name)}</span>
+      <span class="seg" role="group" aria-label="${esc(byId[id].name)}">${["W","L","M"].map(k=>`<button data-wl="${id}" data-v="${k}" aria-pressed="${wl[id]===k}" ${rev?"disabled":""}>${OUT[k].replace(/s$/,"")}</button>`).join("")}</span></div>`).join("")}</div>
+    ${rev?"":`<div class="bar"><button class="btn primary" id="rev4" ${inv.every(id=>wl[id])?"":"disabled"}>Reveal model answer</button><span class="msg">${inv.every(id=>wl[id])?"":"Choose an outcome for every stakeholder first."}</span></div>`}`:""}
+    ${rev?`<div class="cols">${["W","L","M"].map(k=>`<div class="col"><h4>${OUT[k]}</h4>${inv.filter(id=>c.involved[id][0]===k).map(id=>{
+        const ok=wl[id]===k;return `<div class="item"><b>${esc(byId[id].name)}</b>${esc(c.involved[id][1])}<div class="tag ${ok?"ok":"no"}">${ok?"✓ You agreed":"✗ You said "+OUT[wl[id]].replace(/s$/,"").toLowerCase()}</div></div>`}).join("")||"<span class='msg'>None</span>"}</div>`).join("")}</div>
+      <div class="reveal info"><span class="disc">Discuss:</span> ${esc(c.q)}</div>
+      <div class="bar">${R.i<CASES.length-1?`<button class="btn primary" id="nx4">Next case</button>`:`<button class="btn primary" id="fin4">Finish</button>`}</div>`:""}
+  </div>`;
+  v.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>{R.i=+b.dataset.case;r4()});
+  v.querySelectorAll("[data-sh]").forEach(b=>b.onclick=()=>{picks[b.dataset.sh]=!picks[b.dataset.sh];r4()});
+  v.querySelectorAll("[data-wl]").forEach(b=>b.onclick=()=>{wl[b.dataset.wl]=b.dataset.v;r4()});
+  const k=$("#chk4");if(k)k.onclick=()=>{R.checked[R.i]=true;r4()};
+  const rv=$("#rev4");if(rv)rv.onclick=()=>{R.revealed[R.i]=true;r4()};
+  const nx=$("#nx4");if(nx)nx.onclick=()=>{R.i++;r4();window.scrollTo({top:0})};
+  const f=$("#fin4");if(f)f.onclick=()=>{S.tab=5;render()};
+}
+
+// ---------- Finish ----------
+function fin(){
+  const t1=r1score(),t2=r2score(),tot=ALLCARDS.length+PAIRS.length;
+  $("#view").innerHTML=`<h2>Finish</h2>
+  <div class="panel">
+    <p class="big">${t1+t2} / ${tot}</p>
+    <p class="lead">Round 1: ${t1} of ${ALLCARDS.length} cards · Round 2: ${t2} of ${PAIRS.length} pairs · Round 4: ${S.r4.revealed.filter(Boolean).length} of ${CASES.length} cases discussed</p>
+    <div class="reveal info"><b>Exam practice (8 marks)</b>Assess the extent to which a multinational corporation can meet the objectives of all its stakeholders.</div>
+    <p class="lead">Name at least two stakeholder groups whose objectives conflict, use a real MNC example, think about the short run and the long run, and finish with a justified judgement.</p>
+  </div>`;
+}
+render();
+</script>
+
+<link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--bg:#FAF6EC!important;--surface:#FFFDF7!important;--sunk:#F1EBDC!important;--ink:#1A1714!important;--muted:#5E574B!important;--line:#DCD1BA!important;--accent:#1D4A36!important;--accent-ink:#FFFDF7!important;--good:#1F6B3A!important;--good-bg:#E3F0E5!important;--bad:#A8191F!important;--bad-bg:#F8E6E4!important}</style></body></html>

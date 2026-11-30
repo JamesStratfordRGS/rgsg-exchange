@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factors affecting international competitiveness – gap fill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --paper: #EEF2F5;
+    --sheet: #FFFFFF;
+    --ink: #13294B;
+    --muted: #51627C;
+    --line: #C9D3DE;
+    --marker: #FFE27A;
+    --ok: #1C7C54;
+    --ok-bg: #E2F4EA;
+    --bad: #B3261E;
+    --bad-bg: #FBE7E5;
+    --reveal: #6B4FBB;
+    --reveal-bg: #EEE9FA;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0F1A2B; --sheet: #172438; --ink: #E6ECF4; --muted: #9DAEC4;
+      --line: #2E405A; --marker: #7A6414; --ok: #6FD3A2; --ok-bg: #173A2C;
+      --bad: #FF8A80; --bad-bg: #432222; --reveal: #C3B3F5; --reveal-bg: #2C2547;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0F1A2B; --sheet: #172438; --ink: #E6ECF4; --muted: #9DAEC4;
+    --line: #2E405A; --marker: #7A6414; --ok: #6FD3A2; --ok-bg: #173A2C;
+    --bad: #FF8A80; --bad-bg: #432222; --reveal: #C3B3F5; --reveal-bg: #2C2547;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  *, *::before, *::after { box-sizing: inherit; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.0625rem; line-height: 1.6;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 {
+    font-family: "EB Garamond", Georgia, serif;
+    font-weight: 800; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05;
+    letter-spacing: -0.02em; margin: 0 0 1.25rem;
+  }
+  .think {
+    border-left: 6px solid var(--marker); background: var(--sheet);
+    padding: 0.9rem 1.1rem; margin: 0 0 2rem; border-radius: 0 6px 6px 0;
+  }
+  .think strong { font-weight: 700; }
+  .bank {
+    background: var(--sheet); border: 1px solid var(--line); border-radius: 8px;
+    padding: 1rem 1.1rem; margin-bottom: 2rem;
+  }
+  .bank h2 { font-size: 1rem; margin: 0 0 0.6rem; color: var(--muted); font-weight: 700; }
+  .words { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .word {
+    padding: 0.2rem 0.65rem; border: 1px dashed var(--muted); border-radius: 4px;
+    font-size: 0.95rem; transition: opacity .2s;
+  }
+  .word.used { opacity: 0.35; text-decoration: line-through; }
+  section { margin-bottom: 2.25rem; }
+  section h2 {
+    font-family: "EB Garamond", Georgia, serif;
+    font-weight: 600; font-size: 1.4rem; margin: 0 0 0.75rem;
+    padding-bottom: 0.35rem; border-bottom: 2px solid var(--ink);
+  }
+  ol { margin: 0; padding-left: 1.5rem; }
+  li { margin-bottom: 0.85rem; padding-left: 0.25rem; }
+  input.blank {
+    font: inherit; color: inherit; width: 9.5em; max-width: 100%;
+    padding: 0.05rem 0.4rem; margin: 0 0.1rem;
+    border: none; border-bottom: 2px solid var(--ink);
+    background: var(--marker); border-radius: 3px 3px 0 0;
+  }
+  input.blank:focus-visible { outline: 3px solid var(--reveal); outline-offset: 2px; }
+  input.blank.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  input.blank.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+  input.blank.revealed { background: var(--reveal-bg); border-color: var(--reveal); color: var(--reveal); font-weight: 700; }
+  .bar {
+    position: sticky; bottom: 0; background: var(--paper);
+    padding: 0.9rem 0 calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;
+    border-top: 1px solid var(--line);
+  }
+  button {
+    font: inherit; font-weight: 700; cursor: pointer; border-radius: 6px;
+    padding: 0.55rem 1.1rem; border: 2px solid var(--ink);
+    background: var(--sheet); color: var(--ink);
+  }
+  button.primary { background: var(--ink); color: var(--sheet); }
+  button:focus-visible { outline: 3px solid var(--reveal); outline-offset: 2px; }
+  #score { margin-left: auto; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-4.html">← The RGSG Exchange</a><span>Economics · Theme 4 · <b>§ 4.1</b></span></div></nav>
+<main>
+  <h1>Factors affecting international competitiveness</h1>
+
+  <p class="think"><strong>Think:</strong> what different economic factors might affect both the price and the quality competitiveness of a nation's producers' output?</p>
+
+  <div class="bank">
+    <h2>Word bank</h2>
+    <div class="words" id="bank"></div>
+  </div>
+
+  <div id="exercise"></div>
+
+  <div class="bar">
+    <button class="primary" id="check">Check answers</button>
+    <button id="show">Show answers</button>
+    <button id="reset">Start again</button>
+    <span id="score" aria-live="polite"></span>
+  </div>
+</main>
+
+<script>
+// Each blank: [answer, ...other accepted answers]
+const sections = [
+  { title: "1. Price / cost competitiveness", items: [
+    ["Unit labour costs depend on wage levels and on labour ", ["productivity"], ": if output per worker rises faster than wages, costs per unit fall."],
+    ["A ", ["depreciation", "devaluation", "fall"], " of the pound makes UK exports cheaper for foreign buyers."],
+    ["Taxes on firms, such as ", ["corporation"], " tax and employers' National Insurance contributions, add to business costs."],
+    ["Rising prices of raw materials and ", ["energy"], " push up production costs and make exports less price competitive."]
+  ]},
+  { title: "2. Non-price competitiveness", items: [
+    ["Spending on research and development leads to ", ["innovation"], ", improving product quality and design."],
+    ["A strong ", ["brand", "branding"], " allows firms to sell abroad even when their prices are higher than rivals'."],
+    ["The ", ["education"], " and skills of the labour force affect how productive and adaptable workers are."],
+    ["Good ", ["infrastructure"], ", such as transport links, digital networks and ports, cuts delays and costs."],
+    ["Flexible labour markets and a light-touch approach to ", ["regulation"], " create a better business environment."],
+    ["Buyers also value reliability, short ", ["delivery"], " times and good after-sales service."]
+  ]},
+  { title: "3. Macro / institutional factors", items: [
+    ["If the UK's rate of ", ["inflation"], " is higher than that of its trading partners, its exports become relatively more expensive."],
+    ["Political ", ["stability"], ", a sound legal system and secure property rights encourage investment."],
+    ["Trade policy matters: ", ["tariffs", "tariff"], " and membership of trade blocs affect access to foreign markets."],
+    ["Access to ", ["finance"], " and deep capital markets make it easier for firms to invest and grow."]
+  ]}
+];
+
+const exercise = document.getElementById("exercise");
+const bank = document.getElementById("bank");
+const inputs = [];
+
+sections.forEach(sec => {
+  const s = document.createElement("section");
+  s.innerHTML = `<h2>${sec.title}</h2>`;
+  const ol = document.createElement("ol");
+  sec.items.forEach(([before, answers, after]) => {
+    const li = document.createElement("li");
+    li.append(before);
+    const inp = document.createElement("input");
+    inp.className = "blank";
+    inp.type = "text";
+    inp.autocomplete = "off";
+    inp.spellcheck = false;
+    inp.setAttribute("aria-label", "Blank: " + (before + "___" + after).trim());
+    inp.dataset.answers = JSON.stringify(answers);
+    inp.addEventListener("input", () => { inp.classList.remove("correct", "wrong", "revealed"); updateBank(); });
+    inp.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        const i = inputs.indexOf(inp);
+        (inputs[i + 1] || document.getElementById("check")).focus();
+      }
+    });
+    inputs.push(inp);
+    li.append(inp, after);
+    ol.append(li);
+  });
+  s.append(ol);
+  exercise.append(s);
+});
+
+// Word bank: first accepted answer of each blank, shuffled
+const bankWords = inputs.map(i => JSON.parse(i.dataset.answers)[0]).sort(() => Math.random() - 0.5);
+bankWords.forEach(w => {
+  const span = document.createElement("span");
+  span.className = "word";
+  span.textContent = w;
+  span.dataset.word = w;
+  bank.append(span);
+});
+
+const norm = s => s.trim().toLowerCase().replace(/[^a-z&]/g, "");
+const isRight = inp => JSON.parse(inp.dataset.answers).some(a => norm(a) === norm(inp.value));
+
+function updateBank() {
+  const typed = inputs.map(i => norm(i.value));
+  bank.querySelectorAll(".word").forEach(w => {
+    w.classList.toggle("used", typed.includes(norm(w.dataset.word)));
+  });
+}
+
+document.getElementById("check").addEventListener("click", () => {
+  let score = 0;
+  inputs.forEach(inp => {
+    inp.classList.remove("correct", "wrong");
+    if (inp.classList.contains("revealed")) return;
+    if (isRight(inp)) { inp.classList.add("correct"); score++; }
+    else if (inp.value.trim()) inp.classList.add("wrong");
+  });
+  document.getElementById("score").textContent = `${score} / ${inputs.length} correct`;
+});
+
+document.getElementById("show").addEventListener("click", () => {
+  inputs.forEach(inp => {
+    if (!isRight(inp)) {
+      inp.value = JSON.parse(inp.dataset.answers)[0];
+      inp.classList.remove("wrong", "correct");
+      inp.classList.add("revealed");
+    }
+  });
+  updateBank();
+  document.getElementById("score").textContent = "Answers shown in purple";
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  inputs.forEach(inp => { inp.value = ""; inp.classList.remove("correct", "wrong", "revealed"); });
+  updateBank();
+  document.getElementById("score").textContent = "";
+  inputs[0].focus();
+});
+</script>
+<link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--paper:#FAF6EC!important;--sheet:#FFFDF7!important;--ink:#1A1714!important;--muted:#5E574B!important;--line:#DCD1BA!important;--ok:#1F6B3A!important;--ok-bg:#E3F0E5!important;--bad:#A8191F!important;--bad-bg:#F8E6E4!important}</style></body>
+</html>

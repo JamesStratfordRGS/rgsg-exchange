@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply: from a class survey to shifting the line</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--bg:#f5f6fa;--card:#fff;--line:#dfe3ec;--dem:#2563eb;--dem2:#0d9488;--good:#15803d;--goodbg:#e9f7ef;--goodbd:#9bd5b0;--bad:#9f1d36;--badbg:#fde8ec;--badbd:#f3b4c0;--accent:#b45309;--accbg:#fff7e6;--sel:#fde68a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:#FFFDF7;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hwrap{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+h1{font-size:1.1rem;margin:0}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:#FFFDF7;border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;cursor:pointer;color:var(--muted)}
+nav button[aria-current="page"]{background:var(--dem);border-color:var(--dem);color:#fff}
+main{max-width:1120px;margin:0 auto;padding:20px}
+.page{display:none}.page.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+h2{margin:0 0 6px;font-size:1.35rem}h3{margin:0 0 8px;font-size:1.05rem}
+p{margin:0 0 10px}
+.lead{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+svg.graph{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;background:#FFFDF7;border-radius:10px}
+.gl{stroke:#eef1f6;stroke-width:1}.gl2{stroke:#e1e6ef}
+.ax{stroke:var(--ink);stroke-width:2}
+.tick{font-size:12px;fill:var(--muted)}
+.axl{font-size:13px;fill:var(--ink);font-weight:600}
+.dline{stroke:var(--dem);stroke-width:3.5;stroke-linecap:round}
+.dline.d2{stroke:var(--dem2)}
+.dline.faded{stroke:#9db6ec;stroke-width:2.5}
+.dlab{font-size:15px;font-weight:700;fill:var(--dem)}.dlab.d2{fill:var(--dem2)}.dlab.faded{fill:#9db6ec}
+.dot{stroke:#fff;stroke-width:2}
+.dotted{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 5;fill:none}
+.pline{stroke:var(--accent);stroke-width:2;stroke-dasharray:7 6}
+.plab{font-size:12.5px;fill:var(--accent);font-weight:700}
+.alab{font-size:13px;font-weight:700}
+.arrow{stroke:var(--accent);stroke-width:3;fill:none}
+.hit{stroke:transparent;stroke-width:28;cursor:grab}
+.handle{cursor:grab}.handle circle{fill:#fff;stroke-width:3}
+.handle:focus{outline:none}.handle:focus circle{stroke-width:5}
+.hinttext{font-size:12.5px;fill:var(--accent);font-weight:700}
+.pulse{animation:pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{opacity:.45}}
+table.sched{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:.98rem}
+table.sched th,table.sched td{border:1px solid var(--line);padding:7px 10px;text-align:center}
+table.sched th{background:#f0f4ff}
+table.sched tr.done td{background:var(--goodbg)}
+.tray{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 12px;border:2px dashed var(--line);border-radius:12px;min-height:58px;margin:10px 0}
+.token{width:34px;height:34px;border-radius:50%;background:var(--dem);border:3px solid #fff;box-shadow:0 0 0 2px var(--dem);cursor:grab;touch-action:none;padding:0}
+.token.sel{box-shadow:0 0 0 4px var(--sel),0 0 0 6px var(--dem)}
+.ghost{position:fixed;pointer-events:none;z-index:50;transform:translate(-50%,-50%);opacity:.92}
+.msg{border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.96rem}
+.msg.good{background:var(--goodbg);border:1px solid var(--goodbd)}
+.msg.bad{background:var(--badbg);border:1px solid var(--badbd)}
+.msg.info{background:#eef3ff;border:1px solid #c9d7fb}
+.btn{font:inherit;border:0;border-radius:10px;padding:9px 16px;background:var(--dem);color:#fff;cursor:pointer;font-weight:600}
+.btn.ghostbtn{background:#FFFDF7;color:var(--dem);border:1px solid var(--dem)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{font:inherit;text-align:left;background:#FFFDF7;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:#9db6ec}
+.opt.wrong{background:var(--badbg);border-color:var(--badbd)}
+.opt.right{background:var(--goodbg);border-color:var(--goodbd)}
+.why{font-size:.92rem;margin-top:4px;color:var(--ink)}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.dets{grid-template-columns:1fr 1fr}
+@media (max-width:560px){.opts.two,.opts.dets{grid-template-columns:1fr}}
+.keyterms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+@media (max-width:560px){.keyterms{grid-template-columns:1fr}}
+.kt{border-radius:10px;padding:10px 12px;background:#f0f4ff;border:1px solid #c9d7fb}
+.kt .t{display:block;font-weight:700}
+.task{border-left:4px solid var(--line);padding:4px 0 4px 14px;margin:12px 0}
+.task.cur{border-color:var(--dem)}.task.ok{border-color:var(--good)}
+.readout{font-weight:700;font-size:1.02rem;margin:6px 0}
+/* matching */
+.mtable{width:100%;border-collapse:separate;border-spacing:0 8px}
+.mtable th{text-align:left;font-size:.85rem;color:var(--muted);font-weight:600;padding:0 6px}
+.mtable td{vertical-align:top;padding:0 6px}
+.fname{font-weight:700;background:#f0f4ff;border-radius:10px;padding:10px 12px;height:100%}
+.slot{min-height:64px;border:2px dashed #cfd6e4;border-radius:10px;padding:4px;transition:background .15s}
+.slot.over{background:#eef3ff;border-color:var(--dem)}
+.slot.target{border-color:var(--dem)}
+.chip{background:#FFFDF7;border:1px solid #c9d2e3;border-radius:9px;padding:8px 10px;font-size:.9rem;cursor:grab;touch-action:none;box-shadow:0 1px 2px rgba(0,0,0,.05);user-select:none;-webkit-user-select:none}
+.chip.ex{border-left:5px solid var(--dem2)}.chip.def{border-left:5px solid var(--dem)}
+.chip.sel{background:var(--sel)}
+.chip.wrong{background:var(--badbg);border-color:var(--badbd)}
+.chip.locked{background:var(--goodbg);border-color:var(--goodbd);cursor:default}
+.mwrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}.mwrap>.card{margin:0}
+.pool{display:grid;gap:12px;position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;padding:12px}
+@media (max-width:900px){.mwrap{grid-template-columns:1fr}.pool{position:static;max-height:none}}
+@media (max-width:700px){.mtable,.mtable tbody,.mtable tr,.mtable td{display:block}.mtable thead{display:none}.mtable td{margin-bottom:6px}}
+.poolcol{display:grid;gap:8px;align-content:start;min-height:60px;padding:10px;border-radius:12px;background:#f8f9fc;border:1px solid var(--line)}
+.poolcol h3{font-size:.9rem;margin:0;color:var(--muted)}
+/* headlines */
+.headline{background:#111827;color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.headline .tag{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#fbbf24;font-weight:700}
+.headline .hl{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;margin:4px 0 0;line-height:1.3}
+.answers{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.answers span{background:var(--goodbg);border:1px solid var(--goodbd);border-radius:999px;padding:3px 10px;font-size:.85rem}
+.qtext{font-weight:700;margin:10px 0 4px}
+.score{font-weight:700;color:var(--dem)}
+.model{background:#f0f4ff;border:1px solid #c9d7fb;border-radius:10px;padding:12px 14px;margin-top:10px}
+.model h3{margin-bottom:4px}
+.small{font-size:.86rem;color:var(--muted)}
+/* supply colours */
+:root{--dem:#dc2626;--dem2:#7c3aed;--accent:#0f766e}
+.dline.faded{stroke:#f2a7a7}.dlab.faded{fill:#f2a7a7}
+table.sched th{background:#fdf0f0}.kt{background:#fdf0f0;border-color:#f6c9c9}
+.model{background:#fdf0f0;border-color:#f6c9c9}.fname{background:#fdf0f0}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap"></head>
+<body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../business-theme-1.html">← The RGSG Exchange</a><span>Business · Theme 1 · <b>§ 1.2</b></span></div></nav>
+<header><div class="hwrap">
+  <h1>Supply: from a class survey to shifting the line</h1>
+  <nav id="nav">
+    <button data-p="0" aria-current="page">1 · Plot the supply</button>
+    <button data-p="1">2 · Moving along the line</button>
+    <button data-p="2">3 · Factors affecting supply</button>
+    <button data-p="3">4 · Headlines</button>
+  </nav>
+</div></header>
+<main>
+
+<!-- PAGE 1 -->
+<section class="page on" id="p0">
+  <div class="card">
+    <h2>Would you bake a tray of brownies for this price?</h2>
+    <p class="lead">The sixth-form café wants students to bake trays of brownies for its Christmas fair stall. It asked a class of 24 students whether they would bake and sell it one tray at different prices. These are the results.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>The class's supply schedule</h3>
+      <table class="sched" id="sched"></table>
+      <p><b>Your task:</b> drag each red dot onto the graph to plot one row of the table. Price goes up the side and quantity goes along the bottom.</p>
+      <p class="small">You can also tap a dot and then tap the graph.</p>
+      <div class="tray" id="tray" aria-label="Dots to plot"></div>
+      <div id="p1msg"></div>
+      <div class="row"><button class="btn" id="joinBtn" hidden>Join the dots to draw the supply line</button></div>
+    </div>
+    <div class="card"><svg class="graph" id="g1" viewBox="0 0 540 440" aria-label="Supply graph to plot points on"></svg></div>
+  </div>
+  <div class="card" id="p1after" hidden>
+    <h3>You've drawn a supply line</h3>
+    <p>A <b>supply line</b> (often called a supply curve, even when it's straight) shows the <b>quantity supplied</b>, the amount producers are willing and able to sell, at each price. It slopes <b>upwards</b>: the higher the price, the more trays students would bake.</p>
+    <p class="qtext">Why does the supply line slope upwards?</p>
+    <div class="opts" id="mcq1"></div>
+    <div class="row"><button class="btn" data-go="1">Next: moving along the line →</button></div>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p1">
+  <div class="card">
+    <h2>A change in price: moving along the line</h2>
+    <p>When the price paid for the product itself changes, we <b>don't draw a new line</b>. The bakers' costs and ovens haven't changed. They're just responding to a different price. So we <b>move along the line we already have</b> to the new price and read off the new quantity.</p>
+    <p>The line works like a lookup chart. Pick any price on the side, go across to the line, then down to the bottom axis. That gives you the quantity supplied, even for prices that weren't in your table.</p>
+    <div class="keyterms">
+      <div class="kt"><span class="t">Extension of supply</span>The price rises, so you move <b>up</b> the line and quantity supplied rises.</div>
+      <div class="kt"><span class="t">Contraction of supply</span>The price falls, so you move <b>down</b> the line and quantity supplied falls.</div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card" id="p2tasks"></div>
+    <div class="card">
+      <svg class="graph" id="g2" viewBox="0 0 540 440" aria-label="Supply line with a point you can drag"></svg>
+      <div class="readout" id="readout2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p2">
+  <div class="card">
+    <h2>What shifts the whole supply line?</h2>
+    <p>A change in the product's <b>own price</b> moves you <b>along</b> the line. Anything else that changes how much producers are willing and able to sell at <b>every</b> price <b>shifts the whole line</b>: right (outward) for an increase in supply, left (inward) for a decrease.</p>
+    <p><b>Your task:</b> drag a <span style="color:var(--dem);font-weight:700">definition</span> and an <span style="color:var(--dem2);font-weight:700">example</span> into each row, then press <b>Check</b>. Cards in the wrong row turn pink. Move them and check again. You can also tap a card and then tap a box. Tap a placed card to send it back.</p>
+  </div>
+  <div class="mwrap"><div class="card">
+    <table class="mtable" id="mtable"><thead><tr><th style="width:18%">Factor</th><th style="width:41%">Definition</th><th style="width:41%">Example</th></tr></thead><tbody></tbody></table>
+    <div class="row"><button class="btn" id="checkBtn">Check</button><button class="btn ghostbtn" id="resetBtn">Start again</button><span id="mscore" class="score"></span></div>
+    <div id="p3msg"></div>
+  </div>
+  <div class="pool card" id="pool">
+      <div class="poolcol" id="poolDef" data-pool="def"><h3>Definitions</h3></div>
+      <div class="poolcol" id="poolEx" data-pool="ex"><h3>Examples</h3></div>
+  </div></div>
+  <div class="row" style="margin:16px 0"><button class="btn" data-go="3">Next: headlines →</button></div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p3">
+  <div class="card">
+    <h2>Shift or movement? Practice headlines</h2>
+    <p>The café now pays <b>£5.00</b> a tray, and your class's line is the supply of brownies to the café. For each practice headline, decide whether it's a <b>shift</b> of the line or a <b>movement along</b> it, name the factor and the direction, then show it on the graph. <span class="small">These headlines are made up for practice.</span></p>
+    <p>Right first time: <span class="score" id="score4">0 / 0</span></p>
+  </div>
+  <div class="grid2">
+    <div class="card" id="panel4"></div>
+    <div class="card"><svg class="graph" id="g4" viewBox="0 0 540 440" aria-label="Supply diagram for the headline"></svg></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- shared graph helpers ---------- */
+const QMAX=36,PMAX=8,ox=66,oy=372,pw=450,ph=336;
+const X=q=>ox+q*pw/QMAX, Y=p=>oy-p*ph/PMAX;
+const invQ=x=>(x-ox)*QMAX/pw, invP=y=>(oy-y)*PMAX/ph;
+const qd=(p,s=0)=>4*p-6+s;
+const money=p=>'£'+p.toFixed(2);
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+let CUR='x';
+function axes(id='x'){
+  CUR=id;let o='';
+  for(let q=2;q<=QMAX;q+=2) o+=`<line class="gl${q%4?'':' gl2'}" x1="${X(q)}" y1="${Y(0)}" x2="${X(q)}" y2="${Y(PMAX)}"/>`;
+  for(let k=1;k<=PMAX*2;k++){const p=k/2;o+=`<line class="gl${k%2?'':' gl2'}" x1="${X(0)}" y1="${Y(p)}" x2="${X(QMAX)}" y2="${Y(p)}"/>`;}
+  o+=`<line class="ax" x1="${ox}" y1="${oy}" x2="${ox}" y2="${Y(PMAX)-8}"/><line class="ax" x1="${ox}" y1="${oy}" x2="${X(QMAX)+8}" y2="${oy}"/>`;
+  for(let q=0;q<=QMAX;q+=4) o+=`<text class="tick" x="${X(q)}" y="${oy+17}" text-anchor="middle">${q}</text>`;
+  for(let k=0;k<=PMAX;k++){const p=k;o+=`<text class="tick" x="${ox-8}" y="${Y(p)+4}" text-anchor="end">£${p.toFixed(2)}</text>`;}
+  o+=`<text class="axl" x="${X(QMAX)}" y="${oy+56}" text-anchor="end">Quantity supplied (trays of brownies)</text>`;
+  o+=`<text class="axl" transform="translate(14 ${Y(PMAX/2)}) rotate(-90)" text-anchor="middle">Price paid per tray</text>`;
+  o+=`<defs><marker id="ah-${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>`;
+  return o;
+}
+function seg(s){const pT=7.5,pB=Math.max(0.3,(6.4-s)/4);return {a:{q:qd(pT,s),p:pT},b:{q:qd(pB,s),p:pB}};}
+function dLine(s,cls,label){
+  const g=seg(s);
+  let o=`<line class="dline ${cls}" x1="${X(g.a.q)}" y1="${Y(g.a.p)}" x2="${X(g.b.q)}" y2="${Y(g.b.p)}"/>`;
+  if(label) o+=`<text class="dlab ${cls}" x="${X(g.a.q)+7}" y="${Y(g.a.p)+5}">${label}</text>`;
+  return o;
+}
+function svgPt(svg,cx,cy){const pt=svg.createSVGPoint();pt.x=cx;pt.y=cy;return pt.matrixTransform(svg.getScreenCTM().inverse());}
+function dottedTo(q,p,{h=true,v=true,col='var(--ink)'}={}){
+  let o='';
+  if(h) o+=`<line class="dotted" style="stroke:${col}" x1="${ox}" y1="${Y(p)}" x2="${X(q)}" y2="${Y(p)}"/>`;
+  if(v) o+=`<line class="dotted" style="stroke:${col}" x1="${X(q)}" y1="${Y(p)}" x2="${X(q)}" y2="${oy}"/>`;
+  return o;
+}
+/* an arrow running alongside the supply line from (q1,p1) to (q2,p2) */
+function alongArrow(q1,p1,q2,p2){
+  let x1=X(q1),y1=Y(p1),x2=X(q2),y2=Y(p2);
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<30) return '';
+  const ux=dx/L,uy=dy/L; let nx=-uy,ny=ux; if(nx<0){nx=-nx;ny=-ny;}
+  const off=16,sh=14;
+  return `<path class="arrow" marker-end="url(#ah-${CUR})" d="M${x1+nx*off+ux*sh} ${y1+ny*off+uy*sh}L${x2+nx*off-ux*sh} ${y2+ny*off-uy*sh}"/>`;
+}
+function qAxisArrow(q1,q2){const a=X(q1),b=X(q2),d=b>a?-6:6;return `<path class="arrow" marker-end="url(#ah-${CUR})" d="M${a+(b>a?6:-6)} ${oy-14}H${b+d}"/>`;}
+function pAxisArrow(p1,p2){const a=Y(p1),b=Y(p2),d=b>a?-6:6;return `<path class="arrow" marker-end="url(#ah-${CUR})" d="M${ox+14} ${a+(b>a?6:-6)}V${b+d}"/>`;}
+const qLab=(q,t,col)=>`<text class="alab" style="fill:${col}" x="${X(q)}" y="${oy+34}" text-anchor="middle">${t}</text>`;
+const pLab=(p,t,col)=>`<text class="alab" style="fill:${col}" x="${ox+24}" y="${Y(p)-6}">${t}</text>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* generic pointer drag with a floating ghost; onDrop(cx,cy) or onTap() */
+function ghostDrag(e,el,onDrop,onTap){
+  e.preventDefault();
+  const sx=e.clientX,sy=e.clientY;let g=null,moved=false;
+  const move=ev=>{
+    if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){moved=true;g=el.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');g.style.width=el.offsetWidth+'px';document.body.appendChild(g);el.style.opacity=.35;}
+    if(g){g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';if(ev.clientY<110)window.scrollBy(0,-14);else if(ev.clientY>innerHeight-50)window.scrollBy(0,14);}
+  };
+  const up=ev=>{
+    window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
+    if(g){g.remove();el.style.opacity='';}
+    if(moved&&ev.type==='pointerup') onDrop(ev.clientX,ev.clientY); else if(!moved) onTap&&onTap();
+  };
+  window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+}
+
+/* multiple choice with reasons shown on click */
+function mcq(el,opts,onRight){
+  el.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=o.t;
+    b.onclick=()=>{
+      if(el.dataset.solved) return;
+      b.classList.add(o.ok?'right':'wrong');
+      if(!b.querySelector('.why')) b.insertAdjacentHTML('beforeend',`<div class="why">${o.ok?'✓ ':'✗ '}${o.why}</div>`);
+      if(o.ok){el.dataset.solved=1;onRight&&onRight();}
+    };
+    el.appendChild(b);
+  });
+}
+
+/* nav */
+const pages=[...document.querySelectorAll('.page')],navBtns=[...document.querySelectorAll('#nav button')];
+function go(i){pages.forEach((p,k)=>p.classList.toggle('on',k==i));navBtns.forEach((b,k)=>{if(k==i)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});window.scrollTo(0,0);}
+navBtns.forEach(b=>b.onclick=()=>go(+b.dataset.p));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+
+/* ================= PAGE 1 ================= */
+const ROWS=[{p:2,q:2},{p:3,q:6},{p:4,q:10},{p:5,q:14},{p:6,q:18},{p:7,q:22}];
+const p1={placed:new Set(),line:false,wrong:null,sel:false,msg:null};
+const g1=document.getElementById('g1');
+function drawP1(){
+  document.getElementById('sched').innerHTML=`<tr><th>Price paid per tray</th><th>Number of students willing to bake a tray</th></tr>`+
+    ROWS.map((r,i)=>`<tr class="${p1.placed.has(i)?'done':''}"><td>${money(r.p)}</td><td>${r.q}${p1.placed.has(i)?' ✓':''}</td></tr>`).join('');
+  const left=6-p1.placed.size, tray=document.getElementById('tray');
+  tray.innerHTML=left?Array.from({length:left},()=>`<button class="token${p1.sel?' sel':''}" aria-label="Dot to plot"></button>`).join(''):'<span class="small">All six points plotted.</span>';
+  tray.querySelectorAll('.token').forEach(t=>t.addEventListener('pointerdown',e=>ghostDrag(e,t,(cx,cy)=>dropP1(cx,cy),()=>{p1.sel=!p1.sel;drawP1();})));
+  let o=axes('g1');
+  if(p1.line) o+=dLine(0,'','S');
+  p1.placed.forEach(i=>{const r=ROWS[i];o+=`<circle class="dot" cx="${X(r.q)}" cy="${Y(r.p)}" r="7" fill="var(--dem)"/>`;});
+  if(p1.wrong) o+=`<circle cx="${X(p1.wrong.q)}" cy="${Y(p1.wrong.p)}" r="8" fill="#e2687f" stroke="#fff" stroke-width="2"/>`;
+  g1.innerHTML=o;
+  document.getElementById('p1msg').innerHTML=p1.msg?`<div class="msg ${p1.msg.type}" role="status">${p1.msg.text}</div>`:'';
+  document.getElementById('joinBtn').hidden=!(p1.placed.size===6&&!p1.line);
+  document.getElementById('p1after').hidden=!p1.line;
+}
+function dropP1(cx,cy){
+  const pt=svgPt(g1,cx,cy), q=Math.round(invQ(pt.x)/2)*2, p=Math.round(invP(pt.y)*2)/2;
+  if(invQ(pt.x)<-1||invQ(pt.x)>QMAX+1||invP(pt.y)<-0.3||invP(pt.y)>PMAX+0.3){p1.msg={type:'info',text:'Drop the dot inside the graph.'};drawP1();return;}
+  const i=ROWS.findIndex(r=>near(r.p,p)&&r.q===q);
+  if(i>=0&&p1.placed.has(i)) p1.msg={type:'info',text:'That point is already plotted. Try another row of the table.'};
+  else if(i>=0){p1.placed.add(i);p1.wrong=null;p1.msg={type:'good',text:`✓ Plotted: at ${money(p)} a tray, ${q} students would bake one.`+(p1.placed.size===6?' All six done. Now join the dots.':'')};}
+  else{
+    const r=ROWS.find(r=>near(r.p,p));
+    p1.msg={type:'bad',text:r?`You put the dot at ${money(p)} and ${q} trays. The table says that at ${money(p)}, <b>${r.q}</b> students would bake a tray. Check how far along the bottom axis you went.`:`You put the dot at ${money(p)}, but that price isn't in the table. Find the price on the side axis first, then go along to the quantity.`};
+    p1.wrong={q,p};setTimeout(()=>{p1.wrong=null;drawP1();},1400);
+  }
+  p1.sel=false;drawP1();
+}
+g1.addEventListener('click',e=>{if(p1.sel) dropP1(e.clientX,e.clientY);});
+document.getElementById('joinBtn').onclick=()=>{p1.line=true;p1.msg=null;drawP1();};
+mcq(document.getElementById('mcq1'),[
+  {t:'At higher prices more customers want brownies, so the café asks for more trays to be baked.',ok:false,why:'This is about the buyers. A supply line shows what <b>producers</b> are willing and able to sell.'},
+  {t:'At lower prices each tray is cheaper to make, so more students are happy to bake one.',ok:false,why:'Ingredients cost the same whatever the café pays. Your table shows <b>fewer</b> bakers at lower prices.'},
+  {t:'At higher prices baking a tray is more worthwhile, so more students are willing to bake one.',ok:true,why:'Right. A higher price covers the cost of ingredients and time for more students, so it\'s worth it to more of them. Firms behave the same way: a higher price means more profit per unit, so they supply more.'},
+  {t:'At higher prices ingredients cost more, so students need to bake more trays to break even.',ok:false,why:'The price the café pays doesn\'t change the cost of ingredients. Supply slopes up because a higher price makes producing more worthwhile.'}
+]);
+drawP1();
+
+/* ================= PAGE 2 ================= */
+const g2=document.getElementById('g2');
+const T2=[{from:3,to:6},{from:6,to:4.5}];
+const p2={t:0,cur:3,done:[],msg:null,drag:null};
+function drawP2(){
+  let o=axes('g2')+dLine(0,'','S');
+  p2.done.forEach(d=>{o+=alongArrow(qd(d.from),d.from,qd(d.to),d.to);});
+  const q=qd(p2.cur), active=p2.t<2;
+  if(p2.t<2){const T=T2[p2.t];o+=`<circle cx="${X(qd(T.from))}" cy="${Y(T.from)}" r="6" fill="#fff" stroke="var(--dem)" stroke-width="2"/>`;}
+  o+=dottedTo(q,p2.cur);
+  o+=`<g class="handle" data-pt="1" tabindex="${active?0:-1}" role="slider" aria-label="Point on the supply line. Use up and down arrow keys to change price." aria-valuetext="${money(p2.cur)}, ${q} trays"><circle class="${active?'pulse':''}" cx="${X(q)}" cy="${Y(p2.cur)}" r="${active?13:9}" style="stroke:var(--dem)"/><circle cx="${X(q)}" cy="${Y(p2.cur)}" r="5" fill="var(--dem)" stroke="none"/></g>`;
+  if(active) o+=`<text class="hinttext" x="${X(q)+18}" y="${Y(p2.cur)+18}">Drag me along the line</text>`;
+  g2.innerHTML=o;
+  document.getElementById('readout2').innerHTML=`At ${money(p2.cur)} a tray, quantity supplied = ${q} trays`;
+  const tk=document.getElementById('p2tasks');
+  const st=i=>i<p2.t?'ok':i===p2.t?'cur':'';
+  let h=`<h3>Tasks</h3>`;
+  h+=`<div class="task ${st(0)}"><b>1.</b> The café first offers £3.00 a tray, then raises its offer to <b>£6.00</b>. Drag the point up the line to £6.00.${p2.t>0?`<div class="msg good">✓ <b>Extension of supply.</b> The price rose from £3.00 to £6.00, so quantity supplied rose from 6 to 18 trays. We moved <b>up the same line</b>. Nothing shifted.</div>`:''}</div>`;
+  if(p2.t>=1) h+=`<div class="task ${st(1)}"><b>2.</b> The café cuts its offer from £6.00 to <b>£4.50</b>. Drag the point down the line.${p2.t>1?`<div class="msg good">✓ <b>Contraction of supply.</b> The price fell from £6.00 to £4.50, so quantity supplied fell from 18 to 12 trays. £4.50 wasn't in your table, but the line lets you read it off.</div>`:''}</div>`;
+  if(p2.t<2) h+=p2.msg?`<div class="msg ${p2.msg.type}" role="status">${p2.msg.text}</div>`:'';
+  if(p2.t>=2) h+=`<div class="task ${p2.mcqA?'ok':'cur'}"><b>3.</b> Use the line to answer: how many trays would be supplied at <b>£5.50</b>?<div class="opts two" id="mcq2a"></div></div>`;
+  if(p2.mcqA) h+=`<div class="task ${p2.mcqB?'ok':'cur'}"><b>4.</b> Lots of customers want brownies, so the café raises the price it pays bakers per tray. On the <b>supply</b> diagram, what happens?<div class="opts" id="mcq2b"></div></div>`;
+  if(p2.mcqB) h+=`<div class="row"><button class="btn" id="toP3">Next: what shifts the line? →</button></div>`;
+  const keepA=document.getElementById('mcq2a'),keepB=document.getElementById('mcq2b');
+  tk.innerHTML=h;
+  const nb=document.getElementById('toP3');if(nb)nb.onclick=()=>go(2);
+  if(p2.t>=2){const el=document.getElementById('mcq2a');if(keepA&&keepA.dataset.built){el.replaceWith(keepA);}else{el.dataset.built=1;mcq(el,[
+    {t:'15 trays',ok:false,why:'Go across from £5.50 to the line, then straight down. It lands on a gridline, not between two.'},
+    {t:'14 trays',ok:false,why:'14 is the quantity at £5.00. At £5.50 the price is higher, so a few more students would bake.'},
+    {t:'18 trays',ok:false,why:'18 is the quantity at £6.00. At £5.50 the price is a bit lower, so slightly fewer would bake.'},
+    {t:'16 trays',ok:true,why:'Right. £5.50 is halfway between £5.00 (14) and £6.00 (18), and the line gives 16.'}],()=>{p2.mcqA=true;drawP2();});}}
+  if(p2.mcqA){const el=document.getElementById('mcq2b');if(keepB&&keepB.dataset.built){el.replaceWith(keepB);}else{el.dataset.built=1;mcq(el,[
+    {t:'An increase in supply: the supply line shifts to the right.',ok:false,why:'Nothing has changed the bakers\' costs or ability to bake. Only the price paid for the product itself has changed, so the supply line stays put.'},
+    {t:'An extension of supply: a movement up the existing line.',ok:true,why:'Right. High demand explains <i>why</i> the price went up, but on the supply diagram we just move up the line to the higher price, and quantity supplied rises.'},
+    {t:'A contraction of supply: a movement down the existing line.',ok:false,why:'A contraction happens when the price <b>falls</b>. Here the price goes up.'},
+    {t:'A decrease in supply: the supply line shifts to the left.',ok:false,why:'A higher price makes bakers want to supply <b>more</b>, not less, and it moves you along the line rather than shifting it.'}],()=>{p2.mcqB=true;drawP2();});}}
+}
+function p2set(p){p2.cur=Math.max(1.5,Math.min(7.5,Math.round(p*2)/2));}
+function p2commit(){
+  if(p2.t>=2) return;
+  const T=T2[p2.t];
+  if(near(p2.cur,T.to)){p2.done.push({from:T.from,to:T.to});p2.t++;p2.msg=null;}
+  else if(near(p2.cur,T.from)) p2.msg=null;
+  else if((p2.cur-T.from)*(T.to-T.from)<0) p2.msg={type:'bad',text:`Wrong way. The price is going ${T.to>T.from?'<b>up</b>, so move <b>up</b>':'<b>down</b>, so move <b>down</b>'} the line.`};
+  else p2.msg={type:'info',text:`You're at ${money(p2.cur)}. The new price is ${money(T.to)}. ${Math.abs(p2.cur-T.from)<Math.abs(T.to-T.from)?'Keep going.':'You\'ve gone too far.'}`};
+  drawP2();
+}
+g2.addEventListener('pointerdown',e=>{if(p2.t>=2||!e.target.closest('[data-pt]'))return;e.preventDefault();g2.setPointerCapture(e.pointerId);p2.drag=e.pointerId;});
+g2.addEventListener('pointermove',e=>{if(p2.drag!==e.pointerId)return;p2set(invP(svgPt(g2,e.clientX,e.clientY).y));p2.msg=null;drawP2();});
+g2.addEventListener('pointerup',e=>{if(p2.drag!==e.pointerId)return;p2.drag=null;p2commit();});
+g2.addEventListener('pointercancel',e=>{p2.drag=null;drawP2();});
+g2.addEventListener('keydown',e=>{if(p2.t>=2||!e.target.closest('[data-pt]'))return;
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();p2set(p2.cur+(e.key==='ArrowUp'?0.5:-0.5));drawP2();const h=g2.querySelector('[data-pt]');h&&h.focus();}
+  if(e.key==='Enter'){e.preventDefault();p2commit();const h=g2.querySelector('[data-pt]');h&&h.focus();}});
+drawP2();
+
+/* ================= PAGE 3 ================= */
+const FACT=[
+ {id:'cost',n:'Changes in the costs of production',d:'A change in what a business pays for its inputs, such as raw materials, wages or energy.',e:'Record cocoa prices mean chocolate makers supply fewer bars at every price.'},
+ {id:'tech',n:'Introduction of new technology',d:'New machines or methods that let a business produce more output from the same inputs.',e:'Warehouse robots let an online grocer pack far more orders every hour.'},
+ {id:'tax',n:'Indirect taxes',d:'A tax on spending that the seller pays to the government, adding to the cost of each unit sold.',e:'The sugar tax adds to the cost of producing every can of sugary fizzy drink.'},
+ {id:'sub',n:'Government subsidies',d:'A payment from the government to producers that lowers their costs and encourages more output.',e:'Government grants cut the cost of building heat pumps, so more are installed.'},
+ {id:'shock',n:'External shocks',d:'An unexpected event outside the business\'s control that suddenly disrupts production.',e:'A severe drought ruins much of southern Europe\'s olive harvest.'}
+];
+let p3;
+function resetP3(){p3={slot:{},locked:new Set(),wrong:new Set(),sel:null,checks:0,msg:null,dOrd:shuffle(FACT.map(f=>f.id)),eOrd:shuffle(FACT.map(f=>f.id))};FACT.forEach(f=>p3.slot[f.id]={def:null,ex:null});drawP3();}
+const TOTAL=FACT.length*2;
+const cardText=c=>{const [t,id]=c.split(':');const f=FACT.find(f=>f.id===id);return t==='def'?f.d:f.e;};
+function chipHTML(c){const t=c.split(':')[0];return `<div class="chip ${t}${p3.sel===c?' sel':''}${p3.locked.has(c)?' locked':''}${p3.wrong.has(c)?' wrong':''}" data-card="${c}" tabindex="0" role="button">${cardText(c)}</div>`;}
+function drawP3(){
+  const used=new Set();FACT.forEach(f=>{const s=p3.slot[f.id];s.def&&used.add(s.def);s.ex&&used.add(s.ex);});
+  document.querySelector('#mtable tbody').innerHTML=FACT.map(f=>{const s=p3.slot[f.id];const tgt=p3.sel?p3.sel.split(':')[0]:null;
+    return `<tr><td><div class="fname">${f.n}</div></td>
+      <td><div class="slot${tgt==='def'?' target':''}" data-slot="${f.id}|def">${s.def?chipHTML(s.def):''}</div></td>
+      <td><div class="slot${tgt==='ex'?' target':''}" data-slot="${f.id}|ex">${s.ex?chipHTML(s.ex):''}</div></td></tr>`;}).join('');
+  document.getElementById('poolDef').innerHTML='<h3>Definitions</h3>'+p3.dOrd.map(id=>'def:'+id).filter(c=>!used.has(c)).map(chipHTML).join('');
+  document.getElementById('poolEx').innerHTML='<h3>Examples</h3>'+p3.eOrd.map(id=>'ex:'+id).filter(c=>!used.has(c)).map(chipHTML).join('');
+  document.getElementById('mscore').textContent=`${p3.locked.size} / ${TOTAL} correct`;
+  document.getElementById('p3msg').innerHTML=p3.msg?`<div class="msg ${p3.msg.type}" role="status">${p3.msg.text}</div>`:'';
+  document.querySelectorAll('#p2 .chip').forEach(ch=>{
+    const c=ch.dataset.card;if(p3.locked.has(c))return;
+    ch.addEventListener('pointerdown',e=>ghostDrag(e,ch,(cx,cy)=>{const el=document.elementFromPoint(cx,cy);dropCard(c,el);},()=>tapCard(c,ch)));
+    ch.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapCard(c,ch);}});
+  });
+  document.querySelectorAll('#p2 .slot').forEach(sl=>{sl.onclick=e=>{if(p3.sel&&!e.target.closest('.chip')) dropCard(p3.sel,sl);};});
+}
+function where(c){for(const f of FACT){const s=p3.slot[f.id];if(s.def===c)return [f.id,'def'];if(s.ex===c)return [f.id,'ex'];}return null;}
+function tapCard(c,ch){
+  const w=where(c);
+  if(w&&p3.sel!==c){
+    if(p3.sel){dropCard(p3.sel,ch.closest('.slot'));return;}
+    p3.slot[w[0]][w[1]]=null;p3.wrong.delete(c);p3.msg=null;drawP3();return;}
+  p3.sel=p3.sel===c?null:c;p3.msg=p3.sel?{type:'info',text:'Now tap a box in the '+(c.startsWith('def')?'Definition':'Example')+' column.'}:null;drawP3();
+}
+function dropCard(c,el){
+  const type=c.split(':')[0];
+  const sl=el&&el.closest?el.closest('.slot'):null;
+  const from=where(c);
+  if(!sl){ if(el&&el.closest&&el.closest('.pool')&&from){p3.slot[from[0]][from[1]]=null;p3.wrong.delete(c);} p3.sel=null;p3.msg=null;drawP3();return;}
+  const [fid,col]=sl.dataset.slot.split('|');
+  if(col!==type){p3.msg={type:'bad',text:`That card is ${type==='def'?'a <b>definition</b>':'an <b>example</b>'}. Put it in the ${type==='def'?'Definition':'Example'} column.`};p3.sel=null;drawP3();return;}
+  const prev=p3.slot[fid][col];
+  if(prev&&p3.locked.has(prev)){p3.msg={type:'info',text:'That box is already correct. Try another row.'};p3.sel=null;drawP3();return;}
+  if(from) p3.slot[from[0]][from[1]]=prev&&from[1]===col?prev:null;
+  if(prev&&!from) p3.wrong.delete(prev);
+  p3.slot[fid][col]=c;p3.wrong.delete(c);p3.sel=null;p3.msg=null;drawP3();
+}
+document.getElementById('checkBtn').onclick=()=>{
+  let filled=0,wrongN=0;p3.checks++;
+  FACT.forEach(f=>['def','ex'].forEach(col=>{const c=p3.slot[f.id][col];if(!c||p3.locked.has(c))return;filled++;
+    if(c.split(':')[1]===f.id){p3.locked.add(c);p3.wrong.delete(c);}else{p3.wrong.add(c);wrongN++;}}));
+  if(p3.locked.size===TOTAL) p3.msg={type:'good',text:`✓ All ${TOTAL} cards matched${p3.checks===1?' first time':''}. Notice that most of these work through <b>costs</b>: higher costs shift supply left, lower costs shift it right. Only a change in the product's <b>own price</b> causes a movement along the line.`};
+  else if(!filled) p3.msg={type:'info',text:'Drag some cards into the table first.'};
+  else p3.msg={type:wrongN?'bad':'good',text:wrongN?`${wrongN} card${wrongN>1?'s are':' is'} in the wrong row (pink). Move ${wrongN>1?'them':'it'} and check again.`:`So far so good. ${TOTAL-p3.locked.size} cards left to place.`};
+  drawP3();
+};
+document.getElementById('resetBtn').onclick=resetP3;
+resetP3();
+
+/* ================= PAGE 4 ================= */
+const P0=5,Q0=qd(P0);
+const DETS=[
+ {id:'cost',t:'Costs of production'},{id:'tech',t:'New technology'},{id:'tax',t:'Indirect taxes'},
+ {id:'sub',t:'Government subsidies'},{id:'shock',t:'External shocks'},{id:'own',t:'Change in the price paid for the product'}];
+const S4=[
+ {h:'Butter and chocolate prices soar at the supermarket',kind:'shift',det:'cost',dir:-1,hints:{shock:'Prices of ingredients rising is a change in the <b>costs</b> of baking. An external shock is a sudden event that stops production, like a flood or power cut.'},
+  m:q=>`Butter and chocolate are inputs, so the <b>costs of production</b> have risen. Each tray now costs more to bake, so at every price fewer students think it's worth baking one. Supply <b>decreases</b> and the line shifts <b>left</b> from S₁ to S₂. At the unchanged price of £5.00, quantity supplied falls from ${Q0} to ${q} trays.`},
+ {h:'DT department lends bakers a new oven that bakes three trays at once',kind:'shift',det:'tech',dir:1,hints:{cost:'It does lower the cost per tray, but the cause is new equipment, so the more precise answer is new technology.'},
+  m:q=>`The new oven is <b>new technology</b>: bakers can make more trays in the same time, so the cost per tray falls. At every price, more students are willing and able to supply a tray. Supply <b>increases</b> and the line shifts <b>right</b> from S₁ to S₂. At £5.00, quantity supplied rises from ${Q0} to ${q} trays.`},
+ {h:'Café raises what it pays per tray to £6.00 for the Christmas fair',kind:'move',det:'own',newP:6,
+  m:()=>`Only the <b>price paid for the brownies themselves</b> has changed, so the supply line doesn't move. We move <b>up along</b> S from £5.00 to £6.00, and quantity supplied rises from ${Q0} to 18 trays. This is an <b>extension of supply</b>.`},
+ {h:'New "treats tax" adds 50p to every tray sold',kind:'shift',det:'tax',dir:-1,hints:{cost:'A tax does raise costs, but the specific factor here is an <b>indirect tax</b>.',sub:'A subsidy is a payment <b>to</b> producers. This is a tax they have to pay.'},
+  m:q=>`An <b>indirect tax</b> is paid on each tray sold, so it adds to the cost of supplying each one. At every price, fewer students think baking is worth it. Supply <b>decreases</b> and the line shifts <b>left</b> from S₁ to S₂. At £5.00, quantity supplied falls from ${Q0} to ${q} trays.`},
+ {h:'Council grant pays school bakers £1 towards ingredients for every tray made',kind:'shift',det:'sub',dir:1,hints:{cost:'It does lower costs, but the cause is a payment from the council, so the more precise answer is a government subsidy.',own:'The café still pays £5.00 a tray. The extra £1 comes from the council towards costs.'},
+  m:q=>`A grant per tray is a <b>government subsidy</b>. It cuts the cost of baking each tray, so at every price more students are willing to supply one. Supply <b>increases</b> and the line shifts <b>right</b> from S₁ to S₂. At £5.00, quantity supplied rises from ${Q0} to ${q} trays.`},
+ {h:'Power cut closes the school kitchens for the week before the fair',kind:'shift',det:'shock',dir:-1,hints:{cost:'It isn\'t that ingredients cost more. A sudden, unexpected event has stopped production.',tech:'The ovens haven\'t been replaced. They just can\'t be used, because of an unexpected event.'},
+  m:q=>`A power cut is an unexpected <b>external shock</b> outside the bakers' control. With the kitchens closed, fewer trays can be baked at every price. Supply <b>decreases</b> and the line shifts <b>left</b> from S₁ to S₂. At £5.00, quantity supplied falls from ${Q0} to ${q} trays.`},
+ {h:'Café cuts what it pays per tray to £4.00 to keep its prices low',kind:'move',det:'own',newP:4,hintsKind:'The café is changing the <b>price paid for the brownies</b>. A change in the product\'s own price is a movement along the supply line, not a shift.',
+  m:()=>`Only the <b>price paid for the brownies</b> has changed, so the supply line doesn't move. We move <b>down along</b> S from £5.00 to £4.00, and quantity supplied falls from ${Q0} to 10 trays. This is a <b>contraction of supply</b>.`},
+ {h:'Supermarket slashes the price of flour, sugar and eggs',kind:'shift',det:'cost',dir:1,
+  m:q=>`Cheaper ingredients mean lower <b>costs of production</b>. Each tray is cheaper to bake, so at every price more students are willing to supply one. Supply <b>increases</b> and the line shifts <b>right</b> from S₁ to S₂. At £5.00, quantity supplied rises from ${Q0} to ${q} trays.`},
+ {h:'Café buys bakers a stand mixer that halves preparation time',kind:'shift',det:'tech',dir:1,hints:{cost:'It does cut time per tray, but the cause is new equipment, so the more precise answer is new technology.',sub:'The café isn\'t the government, and it\'s buying equipment rather than paying per tray.'},
+  m:q=>`The mixer is <b>new technology</b> that makes bakers more productive: more trays from the same time. At every price, more students are willing to supply. Supply <b>increases</b> and the line shifts <b>right</b> from S₁ to S₂. At £5.00, quantity supplied rises from ${Q0} to ${q} trays.`},
+ {h:'Council scraps its £1-a-tray grant for school bakers',kind:'shift',det:'sub',dir:-1,hints:{tax:'No new tax has been added. A payment to producers has been taken away, so the factor is the subsidy.'},
+  m:q=>`Removing a <b>government subsidy</b> raises bakers' costs back up. At every price, fewer students think baking a tray is worth it. Supply <b>decreases</b> and the line shifts <b>left</b> from S₁ to S₂. At £5.00, quantity supplied falls from ${Q0} to ${q} trays.`}
+];
+const STEPS=['kind','det','dir','act','done'];
+let i4=0,score={ok:0,n:0},st4;
+function newSt(){st4={step:'kind',wrong:new Set(),miss:false,s:0,cur:P0,msg:null,drag:null};}
+newSt();
+const g4=document.getElementById('g4');
+const HP=7;
+function drawG4(){
+  const sc=S4[i4],shift=sc.kind==='shift';let o=axes('g4');
+  if(shift){
+    const moved=st4.s!==0;
+    o+=`<line class="pline" x1="${ox}" y1="${Y(P0)}" x2="${X(QMAX)}" y2="${Y(P0)}"/><text class="plab" x="${X(QMAX)-2}" y="${Y(P0)-7}" text-anchor="end">Price stays at £5.00</text>`;
+    o+=dLine(0,moved?'faded':'','S₁');
+    o+=dottedTo(Q0,P0,{h:false});o+=`<circle cx="${X(Q0)}" cy="${Y(P0)}" r="6" fill="var(--dem)" stroke="#fff" stroke-width="2"/>`+qLab(Q0,'Q₁','var(--dem)');
+    if(moved){o+=dLine(st4.s,'d2','S₂');}
+    if(st4.step==='done'){const q2=Q0+st4.s;o+=dottedTo(q2,P0,{h:false,col:'var(--dem2)'})+`<circle cx="${X(q2)}" cy="${Y(P0)}" r="6" fill="var(--dem2)" stroke="#fff" stroke-width="2"/>`+qLab(q2,'Q₂','var(--dem2)')+qAxisArrow(Q0,q2);}
+    if(st4.step==='act'){
+      const g=seg(st4.s),hq=qd(HP,st4.s),col=moved?'var(--dem2)':'var(--dem)';
+      o+=`<line class="hit" data-hit="1" x1="${X(g.a.q)}" y1="${Y(g.a.p)}" x2="${X(g.b.q)}" y2="${Y(g.b.p)}"/>
+        <g class="handle" data-hit="1" tabindex="0" role="slider" aria-label="Supply line. Use left and right arrow keys to shift it, then press Enter." aria-valuetext="shifted ${st4.s} trays"><circle class="pulse" cx="${X(hq)}" cy="${Y(HP)}" r="16" style="stroke:${col}"/><text x="${X(hq)}" y="${Y(HP)+5}" text-anchor="middle" style="fill:${col};font-weight:700;font-size:15px">⇄</text></g>
+        <text class="hinttext" x="${X(hq)-22}" y="${Y(HP)+5}" text-anchor="end">Drag the line</text>`;
+    }
+  } else {
+    o+=dLine(0,'','S');
+    const done=st4.step==='done',p=st4.cur,q=qd(p);
+    if(st4.step==='act'||done){
+      if(!near(p,P0)){o+=dottedTo(Q0,P0,{col:'#9aa3b5'})+`<circle cx="${X(Q0)}" cy="${Y(P0)}" r="6" fill="#fff" stroke="var(--dem)" stroke-width="2"/>`;}
+      o+=dottedTo(q,p);
+      if(done) o+=alongArrow(Q0,P0,q,p)+qAxisArrow(Q0,q)+pAxisArrow(P0,p)+qLab(Q0,'Q₁','var(--dem)')+qLab(q,'Q₂','var(--dem)')+pLab(P0,'P₁','var(--dem)')+pLab(p,'P₂','var(--dem)');
+      o+=`<g class="handle" data-pt="1" tabindex="${done?-1:0}" role="slider" aria-label="Point on the supply line. Use up and down arrow keys, then press Enter." aria-valuetext="${money(p)}"><circle class="${done?'':'pulse'}" cx="${X(q)}" cy="${Y(p)}" r="${done?8:13}" style="stroke:var(--dem)"/><circle cx="${X(q)}" cy="${Y(p)}" r="5" fill="var(--dem)"/></g>`;
+      if(!done) o+=`<text class="hinttext" x="${X(q)+18}" y="${Y(p)+18}">Drag along the line</text>`;
+    } else {
+      o+=dottedTo(Q0,P0)+`<circle cx="${X(Q0)}" cy="${Y(P0)}" r="6" fill="var(--dem)" stroke="#fff" stroke-width="2"/>`;
+    }
+  }
+  g4.innerHTML=o;
+  g4.style.touchAction=st4.step==='act'?'none':'manipulation';
+}
+function chips4(){
+  const sc=S4[i4],k=STEPS.indexOf(st4.step),out=[];
+  if(k>0) out.push(sc.kind==='shift'?'Shift of the line':'Movement along the line');
+  if(k>1) out.push(DETS.find(d=>d.id===sc.det).t);
+  if(k>2) out.push(sc.kind==='shift'?(sc.dir>0?'Increase: shift right':'Decrease: shift left'):(sc.newP>P0?'Extension: up the line':'Contraction: down the line'));
+  if(k>3) out.push(sc.kind==='shift'?'Line shifted':'Moved to new price');
+  return out.length?`<div class="answers">${out.map(t=>`<span>✓ ${t}</span>`).join('')}</div>`:'';
+}
+const ob=(act,val,txt)=>`<button class="opt${st4.wrong.has(act+val)?' wrong':''}" data-act="${act}" data-val="${val}">${txt}</button>`;
+function drawPanel4(){
+  const sc=S4[i4];let h=`<div class="headline"><div class="tag">Practice headline ${i4+1} of ${S4.length}</div><p class="hl">${sc.h}</p></div>`+chips4();
+  if(st4.step==='kind') h+=`<p class="qtext">Is this a shift of the supply line or a movement along it?</p><div class="opts two">${ob('kind','move','Movement along the line')}${ob('kind','shift','Shift of the whole line')}</div>`;
+  if(st4.step==='det') h+=`<p class="qtext">Which factor is causing it?</p><div class="opts dets">${DETS.map(d=>ob('det',d.id,d.t)).join('')}</div>`;
+  if(st4.step==='dir') h+= sc.kind==='shift'
+    ?`<p class="qtext">Which way does the line shift?</p><div class="opts two">${ob('dir','-1','Decrease in supply: shift left (inward)')}${ob('dir','1','Increase in supply: shift right (outward)')}</div>`
+    :`<p class="qtext">Which way do you move along the line?</p><div class="opts two">${ob('dir','-1','Contraction: price falls, move down the line')}${ob('dir','1','Extension: price rises, move up the line')}</div>`;
+  if(st4.step==='act') h+=sc.kind==='shift'
+    ?`<p class="qtext">Grab the supply line and drag it ${sc.dir>0?'right':'left'}.</p><p class="small">The price stays at £5.00 (the dotted line). Watch where the new line crosses it.</p>`
+    :`<p class="qtext">Drag the point along the supply line to the new price of ${money(sc.newP)}.</p>`;
+  if(st4.msg) h+=`<div class="msg ${st4.msg.type}" role="status">${st4.msg.text}</div>`;
+  if(st4.step==='done'){
+    const q2=sc.kind==='shift'?Q0+st4.s:qd(sc.newP);
+    h+=`<div class="msg ${st4.miss?'info':'good'}">${st4.miss?'Done. You got there with a hint or two.':'✓ Right first time.'}</div>`;
+    h+=`<div class="model"><h3>Model explanation</h3><p>${sc.m(q2)}</p><p class="small">Compare with what you wrote in your book.</p></div>`;
+    h+=`<div class="row">${i4<S4.length-1?'<button class="btn" id="next4">Next headline →</button>':`<span class="score">Finished! Right first time: ${score.ok} / ${score.n}</span> <button class="btn ghostbtn" id="again4">Do them again</button>`}</div>`;
+  }
+  const P=document.getElementById('panel4');P.innerHTML=h;
+  P.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>answer4(b.dataset.act,b.dataset.val));
+  const n=document.getElementById('next4');if(n) n.onclick=()=>{i4++;newSt();render4();};
+  const a=document.getElementById('again4');if(a) a.onclick=()=>{i4=0;score={ok:0,n:0};newSt();render4();};
+  document.getElementById('score4').textContent=`${score.ok} / ${score.n}`;
+}
+function render4(){drawPanel4();drawG4();}
+function wrong4(key,text){st4.wrong.add(key);st4.miss=true;st4.msg={type:'bad',text};render4();}
+function next4(step){st4.step=step;st4.msg=null;st4.wrong=new Set();if(step==='done'){score.n++;if(!st4.miss)score.ok++;}render4();}
+function answer4(act,val){
+  const sc=S4[i4];
+  if(act==='kind'){
+    if(val===sc.kind) return next4('det');
+    return wrong4('kind'+val, sc.kind==='move'
+      ?(sc.hintsKind||'What has changed here is the price paid for the brownies themselves. A change in a product\'s own price never shifts its supply line. You move along it.')
+      :'The price the café pays hasn\'t changed in this headline. Something else has changed how many trays bakers will supply at <b>every</b> price, and that shifts the whole line.');
+  }
+  if(act==='det'){
+    if(val===sc.det) return next4('dir');
+    const hint=(sc.hints&&sc.hints[val])||(val==='own'?'The price the café pays hasn\'t changed here. Look for what else has changed for the bakers.':'Not this one. Reread the headline: what exactly has changed for the bakers?');
+    return wrong4('det'+val,hint);
+  }
+  if(act==='dir'){
+    const right=sc.kind==='shift'?sc.dir:(sc.newP>P0?1:-1);
+    if(+val===right) return next4('act');
+    return wrong4('dir'+val, sc.kind==='shift'
+      ?`Think about the unchanged price of £5.00. Will bakers supply <b>${sc.dir>0?'more':'fewer'}</b> trays than before? ${sc.dir>0?'More at the same price means the line moves right.':'Fewer at the same price means the line moves left.'}`
+      :`The new price is ${money(sc.newP)}, which is ${sc.newP>P0?'higher':'lower'} than £5.00. ${sc.newP>P0?'A price rise':'A price fall'} is ${sc.newP>P0?'an extension':'a contraction'} of supply.`);
+  }
+}
+function commitShift(){
+  const sc=S4[i4];
+  if(st4.s===0) return render4();
+  if(Math.sign(st4.s)!==sc.dir){st4.miss=true;st4.msg={type:'bad',text:`That's the wrong way. ${sc.dir>0?'An increase in supply shifts the line <b>right</b>: more is supplied at every price.':'A decrease in supply shifts the line <b>left</b>: less is supplied at every price.'} Try again.`};st4.s=0;return render4();}
+  if(Math.abs(st4.s)<3){st4.msg={type:'info',text:'Right direction. Drag it a bit further so the change is clear.'};return render4();}
+  st4.s=Math.round(st4.s);next4('done');
+}
+function commitMove(){
+  const sc=S4[i4];
+  if(near(st4.cur,sc.newP)) return next4('done');
+  if(near(st4.cur,P0)) return render4();
+  if((st4.cur-P0)*(sc.newP-P0)<0){st4.miss=true;st4.msg={type:'bad',text:`Wrong way. The price is ${sc.newP>P0?'rising, so move <b>up</b>':'falling, so move <b>down</b>'} the line.`};st4.cur=P0;return render4();}
+  st4.msg={type:'info',text:`You're at ${money(st4.cur)}. The headline price is ${money(sc.newP)}. ${Math.abs(st4.cur-P0)<Math.abs(sc.newP-P0)?'Keep going.':'You\'ve gone too far.'}`};render4();
+}
+g4.addEventListener('pointerdown',e=>{
+  if(st4.step!=='act')return;const sc=S4[i4];
+  if(sc.kind==='shift'&&e.target.closest('[data-hit]')){e.preventDefault();g4.setPointerCapture(e.pointerId);st4.drag={id:e.pointerId,x:svgPt(g4,e.clientX,e.clientY).x,s0:st4.s};}
+  if(sc.kind==='move'&&e.target.closest('[data-pt]')){e.preventDefault();g4.setPointerCapture(e.pointerId);st4.drag={id:e.pointerId};}
+});
+g4.addEventListener('pointermove',e=>{
+  if(!st4.drag||st4.drag.id!==e.pointerId)return;const sc=S4[i4],pt=svgPt(g4,e.clientX,e.clientY);
+  if(sc.kind==='shift'){st4.s=Math.max(-12,Math.min(10,st4.drag.s0+(pt.x-st4.drag.x)*QMAX/pw));st4.s=Math.round(st4.s*2)/2;}
+  else st4.cur=Math.max(1.5,Math.min(7.5,Math.round(invP(pt.y)*2)/2));
+  st4.msg=null;drawG4();
+});
+g4.addEventListener('pointerup',e=>{if(!st4.drag||st4.drag.id!==e.pointerId)return;st4.drag=null;S4[i4].kind==='shift'?commitShift():commitMove();});
+g4.addEventListener('pointercancel',()=>{st4.drag=null;drawG4();});
+g4.addEventListener('keydown',e=>{
+  if(st4.step!=='act')return;const sc=S4[i4];
+  const refocus=()=>{const h=g4.querySelector('.handle');h&&h.focus();};
+  if(sc.kind==='shift'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();st4.s=Math.max(-12,Math.min(10,st4.s+(e.key==='ArrowRight'?1:-1)));st4.msg=null;drawG4();refocus();}
+  if(sc.kind==='move'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();st4.cur=Math.max(1.5,Math.min(7.5,st4.cur+(e.key==='ArrowUp'?0.5:-0.5)));st4.msg=null;drawG4();refocus();}
+  if(e.key==='Enter'){e.preventDefault();sc.kind==='shift'?commitShift():commitMove();refocus();}
+});
+render4();
+</script>
+<link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--ink:#1A1714!important;--muted:#5E574B!important;--bg:#FAF6EC!important;--card:#FFFDF7!important;--line:#DCD1BA!important;--good:#1F6B3A!important;--goodbg:#E3F0E5!important;--bad:#A8191F!important;--badbg:#F8E6E4!important;--accent:#1D4A36!important}</style></body>
+</html>

@@ -1,0 +1,247 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#FFFDF7;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../business-theme-4.html">← The RGSG Exchange</a><span>Business · Theme 4 · <b>§ 4.4</b></span></div></nav>
+<title>Factory Wage Simulator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: control panel on the left, live factory readout on the right; stacks on phones. */
+:root{
+  --bg:#F2F5F6; --surface:#FFFFFF; --sunk:#E7ECEE; --ink:#14232B; --muted:#55656D; --line:#D3DCE0;
+  --accent:#0E6B74; --accent-ink:#FFFFFF;
+  --good:#1B7340; --good-bg:#E0F2E6; --bad:#B3261E; --bad-bg:#FBE5E2; --warn:#8A5A00; --warn-bg:#FAF0D6;
+  --font-head:"EB Garamond", Georgia, serif; --font-body:"Source Serif 4", Georgia, serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F181C; --surface:#17232A; --sunk:#1E2C33; --ink:#E6EEF1; --muted:#9AABB3; --line:#2E3F47;
+  --accent:#4FB3BC; --accent-ink:#0B1A1E;
+  --good:#6FD39A; --good-bg:#16301F; --bad:#FF8A80; --bad-bg:#3A1A18; --warn:#F0C25E; --warn-bg:#352A12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F181C; --surface:#17232A; --sunk:#1E2C33; --ink:#E6EEF1; --muted:#9AABB3; --line:#2E3F47;
+  --accent:#4FB3BC; --accent-ink:#0B1A1E;
+  --good:#6FD39A; --good-bg:#16301F; --bad:#FF8A80; --bad-bg:#3A1A18; --warn:#F0C25E; --warn-bg:#352A12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px;display:flex;flex-direction:column;gap:18px}
+header h1{font-family:var(--font-head);font-size:1.8rem;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.spec{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.scenario{margin:6px 0 0;max-width:75ch;color:var(--muted)}
+.grid{display:grid;grid-template-columns:380px minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+h2{font:700 1.15rem var(--font-head);margin:0}
+.wage{font:700 2.6rem var(--font-head);font-variant-numeric:tabular-nums;margin:0;line-height:1}
+.wage small{font-size:1rem;color:var(--muted);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.scale{position:relative;height:42px;font-size:.78rem;color:var(--muted)}
+.scale .mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap;border-top:2px solid var(--muted);padding-top:2px}
+.scale .mk.lw{border-color:var(--good);color:var(--good);font-weight:600}
+.scale .mk.min{border-color:var(--warn);color:var(--warn);font-weight:600}
+.warning{border-radius:10px;padding:10px 12px;background:var(--bad-bg);border:1px solid var(--bad);color:var(--ink);font-weight:600}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--sunk);cursor:pointer}
+.opt input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.opt span{display:flex;flex-direction:column}
+.opt small{color:var(--muted)}
+.btn{font:600 1rem var(--font-body);padding:12px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.m{background:var(--sunk);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.m .lab{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.m .val{font:700 1.7rem var(--font-head);font-variant-numeric:tabular-nums;line-height:1.1}
+.m .note{font-size:.8rem;color:var(--muted)}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:99px}
+@media (prefers-reduced-motion:no-preference){.meter i{transition:width .25s}}
+.risk{display:inline-block;padding:3px 12px;border-radius:99px;font:700 1.2rem var(--font-head);width:max-content}
+.risk.low{background:var(--good-bg);color:var(--good)} .risk.medium{background:var(--warn-bg);color:var(--warn)} .risk.high{background:var(--bad-bg);color:var(--bad)}
+.stake{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.st{border-radius:10px;padding:10px 8px;text-align:center;background:var(--sunk);display:flex;flex-direction:column;align-items:center;gap:4px}
+.st b{font-size:.88rem}
+.st .mood{font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:99px}
+.mood.happy{background:var(--good-bg);color:var(--good)} .mood.neutral{background:var(--warn-bg);color:var(--warn)} .mood.unhappy{background:var(--bad-bg);color:var(--bad)}
+.st .why{font-size:.75rem;color:var(--muted)}
+svg.face{width:34px;height:34px}
+.year{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ledger{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:baseline;padding:8px 10px;border-radius:8px;background:var(--sunk);font-size:.92rem}
+.row.scandal{background:var(--bad-bg)}
+.row .num{font-variant-numeric:tabular-nums;font-weight:600}
+.headline{font:700 1.15rem var(--font-head);margin:0}
+.tot{font:700 1.1rem var(--font-head);font-variant-numeric:tabular-nums;margin-left:auto}
+textarea{width:100%;min-height:100px;font:1rem var(--font-body);padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.muted{color:var(--muted);font-size:.9rem;margin:0}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.stake{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stake{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="spec">Edexcel A Level Business · 4.4.2(b) Pay and working conditions</div>
+  <h1>Factory Wage Simulator</h1>
+  <p class="scenario" id="scen"></p>
+</header>
+
+<div class="grid">
+  <section class="panel" aria-labelledby="h-ctrl">
+    <h2 id="h-ctrl">Your decisions</h2>
+    <div>
+      <label for="wage" class="muted">Monthly wage per worker</label>
+      <p class="wage" id="wageOut"></p>
+    </div>
+    <div>
+      <input type="range" id="wage" step="5">
+      <div class="scale" id="scale"></div>
+    </div>
+    <div id="warn" class="warning" hidden>Below the legal minimum wage. This is illegal.</div>
+    <label class="opt"><input type="checkbox" id="safety"><span><b>Independent safety inspections</b><small id="c-safety"></small></span></label>
+    <label class="opt"><input type="checkbox" id="overtime"><span><b>Limit overtime to 12 hours a week</b><small id="c-overtime"></small></span></label>
+    <label class="opt"><input type="checkbox" id="union"><span><b>Allow workers to join a trade union</b><small id="c-union"></small></span></label>
+    <div class="year">
+      <button class="btn primary" id="run">Run one year</button>
+      <button class="btn" id="reset">Start again</button>
+    </div>
+    <p class="muted">Each year there's a chance of a scandal, based on your risk level. A scandal loses you part of your orders.</p>
+  </section>
+
+  <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+    <section class="panel" aria-labelledby="h-out">
+      <h2 id="h-out">Your factory this year</h2>
+      <div class="metrics" id="metrics"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-st">
+      <h2 id="h-st">How do the stakeholders feel?</h2>
+      <div class="stake" id="stake"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-led">
+      <div class="year"><h2 id="h-led">Year by year</h2><span class="tot" id="tot"></span></div>
+      <p class="headline" id="news" aria-live="polite"></p>
+      <div class="ledger" id="ledger"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-ref">
+      <h2 id="h-ref">Reflection</h2>
+      <label for="refl" class="muted">Explain the wage you chose in two sentences. Use the terms <b>living wage</b> and <b>stakeholder</b>.</label>
+      <textarea id="refl" placeholder="We chose £… a month because…"></textarea>
+    </section>
+  </div>
+</div>
+<p class="muted">The numbers in this model are simplified for the classroom. They show the trade-offs, not real factory data.</p>
+</div>
+
+<script>
+// ===== SETTINGS: edit numbers and rules here =====
+const SET = {
+  workers: 500,
+  minWage: 75,          // legal minimum, £ per month
+  livingWage: 150,      // estimated living wage, £ per month
+  wageMin: 60, wageMax: 200, startWage: 75,
+  daysPerYear: 300,
+  pricePerGarment: 0.90, // £ the UK MNC pays per garment
+  materialsPerGarment: 0.50,
+  turnoverCostPerLeaver: 150, // recruiting and training a replacement
+  extras: { safety:{cost:30000, rep:1.5, risk:30, prod:0.5},
+            overtime:{cost:20000, rep:1.0, risk:10, prod:0, turnover:-5},
+            union:{cost:15000, rep:1.5, risk:10, prod:0, turnover:-5} },
+  scandalOrderLoss: 0.35,   // share of orders lost in a scandal year
+  maxScandalChance: 0.6
+};
+const HEADLINES = [
+  "Undercover report exposes conditions at supplier factory",
+  "Fire at garment factory: brands asked who checked safety",
+  "Workers paid poverty wages to make high-street clothes",
+  "NGO campaign urges shoppers to boycott brand over factory pay"
+];
+// ===== END OF SETTINGS =====
+
+const $=id=>document.getElementById(id);
+const fmt=n=>(n<0?"−£":"£")+Math.abs(Math.round(n)).toLocaleString("en-GB");
+const fmtK=n=>{const a=Math.abs(n),s=n<0?"−£":"£";return a>=1e6?s+(a/1e6).toFixed(2)+"m":s+Math.round(a/1000)+"k"};
+
+function model(w,o){
+  const legal = w>=SET.minWage;
+  let prod = 16 + 10*Math.min(w,SET.livingWage)/SET.livingWage + 2*Math.max(0,w-SET.livingWage)/50;
+  if(o.safety) prod += SET.extras.safety.prod;
+  let turnover = 60*Math.exp(-(w-SET.wageMin)/90)+5;
+  if(o.overtime) turnover += SET.extras.overtime.turnover;
+  if(o.union) turnover += SET.extras.union.turnover;
+  turnover = Math.max(5,turnover);
+  const garments = SET.workers*prod*SET.daysPerYear;
+  const wages = SET.workers*w*12;
+  const turnoverCost = SET.workers*turnover/100*SET.turnoverCostPerLeaver;
+  const extrasCost = ["safety","overtime","union"].reduce((s,k)=>s+(o[k]?SET.extras[k].cost:0),0);
+  const materials = garments*SET.materialsPerGarment;
+  const revenue = garments*SET.pricePerGarment;
+  const cost = wages+turnoverCost+extrasCost+materials;
+  const profit = revenue-cost;
+  let rep = legal ? 2 + 4*Math.min(1,Math.max(0,(w-SET.minWage)/(SET.livingWage-SET.minWage))) : 0;
+  ["safety","overtime","union"].forEach(k=>{if(o[k])rep+=SET.extras[k].rep});
+  rep = Math.min(10,Math.round(rep*10)/10);
+  let pts = Math.max(0,(SET.livingWage-w)/(SET.livingWage-SET.minWage))*50 + (legal?0:30);
+  ["safety","overtime","union"].forEach(k=>{if(!o[k])pts+=SET.extras[k].risk});
+  pts=Math.min(100,pts);
+  const chance = pts/100*SET.maxScandalChance;
+  const level = pts<25?"low":pts<55?"medium":"high";
+  return {legal,prod,turnover,garments,wages,cost,profit,costPer:cost/garments,rep,chance,level,revenue};
+}
+
+const opts=()=>({safety:$("safety").checked,overtime:$("overtime").checked,union:$("union").checked});
+let years=[];
+
+function moods(m,w,o){
+  const base=model(SET.startWage,{}).profit;
+  return [
+   ["Shareholders", m.profit>=base*0.95?"happy":m.profit>=base*0.7?"neutral":"unhappy", "Profit "+fmtK(m.profit)],
+   ["Workers", !m.legal?"unhappy":w>=SET.livingWage?"happy":(w>=SET.minWage+25||o.union)?"neutral":"unhappy", w>=SET.livingWage?"Living wage":"Below living wage"],
+   ["UK customers", m.rep>=7?"happy":m.rep>=4?"neutral":"unhappy", "Reputation "+m.rep+"/10"],
+   ["Host government", !m.legal?"unhappy":m.profit>0?"happy":"neutral", !m.legal?"Law broken":m.profit>0?"Jobs and tax":"Jobs at risk"],
+   ["NGOs", m.rep>=8?"happy":m.rep>=5?"neutral":"unhappy", m.level==="high"?"Campaign likely":"Watching"]
+  ];
+}
+function face(mood){
+  const mouth={happy:"M11 21 Q17 27 23 21",neutral:"M11 23 L23 23",unhappy:"M11 25 Q17 19 23 25"}[mood];
+  return `<svg class="face" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="14" r="2" fill="currentColor"/><circle cx="22" cy="14" r="2" fill="currentColor"/><path d="${mouth}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+
+function update(){
+  const w=+$("wage").value,o=opts(),m=model(w,o);
+  $("wageOut").innerHTML=`£${w} <small>a month</small>`;
+  $("warn").hidden=m.legal;
+  const pct=v=>Math.max(0,Math.min(100,v));
+  $("metrics").innerHTML=[
+    ["Cost per garment","£"+m.costPer.toFixed(2),pct((m.costPer-0.6)/0.3*100),"Paid £"+SET.pricePerGarment.toFixed(2)+" per garment"],
+    ["Profit this year",fmtK(m.profit),pct(m.profit/900000*100),"Before any scandal"],
+    ["Labour turnover",Math.round(m.turnover)+"%",pct(m.turnover),"Share of staff who leave each year"],
+    ["Productivity",m.prod.toFixed(1),pct((m.prod-16)/13*100),"Garments per worker per day"],
+    ["Brand reputation",m.rep+" / 10",m.rep*10,"How the UK brand looks to customers"],
+    ["Scandal risk",`<span class="risk ${m.level}">${m.level[0].toUpperCase()+m.level.slice(1)}</span>`,null,Math.round(m.chance*100)+"% chance each year"]
+  ].map(([l,v,bar,n])=>`<div class="m"><span class="lab">${l}</span><span class="val">${v}</span>${bar===null?"":`<span class="meter"><i style="width:${bar}%"></i></span>`}<span class="note">${n}</span></div>`).join("");
+  $("stake").innerHTML=moods(m,w,o).map(([who,md,why])=>`<div class="st" style="color:var(--${md==="happy"?"good":md==="neutral"?"warn":"bad"})">${face(md)}<b style="color:var(--ink)">${who}</b><span class="mood ${md}">${md[0].toUpperCase()+md.slice(1)}</span><span class="why">${why}</span></div>`).join("");
+}
+
+function runYear(){
+  const w=+$("wage").value,o=opts(),m=model(w,o);
+  const scandal=Math.random()<m.chance;
+  let profit=m.profit;
+  if(scandal){ profit = m.profit - m.revenue*SET.scandalOrderLoss + m.garments*SET.scandalOrderLoss*SET.materialsPerGarment; }
+  const hl=scandal?HEADLINES[Math.floor(Math.random()*HEADLINES.length)]:null;
+  years.push({n:years.length+1,w,profit,scandal,hl,extras:Object.keys(o).filter(k=>o[k])});
+  $("news").textContent=scandal?"Breaking: "+hl+". The UK brand cuts its orders by "+Math.round(SET.scandalOrderLoss*100)+"%.":"Year "+years.length+": no scandal this year.";
+  drawLedger();
+}
+function drawLedger(){
+  $("ledger").innerHTML=years.slice().reverse().map(y=>`<div class="row ${y.scandal?"scandal":""}"><span>Year ${y.n}</span><span>£${y.w} a month${y.extras.length?" + "+y.extras.join(", "):""}${y.scandal?" · <b>Scandal</b>":""}</span><span class="num">${fmtK(y.profit)}</span></div>`).join("")||`<p class="muted">Set your wage and options, then press Run one year. Try at least three years.</p>`;
+  const t=years.reduce((s,y)=>s+y.profit,0);
+  $("tot").textContent=years.length?"Total profit after "+years.length+" year"+(years.length>1?"s":"")+": "+fmtK(t):"";
+}
+
+// boot
+$("scen").textContent=`You run a clothing factory with ${SET.workers} workers in a low-income country, supplying a UK fashion MNC. The legal minimum wage is £${SET.minWage} a month. A living wage, enough to cover food, rent, healthcare and school costs, is about £${SET.livingWage} a month. Choose your pay and conditions, then run the factory year by year.`;
+const r=$("wage");r.min=SET.wageMin;r.max=SET.wageMax;r.value=SET.startWage;
+const pos=v=>((v-SET.wageMin)/(SET.wageMax-SET.wageMin)*100);
+$("scale").innerHTML=`<span class="mk min" style="left:${pos(SET.minWage)}%">£${SET.minWage}<br>Legal minimum</span><span class="mk lw" style="left:${pos(SET.livingWage)}%">£${SET.livingWage}<br>Living wage</span><span class="mk" style="left:${pos(SET.wageMax)}%;transform:translateX(-100%)">£${SET.wageMax}</span>`;
+["safety","overtime","union"].forEach(k=>$("c-"+k).textContent="Costs "+fmt(SET.extras[k].cost)+" a year");
+["wage","safety","overtime","union"].forEach(id=>$(id).addEventListener("input",update));
+$("run").onclick=runYear;
+$("reset").onclick=()=>{years=[];r.value=SET.startWage;["safety","overtime","union"].forEach(k=>$(k).checked=false);$("news").textContent="";update();drawLedger()};
+update();drawLedger();
+</script>
+
+<link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--bg:#FAF6EC!important;--surface:#FFFDF7!important;--sunk:#F1EBDC!important;--ink:#1A1714!important;--muted:#5E574B!important;--line:#DCD1BA!important;--accent:#1D4A36!important;--accent-ink:#FFFDF7!important;--good:#1F6B3A!important;--good-bg:#E3F0E5!important;--bad:#A8191F!important;--bad-bg:#F8E6E4!important}</style></body></html>

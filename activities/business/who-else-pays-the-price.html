@@ -1,0 +1,244 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#FFFDF7;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../business-theme-4.html">← The RGSG Exchange</a><span>Business · Theme 4 · <b>§ 4.4</b></span></div></nav>
+<title>Who Else Pays the Price?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: five coloured chain links run down the page; each step keeps its colour in every stage. */
+:root{
+  --bg:#F2F5F6; --surface:#FFFFFF; --sunk:#E7ECEE; --ink:#14232B; --muted:#55656D; --line:#D3DCE0;
+  --accent:#0E6B74; --accent-ink:#FFFFFF;
+  --s1:#2457A0; --s1b:#E2EBF7; --s2:#0E6B74; --s2b:#DDF0F1; --s3:#8A5A00; --s3b:#FAF0D6; --s4:#B3261E; --s4b:#FBE5E2; --s5:#74419B; --s5b:#F0E7F6;
+  --good:#1B7340; --good-bg:#E0F2E6; --bad:#B3261E; --bad-bg:#FBE5E2;
+  --font-head:"EB Garamond", Georgia, serif; --font-body:"Source Serif 4", Georgia, serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F181C; --surface:#17232A; --sunk:#1E2C33; --ink:#E6EEF1; --muted:#9AABB3; --line:#2E3F47;
+  --accent:#4FB3BC; --accent-ink:#0B1A1E;
+  --s1:#8DB4EE; --s1b:#1C2B42; --s2:#4FB3BC; --s2b:#123236; --s3:#F0C25E; --s3b:#352A12; --s4:#FF8A80; --s4b:#3A1A18; --s5:#C9A2E6; --s5b:#2C2038;
+  --good:#6FD39A; --good-bg:#16301F; --bad:#FF8A80; --bad-bg:#3A1A18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F181C; --surface:#17232A; --sunk:#1E2C33; --ink:#E6EEF1; --muted:#9AABB3; --line:#2E3F47;
+  --accent:#4FB3BC; --accent-ink:#0B1A1E;
+  --s1:#8DB4EE; --s1b:#1C2B42; --s2:#4FB3BC; --s2b:#123236; --s3:#F0C25E; --s3b:#352A12; --s4:#FF8A80; --s4b:#3A1A18; --s5:#C9A2E6; --s5b:#2C2038;
+  --good:#6FD39A; --good-bg:#16301F; --bad:#FF8A80; --bad-bg:#3A1A18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px;display:flex;flex-direction:column;gap:18px}
+.spec{font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+h1{font-family:var(--font-head);font-size:2rem;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-family:var(--font-head);font-size:1.45rem;margin:0;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:72ch}
+.btn{font:600 1rem var(--font-body);padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible,.card:focus-visible,.slot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{color:var(--muted);font-size:.95rem;min-height:1.4em}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.casebtn{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:4px}
+.casebtn:hover{border-color:var(--accent)}
+.casebtn b{font:700 1.15rem var(--font-head)}
+.casebtn span{font-size:.9rem;color:var(--muted)}
+.casebtn.done b::after{content:" ✓";color:var(--good)}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend span{font:600 .85rem var(--font-body);padding:4px 10px;border-radius:99px}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.chain{display:flex;flex-direction:column;gap:0}
+.slot{border:2px dashed var(--line);border-left-width:8px;border-left-style:solid;border-radius:12px;padding:10px 12px;background:var(--surface);min-height:84px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.slot.over{background:var(--sunk)}
+.slot .sl{font:700 .78rem var(--font-body);letter-spacing:.07em;text-transform:uppercase}
+.slot .q{font-size:.85rem;color:var(--muted)}
+.link{width:2px;height:16px;background:var(--line);margin-left:22px}
+.deck{background:var(--sunk);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;position:sticky;top:12px}
+.deck h3{margin:0;font:700 1rem var(--font-head)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.95rem;line-height:1.4;cursor:grab;user-select:none;position:relative}
+.card.sel{outline:3px solid var(--accent);outline-offset:1px}
+.card.ok{background:var(--good-bg);border-color:var(--good);padding-right:28px;cursor:default}
+.card.ok::after{content:"✓";position:absolute;right:10px;top:8px;color:var(--good);font-weight:700}
+.card.wrong{background:var(--bad-bg);border-color:var(--bad);padding-right:28px}
+.card.wrong::after{content:"✗";position:absolute;right:10px;top:8px;color:var(--bad);font-weight:700}
+.para{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:1.05rem;line-height:1.7}
+.para .p{padding:1px 4px;border-radius:4px}
+.conn{font-weight:700}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.summary{font-size:1.05rem;margin:0}
+.write{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.wbox{border-left:8px solid;border-radius:10px;padding:10px 12px;background:var(--sunk);display:flex;flex-direction:column;gap:6px}
+.wbox label{font:700 .8rem var(--font-body);letter-spacing:.07em;text-transform:uppercase}
+.wbox .hint{font-size:.85rem;color:var(--muted)}
+.wbox .model{font-size:.92rem;background:var(--surface);border-radius:8px;padding:8px 10px;border:1px solid var(--line)}
+.wbox .model b{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+textarea{width:100%;min-height:72px;font:1rem var(--font-body);padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical}
+.check{display:flex;flex-direction:column;gap:6px}
+.check label{display:flex;gap:10px;align-items:center;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.score{font:700 1.05rem var(--font-head);font-variant-numeric:tabular-nums;margin-left:auto}
+.c1{--c:var(--s1);--cb:var(--s1b)} .c2{--c:var(--s2);--cb:var(--s2b)} .c3{--c:var(--s3);--cb:var(--s3b)} .c4{--c:var(--s4);--cb:var(--s4b)} .c5{--c:var(--s5);--cb:var(--s5b)}
+.slot[class*=" c"],.wbox[class*=" c"]{border-color:var(--c)} .slot .sl,.wbox label{color:var(--c)}
+.legend span[class^="c"]{background:var(--cb);color:var(--c)}
+.para .p[class*=" c"]{background:var(--cb)}
+@media (max-width:900px){.stage{grid-template-columns:1fr}.deck{position:static}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.write{grid-template-columns:1fr}}
+@media (max-width:480px){.cases{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+// ===== EDIT THE CASES HERE =====
+const STEPS = [
+  {key:"decision", label:"Decision", q:"What did the business do?", starter:"The business decided to…"},
+  {key:"gain", label:"Gain", q:"What did it gain?", starter:"This means that it…"},
+  {key:"who", label:"Who pays", q:"Which stakeholders bear the cost?", starter:"However, the cost falls on…"},
+  {key:"cons", label:"Consequence", q:"What happens to them?", starter:"As a result, they…"},
+  {key:"back", label:"Back to the business", q:"How might it come back to hurt the firm?", starter:"However, in the long run…"}
+];
+const CASES = [
+ {id:"vw", name:"Volkswagen", tag:"Emissions · 2015",
+  summary:"Volkswagen fitted software to millions of diesel cars that detected when they were being tested and cut emissions only then. On the road, the cars gave off far more pollution than the law allowed, while VW marketed them as \"clean diesel\".",
+  chain:["VW fitted software to diesel cars that cut emissions only during tests.",
+         "It avoided the cost of proper emissions technology and marketed its cars as \"clean diesel\".",
+         "People breathing polluted air, and customers who were misled.",
+         "Higher air pollution harmed people's health, and customers' cars lost value.",
+         "Fines, compensation and recalls cost VW over €30 billion, its chief executive resigned, and its brand was badly damaged."],
+  decoys:["VW moved its factories to a pollution haven to avoid regulation.","Customers paid less for their cars, so everyone benefited."]},
+ {id:"coke", name:"Coca-Cola", tag:"Plastic waste",
+  summary:"Coca-Cola sells billions of drinks a year, most of them in single-use plastic bottles, and has been slow to switch to refillable packaging. Much of this plastic ends up in countries with poor waste collection.",
+  chain:["Coca-Cola sells most of its drinks in single-use plastic bottles and has been slow to switch to refillable packaging.",
+         "Plastic bottles are cheap, light and easy to transport, keeping its costs low and prices competitive.",
+         "Communities in countries with poor waste collection, such as the Philippines and Indonesia, and wildlife in rivers and seas.",
+         "Plastic waste blocks drains, adds to flooding, pollutes beaches and harms the fish that local people rely on.",
+         "Global clean-up audits have repeatedly named Coca-Cola the top branded plastic polluter, damaging its brand and adding pressure for new laws such as deposit return schemes."],
+  decoys:["Coca-Cola dumped toxic chemicals into rivers to save money.","Plastic bottles cost more, so customers paid higher prices."]},
+ {id:"shell", name:"Shell", tag:"Oil spills · Niger Delta",
+  summary:"For decades, oil spills from ageing pipelines in Nigeria's Niger Delta have polluted farmland, rivers and fishing grounds. Communities say Shell's Nigerian subsidiary failed to maintain and clean up its pipelines properly.",
+  chain:["Shell delayed replacing ageing oil pipelines in the Niger Delta.",
+         "It avoided large maintenance costs, boosting short-term profit.",
+         "Farming and fishing communities in the Niger Delta, and the Nigerian government.",
+         "Oil spills polluted farmland, rivers and drinking water, destroying incomes and harming health.",
+         "Communities took Shell to court in the UK and the Netherlands, leading to a £55 million settlement with the Bodo community in 2015 and lasting damage to its reputation."],
+  decoys:["Shell's UK customers paid more for petrol as a result.","Shell moved its head office to Nigeria to cut tax."]},
+ {id:"ewaste", name:"Electronic waste", tag:"Waste disposal · Ghana",
+  summary:"Old phones, computers and TVs from rich countries are often shipped to countries such as Ghana, labelled as second-hand goods. Much of it can't be reused and ends up at dumps, where workers burn it to recover valuable metals.",
+  chain:["Firms in rich countries ship old electronics abroad instead of recycling them safely at home.",
+         "Shipping waste abroad is much cheaper than safe recycling.",
+         "Workers, often young people, at dumps such as Agbogbloshie in Accra, Ghana, and the people living nearby.",
+         "Burning cables to recover copper releases toxic fumes and heavy metals, harming health and polluting soil and water.",
+         "Media investigations damage the brands whose products turn up there, and governments bring in stricter producer-responsibility rules for e-waste."],
+  decoys:["Ghana's government pays electronics firms to send their waste.","Customers get a discount on new phones when they recycle."]}
+];
+const CONNECT = ["", "This means that", "However, the cost falls on", "As a result,", "However, in the long run,"];
+// ===== END OF EDITABLE TEXT =====
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const legend=()=>`<div class="legend">${STEPS.map((s,i)=>`<span class="c${i+1}">${i+1} · ${s.label}</span>`).join("")}</div>`;
+
+const S={view:"start",caseIdx:null,done:{},s1:null,s2:null};
+
+function render(){({start,stage1,stage2,finish})[S.view]()}
+
+function start(){
+  $("#app").innerHTML=`<div><div class="spec">Edexcel A Level Business · 4.4.2(c) Environmental considerations</div><h1>Who Else Pays the Price?</h1></div>
+  <p class="lead">When a business cuts costs on the environment, the cost doesn't disappear. It is passed on to other stakeholders who had no say. Build the five-step chain that explains how, then write one of your own.</p>
+  ${legend()}
+  <h2>Choose a case</h2>
+  <div class="cases">${CASES.map((c,i)=>`<button class="casebtn ${S.done[c.id]?"done":""}" data-i="${i}"><b>${esc(c.name)}</b><span>${esc(c.tag)}</span></button>`).join("")}</div>`;
+  document.querySelectorAll(".casebtn").forEach(b=>b.onclick=()=>{S.caseIdx=+b.dataset.i;newStage1();S.view="stage1";render()});
+}
+
+function newStage1(){
+  const c=CASES[S.caseIdx];
+  const cards=[...c.chain.map((t,i)=>({id:"k"+i,text:t,step:i})),...c.decoys.map((t,i)=>({id:"d"+i,text:t,step:-1}))];
+  S.s1={cards:shuffle(cards),place:{},locked:{},wrong:{},sel:null,msg:"",solved:false,checks:0};
+}
+function stage1(){
+  const c=CASES[S.caseIdx],R=S.s1,byId=Object.fromEntries(R.cards.map(k=>[k.id,k]));
+  const inSlot=i=>Object.keys(R.place).find(id=>R.place[id]===i);
+  const deck=R.cards.filter(k=>R.place[k.id]===undefined);
+  const card=k=>`<div class="card ${R.locked[k.id]?"ok":""} ${R.wrong[k.id]?"wrong":""} ${R.sel===k.id?"sel":""}" data-id="${k.id}" tabindex="${R.locked[k.id]?-1:0}">${esc(k.text)}</div>`;
+  $("#app").innerHTML=`<div class="bar"><button class="btn" id="back">← All cases</button><span class="spec">Stage 1 of 2</span></div>
+  <h2>${esc(c.name)}: put the chain in order</h2>
+  <p class="lead">${esc(c.summary)}</p>
+  <p class="lead">Drag each card into the right link, or tap a card and then tap a link. Two cards don't belong in this chain: leave them in the pile.</p>
+  <div class="bar"><button class="btn primary" id="chk" ${R.solved?"disabled":""}>Check</button><button class="btn" id="rs">Reset</button><span class="msg" aria-live="polite">${esc(R.msg)}</span></div>
+  <div class="stage">
+    <div class="chain">${STEPS.map((s,i)=>{const id=inSlot(i);return `${i?'<div class="link"></div>':""}<div class="slot c${i+1}" data-slot="${i}" tabindex="0" role="button" aria-label="Link ${i+1}: ${s.label}"><span class="sl">${i+1} · ${s.label}</span>${id?card(byId[id]):`<span class="q">${s.q}</span>`}</div>`}).join("")}</div>
+    <div class="deck" data-slot=""><h3>Card pile</h3>${deck.map(card).join("")||'<span class="msg">Pile empty.</span>'}</div>
+  </div>
+  ${R.solved?`<h2>Your finished chain</h2><div class="para">${c.chain.map((t,i)=>`${CONNECT[i]?`<span class="conn">${CONNECT[i]}</span> `:""}<span class="p c${i+1}">${esc(i>0?lower(t):t)}</span>`).join(" ")}</div>
+  <div class="bar"><button class="btn primary" id="go2">Stage 2: write your own chain →</button></div>`:""}`;
+  $("#back").onclick=()=>{S.view="start";render()};
+  $("#rs").onclick=()=>{newStage1();render()};
+  document.querySelectorAll(".card").forEach(el=>{const id=el.dataset.id;if(R.locked[id])return;
+    el.draggable=true;el.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",id)});
+    el.addEventListener("click",e=>{e.stopPropagation();R.sel=R.sel===id?null:id;R.msg="";render()});
+    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}})});
+  document.querySelectorAll("[data-slot]").forEach(z=>{
+    z.addEventListener("dragover",e=>{e.preventDefault();z.classList.add("over")});
+    z.addEventListener("dragleave",()=>z.classList.remove("over"));
+    z.addEventListener("drop",e=>{e.preventDefault();put(e.dataTransfer.getData("text/plain"),z.dataset.slot)});
+    z.addEventListener("click",()=>{if(R.sel)put(R.sel,z.dataset.slot)});
+    z.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===z){e.preventDefault();if(R.sel)put(R.sel,z.dataset.slot)}});
+  });
+  $("#chk").onclick=()=>{
+    R.wrong={};let wrong=0;
+    Object.entries(R.place).forEach(([id,slot])=>{if(R.locked[id])return;if(byId[id].step===slot){R.locked[id]=true}else{R.wrong[id]=true;delete R.place[id];wrong++}});
+    R.checks++;
+    const lockedN=Object.keys(R.locked).length;
+    if(lockedN===5){R.solved=true;S.done[c.id]=true;R.msg=`Chain complete in ${R.checks} check${R.checks>1?"s":""}. Both decoys stayed out.`}
+    else R.msg=`${lockedN} of 5 links correct.${wrong?" Cards marked ✗ went back to the pile.":""}`;
+    R.sel=null;render();
+  };
+  const g=$("#go2");if(g)g.onclick=()=>{newStage2();S.view="stage2";render()};
+}
+function lower(t){return t[0].toLowerCase()+t.slice(1)}
+function put(id,slot){
+  const R=S.s1;if(!id||R.locked[id])return;
+  if(slot===""||slot===undefined){delete R.place[id]}
+  else{slot=+slot;const cur=Object.keys(R.place).find(k=>R.place[k]===slot);
+    if(cur){if(R.locked[cur]){R.msg="That link is already correct.";R.sel=null;return render()}delete R.place[cur]}
+    R.place[id]=slot}
+  delete R.wrong[id];R.sel=null;R.msg="";render();
+}
+
+function newStage2(){
+  const others=CASES.map((c,i)=>i).filter(i=>i!==S.caseIdx);
+  S.s2={idx:others[Math.floor(Math.random()*others.length)],text:["","","","",""],shown:false,ticks:[false,false,false,false]};
+}
+function stage2(){
+  const R=S.s2,c=CASES[R.idx];
+  const TICKS=["I named a specific stakeholder","I explained the consequence for them","I linked back to the business","I used connectives (this means that, as a result, however)"];
+  $("#app").innerHTML=`<div class="bar"><button class="btn" id="back">← All cases</button><span class="spec">Stage 2 of 2</span></div>
+  <h2>Build your own chain: ${esc(c.name)}</h2>
+  <div class="panel"><p class="summary">${esc(c.summary)}</p></div>
+  <p class="lead">No cards this time. Write each link yourself, using the sentence starters. Then compare with the model answer.</p>
+  <div class="write">${STEPS.map((s,i)=>`<div class="wbox c${i+1}"><label for="w${i}">${i+1} · ${s.label}</label><span class="hint">${s.q}</span>
+    <textarea id="w${i}" placeholder="${esc(s.starter)}">${esc(R.text[i])}</textarea>
+    ${R.shown?`<div class="model"><b>Model</b>${esc(c.chain[i])}</div>`:""}</div>`).join("")}</div>
+  <div class="bar"><button class="btn primary" id="show">${R.shown?"Hide":"Reveal"} model answer</button><button class="btn" id="other">Try a different case</button></div>
+  <div class="panel"><h2>Check your chain</h2><div class="check">${TICKS.map((t,i)=>`<label><input type="checkbox" id="t${i}" ${R.ticks[i]?"checked":""}>${t}</label>`).join("")}</div>
+  <div class="bar"><button class="btn primary" id="fin">Finish</button></div></div>`;
+  STEPS.forEach((_,i)=>$("#w"+i).oninput=e=>R.text[i]=e.target.value);
+  TICKS.forEach((_,i)=>$("#t"+i).onchange=e=>R.ticks[i]=e.target.checked);
+  $("#show").onclick=()=>{R.shown=!R.shown;render()};
+  $("#other").onclick=()=>{let n;do{n=Math.floor(Math.random()*CASES.length)}while(n===R.idx||n===S.caseIdx);R.idx=n;R.text=["","","","",""];R.shown=false;R.ticks=[false,false,false,false];render()};
+  $("#back").onclick=()=>{S.view="start";render()};
+  $("#fin").onclick=()=>{S.view="finish";render()};
+}
+function finish(){
+  const n=Object.keys(S.done).length;
+  $("#app").innerHTML=`<div><div class="spec">Edexcel A Level Business · 4.4.2(c)</div><h1>Now use your chain</h1></div>
+  <div class="panel"><p class="lead">You completed ${n} of ${CASES.length} card chains.</p>
+  ${legend()}
+  <h2>Exam practice (10 marks)</h2>
+  <p class="summary">Assess the reasons why a multinational corporation might choose to cut costs at the expense of the environment.</p>
+  <p class="lead">Use the five links for each point, and finish with a judgement: do the short-term savings outweigh the long-term costs?</p>
+  <div class="bar"><button class="btn" id="home">Back to the cases</button></div></div>`;
+  $("#home").onclick=()=>{S.view="start";render()};
+}
+render();
+</script>
+
+<link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--bg:#FAF6EC!important;--surface:#FFFDF7!important;--sunk:#F1EBDC!important;--ink:#1A1714!important;--muted:#5E574B!important;--line:#DCD1BA!important;--accent:#1D4A36!important;--accent-ink:#FFFDF7!important;--good:#1F6B3A!important;--good-bg:#E3F0E5!important;--bad:#A8191F!important;--bad-bg:#F8E6E4!important}</style></body></html>

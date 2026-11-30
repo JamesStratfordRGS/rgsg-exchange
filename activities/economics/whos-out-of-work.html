@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who's out of work?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: classroom-clear, newsroom-sharp
+   IDEA: a stack of local-paper clippings, each one a person out of work
+   PICTURE: the live diagram students drag and click to show the unemployment
+   COLOUR and TYPE: white newsprint, black ink, tabloid red; Oswald heads, Source Sans body
+   LAYOUT: name tabs, clipping beside the questions, diagram full width below */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#15171a,#eceef0);--mut:light-dark(#596068,#a3a9b0);--rule:light-dark(#d7dadf,#33383e);--card:light-dark(#f3f4f6,#1b1e22);--red:light-dark(#d1241b,#ff6157);--d:light-dark(#1f5fbf,#78a6ff);--s:light-dark(#c96400,#ffa54f);--ok:light-dark(#1b8048,#4fd18a);--amb:light-dark(#b98300,#ffc84d);--lf:light-dark(#7a3fb5,#c29bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4", Georgia, serif;overflow-x:clip}
+h1,h2,h3,.tab{font-family:"EB Garamond", Georgia, serif;font-weight:600;line-height:1.08}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+header{padding-top:30px}
+h1{font-size:clamp(34px,5vw,52px);margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--mut);max-width:64ch}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:20px;border-bottom:3px solid var(--ink)}
+.tab{font-weight:500;font-size:19px;padding:10px 18px;min-height:44px;border:0;background:transparent;color:var(--mut);border-radius:8px 8px 0 0;cursor:pointer}
+.tab:hover{color:var(--ink)}.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tab.done::after{content:" ✓";color:var(--ok)}
+main{padding-block:28px 56px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);align-items:start}
+.clip{border-top:6px solid var(--red);padding-top:14px}
+.clip h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 14px;text-wrap:balance}
+.clip p{margin:0 0 12px;max-width:62ch}
+.steps{display:grid;gap:16px}
+.q{background:var(--card);border-radius:10px;padding:18px}
+.qh{font-weight:700;font-size:18px;margin:0 0 10px}
+.opts button,.nud button,.reset{display:block;width:100%;text-align:left;min-height:44px;padding:10px 14px;margin-bottom:8px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:8px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));opacity:1}
+.opts button.wrong{border-color:var(--red);opacity:.6}
+.opts button:disabled:not(.right){opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+.fb{margin:6px 0 0;min-height:1.5em;font-weight:600}.fb.good{color:var(--ok)}.fb.bad{color:var(--red)}
+.dg{margin-top:34px;padding-top:20px;border-top:3px solid var(--ink)}
+.inst{font-size:19px;margin:0 0 14px;max-width:70ch}
+.plots{display:grid;gap:22px;max-width:640px}
+.plots.two{max-width:1120px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+figure{margin:0}figcaption{font-weight:700;font-size:15px;margin-bottom:4px}
+svg.plot{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+.nud{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.nud button{width:auto;margin:0;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px;font-size:15px}
+.legend i{display:inline-block;width:15px;height:15px;border-radius:3px;margin-right:7px;vertical-align:-2px;opacity:.55}
+i.sh-ok{background:var(--ok)}i.sh-amb{background:var(--amb)}i.sh-red{background:var(--red)}
+.why{display:grid;gap:16px;margin-top:28px;max-width:880px}
+.model{margin-top:18px;max-width:880px;padding:18px 22px;border-left:5px solid var(--ok);background:var(--card);border-radius:0 10px 10px 0}
+.model h3{font-size:24px;margin:0 0 6px}.model p{margin:0}
+.reset{width:auto;margin-top:26px;color:var(--mut)}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.c-d{stroke:var(--d);stroke-width:3}.c-s{stroke:var(--s);stroke-width:3}.c-ink{stroke:var(--ink);stroke-width:3}.c-lf{stroke:var(--lf);stroke-width:3}.c-red{stroke:var(--red);stroke-width:3.5}
+.ghost{stroke:var(--mut);stroke-width:2;stroke-dasharray:6 5;opacity:.75}.wl{stroke:var(--mut);stroke-width:2}
+.dot{stroke:var(--mut);stroke-width:1.3;stroke-dasharray:3 4}.pt{fill:var(--ink)}
+svg text{fill:var(--ink);font:700 13px "Source Serif 4", Georgia, serif}
+svg .tl{fill:var(--mut);font-size:12.5px;font-weight:600}svg .al{fill:var(--mut);font-weight:600}
+.t-d{fill:var(--d)!important}.t-s{fill:var(--s)!important}.t-lf{fill:var(--lf)!important}.t-red{fill:var(--red)!important}
+.hit{stroke:transparent;stroke-width:24;cursor:pointer;touch-action:none}.bg{fill:transparent}
+.sh-red{fill:var(--red);opacity:.2}.sh-ok{fill:var(--ok);opacity:.24}.sh-amb{fill:var(--amb);opacity:.3}
+.bar-red{stroke:var(--red);stroke-width:6;stroke-linecap:round}
+@keyframes pl{50%{stroke-width:6.5}}.pulse{animation:pl 1.1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+table{border-collapse:collapse;width:100%;margin-top:10px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:15px;color:var(--mut)}td.lock{color:var(--mut);font-style:italic}
+footer{color:var(--mut);font-size:14px;padding-bottom:30px}
+@media(max-width:860px){.top{grid-template-columns:1fr}}
+@media(max-width:600px){.tab{padding:8px 12px;font-size:17px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-weight:600;font-style:normal}}
+</style></head><body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-2.html">← The RGSG Exchange</a><span>Economics · Theme 2 · <b>§ 2.1</b></span></div></nav>
+<header class="wrap"><h1>Who's out of work?</h1>
+<p>Five people, five stories. For each one, name the type of unemployment, choose the diagram that shows it, then show it on the graph.</p>
+<nav id="tabs" aria-label="Case studies"></nav></header>
+<main class="wrap" id="cases"></main>
+<footer class="wrap">The people and stories are invented, based on real UK patterns.</footer>
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=(s,r=document)=>r.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TYPES={cyc:'Cyclical (demand-deficient)',str:'Structural',rw:'Real wage (classical)',sea:'Seasonal',fri:'Frictional'};
+const DIAGS=[{id:'adas',t:'AD/AS diagram',f:'cyc'},{id:'b2b',t:'Product market and labour market, side by side',f:'str'},{id:'nmw',t:'Labour market with a wage floor above equilibrium',f:'rw'},{id:'two',t:'Labour market with demand in two different months',f:'sea'},{id:'nat',t:'Labour market with AJ and the labour force (LF)',f:'fri'}];
+
+function Plot(svg,o){
+ const L=50,R=336,T=16,B=256,xm=o.xm||10,ym=10,X=x=>L+x*(R-L)/xm,Y=y=>B-y*(B-T)/ym;
+ svg.setAttribute('viewBox','0 0 380 300');
+ const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+ const id='c'+Math.random().toString(36).slice(2,8),cp=mk('clipPath',{id},mk('defs',{},svg));
+ mk('rect',{x:L,y:T-6,width:R-L+30,height:B-T+6},cp);
+ const g={};['shade','guide','curve'].forEach(n=>g[n]=mk('g',{'clip-path':`url(#${id})`},svg));['axis','label','hit'].forEach(n=>g[n]=mk('g',{},svg));
+ mk('path',{d:`M${L} ${T-8}V${B}H${R+18}`,class:'ax'},g.axis);
+ mk('text',{x:L+8,y:T+4,class:'al'},g.axis).textContent=o.y;
+ mk('text',{x:R+18,y:B+38,'text-anchor':'end',class:'al'},g.axis).textContent=o.x;
+ mk('text',{x:L-6,y:B+16,'text-anchor':'end',class:'tl'},g.axis).textContent='O';
+ mk('rect',{x:L,y:T-8,width:R-L+22,height:B-T+8,class:'bg','data-n':'bg'},g.hit);
+ const P={svg,X,Y,g,mk,
+  ln:(par,x1,y1,x2,y2,c)=>mk('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),class:c},par),
+  mv:(e,x1,y1,x2,y2)=>{e.setAttribute('x1',X(x1));e.setAttribute('y1',Y(y1));e.setAttribute('x2',X(x2));e.setAttribute('y2',Y(y2))},
+  tx(par,x,y,s,c,dx=0,dy=0,an='start'){const e=mk('text',{x:X(x)+dx,y:Y(y)+dy,class:c||'','text-anchor':an},par);e.textContent=s;return e},
+  rect:(par,x0,y0,x1,y1,c)=>mk('rect',{x:X(Math.min(x0,x1)),y:Y(Math.max(y0,y1)),width:Math.abs(X(x1)-X(x0)),height:Math.abs(Y(y1)-Y(y0)),class:c},par),
+  dot:(par,x,y)=>mk('circle',{cx:X(x),cy:Y(y),r:4.5,class:'pt'},par),
+  xt:(par,x,s)=>P.tx(par,x,0,s,'tl',0,18,'middle'),
+  yt:(par,y,s)=>P.tx(par,0,y,s,'tl',-7,4,'end'),
+  curve(x1,y1,x2,y2,c,name,lab,ldx=5,ldy=4,end=1){
+   const line=P.ln(g.curve,x1,y1,x2,y2,c),hit=P.ln(g.hit,x1,y1,x2,y2,'hit');hit.dataset.n=name;
+   const t=P.tx(g.label,end?x2:x1,end?y2:y1,lab,'t-'+c.slice(2),ldx,ldy);
+   return{line,hit,t,at(dx,dy){[line,hit].forEach(e=>P.mv(e,x1+dx,y1+dy,x2+dx,y2+dy));t.setAttribute('x',X((end?x2:x1)+dx)+ldx);t.setAttribute('y',Y((end?y2:y1)+dy)+ldy)}}}};
+ const toD=e=>{const m=svg.getScreenCTM();if(!m)return{x:-9,y:-9};const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(m.inverse());return{x:(r.x-L)*xm/(R-L),y:(B-r.y)*ym/(B-T)}};
+ let moved=false;
+ svg.addEventListener('pointerdown',e=>{const d=P.drag,n=e.target.dataset&&e.target.dataset.n;if(!d||n!==d.n||!d.ok())return;e.preventDefault();moved=false;svg.setPointerCapture(e.pointerId);const s=toD(e);d.start();
+  const mv=ev=>{moved=true;d.move(toD(ev),s)},up=()=>{svg.removeEventListener('pointermove',mv);svg.removeEventListener('pointerup',up);svg.removeEventListener('pointercancel',up);d.end()};
+  svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up)});
+ svg.addEventListener('click',e=>{if(moved){moved=false;return}const n=(e.target.dataset&&e.target.dataset.n)||'out';P.onTap&&P.onTap(n,toD(e))});
+ return P}
+const eqL=(p,par,x,y)=>{p.ln(par,x,0,x,y,'dot');p.ln(par,0,y,x,y,'dot');p.dot(par,x,y)};
+const LR=['◀ Shift left','Shift right ▶'];
+
+const CASES=[
+{name:'Dan',type:'cyc',diag:'adas',head:'Warehouse lets 300 go as shoppers tighten their belts',
+ story:['Dan, 34, has picked orders at an online retailer’s warehouse near Northampton for six years.','With prices still high and confidence falling across the UK, households have cut back. Orders dropped by a fifth over the winter, so the firm let its night shift go.','Dan has applied for twelve similar jobs. Every warehouse gives the same answer: no hiring until spending picks up.'],
+ typeOk:'Right. Spending has fallen across the whole economy, so firms need fewer workers. This is demand-deficient (cyclical) unemployment.',
+ typeHints:{str:'Warehouses haven’t disappeared and Dan’s skills still match the jobs. What has happened to how much people buy?',rw:'Nothing has pushed Dan’s wage above the market rate. Look at what has happened to spending.',sea:'Is this a dip that happens every year? The story says confidence is falling across the whole UK.',fri:'Dan isn’t between jobs by choice: there are hardly any vacancies to move into.'},
+ diagOk:'Yes. Cyclical unemployment comes from a fall in AD, so we need the AD/AS diagram.',
+ plots:[{x:'Real GDP',y:'Price level',cap:'The UK economy'}],nudge:{1:LR},
+ build([p],u){
+  u.tasks(['Click the curve that shifts when households spend less.','Drag AD to the left to show the fall in spending.','Click on the negative output gap: the gap between actual output and full-employment output.']);
+  p.curve(.6,1.45,9.4,8.05,'c-s','sr','SRAS');p.curve(6,.3,6,9.6,'c-ink','lr','LRAS',-16,-6);
+  const gh=p.ln(p.g.guide,2,9.1,9.5,2.35,'ghost'),ghT=p.tx(p.g.label,9.5,2.35,'AD','tl',5,4);gh.style.display=ghT.style.display='none';
+  const ad=p.curve(2,9.1,9.5,2.35,'c-d','ad','AD');
+  eqL(p,p.g.guide,6,5.5);p.xt(p.g.axis,6,'Yfe');p.yt(p.g.axis,5.5,'P');
+  const dg=p.mk('g',{},p.g.guide),dl=p.mk('g',{},p.g.axis);let s=0,s0=0;const xe=()=>6-.545*s;
+  const draw=()=>{ad.at(-s,0);ad.t.textContent=s>.05?'AD1':'AD';gh.style.display=ghT.style.display=s>.05?'':'none';dg.innerHTML=dl.innerHTML='';if(s>.05){const x=xe(),y=1+.75*x;eqL(p,dg,x,y);if(s>1.3){p.xt(dl,x,'Y1');p.yt(dl,y,'P1')}}};
+  const chk=()=>{if(s>=1.8){ad.line.classList.remove('pulse');u.say('AD has shifted left. Real GDP falls from Yfe to Y1 and the price level falls.','good');u.next()}else if(s>0)u.say('Keep going: a recession is a big fall in AD. Shift it further left.','')};
+  u.onNudge=d=>{if(u.k!==1)return;s=clamp(s-d*.45,0,4);draw();chk()};
+  p.drag={n:'ad',ok:()=>u.k===1,start(){s0=s},move(q,a){s=clamp(s0+a.x-q.x,0,4);draw()},end:chk};
+  p.onTap=(n,q)=>{
+   if(u.k===0){if(n==='ad'){ad.line.classList.add('pulse');u.say('Yes. Consumption is the largest part of AD = C + I + G + (X − M).','good');u.next()}
+    else u.say(n==='sr'?'SRAS shifts when firms’ costs change. This story is about households spending less.':n==='lr'?'LRAS is the economy’s productive capacity. Nothing has destroyed the warehouse or Dan’s skills.':'Click directly on one of the three lines.','bad')}
+   else if(u.k===1)u.say('Press on the AD line and slide it left, or use the buttons below the diagram.','');
+   else if(u.k===2){const x=xe(),y=1+.75*x;if(q.x>x-.2&&q.x<6.2&&q.y<y+.5&&q.y>-1.3){p.rect(p.g.shade,x,0,6,y,'sh-red');p.ln(p.g.shade,x,.08,6,.08,'bar-red');p.tx(p.g.label,x-.15,.55,'Negative output gap','t-red',0,0,'end');u.say('That’s it. The economy is producing Y1, below full-employment output Yfe. The gap is lost output and lost jobs, including Dan’s.','good');u.next()}
+    else u.say('Look along the horizontal axis. Where is the economy producing now, and where could it produce at full employment?','bad')}}},
+ why:[{q:'Which chain of reasoning explains why Dan lost his job?',o:[{t:'Confidence falls → consumption falls → AD shifts left → firms cut output → labour is a derived demand, so fewer workers are needed',ok:1,h:'That’s the full chain, from the cause to Dan.'},{t:'Confidence falls → firms’ costs rise → SRAS shifts left → output falls, so firms lay off workers',h:'Confidence affects how much households spend. That is a demand-side change, not a cost change.'},{t:'Consumption falls → AD shifts left → the price level falls → real wages rise above equilibrium, so firms can afford fewer workers',h:'That mixes in the classical (real wage) story. Here the problem is not enough demand for goods.'},{t:'Consumption falls → LRAS shifts left → productive capacity shrinks → there are fewer jobs in the long run',h:'Nothing has reduced the economy’s capacity. The warehouse could run at full speed if orders came back.'}]},
+  {q:'Which policy would most directly reduce this type of unemployment?',o:[{t:'Expansionary fiscal or monetary policy, such as cutting interest rates or raising government spending, to boost AD',ok:1,h:'Right. Fix the cause: shift AD back to the right and close the output gap.'},{t:'Government-funded retraining schemes for warehouse workers',h:'Retraining helps when skills don’t match the jobs (structural). Dan’s skills are fine; there just isn’t enough demand.'},{t:'Cutting the minimum wage so firms can afford more workers',h:'Dan isn’t priced out of work. Firms won’t hire more if there are no extra orders to fill.'},{t:'Better job-matching websites so Dan finds vacancies faster',h:'That reduces frictional unemployment. Here there are hardly any vacancies to find.'}]}],
+ model:'Falling consumer confidence and squeezed real incomes reduce consumption, the largest component of AD. AD shifts left, so real GDP falls from Yfe to Y1 and a negative output gap opens. Labour is a derived demand: with fewer orders, the warehouse needs fewer pickers, so Dan is laid off. This is demand-deficient (cyclical) unemployment. It should fall as AD recovers, and lower interest rates or higher government spending could speed that up.',
+ cause:'A fall in AD in a downturn',fix:'Expansionary fiscal or monetary policy'},
+
+{name:'Gareth',type:'str',diag:'b2b',head:'Thirty years at the furnace, and no one wants my skills',
+ story:['Gareth, 52, worked on a blast furnace at a steelworks in South Wales for thirty years.','Cheaper imported steel has cut demand for steel made in the UK, and the furnace has closed for good.','There are vacancies: software jobs in Cardiff and care work across the valley. But Gareth has no IT qualifications, and the nearest jobs that use his skills are hundreds of miles away.'],
+ typeOk:'Right. Demand for a whole industry’s product has fallen for good, and Gareth’s skills don’t match the vacancies that exist. That’s structural unemployment.',
+ typeHints:{cyc:'Is the whole economy short of demand? There are vacancies nearby, just not ones that match Gareth’s skills.',rw:'Nobody has pushed steelworkers’ wages above the market rate. What has happened to demand for UK steel?',sea:'Steel isn’t a seasonal product, and the furnace isn’t coming back in spring.',fri:'Frictional unemployment is a short gap between jobs. Gareth’s whole industry has shrunk and his skills don’t match the jobs available.'},
+ diagOk:'Yes. Putting the product market next to the labour market shows how a fall in demand for steel feeds through to demand for steelworkers.',
+ plots:[{x:'Quantity of UK steel',y:'Price',cap:'Product market: UK-made steel'},{x:'Number of steelworkers',y:'Wage',cap:'Labour market: steelworkers in South Wales'}],nudge:{1:LR},
+ build([a,b],u){
+  u.tasks(['In the product market, click the curve that shifts when demand for UK steel falls.','Drag D to the left. Watch what happens in the labour market.','In the labour market, click on the jobs lost.']);
+  const mk=(p,dn,sn,pl)=>{p.curve(.5,1.4,9,8.2,'c-s','s',sn);const gh=p.ln(p.g.guide,1,8.2,9.5,1.4,'ghost');gh.style.display='none';const D=p.curve(1,8.2,9.5,1.4,'c-d','d',dn);eqL(p,p.g.guide,5,5);p.xt(p.g.axis,5,'Q');p.yt(p.g.axis,5,pl);return{p,D,gh,dn,pl,dg:p.mk('g',{},p.g.guide),dl:p.mk('g',{},p.g.axis)}};
+  const M=[mk(a,'D','S','P'),mk(b,'DL','SL','W')];let s=0,s0=0;
+  const draw=()=>M.forEach(m=>{m.D.at(-s,0);m.D.t.textContent=s>.05?m.dn+'1':m.dn;m.gh.style.display=s>.05?'':'none';m.dg.innerHTML=m.dl.innerHTML='';if(s>.05){const x=5-.5*s,y=5-.4*s;eqL(m.p,m.dg,x,y);if(s>1.4){m.p.xt(m.dl,x,'Q1');m.p.yt(m.dl,y,m.pl+'1')}}});
+  const chk=()=>{if(s>=2){M[0].D.line.classList.remove('pulse');u.say('Demand for steelworkers falls too. Labour is a derived demand: fewer tonnes of steel means fewer workers needed.','good');u.next()}else if(s>0)u.say('Keep going: the fall in demand is large and permanent.','')};
+  u.onNudge=d=>{if(u.k!==1)return;s=clamp(s-d*.5,0,3.6);draw();chk()};
+  a.drag={n:'d',ok:()=>u.k===1,start(){s0=s},move(q,st){s=clamp(s0+st.x-q.x,0,3.6);draw()},end:chk};
+  a.onTap=n=>{if(u.k===0){if(n==='d'){M[0].D.line.classList.add('pulse');u.say('Yes. Buyers want less UK-made steel at every price, so demand shifts.','good');u.next()}else u.say(n==='s'?'Supply shifts when the cost of making steel changes. What has happened to buyers’ demand for UK steel?':'Click directly on one of the lines.','bad')}else if(u.k===1)u.say('Press on D and slide it left, or use the buttons.','');else if(u.k===2)u.say('Now look at the labour market.','bad')};
+  b.onTap=(n,q)=>{if(u.k<2){u.say('Start with the product market. That’s where the change begins.','bad');return}if(u.k===2){const x=5-.5*s,y=5-.4*s;if(q.x>x-.2&&q.x<5.2&&q.y<5.5&&q.y>-1.3){b.rect(b.g.shade,x,0,5,y,'sh-red');b.ln(b.g.shade,x,.08,5,.08,'bar-red');b.tx(b.g.label,x-.15,.55,'Jobs lost','t-red',0,0,'end');u.say('Right. Employment falls from Q to Q1. Gareth is one of these workers.','good');u.next()}else u.say('Look along the labour market’s horizontal axis. How many steelworkers were employed before, and how many now?','bad')}}},
+ why:[{q:'Why does demand for steelworkers fall when demand for UK steel falls?',o:[{t:'Labour is a derived demand: firms hire workers to make output, so less steel sold means fewer workers needed',ok:1,h:'Right. Demand for labour comes from demand for the product.'},{t:'Steelworkers’ wages rise, so firms move up the demand curve for labour',h:'Look at your diagram: the whole labour demand curve shifted left. That’s a shift, not a movement along it.'},{t:'The supply of steelworkers increases, pushing wages and jobs down',h:'Supply didn’t move on your diagram. More workers wanting jobs would raise employment, not cut it.'},{t:'Workers leave the industry for better-paid jobs, so firms need fewer of them',h:'Gareth didn’t choose to leave. Firms stopped demanding his labour.'}]},
+  {q:'There are vacancies nearby. Why does Gareth stay unemployed?',o:[{t:'Occupational and geographical immobility: his skills don’t fit the local vacancies, and moving to where his skills are used is costly',ok:1,h:'Right. Skills and location both stop him filling the jobs that exist.'},{t:'He is voluntarily unemployed because he won’t accept the going wage',h:'The story gives no sign he is turning jobs down. He can’t do the jobs on offer without retraining.'},{t:'There are no vacancies anywhere in the economy',h:'Read the story again: there are vacancies in software and care work.'},{t:'His wage is held above equilibrium by a minimum wage',h:'That’s real wage unemployment. Nothing here is about a wage floor.'}]}],
+ model:'Cheaper imports reduce demand for UK-made steel, so demand in the product market shifts left. Labour is a derived demand, so demand for steelworkers also shifts left and employment falls from Q to Q1. Gareth cannot move easily into the vacancies that do exist. He is occupationally immobile, because his skills don’t transfer to software or care work, and geographically immobile, because similar jobs are far away. This mismatch between workers and the available jobs is structural unemployment. It can last for years, so supply-side policies such as retraining and help with relocation are needed.',
+ cause:'A permanent fall in demand for an industry; skills or location don’t match the vacancies',fix:'Retraining, education, help to relocate'},
+
+{name:'Maya',type:'rw',diag:'nmw',head:'Café owners cut Saturday shifts after another pay rise',
+ story:['Maya, 18, wants weekend work in a café or shop in Leeds while she finishes sixth form.','In April the minimum wage for 18 to 20-year-olds rose again. Several cafés on her high street say they can’t afford it, so they have cut Saturday shifts and stopped hiring.','At the higher rate, more young people are looking for weekend work. Maya is one of many applying, and she still hasn’t found a job.'],
+ typeOk:'Right. The minimum wage holds the wage above equilibrium, so more people want work than firms want to hire. That’s real wage (classical) unemployment.',
+ typeHints:{cyc:'The cafés are still busy, so spending hasn’t collapsed. What has changed is the price of labour.',str:'Café work hasn’t disappeared and needs no rare skills. Something has changed the wage.',sea:'This didn’t start at a time of year. It started when the wage rose in April.',fri:'Maya isn’t taking time to find the right job. There aren’t enough jobs at the new wage for everyone who wants one.'},
+ diagOk:'Yes. A labour market with a wage floor shows what happens when the wage can’t fall to equilibrium.',
+ plots:[{x:'Number of young workers',y:'Wage',cap:'Labour market: young café and shop workers'}],nudge:{0:['▼ Lower','Raise ▲']},
+ build([p],u){
+  const B={emp:{t:'Click the workers who still have a job, now paid the higher wage.',c:'sh-ok',l:'Still employed, at a higher wage (O to Qd)'},lost:{t:'Click the workers who lost their job when the wage rose.',c:'sh-amb',l:'Lost their job (Qd to Qe)'},join:{t:'Click the people who joined the market at the higher wage but can’t find a job.',c:'sh-red',l:'Joined the market, can’t find work (Qe to Qs)'}};
+  const ord=shuf(['emp','lost','join']);
+  u.tasks(['Drag the red NMW line up from the equilibrium wage, to set a minimum wage above We.','Click on the disequilibrium: the excess supply of labour along the NMW line.',...ord.map(k=>B[k].t)]);
+  p.curve(.5,8.6,9.6,1.32,'c-d','d','D');p.curve(.5,1.4,9.6,8.68,'c-s','s','S');
+  eqL(p,p.g.guide,5,5);p.yt(p.g.axis,5,'We');p.xt(p.g.axis,5,'Qe');
+  let w=5,w0=5;const Qd=()=>(9-w)/.8,Qs=()=>(w-1)/.8;
+  const nm=p.curve(0,5,9.8,5,'c-red','nmw','NMW');nm.line.classList.add('pulse');
+  const dg=p.mk('g',{},p.g.guide),dl=p.mk('g',{},p.g.axis);
+  const draw=()=>{nm.at(0,w-5);dg.innerHTML=dl.innerHTML='';if(w>5.15){const d=Qd(),s=Qs();p.ln(dg,d,0,d,w,'dot');p.ln(dg,s,0,s,w,'dot');p.dot(dg,d,w);p.dot(dg,s,w);if(w>5.8){p.xt(dl,d,'Qd');p.xt(dl,s,'Qs')}}};
+  const chk=()=>{if(w>=6.4){nm.line.classList.remove('pulse');u.say('The NMW is now above We. At this wage firms only want Qd workers, but Qs people want to work.','good');u.next()}else if(w>5)u.say('Higher: set the NMW clearly above the equilibrium wage.','')};
+  u.onNudge=d=>{if(u.k!==0)return;w=clamp(w+d*.4,5,7.6);draw();chk()};
+  p.drag={n:'nmw',ok:()=>u.k===0,start(){w0=w},move(q,a){w=clamp(w0+q.y-a.y,5,7.6);draw()},end:chk};
+  p.onTap=(n,q)=>{const k=u.k;
+   if(k===0){u.say('Press on the red NMW line and slide it up, or use the buttons.','');return}
+   if(k===1){if(Math.abs(q.y-w)<.8&&q.x>Qd()-.3&&q.x<Qs()+.3){p.ln(p.g.shade,Qd(),w,Qs(),w,'bar-red');p.tx(p.g.label,5,w+.45,'Excess supply','t-red',0,0,'middle');u.say('Yes. At the NMW, Qs is greater than Qd, so the labour market is in disequilibrium.','good');u.next()}else u.say('Look along the NMW line. Where does it cut D, and where does it cut S?','bad');return}
+   if(k<5){if(q.y>w+.6||q.y<-1.3){u.say('Click inside the area under the NMW line.','bad');return}
+    const band=q.x<Qd()?'emp':q.x<5?'lost':q.x<Qs()?'join':'none',want=ord[k-2];
+    if(band===want){const r={emp:[0,Qd()],lost:[Qd(),5],join:[5,Qs()]}[band];p.rect(p.g.shade,r[0],0,r[1],w,B[band].c);u.legend(B[band].c,B[band].l);u.say(k===4?'All three groups found. Unemployment is Qs − Qd: the workers who lost their job plus the people who joined but can’t find work.':'Correct.','good');u.next()}
+    else u.say({emp:'Those workers are to the left of Qd: firms still want them at the NMW, so they keep their jobs.',lost:'Those workers had jobs at We, but at the NMW firms only want Qd. They sit between Qd and Qe.',join:'Those people didn’t want to work at We. The higher wage drew them in, between Qe and Qs.',none:'That’s beyond Qs: these people don’t want a job even at the NMW.'}[band]+' Try again.','bad')}}},
+ why:[{q:'Why does a minimum wage set above equilibrium cause unemployment?',o:[{t:'At the higher wage, firms demand less labour (Qd) and more people want to work (Qs), so there is an excess supply of labour',ok:1,h:'Right. Unemployment is the excess supply, Qs − Qd.'},{t:'The minimum wage reduces AD, so firms need fewer workers',h:'That’s the demand-deficient story. Here the problem is the price of labour, not a lack of spending.'},{t:'The higher wage shifts the demand curve for labour to the left',h:'A change in the wage causes a movement along the demand curve, not a shift.'},{t:'Workers are unwilling to work at the higher wage, so supply falls',h:'The opposite: a higher wage draws more people into the market.'}]},
+  {q:'Which point would weaken the argument that the minimum wage causes a lot of unemployment?',o:[{t:'If demand for labour is wage-inelastic, firms cut few jobs, so the gap between Qs and Qd stays small',ok:1,h:'Right. Elasticity decides how big the excess supply is.'},{t:'If supply of labour is very wage-elastic, many more people join the market at the higher wage',h:'That would widen the gap between Qs and Qd, making unemployment worse.'},{t:'If the minimum wage is set far above equilibrium',h:'The further above equilibrium, the bigger the excess supply.'},{t:'If firms can easily replace staff with self-service machines',h:'Easy substitution makes demand for labour more elastic, so more jobs are lost.'}]}],
+ model:'The minimum wage for Maya’s age group is set above the equilibrium wage, We. At this higher wage firms demand only Qd workers, so those between Qd and Qe lose their jobs. The higher wage also draws more people into the market, so Qs want to work. The result is an excess supply of labour, Qs − Qd, which is real wage (classical) unemployment. How large it is depends on the wage elasticities of demand for and supply of labour: if demand is inelastic, few jobs are lost.',
+ cause:'Wage held above equilibrium, e.g. by a minimum wage',fix:'Review minimum wage rates; cut employment costs such as employer NICs'},
+
+{name:'Jess',type:'sea',diag:'two',head:'Summer’s over, and so are the jobs in Newquay',
+ story:['Jess, 23, waits tables at a beach café in Newquay from Easter to October.','In August the town is packed and every café, surf school and campsite is hiring. By December the tourists have gone, and half the cafés on the seafront have shut for winter.','Jess is out of work until spring, just as she was last year. Her café will take her back at Easter.'],
+ typeOk:'Right. Demand for workers falls at the same time every year. That’s seasonal unemployment.',
+ typeHints:{cyc:'Is the whole UK economy in a downturn? This happens every winter, whatever the economy is doing.',str:'Tourism in Cornwall hasn’t declined for good. The jobs come back every Easter.',rw:'Jess’s wage hasn’t been pushed up. Demand for her work has dropped.',fri:'Frictional unemployment is the gap while moving between jobs. Jess’s job disappears because of the time of year.'},
+ diagOk:'Yes. Comparing demand for workers in August and December shows the seasonal swing.',
+ plots:[{x:'Number of hospitality workers',y:'Wage',cap:'Labour market: hospitality workers in Cornwall'}],nudge:{1:LR},
+ build([p],u){
+  u.tasks(['Click the curve that shifts when the tourists leave.','Drag demand from August to December.','Click on the seasonal unemployment at the going wage, W.']);
+  p.curve(.5,1.25,9.8,5.9,'c-s','s','S');p.ln(p.g.guide,0,5,9.8,5,'wl');p.yt(p.g.axis,5,'W');
+  const gh=p.ln(p.g.guide,4,8,10,3.5,'ghost'),ghT=p.tx(p.g.label,4,8,'D Aug','tl',6,-4);gh.style.display=ghT.style.display='none';
+  const D=p.curve(4,8,10,3.5,'c-d','d','D Aug',6,-4,0);
+  p.ln(p.g.guide,8,0,8,5,'dot');p.dot(p.g.guide,8,5);p.xt(p.g.axis,8,'Q Aug');
+  let s=0,s0=0;const Qd=()=>8-s,dg=p.mk('g',{},p.g.guide),dl=p.mk('g',{},p.g.axis);
+  const draw=()=>{D.at(-s,0);D.t.textContent=s>.05?'D Dec':'D Aug';gh.style.display=ghT.style.display=s>.05?'':'none';dg.innerHTML=dl.innerHTML='';if(s>.05){p.ln(dg,Qd(),0,Qd(),5,'dot');p.dot(dg,Qd(),5);if(s>1.7)p.xt(dl,Qd(),'Q Dec')}};
+  const chk=()=>{if(s>=2.5){D.line.classList.remove('pulse');u.say('Demand for hospitality workers falls in December. At the going wage W, firms now want only Q Dec workers.','good');u.next()}else if(s>0)u.say('Keep going: half the cafés have shut, so demand falls a lot.','')};
+  u.onNudge=d=>{if(u.k!==1)return;s=clamp(s-d*.5,0,4);draw();chk()};
+  p.drag={n:'d',ok:()=>u.k===1,start(){s0=s},move(q,a){s=clamp(s0+a.x-q.x,0,4);draw()},end:chk};
+  p.onTap=(n,q)=>{
+   if(u.k===0){if(n==='d'){D.line.classList.add('pulse');u.say('Yes. Fewer tourists means cafés need fewer workers, so demand for labour shifts left.','good');u.next()}else u.say(n==='s'?'Supply is the people wanting hospitality work. Jess still wants to work in December.':'Click directly on one of the curves.','bad')}
+   else if(u.k===1)u.say('Press on the demand curve and slide it left, or use the buttons.','');
+   else if(u.k===2){if(q.x>Qd()-.2&&q.x<8.2&&q.y<5.6&&q.y>-1.3){p.rect(p.g.shade,Qd(),0,8,5,'sh-red');p.ln(p.g.shade,Qd(),5,8,5,'bar-red');p.tx(p.g.label,Qd()-.15,.55,'Seasonal unemployment','t-red',0,0,'end');u.say('Right. At wage W, more people want hospitality work than firms want to hire in December. Jess is in this gap until Easter.','good');u.next()}
+    else u.say('Look along the wage line W. How many people want to work at W, and how many do firms want in December?','bad')}}},
+ why:[{q:'On your diagram the wage stays at W while employment falls. Why doesn’t the wage fall instead?',o:[{t:'Many hospitality wages are already at or close to the minimum wage, so they can’t fall much and firms cut jobs instead',ok:1,h:'Right. With a floor under wages, the fall in demand shows up as lost jobs.'},{t:'Workers move away in winter, so the supply of labour falls',h:'You shifted demand, not supply. Jess is still in Newquay looking for work.'},{t:'Wages rise in winter because fewer people want to work',h:'In December more people want work than there are jobs, which would push wages down, not up.'},{t:'Cafés replace workers with machines over the winter',h:'That would be a permanent change. The jobs come back every spring.'}]},
+  {q:'Why is seasonal unemployment usually seen as less serious than structural unemployment?',o:[{t:'It is temporary and predictable: the same jobs return each year, so workers can plan for it',ok:1,h:'Right, though low yearly incomes can still be a problem in tourist areas.'},{t:'It only affects young workers',h:'Anyone in a seasonal industry can be affected, including farm and construction workers.'},{t:'It isn’t counted in the official unemployment figures',h:'People who are seasonally out of work and looking for a job are counted. The ONS also publishes figures adjusted for seasonal patterns.'},{t:'It can be cured by expansionary fiscal policy',h:'More government spending won’t bring tourists to Cornwall in December.'}]}],
+ model:'Demand for hospitality workers is derived from tourist spending, which collapses after the summer. Demand for labour shifts left from D Aug to D Dec. Because wages are close to the minimum wage they cannot fall much, so employment falls from Q Aug to Q Dec and Jess is out of work. This happens at the same time every year, so it is seasonal unemployment. It is temporary and predictable, but it can still mean low yearly incomes in areas that depend on tourism. Responses include promoting off-season tourism and helping workers find winter jobs.',
+ cause:'A predictable fall in demand at certain times of year',fix:'Off-season tourism; flexible or winter work'},
+
+{name:'Priya',type:'fri',diag:'nat',head:'Designer moves city and joins the job hunt',
+ story:['Priya, 27, left her job as a graphic designer in Leeds when her partner was offered work in Bristol.','Bristol has plenty of design vacancies, and she has already had two interviews. She is holding out for the right role and expects to start one within a couple of months.','For now she is officially unemployed: available, looking, and between jobs.'],
+ typeOk:'Right. Priya is between jobs while she searches, and suitable vacancies exist. That’s frictional unemployment.',
+ typeHints:{cyc:'There are plenty of design vacancies, so a lack of demand in the economy isn’t the problem.',str:'Priya’s skills are in demand in Bristol. She just hasn’t been matched to a job yet.',rw:'Nothing is holding wages above equilibrium here.',sea:'Her unemployment has nothing to do with the time of year.'},
+ diagOk:'Yes. AJ shows workers willing to accept a job at each wage and LF shows the whole labour force. The gap between them stays even when the labour market clears.',
+ plots:[{x:'Number of workers',y:'Real wage',cap:'The labour market',xm:11}],
+ build([p],u){
+  u.tasks(['Click the point where the labour market clears (ADL = AJ).','Click the workers who are in the labour force but haven’t accepted a job at We.']);
+  p.curve(1,8.2,10,1,'c-d','adl','ADL');p.curve(.5,1.4,10,9,'c-s','aj','AJ',-24,-8);p.curve(6.6,1.2,10.6,9.2,'c-lf','lf','LF');
+  p.onTap=(n,q)=>{
+   if(u.k===0){if(Math.abs(q.x-5)<.7&&Math.abs(q.y-5)<.8){eqL(p,p.g.guide,5,5);p.yt(p.g.axis,5,'We');p.xt(p.g.axis,5,'Qe');p.ln(p.g.guide,5,5,8.5,5,'dot');p.ln(p.g.guide,8.5,0,8.5,5,'dot');p.dot(p.g.guide,8.5,5);p.xt(p.g.axis,8.5,'LF');u.say('Yes. At We, every worker willing to accept a job has one: ADL = AJ.','good');u.next()}
+    else u.say(n==='lf'?'LF is the whole labour force, not just those willing to accept a job at that wage.':'Find where firms’ demand for labour (ADL) meets the workers willing to accept a job (AJ).','bad')}
+   else if(u.k===1){if(q.x>4.8&&q.x<8.7&&Math.abs(q.y-5)<1){p.rect(p.g.shade,5,0,8.5,5,'sh-red');p.ln(p.g.shade,5,5,8.5,5,'bar-red');p.tx(p.g.label,6.75,.55,'Natural unemployment','t-red',0,0,'middle');u.say('Right. This gap is the natural (equilibrium) rate of unemployment. Priya, searching for the right job, is part of it.','good');u.next()}
+    else u.say('Stay on the We line. Everyone up to AJ has a job. Who is to the right of that, up to LF?','bad')}}},
+ why:[{q:'Why is Priya in the gap between AJ and LF?',o:[{t:'She is in the labour force but hasn’t yet accepted a job at the going wage while she searches for a good match',ok:1,h:'Right. She is searching, not shut out.'},{t:'There is an excess supply of labour at We, so there aren’t enough jobs',h:'At We, ADL = AJ: everyone willing to accept a job has one. There is no excess supply.'},{t:'She can’t find work because AD is too low',h:'That’s cyclical. There are plenty of vacancies for designers.'},{t:'She left the labour force when she quit her job',h:'She is available and actively looking, so she is still in the labour force.'}]},
+  {q:'Which policy would most directly reduce frictional unemployment?',o:[{t:'Better information about vacancies, such as job-matching services, so searches take less time',ok:1,h:'Right. Faster matching shortens the gap between jobs.'},{t:'Cutting interest rates to boost AD',h:'More demand won’t make Priya’s search much quicker. The vacancies already exist.'},{t:'Raising the minimum wage',h:'That would push the wage above We and add real wage unemployment.'},{t:'Making unemployment benefits more generous',h:'Higher benefits lower the cost of searching for longer, so frictional unemployment could rise.'}]}],
+ model:'Even when the labour market clears at We, not everyone in the labour force is working. AJ shows the workers willing to accept a job at each wage, and LF is the whole labour force. The gap between them at We is the natural (equilibrium) rate of unemployment, which includes both frictional and structural unemployment. Priya has left one job and is searching for the right match, so she is frictionally unemployed. Some frictional unemployment is healthy, because better matches raise productivity. Faster job-matching and better information about vacancies can shorten the search.',
+ cause:'Time spent searching between jobs',fix:'Better information about vacancies; job-matching services'}];
+
+const nav=$('#tabs'),main=$('#cases'),done=[];
+function mcq(box,q,ok){
+ const d=document.createElement('div');d.className='q';d.innerHTML='<p class="qh"></p><div class="opts"></div><p class="fb" aria-live="polite"></p>';
+ d.firstChild.textContent=q.q;box.appendChild(d);const o=$('.opts',d),fb=$('.fb',d);
+ shuf(q.o).forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.t;b.onclick=()=>{if(d.dataset.done)return;
+  if(x.ok){d.dataset.done=1;b.classList.add('right');o.querySelectorAll('button').forEach(z=>z.disabled=true);fb.className='fb good';fb.textContent=x.h;ok&&ok()}
+  else{b.classList.add('wrong');fb.className='fb bad';fb.textContent=x.h}};o.appendChild(b)})}
+function render(i){
+ const c=CASES[i],s=main.children[i];
+ s.innerHTML=`<div class="top"><article class="clip"><h2>${c.head}</h2>${c.story.map(t=>`<p>${t}</p>`).join('')}</article><div class="steps"></div></div>
+ <div class="dg" hidden><p class="inst" aria-live="polite"></p><div class="plots"></div><div class="nud" hidden><button type="button"></button><button type="button"></button></div><p class="fb" aria-live="polite"></p><div class="legend"></div></div>
+ <div class="why"></div><div class="model" hidden><h3>Model answer</h3><p>${c.model}</p></div><button type="button" class="reset">Start this case again</button>`;
+ const st=$('.steps',s);
+ mcq(st,{q:'What type of unemployment is this?',o:Object.keys(TYPES).map(k=>({t:TYPES[k],ok:k===c.type,h:k===c.type?c.typeOk:c.typeHints[k]}))},()=>
+  mcq(st,{q:'Which diagram shows it?',o:DIAGS.map(d=>({t:d.t,ok:d.id===c.diag,h:d.id===c.diag?c.diagOk:`That diagram is used for ${TYPES[d.f].toLowerCase()} unemployment. Is that what this is?`}))},()=>diagram(i,s)));
+ $('.reset',s).onclick=()=>{done[i]=false;mark();render(i);s.scrollIntoView({block:'start'})}}
+function diagram(i,s){
+ const c=CASES[i],dg=$('.dg',s),pl=$('.plots',dg),inst=$('.inst',dg),fb=$('.fb',dg),leg=$('.legend',dg),nud=$('.nud',dg);
+ dg.hidden=false;pl.classList.toggle('two',c.plots.length>1);
+ const P=c.plots.map(o=>{const f=document.createElement('figure'),cap=document.createElement('figcaption');cap.textContent=o.cap;f.appendChild(cap);const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','plot');sv.setAttribute('role','img');sv.setAttribute('aria-label',o.cap);f.appendChild(sv);pl.appendChild(f);return Plot(sv,o)});
+ const show=()=>{const n=c.nudge&&c.nudge[u.k];nud.hidden=!n;if(n){nud.children[0].textContent=n[0];nud.children[1].textContent=n[1]}
+  inst.innerHTML=u.k<u.list.length?`<b>Task ${u.k+1} of ${u.list.length}.</b> ${u.list[u.k]}`:'<b>Diagram complete.</b> Now explain what it shows.'};
+ const u={k:0,list:[],onNudge:null,tasks(l){u.list=l;show()},say(m,cl){fb.textContent=m;fb.className='fb '+(cl||'')},
+  next(){u.k++;show();if(u.k>=u.list.length)why(i,s)},legend(cl,t){const sp=document.createElement('span');sp.innerHTML=`<i class="${cl}"></i>`;sp.append(t);leg.appendChild(sp)}};
+ nud.children[0].onclick=()=>u.onNudge&&u.onNudge(-1);nud.children[1].onclick=()=>u.onNudge&&u.onNudge(1);
+ c.build(P,u);
+ dg.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+function why(i,s){const c=CASES[i],w=$('.why',s);const step=j=>{if(j<c.why.length)mcq(w,c.why[j],()=>step(j+1));else{$('.model',s).hidden=false;done[i]=true;mark()}};step(0)}
+function mark(){[...nav.children].forEach((b,j)=>b.classList.toggle('done',!!done[j]))}
+function summary(){
+ const s=main.children[CASES.length],n=done.filter(Boolean).length;
+ s.innerHTML=`<h2 style="font-size:clamp(28px,3.4vw,40px);margin:0">Summary</h2><p style="color:var(--mut);margin:6px 0 0">${n} of ${CASES.length} cases finished. Each row unlocks when you finish that case.</p>
+ <table class="stack"><thead><tr><th>Person</th><th>Type</th><th>Diagram</th><th>Cause</th><th>Policy</th></tr></thead><tbody>${CASES.map((c,i)=>done[i]
+  ?`<tr><td data-l="Person"><b>${c.name}</b></td><td data-l="Type">${TYPES[c.type]}</td><td data-l="Diagram">${DIAGS.find(d=>d.id===c.diag).t}</td><td data-l="Cause">${c.cause}</td><td data-l="Policy">${c.fix}</td></tr>`
+  :`<tr><td data-l="Person"><b>${c.name}</b></td><td class="lock" data-l="Type" colspan="4">Finish ${c.name}’s case to unlock</td></tr>`).join('')}</tbody></table>`}
+function go(i){[...nav.children].forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));[...main.children].forEach((s,j)=>s.hidden=j!==i);if(i===CASES.length)summary()}
+[...CASES.map(c=>c.name),'Summary'].forEach((nm,i)=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=nm;b.onclick=()=>go(i);nav.appendChild(b);const s=document.createElement('section');s.className='case';main.appendChild(s)});
+CASES.forEach((c,i)=>render(i));go(0);
+}
+</script><link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--bg:#FAF6EC!important;--ink:#1A1714!important;--mut:#5E574B!important;--rule:#DCD1BA!important;--card:#FFFDF7!important;--red:#A8191F!important;--ok:#1F6B3A!important}</style></body></html>
