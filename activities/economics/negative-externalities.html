@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Negative Externalities</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+[hidden]{display:none!important}
+body{margin:0}
+img{max-width:100%}
+/* Layout: a four-tab workbook; each tab is one column of numbered steps, and each diagram sits beside its controls on laptops and stacks on phones */
+:root{
+  --bg:#f6f1e4; --surface:#fffdf8; --ink:#1c1b17; --muted:#615b4d; --line:#dcd2bb;
+  --green:#0f4a2e; --green-soft:#e1ebdf; --red:#a51d2d; --red-soft:#f7e2e0;
+  --gold:#94660f; --gold-soft:#f3e5c3; --on-green:#ffffff; --band:#0f4a2e; --band-muted:#c5dacb;
+  --serif:"Crimson Pro", Georgia, "Times New Roman", serif;
+  --sans:"Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121612; --surface:#1a201a; --ink:#ebe5d4; --muted:#a59f8e; --line:#353c33;
+  --green:#78c59d; --green-soft:#1c3326; --red:#f2828c; --red-soft:#3c1f23;
+  --gold:#dcb15c; --gold-soft:#372e1c; --on-green:#0f1a12; --band:#0c2e1d; --band-muted:#a8c9b4; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121612; --surface:#1a201a; --ink:#ebe5d4; --muted:#a59f8e; --line:#353c33;
+  --green:#78c59d; --green-soft:#1c3326; --red:#f2828c; --red-soft:#3c1f23;
+  --gold:#dcb15c; --gold-soft:#372e1c; --on-green:#0f1a12; --band:#0c2e1d; --band-muted:#a8c9b4; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;text-wrap:balance;margin:0;font-weight:700}
+p{margin:0}
+.small{font-size:.9rem}.muted{color:var(--muted)}
+
+.hero{background:var(--band);color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem);padding-bottom:1.6rem}
+.hero .eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--band-muted);font-weight:600}
+.hero h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:.35rem 0 .45rem;font-weight:600}
+.hero p{color:var(--band-muted);max-width:60ch}
+.hero .rule{display:block;width:64px;height:3px;background:#c8384a;margin-top:1rem}
+
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}
+.tab{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:.85rem .9rem .7rem;white-space:nowrap;cursor:pointer}
+.tab .n{font-family:var(--serif);font-size:1.15rem;margin-right:.35rem;color:var(--red)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.tab:hover{color:var(--ink)}
+
+main{padding-block:2rem 4rem}
+.panelpage{display:flex;flex-direction:column;gap:2.75rem}
+.pagehead{display:flex;flex-direction:column;gap:.5rem;max-width:70ch}
+.pagehead h2{font-size:clamp(1.8rem,4vw,2.4rem)}
+.pagehead .aside{font-style:italic;color:var(--muted)}
+.step{display:flex;flex-direction:column;gap:1rem;scroll-margin-top:4.5rem}
+.stepno{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:.2rem}
+.step h3{font-size:1.5rem}
+.lead{max-width:70ch}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.15rem;max-width:72ch;display:flex;flex-direction:column;gap:.5rem}
+.note.green{background:var(--green-soft);border-color:transparent}
+.tip{background:var(--gold-soft);border-radius:6px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.25rem}
+.tip-k{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+
+button{font:inherit;color:inherit}
+.btn{background:var(--green);color:var(--on-green);border:0;border-radius:5px;padding:.55rem 1.05rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.1)}
+.btn-ghost{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:.45rem .85rem;cursor:pointer}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn-ghost.on{background:var(--green-soft);border-color:var(--green)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.nextrow{display:flex;justify-content:flex-end;border-top:1px solid var(--line);padding-top:1.25rem}
+
+.fb{padding:.65rem .9rem;border-radius:5px;font-size:.95rem;max-width:72ch}
+.fb.good{background:var(--green-soft);border-left:4px solid var(--green)}
+.fb.bad{background:var(--red-soft);border-left:4px solid var(--red)}
+
+/* Fill the gaps */
+.def{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.15rem;max-width:72ch;font-size:1.08rem;line-height:2.1}
+.def .lab{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.4;margin-bottom:.2rem}
+.blank{display:inline-block;min-width:8.5rem;border-bottom:2px solid var(--ink);padding:0 .4rem;line-height:1.5;text-align:center;cursor:pointer;vertical-align:baseline;border-radius:3px 3px 0 0}
+.blank:empty::after{content:"\00a0"}
+.blank:hover{background:var(--green-soft)}
+.blank.filled{font-weight:600;color:var(--green)}
+.blank.ok{background:var(--green-soft);border-color:var(--green)}
+.blank.bad{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.bank,.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{background:var(--surface);border:1.5px solid var(--ink);border-radius:999px;padding:.3rem .85rem;cursor:grab;font-weight:600;font-size:.95rem}
+.chip.sel{background:var(--ink);color:var(--bg)}
+.chip:hover{border-color:var(--green)}
+
+/* Matching */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:880px}
+.mcol{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.mhead{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.mi{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.55rem .75rem;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;min-height:3rem}
+.mi:hover{border-color:var(--muted)}
+.mi.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mi.done{background:var(--green-soft);border-color:var(--green);cursor:default}
+.mi.bad{background:var(--red-soft);border-color:var(--red)}
+.pairno{display:inline-grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--green);color:var(--on-green);font-size:.8rem;font-weight:700;flex:none}
+.tag{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:.12rem .5rem;border-radius:3px}
+.tag-health{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
+.tag-fin{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
+.tag-qol{background:var(--surface);color:var(--green);border:1px solid var(--green)}
+
+/* Picking */
+.pickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+@media (max-width:860px){.pickgrid{grid-template-columns:1fr 1fr}}
+.pick{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:.7rem .8rem;cursor:pointer;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.pick:hover{border-color:var(--muted)}
+.pick[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pick.ok{background:var(--green-soft);border-color:var(--green);box-shadow:none}
+.pick.bad{background:var(--red-soft);border-color:var(--red);box-shadow:none}
+.pick .why{font-size:.85rem;color:var(--muted)}
+
+/* Sorting */
+.sortgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+@media (max-width:860px){.sortgrid{grid-template-columns:1fr}}
+.sortcard{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.8rem;display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.sortcard.done{border-color:var(--green)}
+.sortcard .fb{font-size:.87rem}
+
+/* Diagrams */
+.builder{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.4rem;align-items:start}
+@media (max-width:860px){.builder{grid-template-columns:1fr}}
+.fig{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.6rem}
+.dg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+.panel{display:flex;flex-direction:column;gap:.8rem;min-width:0}
+.prompt{font-size:1.05rem}
+.lcol{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.tk{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--green)}
+.taskbox{background:var(--green-soft);border:2px solid var(--green);border-radius:8px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.7rem}
+.taskbox .prompt{font-size:1.1rem}
+.answers{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:6px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.55rem}
+.ahead{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.acount{font-family:var(--serif);font-weight:700;font-size:1.25rem;color:var(--green);font-variant-numeric:tabular-nums}
+.found{margin:0;padding-left:1.35rem;display:flex;flex-direction:column;gap:.5rem;font-size:.95rem}
+.found li{padding:.3rem .45rem;border-radius:4px}
+.found li.empty{color:var(--muted);font-style:italic}
+.found li.new{background:var(--gold-soft);animation:flash 1.4s ease-out}
+@keyframes flash{0%{background:var(--green);color:var(--on-green)}100%{background:var(--gold-soft)}}
+details.why{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.6rem .9rem}
+details.why summary{cursor:pointer;font-weight:600;color:var(--green)}
+details.why p{margin-top:.45rem}
+
+.ax{stroke:var(--ink);stroke-width:1.6}
+.axh{fill:var(--ink)}
+.lbl{fill:var(--ink);font-family:var(--sans);font-size:13px}
+.lbl.axl{font-weight:600}
+.lbl.r{fill:var(--red);font-weight:700}
+.lbl.b{font-weight:700}
+.mini .lbl{font-size:18px}
+.curve{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.curve.ghost{stroke:var(--muted);stroke-dasharray:7 6;stroke-width:2.4}
+.curve.soc{stroke:var(--red)}
+.guide{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
+.dg text,.curve,.guide,.badge,.hatch,.tiparrow,.zt,.gapline{pointer-events:none}
+.zone{fill:var(--green-soft);stroke:var(--green);stroke-width:1.5;stroke-dasharray:5 4;cursor:pointer}
+.zone:hover{stroke-width:2.5}
+.zt{fill:var(--green);font-family:var(--sans);font-size:12px;font-weight:600}
+.lhit{fill:none;stroke:transparent;stroke-width:24;cursor:pointer}
+.lhit:hover{stroke:var(--green);stroke-opacity:.2}
+.handle{fill:var(--red);stroke:var(--surface);stroke-width:3;cursor:grab}
+.hit{cursor:pointer}
+.hitfill{fill:transparent}
+.hitstroke{stroke:transparent;stroke-width:16}
+.hov{opacity:0;transition:opacity .12s}
+.hit:hover .hov{opacity:1}
+polygon.hov,rect.hov{fill:var(--green);fill-opacity:.2}
+line.hov{stroke:var(--green);stroke-width:8;stroke-opacity:.35}
+circle.hov{fill:none;stroke:var(--green);stroke-width:2.5}
+.pt{fill:var(--ink)}
+.pt.found{fill:var(--green)}
+.gapline{stroke:var(--green);stroke-width:5;stroke-linecap:round}
+.dwl{fill:var(--red);fill-opacity:.3;stroke:var(--red);stroke-width:1.5}
+.tiparrow{stroke:var(--green);stroke-width:2.5}
+.arrowhead{fill:var(--green)}
+.rg{fill:transparent;stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 3;cursor:pointer}
+.rg:hover{fill:var(--ink);fill-opacity:.07}
+.rg.cs{fill:var(--green);fill-opacity:.3}
+.rg.ps{fill:var(--gold);fill-opacity:.35}
+.rg.opt{fill:var(--green);fill-opacity:.42}
+.rg.loss{fill:var(--red);fill-opacity:.45}
+.rg.sel{fill:var(--ink);fill-opacity:.16;stroke:var(--ink);stroke-dasharray:none;stroke-width:1.6}
+.hatchline{stroke:var(--red);stroke-width:1.8}
+.badge circle{fill:var(--surface);stroke:var(--ink);stroke-width:1}
+.badge text{font-size:11px;font-weight:700;fill:var(--ink);font-family:var(--sans)}
+
+.legend{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.calc{display:flex;flex-direction:column;gap:.35rem;font-variant-numeric:tabular-nums}
+.calc:empty{display:none}
+.eq{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:.45rem .7rem;font-size:.95rem}
+.eq.strong{border-color:var(--ink);font-weight:600}
+.eq.red{border-color:var(--red);background:var(--red-soft);font-weight:600}
+
+/* Exam tab */
+.exam{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:start}
+@media (max-width:960px){.exam{grid-template-columns:1fr}}
+.exmain{display:flex;flex-direction:column;gap:2.5rem;min-width:0}
+.answer{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4rem);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:6px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.8rem;max-height:calc(100vh - 5.5rem);overflow:auto}
+@media (max-width:960px){.answer{position:static;max-height:none}}
+.answer h3{font-size:1.35rem}
+.apara{display:flex;flex-direction:column;gap:.2rem;font-size:.95rem}
+.apara .alab{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--green)}
+.apara .alab.ev{color:var(--red)}
+.apara .ph{color:var(--muted);font-style:italic}
+.stem{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.7rem;max-width:72ch}
+.stem .q{font-weight:600;border-top:1px solid var(--line);padding-top:.7rem}
+.kw{background:none;border:0;padding:0 .1rem;border-bottom:2px dotted var(--muted);cursor:pointer;font:inherit;color:inherit;font-weight:inherit}
+.kw:hover{background:var(--gold-soft)}
+.kw.ok{background:var(--green-soft);border-bottom:2px solid var(--green);color:var(--green);font-weight:700}
+.kw.no{border-bottom-color:var(--red)}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media (max-width:600px){.groups{grid-template-columns:1fr}}
+.gcard{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:.75rem .85rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.gcard>button.gpick{text-align:left;background:none;border:0;padding:0;font-weight:600;cursor:pointer}
+.gcard.third{border-color:var(--green)}
+.gcard.notthird{border-color:var(--red);background:var(--red-soft)}
+.diagchoice{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:600px){.diagchoice{grid-template-columns:1fr}}
+.dchoice{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:.5rem;cursor:pointer;display:flex;flex-direction:column;gap:.3rem;text-align:left;min-width:0}
+.dchoice:hover{border-color:var(--muted)}
+.dchoice.ok{border-color:var(--green);background:var(--green-soft)}
+.dchoice.bad{border-color:var(--red);background:var(--red-soft)}
+.dchoice .dl{font-family:var(--serif);font-weight:700;font-size:1.1rem}
+.evlist{display:flex;flex-direction:column;gap:.6rem;max-width:760px}
+.evcard{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.evcard.done{border-color:var(--green)}
+.evhead{width:100%;text-align:left;background:none;border:0;padding:.75rem .9rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:.75rem}
+.evhead .state{font-size:.78rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.evcard.done .evhead .state{color:var(--green)}
+.evbody{padding:0 .9rem .9rem;display:flex;flex-direction:column;gap:.5rem}
+.evopt{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:.6rem .75rem;cursor:pointer}
+.evopt:hover{border-color:var(--muted)}
+.evopt.good{border-color:var(--green);background:var(--green-soft)}
+.evopt.badpick{border-color:var(--red);background:var(--red-soft)}
+.rank{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.45rem;max-width:760px;counter-reset:r}
+.rank li{counter-increment:r;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.5rem .6rem;display:flex;align-items:center;gap:.7rem}
+.rank li::before{content:counter(r);font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--red);width:1.3rem;text-align:center;flex:none}
+.rank li span{flex:1;min-width:0}
+.rank .mv{display:flex;flex-direction:column;gap:2px}
+.rank .mv button{background:var(--bg);border:1px solid var(--line);border-radius:3px;width:2rem;line-height:1.1;cursor:pointer;padding:.1rem 0}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">The RGSG Exchange · Edexcel A Level Economics · Theme 1 · 1.3 Market failure</div>
+    <h1>Negative Externalities</h1>
+    <p>Define them, spot them, draw them, and use them in a 12-mark answer. Work through the four tabs in order.</p>
+    <span class="rule"></span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-tab="terminology"><span class="n">1</span>Terminology</button>
+    <button class="tab" role="tab" data-tab="production"><span class="n">2</span>Production</button>
+    <button class="tab" role="tab" data-tab="consumption"><span class="n">3</span>Consumption</button>
+    <button class="tab" role="tab" data-tab="exam"><span class="n">4</span>Exam question</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ TAB 1 ============ -->
+<section class="panelpage" id="tab-terminology">
+  <div class="pagehead">
+    <h2>What is an externality?</h2>
+    <p class="lead">An externality happens when a market transaction affects someone outside it. There are two ways to define it, and you should know both.</p>
+  </div>
+
+  <div class="step" id="t-defs" data-good="Both definitions are complete. The first describes who is affected. The second describes what goes wrong with resource allocation.">
+    <div><span class="stepno">Step 1</span><h3>Two definitions</h3></div>
+    <p class="lead">Drag each word into a gap, or click a word and then click the gap. Click a filled gap to send the word back. Not every word is needed.</p>
+    <div class="def"><span class="lab">The third-party definition</span>An externality is a <span class="blank" data-ans="spillover"></span> cost or benefit that falls on a <span class="blank" data-ans="third party"></span>, someone not directly involved in producing or consuming the good. It is not reflected in the market <span class="blank" data-ans="price"></span>.</div>
+    <div class="def"><span class="lab">The resource allocation definition</span>A negative externality causes an <span class="blank" data-ans="over-allocation"></span> of resources, because at the free market output the marginal <span class="blank" data-ans="social cost"></span> is greater than the marginal <span class="blank" data-ans="social benefit"></span>.</div>
+    <div class="bank">
+      <button class="chip" draggable="true" data-word="social cost">social cost</button>
+      <button class="chip" draggable="true" data-word="third party">third party</button>
+      <button class="chip" draggable="true" data-word="under-allocation">under-allocation</button>
+      <button class="chip" draggable="true" data-word="price">price</button>
+      <button class="chip" draggable="true" data-word="private cost">private cost</button>
+      <button class="chip" draggable="true" data-word="spillover">spillover</button>
+      <button class="chip" draggable="true" data-word="social benefit">social benefit</button>
+      <button class="chip" draggable="true" data-word="consumer">consumer</button>
+      <button class="chip" draggable="true" data-word="over-allocation">over-allocation</button>
+    </div>
+    <div class="row"><button class="btn check">Check</button></div>
+    <div class="fb" hidden></div>
+  </div>
+
+  <div class="step">
+    <div><span class="stepno">Step 2</span><h3>Key terms</h3></div>
+    <p class="lead">Match each term to its meaning. Click a term, then click its definition.</p>
+    <div id="t-match"></div>
+    <div class="note green" id="t-eq" hidden>
+      <strong>Put them together</strong>
+      <p><b>Marginal social cost (MSC)</b> = marginal private cost (MPC) + marginal external cost</p>
+      <p><b>Marginal social benefit (MSB)</b> = marginal private benefit (MPB) + marginal external benefit</p>
+      <p class="small muted">"Marginal" means the cost or benefit of one extra unit. With a negative consumption externality the external benefit is negative, so MSB is less than MPB.</p>
+    </div>
+  </div>
+
+  <div class="nextrow"><a class="btn" href="#production">Next: Production externalities →</a></div>
+</section>
+
+<!-- ============ TAB 2 ============ -->
+<section class="panelpage" id="tab-production" hidden>
+  <div class="pagehead">
+    <h2>Negative production externalities</h2>
+    <p class="lead">An external cost created while a good is being made. The firm pays its own private costs, but third parties pay the rest.</p>
+  </div>
+
+  <div class="step">
+    <div><span class="stepno">Step 1</span><h3>Spot the production externalities</h3></div>
+    <p class="lead">Three of these are negative externalities caused during <b>production</b>. Pick them, then press Check.</p>
+    <div id="p-pick"></div>
+  </div>
+
+  <div class="step" id="p-match-step" hidden>
+    <div><span class="stepno">Step 2</span><h3>Who pays the cost?</h3></div>
+    <p class="lead">In the exam, "society is harmed" isn't enough. Name the specific third party and the specific cost. First match each externality to <b>who</b> is affected.</p>
+    <div id="p-who"></div>
+    <div id="p-cost-wrap" hidden>
+      <p class="lead" style="margin-bottom:.8rem">Now match each group to <b>what it costs them</b>.</p>
+      <div id="p-cost"></div>
+    </div>
+    <div class="note green" id="p-cost-note" hidden><strong>Costs can be measured in different ways</strong><p>Health, money and quality of life are all real costs to third parties. Using a mix makes your examples stronger.</p></div>
+  </div>
+
+  <div class="step" id="p-build-step" hidden>
+    <div><span class="stepno">Step 3</span><h3>Build and read the diagram</h3></div>
+    <div id="p-build"></div>
+  </div>
+
+  <div class="step" id="p-proof-step" hidden>
+    <div><span class="stepno">Extension</span><h3>Prove the welfare loss</h3></div>
+    <div class="note"><p>Here the lines are drawn <b>parallel</b>. This is accepted in the exam and is the simplest way to draw an externality diagram. The external cost is the same for every unit, so the gap between MPC and MSC is a neat corridor.</p><p>Use the numbered areas to show why the triangle is the welfare loss.</p></div>
+    <div id="p-proof"></div>
+  </div>
+
+  <div class="nextrow" id="p-next" hidden><a class="btn" href="#consumption">Next: Consumption externalities →</a></div>
+</section>
+
+<!-- ============ TAB 3 ============ -->
+<section class="panelpage" id="tab-consumption" hidden>
+  <div class="pagehead">
+    <h2>Negative consumption externalities</h2>
+    <p class="aside">Not explicitly required by Edexcel, but credited if drawn accurately.</p>
+    <p class="lead">An external cost created when a good is used. The consumer enjoys the private benefit, but third parties pay a cost.</p>
+  </div>
+
+  <div class="step">
+    <div><span class="stepno">Step 1</span><h3>Demerit goods</h3></div>
+    <div class="note">
+      <p>A <b>demerit good</b> is more harmful to consume than people realise, so it is <b>overconsumed</b> in a free market. Cigarettes and alcohol are the classic examples.</p>
+      <p>There are two reasons for the overconsumption:</p>
+      <p>1. <b>Information failure.</b> Consumers underestimate the harm to <b>themselves</b>.<br>2. <b>Negative externalities.</b> Consuming the good harms <b>third parties</b>.</p>
+    </div>
+    <p class="lead">Sort the effects of smoking. Who does each one harm?</p>
+    <div class="sortgrid" id="c-sort"></div>
+    <div class="note green" id="c-sort-note" hidden><strong>For the diagram, focus on third parties</strong><p>Demerit goods cause lots of harm, but the externality diagram only shows the cost to <b>third parties</b>: the gap between MPB and MSB. The harm to the smoker is an information failure, a separate market failure.</p></div>
+  </div>
+
+  <div class="step" id="c-pick-step" hidden>
+    <div><span class="stepno">Step 2</span><h3>Spot the consumption externalities</h3></div>
+    <p class="lead">Three of these are negative externalities caused by <b>consumption</b>. Pick them, then press Check.</p>
+    <div id="c-pick"></div>
+  </div>
+
+  <div class="step" id="c-match-step" hidden>
+    <div><span class="stepno">Step 3</span><h3>Who pays the cost?</h3></div>
+    <p class="lead">Match each externality to <b>who</b> is affected.</p>
+    <div id="c-who"></div>
+    <div id="c-cost-wrap" hidden>
+      <p class="lead" style="margin-bottom:.8rem">Now match each group to <b>what it costs them</b>.</p>
+      <div id="c-cost"></div>
+    </div>
+  </div>
+
+  <div class="step" id="c-build-step" hidden>
+    <div><span class="stepno">Step 4</span><h3>Build and read the diagram</h3></div>
+    <div id="c-build"></div>
+  </div>
+
+  <div class="step" id="c-proof-step" hidden>
+    <div><span class="stepno">Optional extension</span><h3>Prove the welfare loss</h3></div>
+    <div class="note"><p>The same proof works for consumption. Here MSB is drawn <b>parallel</b> to MPB: accepted in the exam and the simplest way to draw it.</p></div>
+    <div id="c-proof"></div>
+  </div>
+
+  <div class="nextrow" id="c-next" hidden><a class="btn" href="#exam">Next: Exam question →</a></div>
+</section>
+
+<!-- ============ TAB 4 ============ -->
+<section class="panelpage" id="tab-exam" hidden>
+  <div class="pagehead">
+    <h2>Building a 12-mark answer</h2>
+    <p class="lead">Work through the steps. Each correct choice adds to the model answer, so you can see how a strong KAA answer fits together.</p>
+  </div>
+
+  <div class="exam">
+    <div class="exmain">
+      <div class="stem">
+        <p><b>Extract</b></p>
+        <p>Many UK arable farms spray <button class="kw" data-k="pesticides">pesticides</button> to protect their crops and raise <button class="kw" data-k="yields">yields</button>. Spray can drift onto neighbouring land, where it kills bees kept by local beekeepers and cuts their honey sales. Families living next to the fields may also breathe it in. These <button class="kw" data-k="third parties">third parties</button> are not part of the market, so farmers have little reason to take these costs into account, which can lead to <button class="kw" data-k="market failure">market failure</button>.</p>
+        <p class="q"><button class="kw" data-k="discuss">Discuss</button> the <button class="kw" data-k="externalities">externalities</button> that occur in the <button class="kw" data-k="production">production</button> of crops using pesticides. Use a <button class="kw" data-k="diagram">costs and benefits diagram</button> in your answer. (12 marks)</p>
+      </div>
+
+      <div class="step">
+        <div><span class="stepno">Step 1</span><h3>Which terms should you define?</h3></div>
+        <p class="lead">Click the words in the extract and question that you would define in your answer. There are three.</p>
+        <div class="fb" id="e1-fb" hidden></div>
+      </div>
+
+      <div class="step" id="e2" hidden>
+        <div><span class="stepno">Step 2</span><h3>Who is affected, and how?</h3></div>
+        <p class="lead">Click the two <b>third parties</b> in this market, then choose the type of cost each one faces.</p>
+        <div class="groups" id="e2-groups"></div>
+      </div>
+
+      <div class="step" id="e3" hidden>
+        <div><span class="stepno">Step 3</span><h3>Choose the diagram</h3></div>
+        <p class="lead">Which diagram fits this question?</p>
+        <div class="diagchoice" id="e3-choice"></div>
+        <div class="fb" id="e3-fb" hidden></div>
+      </div>
+
+      <div class="step" id="e4" hidden>
+        <div><span class="stepno">Step 4</span><h3>Use the diagram</h3></div>
+        <p class="lead">Click the parts of the diagram you would refer to in your answer. Each useful part adds a sentence. <span class="muted" id="e4-count">0 of 6 added</span></p>
+        <figure class="fig" style="max-width:640px"><svg viewBox="0 0 420 325" class="dg" id="e4-svg" role="img" aria-label="Negative production externality diagram for pesticide use"></svg></figure>
+        <div class="fb" id="e4-fb" hidden></div>
+      </div>
+
+      <div class="step" id="e5" hidden>
+        <div><span class="stepno">Step 5</span><h3>Evaluation</h3></div>
+        <p class="lead">You can't evaluate by suggesting a policy here; the question is about the externalities themselves. All four of these are valid lines of evaluation. Open each one and pick the explanation that develops it best.</p>
+        <div class="evlist" id="e5-list"></div>
+        <div id="e5-rank" hidden class="step" style="gap:.8rem">
+          <p class="lead"><b>Rank them.</b> Use the arrows to put the strongest evaluation for <i>this</i> question at the top. Your top two go into the model answer.</p>
+          <ol class="rank" id="e5-ranklist"></ol>
+          <div class="row"><button class="btn" id="e5-check">Check my ranking</button></div>
+          <div class="fb" id="e5-fb" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="answer" aria-live="polite">
+      <h3>Your model answer</h3>
+      <div class="apara"><span class="alab">KAA · Definitions</span><p id="a-def"></p></div>
+      <div class="apara"><span class="alab">KAA · First third party</span><p id="a-g1"></p></div>
+      <div class="apara"><span class="alab">KAA · Using the diagram</span><p id="a-diag"></p></div>
+      <div class="apara"><span class="alab">KAA · Second third party</span><p id="a-g2"></p></div>
+      <div class="apara"><span class="alab ev">EV · Evaluation</span><p id="a-ev"></p></div>
+      <div class="row"><button class="btn-ghost" id="a-copy">Copy answer</button><span class="small muted" id="a-copied"></span></div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<script>
+/* ================= helpers ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function fb(el, ok, html) { el.hidden = false; el.className = 'fb ' + (ok ? 'good' : 'bad'); el.innerHTML = html; }
+function reveal(id) {
+  const el = document.getElementById(id);
+  if (!el || !el.hidden) return;
+  el.hidden = false;
+  setTimeout(() => el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 80);
+}
+
+/* ================= tabs ================= */
+const TABS = ['terminology', 'production', 'consumption', 'exam'];
+function route() {
+  const h = location.hash.slice(1);
+  const id = TABS.includes(h) ? h : 'terminology';
+  TABS.forEach(t => {
+    document.getElementById('tab-' + t).hidden = t !== id;
+    $(`[data-tab="${t}"]`).setAttribute('aria-selected', String(t === id));
+  });
+}
+$$('[data-tab]').forEach(b => b.addEventListener('click', () => {
+  if (location.hash === '#' + b.dataset.tab) route(); else location.hash = b.dataset.tab;
+}));
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+route();
+
+/* ================= SVG geometry ================= */
+const X = q => 50 + q * 5.6;            // quantity 0..62 → x
+const Y = p => 290 - p * 2.45;          // price 0..112 → y
+const f1 = n => n.toFixed(1);
+const pts = a => a.map(([q, p]) => f1(X(q)) + ',' + f1(Y(p))).join(' ');
+const seg = (fn, q0, q1) => `M${f1(X(q0))},${f1(Y(fn(q0)))} L${f1(X(q1))},${f1(Y(fn(q1)))}`;
+const T = (x, y, s, cls = '', a = 'start') => `<text class="lbl ${cls}" x="${f1(x)}" y="${f1(y)}" text-anchor="${a}">${s}</text>`;
+function svgPt(svg, e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+const defs = id => `<defs><pattern id="hatch-${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hatchline"/></pattern><marker id="arr-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>`;
+function axes(yText, xText) {
+  return `<line class="ax" x1="50" y1="290" x2="404" y2="290"/><line class="ax" x1="50" y1="290" x2="50" y2="10"/>
+  <path class="axh" d="M408,290 l-9,-4.5 v9 z M50,6 l-4.5,9 h9 z"/>
+  ${yText ? `<text class="lbl axl" transform="translate(16 152) rotate(-90)" text-anchor="middle">${yText}</text>` : ''}
+  ${xText ? T(406, 318, xText, 'axl', 'end') : ''}`;
+}
+
+/* Fanned diagrams used for building and reading */
+const PROD = {
+  id: 'prod', kind: 'prod', kT: 0.6,
+  D: q => 100 - q, S: q => 20 + q,
+  social: (q, k) => 20 + (1 + k) * q,
+  socEnd: k => Math.min(52, 88 / (1 + k)),
+  optP: q => 100 - q,
+  kFromP: p => (p - 60) / 40,
+  labD: 'MSB = MPB = D', labS: 'MPC = S', labSoc: 'MSC',
+  lpD: [404, 206, 'end'], lpS: [404, 90, 'end'],
+  aria: 'Negative production externality diagram you build step by step',
+  chips: [{ id: 'D', text: 'MSB = MPB = D' }, { id: 'S', text: 'MPC = S' }],
+  labOk: { D: 'Right. Demand shows the private benefit to consumers. There is no external benefit here, so MSB = MPB = D.', S: 'Right. Supply shows the producers\' private costs, so MPC = S.' },
+  labBad: { D: 'Demand slopes downwards. Try the other curve.', S: 'Supply slopes upwards. Try the other curve.' },
+  socPrompt: '<b>Add the social cost.</b> Production creates an external cost, so there is a third curve: MSC. It starts on top of MPC. Drag the red curve (or use the arrows) to where it should be, then press Check.',
+  socWrong: 'MSC = MPC + external cost, so MSC must lie <b>above</b> MPC, not below it.',
+  socSmall: 'Drag it further. The external cost should show as a clear gap between MPC and MSC.',
+  socOk: 'Correct. MSC lies above MPC because MSC = MPC + external cost. Now read the diagram.',
+  parQ: 'Why isn\'t MSC parallel to MPC?',
+  parA: 'In reality many external costs grow faster than output. A small amount of air pollution may do little harm, but doubling it can more than double the damage to people\'s health. So the gap between MSC and MPC gets wider as output rises.',
+  taxTip: 'Drawing MSC fanning out pays off later. When you add an indirect tax you draw it parallel to MPC, so a fanned-out MSC keeps all three lines easy to tell apart.',
+  read: [
+    { hit: 'mkt', prompt: 'Click the free market equilibrium.', hint: 'Look for where the private curves cross: MPC = MPB.', explain: '<b>Free market equilibrium (Pm, Qm).</b> Producers only consider their private costs, so the market settles where MPC = MPB.' },
+    { hit: 'opt', prompt: 'Click the socially optimal point.', hint: 'Find where the social curves cross: MSC = MSB.', explain: '<b>Social optimum (P*, Q*).</b> Where MSC = MSB. This is the allocatively efficient point for society.' },
+    { hit: 'pgap', prompt: 'Click the gap between the market price and the socially optimal price.', hint: 'Look along the y-axis, between the two price levels.', explain: '<b>Price is too low.</b> Pm is below P*, because the market price does not include the external cost.' },
+    { hit: 'qgap', prompt: 'Click the distance that shows overproduction.', hint: 'Look along the x-axis, between the two quantities.', explain: '<b>Overproduction (Qm − Q*).</b> For these extra units MSC is greater than MSB, so resources are over-allocated to this market.' },
+    { hit: 'ext', prompt: 'Click the external cost of the last unit produced at Qm.', hint: 'It is a vertical gap between two curves at Qm.', explain: '<b>Marginal external cost.</b> The vertical gap between MSC and MPC at Qm is the cost to third parties of producing that unit.' },
+    { hit: 'dwl', prompt: 'Click the welfare loss to society.', hint: 'It is the triangle between MSC and MSB, from Q* to Qm.', explain: '<b>Welfare loss.</b> The triangle adds up how much social cost exceeds social benefit for every overproduced unit.' }
+  ]
+};
+const CONS = {
+  id: 'cons', kind: 'cons', kT: 0.6,
+  D: q => 100 - q, S: q => 20 + q,
+  social: (q, k) => 100 - (1 + k) * q,
+  socEnd: k => Math.min(56, 94 / (1 + k)),
+  optP: q => 20 + q,
+  kFromP: p => (60 - p) / 40,
+  labD: 'MPB = D', labS: 'MSC = MPC = S', labSoc: 'MSB',
+  lpD: [404, 206, 'end'], lpS: [404, 90, 'end'],
+  aria: 'Negative consumption externality diagram you build step by step',
+  chips: [{ id: 'D', text: 'MPB = D' }, { id: 'S', text: 'MSC = MPC = S' }],
+  labOk: { D: 'Right. Demand shows the private benefit to consumers: MPB = D.', S: 'Right. Supply shows private costs. There is no external cost in production here, so MSC = MPC = S.' },
+  labBad: { D: 'Demand slopes downwards. Try the other curve.', S: 'Supply slopes upwards. Try the other curve.' },
+  socPrompt: '<b>Add the social benefit.</b> Consumption harms third parties, so the benefit to society is less than the private benefit. The red MSB curve starts on top of MPB. Drag it (or use the arrows) to where it should be, then press Check.',
+  socWrong: 'MSB = MPB − external cost, so MSB must lie <b>below</b> MPB, not above it.',
+  socSmall: 'Drag it further. The external cost should show as a clear gap between MPB and MSB.',
+  socOk: 'Correct. MSB lies below MPB because the cost to third parties is taken away from the private benefit. Now read the diagram.',
+  parQ: 'Why isn\'t MSB parallel to MPB?',
+  parA: 'The harm to others often grows faster than consumption. A few drinkers in a town centre may cause little trouble, but many more can cause far more vandalism and disorder. So the gap between MPB and MSB gets wider as consumption rises.',
+  taxTip: 'A fanned-out MSB keeps the diagram clear later, when you add an indirect tax as a new supply line parallel to MPC.',
+  read: [
+    { hit: 'mkt', prompt: 'Click the free market equilibrium.', hint: 'Look for where the private curves cross: MPB = MPC.', explain: '<b>Free market equilibrium (Pm, Qm).</b> Consumers only consider their private benefit, so the market settles where MPB = MPC.' },
+    { hit: 'opt', prompt: 'Click the socially optimal point.', hint: 'Find where the social curves cross: MSB = MSC.', explain: '<b>Social optimum (P*, Q*).</b> Where MSB = MSC. This is the allocatively efficient point for society.' },
+    { hit: 'pgap', prompt: 'Click the gap between the market price and the socially optimal price.', hint: 'Look along the y-axis, between the two price levels.', explain: '<b>Price gap.</b> At the social optimum the price would be P*, below Pm. Consumers ignore the cost to others, so demand and the market price are too high.' },
+    { hit: 'qgap', prompt: 'Click the distance that shows overconsumption.', hint: 'Look along the x-axis, between the two quantities.', explain: '<b>Overconsumption (Qm − Q*).</b> For these extra units MSB is less than MSC, so too many resources go to this good.' },
+    { hit: 'ext', prompt: 'Click the external cost of the last unit consumed at Qm.', hint: 'It is a vertical gap between two curves at Qm.', explain: '<b>Marginal external cost.</b> The vertical gap between MPB and MSB at Qm is the cost to third parties of that unit being consumed.' },
+    { hit: 'dwl', prompt: 'Click the welfare loss to society.', hint: 'It is the triangle between MSC and MSB, from Q* to Qm.', explain: '<b>Welfare loss.</b> The triangle adds up how much social cost exceeds social benefit for every overconsumed unit.' }
+  ]
+};
+const ARROW_TIP = '<div class="tip"><span class="tip-k">Exam tip · the arrowhead</span><p>Picture the welfare loss triangle as an arrowhead. It always points towards the social optimum, which is where you label <b>P*</b> and <b>Q*</b>. If your triangle points the other way, check your labels.</p></div>';
+
+/* Points, gaps and areas for reading a finished diagram */
+function readLayer(cfg, found, all, sid) {
+  const k = cfg.kT, qs = 80 / (2 + k), ps = cfg.optP(qs), Qm = 40, Pm = 60, sm = cfg.social(Qm, k);
+  const tri = [[qs, ps], [Qm, sm], [Qm, Pm]];
+  const xm = X(Qm), ym = Y(Pm), xs = X(qs), ys = Y(ps), yS = Y(sm);
+  const has = h => found.has(h);
+  let h = `<line class="guide" x1="${f1(xm)}" y1="${f1(ym)}" x2="${f1(xm)}" y2="290"/><line class="guide" x1="50" y1="${f1(ym)}" x2="${f1(xm)}" y2="${f1(ym)}"/>
+    <line class="guide" x1="${f1(xs)}" y1="${f1(ys)}" x2="${f1(xs)}" y2="290"/><line class="guide" x1="50" y1="${f1(ys)}" x2="${f1(xs)}" y2="${f1(ys)}"/>`;
+  h += `<g class="hit" data-hit="dwl"><polygon class="${has('dwl') ? 'dwl' : 'hitfill'}" points="${pts(tri)}"/><polygon class="hov" points="${pts(tri)}"/></g>`;
+  const top = Math.min(ym, ys) - 5, ht = Math.abs(ym - ys) + 10;
+  h += `<g class="hit" data-hit="pgap"><rect class="hitfill" x="22" y="${f1(top)}" width="36" height="${f1(ht)}"/><rect class="hov" x="22" y="${f1(top)}" width="36" height="${f1(ht)}"/>${has('pgap') ? `<line class="gapline" x1="50" y1="${f1(ym)}" x2="50" y2="${f1(ys)}"/>` : ''}</g>`;
+  h += `<g class="hit" data-hit="qgap"><rect class="hitfill" x="${f1(xs)}" y="282" width="${f1(xm - xs)}" height="16"/><rect class="hov" x="${f1(xs)}" y="282" width="${f1(xm - xs)}" height="16"/>${has('qgap') ? `<line class="gapline" x1="${f1(xs)}" y1="290" x2="${f1(xm)}" y2="290"/>` : ''}</g>`;
+  h += `<g class="hit" data-hit="ext"><line class="hitstroke" x1="${f1(xm)}" y1="${f1(ym)}" x2="${f1(xm)}" y2="${f1(yS)}"/><line class="hov" x1="${f1(xm)}" y1="${f1(ym)}" x2="${f1(xm)}" y2="${f1(yS)}"/>${has('ext') ? `<line class="gapline" x1="${f1(xm)}" y1="${f1(ym)}" x2="${f1(xm)}" y2="${f1(yS)}"/>` : ''}</g>`;
+  [['mkt', xm, ym], ['opt', xs, ys]].forEach(([id, x, y]) => {
+    h += `<g class="hit" data-hit="${id}"><circle class="hitfill" cx="${f1(x)}" cy="${f1(y)}" r="13"/><circle class="hov" cx="${f1(x)}" cy="${f1(y)}" r="9"/><circle class="pt ${has(id) ? 'found' : ''}" cx="${f1(x)}" cy="${f1(y)}" r="4.5"/></g>`;
+  });
+  if (all || has('mkt')) h += T(45, ym + 4, 'Pm', 'b', 'end') + T(xm, 306, 'Qm', 'b', 'middle');
+  if (all || has('opt')) h += T(45, ys + 4, 'P*', 'b', 'end') + T(xs, 306, 'Q*', 'b', 'middle');
+  if (has('dwl') && !all) h += `<line class="tiparrow" x1="${f1(xm + 34)}" y1="${f1((ym + yS) / 2)}" x2="${f1(xs + 9)}" y2="${f1(ys)}" marker-end="url(#arr-${sid})"/>`;
+  return h;
+}
+function curvesFull(cfg, k) {
+  const q1 = cfg.socEnd(k), p1 = cfg.social(q1, k);
+  return `<path class="curve" d="${seg(cfg.D, 0, 58)}"/><path class="curve" d="${seg(cfg.S, 0, 58)}"/><path class="curve soc" d="${seg(q => cfg.social(q, k), 0, q1)}"/>`
+    + T(cfg.lpD[0], cfg.lpD[1], cfg.labD, 'b', cfg.lpD[2]) + T(cfg.lpS[0], cfg.lpS[1], cfg.labS, 'b', cfg.lpS[2]) + T(X(q1) + 6, Y(p1) + 5, cfg.labSoc, 'r');
+}
+
+/* ================= reusable widgets ================= */
+function makeFill(sec, onDone) {
+  const bank = $('.bank', sec), F = $('.fb', sec);
+  let sel = null;
+  const clearSel = () => { sel = null; $$('.chip', bank).forEach(c => c.classList.remove('sel')); };
+  bank.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    sel = sel === c ? null : c;
+    $$('.chip', bank).forEach(x => x.classList.toggle('sel', x === sel));
+  });
+  bank.addEventListener('dragstart', e => { const c = e.target.closest('.chip'); if (c) e.dataTransfer.setData('text/plain', c.dataset.word); });
+  function unplace(b) {
+    const c = bank.querySelector(`.chip[data-word="${b.dataset.word}"]`); if (c) c.hidden = false;
+    delete b.dataset.word; b.textContent = ''; b.classList.remove('filled', 'ok', 'bad');
+  }
+  function place(b, w) {
+    const c = bank.querySelector(`.chip[data-word="${w}"]`); if (!c || c.hidden) return;
+    if (b.dataset.word) unplace(b);
+    c.hidden = true; b.dataset.word = w; b.textContent = w; b.classList.add('filled'); b.classList.remove('ok', 'bad'); clearSel();
+  }
+  $$('.blank', sec).forEach(b => {
+    b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', 'Gap');
+    const act = () => { if (sel) place(b, sel.dataset.word); else if (b.dataset.word) unplace(b); else fb(F, false, 'Pick a word from the word bank first, then click the gap.'); };
+    b.addEventListener('click', act);
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+    b.addEventListener('dragover', e => e.preventDefault());
+    b.addEventListener('drop', e => { e.preventDefault(); const w = e.dataTransfer.getData('text/plain'); if (w) place(b, w); });
+  });
+  $('.check', sec).addEventListener('click', () => {
+    let all = true, empty = false;
+    $$('.blank', sec).forEach(b => {
+      if (!b.dataset.word) { empty = true; all = false; return; }
+      const ok = b.dataset.word === b.dataset.ans; b.classList.toggle('ok', ok); b.classList.toggle('bad', !ok); if (!ok) all = false;
+    });
+    if (all) { fb(F, true, sec.dataset.good); onDone && onDone(); }
+    else fb(F, false, empty ? 'Fill every gap first.' : 'Some gaps are not right yet. Click a red word to send it back to the bank, then try another.');
+  });
+}
+
+function makeMatch(el, o) {
+  // Shuffle the right column so no answer sits level with its match
+  let R, tries = 0;
+  do { R = shuffle(o.right); tries++; } while (tries < 200 && R.some((r, i) => o.pairs[o.left[i].id] === r.id));
+  el.innerHTML = `<div class="match"><div class="mcol"><div class="mhead">${o.lh}</div>${o.left.map(x => `<button class="mi" data-side="L" data-id="${x.id}">${x.text}</button>`).join('')}</div>
+    <div class="mcol"><div class="mhead">${o.rh}</div>${R.map(x => `<button class="mi" data-side="R" data-id="${x.id}">${x.text}</button>`).join('')}</div></div><div class="fb" hidden style="margin-top:.6rem"></div>`;
+  const F = $('.fb', el); let sel = null, n = 0;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.mi'); if (!b || b.classList.contains('done')) return;
+    if (!sel || sel.dataset.side === b.dataset.side) {
+      $$('.mi', el).forEach(x => x.classList.remove('sel'));
+      sel = sel === b ? null : b; if (sel) sel.classList.add('sel'); return;
+    }
+    const l = sel.dataset.side === 'L' ? sel : b, r = sel.dataset.side === 'L' ? b : sel;
+    sel.classList.remove('sel'); sel = null;
+    if (o.pairs[l.dataset.id] === r.dataset.id) {
+      n++;
+      [l, r].forEach(x => { x.classList.add('done'); x.insertAdjacentHTML('afterbegin', `<span class="pairno">${n}</span>`); });
+      const tg = o.tags && o.tags[r.dataset.id];
+      if (tg) r.insertAdjacentHTML('beforeend', `<span class="tag tag-${tg[0]}">${tg[1]}</span>`);
+      F.hidden = true;
+      if (n === o.left.length) { fb(F, true, o.good || 'All matched.'); o.onDone && o.onDone(); }
+    } else {
+      [l, r].forEach(x => { x.classList.add('bad'); setTimeout(() => x.classList.remove('bad'), 700); });
+      fb(F, false, 'Not a match. Try again.');
+    }
+  });
+}
+
+function makePick(el, o) {
+  const items = shuffle(o.items), need = items.filter(x => x.ok).length;
+  el.innerHTML = `<div class="pickgrid">${items.map(x => `<button class="pick" data-id="${x.id}" aria-pressed="false"><span>${x.text}</span><span class="why" hidden></span></button>`).join('')}</div>
+    <div class="row" style="margin-top:.7rem"><button class="btn chk">Check</button><span class="small muted cnt">0 of ${need} picked</span></div><div class="fb" hidden style="margin-top:.6rem"></div>`;
+  const F = $('.fb', el); let done = false;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.pick'); if (!b || done) return;
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    b.classList.remove('bad', 'ok'); $('.why', b).hidden = true;
+    $('.cnt', el).textContent = `${$$('.pick[aria-pressed="true"]', el).length} of ${need} picked`;
+  });
+  $('.chk', el).addEventListener('click', () => {
+    if (done) return;
+    const picked = $$('.pick[aria-pressed="true"]', el);
+    if (picked.length !== need) return fb(F, false, `Pick exactly ${need}.`);
+    let wrong = 0;
+    picked.forEach(b => {
+      const it = items.find(x => x.id === b.dataset.id);
+      if (it.ok) b.classList.add('ok');
+      else { wrong++; b.classList.add('bad'); const w = $('.why', b); w.hidden = false; w.textContent = it.why; }
+    });
+    if (wrong) return fb(F, false, `${need - wrong} of ${need} right. Read the note on each red card, swap it for another, then check again.`);
+    done = true;
+    $$('.pick', el).forEach(b => { const it = items.find(x => x.id === b.dataset.id); if (!it.ok) { const w = $('.why', b); w.hidden = false; w.textContent = it.why; b.style.opacity = .75; } });
+    fb(F, true, o.good); o.onDone && o.onDone();
+  });
+}
+
+function makeSort(el, items, onDone) {
+  el.innerHTML = items.map(x => `<div class="sortcard" data-id="${x.id}"><p>${x.text}</p><div class="row"><button class="btn-ghost" data-a="self">Harms the smoker</button><button class="btn-ghost" data-a="third">Harms a third party</button></div><div class="fb" hidden></div></div>`).join('');
+  let n = 0;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const card = b.closest('.sortcard'); if (card.classList.contains('done')) return;
+    const it = items.find(x => x.id === card.dataset.id), F = $('.fb', card);
+    if (b.dataset.a === it.a) { card.classList.add('done'); b.classList.add('on'); fb(F, true, it.why); if (++n === items.length) onDone(); }
+    else fb(F, false, it.a === 'self' ? 'Who actually bears this cost? Look again.' : 'Is the smoker the one who bears this cost?');
+  });
+}
+
+/* ================= diagram builder ================= */
+function makeBuilder(root, cfg, onDone) {
+  root.innerHTML = `<div class="builder">
+    <div class="lcol">
+      <figure class="fig"><svg viewBox="0 0 420 325" class="dg" role="img" aria-label="${cfg.aria}"></svg></figure>
+      <div class="taskbox"><span class="tk">Your task</span><p class="prompt"></p><div class="chips"></div><div class="row ctrls"></div><div class="fb" hidden></div></div>
+    </div>
+    <div class="panel">
+      <div class="answers">
+        <div class="ahead"><span class="tk">Your answers</span><span class="acount">0 of ${cfg.read.length}</span></div>
+        <p class="small">Each time you answer a question correctly, the point is added here. You will use most of this in an exam answer.</p>
+        <ol class="found">${cfg.read.map(() => '<li class="empty">Not answered yet</li>').join('')}</ol>
+      </div>
+      <div class="extra" style="display:flex;flex-direction:column;gap:.6rem"></div>
+    </div></div>`;
+  const svg = $('svg', root), Pr = $('.prompt', root), C = $('.chips', root), K = $('.ctrls', root), F = $('.fb', root), EX = $('.extra', root), FD = $('.found', root);
+  const st = { step: 'axes', y: [], x: false, lab: { D: false, S: false }, k: 0, ri: 0, found: new Set() };
+  let sel = null, dragging = false;
+
+  const setChips = list => { C.innerHTML = list.map(c => `<button class="chip" draggable="true" data-id="${c.id}">${c.text}</button>`).join(''); sel = null; };
+  const used = id => { const c = C.querySelector(`[data-id="${id}"]`); if (c) c.remove(); sel = null; };
+  function yText() {
+    const w = ['Price', 'Costs', 'Benefits'].filter(x => st.y.includes(x)).map((x, i) => i ? x.toLowerCase() : x);
+    return w.length === 3 ? `${w[0]}, ${w[1]} and ${w[2]}` : w.join(' and ');
+  }
+  function render() {
+    const read = st.step === 'read' || st.step === 'done';
+    const k = read ? cfg.kT : st.k;
+    let h = defs(cfg.id);
+    if (st.step === 'axes') {
+      h += `<rect class="zone" data-zone="y" x="2" y="14" width="42" height="270" rx="4"/><text class="zt" transform="translate(36 150) rotate(-90)" text-anchor="middle">Drop y-axis labels here</text>`;
+      h += `<rect class="zone" data-zone="x" x="56" y="295" width="352" height="28" rx="4"/><text class="zt" x="200" y="313" text-anchor="middle">Drop the x-axis label here</text>`;
+    }
+    h += axes(yText(), st.x ? 'Quantity' : '');
+    if (st.step !== 'axes') {
+      h += `<path class="curve ${st.lab.D ? '' : 'ghost'}" d="${seg(cfg.D, 0, 58)}"/><path class="curve ${st.lab.S ? '' : 'ghost'}" d="${seg(cfg.S, 0, 58)}"/>`;
+      if (st.lab.D) h += T(cfg.lpD[0], cfg.lpD[1], cfg.labD, 'b', cfg.lpD[2]);
+      if (st.lab.S) h += T(cfg.lpS[0], cfg.lpS[1], cfg.labS, 'b', cfg.lpS[2]);
+      if (st.step === 'labels') h += `<path class="lhit" data-zone="D" d="${seg(cfg.D, 0, 58)}"/><path class="lhit" data-zone="S" d="${seg(cfg.S, 0, 58)}"/>`;
+      else {
+        const q1 = cfg.socEnd(k), p1 = cfg.social(q1, k);
+        h += `<path class="curve soc" d="${seg(q => cfg.social(q, k), 0, q1)}"/>`;
+        if (read) h += T(X(q1) + 6, Y(p1) + 5, cfg.labSoc, 'r');
+        if (st.step === 'social') { const hp = cfg.social(40, k); h += `<circle class="handle" cx="${f1(X(40))}" cy="${f1(Y(hp))}" r="9"/>` + T(X(40) + 14, Y(hp) + (cfg.kind === 'prod' ? -10 : 20), 'drag', 'r'); }
+      }
+      if (read) h += readLayer(cfg, st.found, false, cfg.id);
+    }
+    svg.innerHTML = h;
+    svg.style.touchAction = st.step === 'social' ? 'none' : '';
+  }
+  function placeAxis(id, z) {
+    if (id === 'Quantity') {
+      if (z !== 'x') return fb(F, false, 'Quantity goes on the horizontal x-axis. The y-axis measures money values.');
+      st.x = true; used(id); fb(F, true, 'Yes. Quantity goes on the x-axis.');
+    } else {
+      if (z !== 'y') return fb(F, false, `${id} is measured in money, so it belongs on the vertical y-axis.`);
+      st.y.push(id); used(id); fb(F, true, `Yes. ${id} is measured in money, so it goes on the y-axis.`);
+    }
+    render();
+    if (st.x && st.y.length === 3) { fb(F, true, 'The y-axis reads <b>price, costs and benefits</b>. Every curve on this diagram measures money: the price, the cost of one more unit, or the benefit of one more unit.'); toLabels(); }
+  }
+  function placeLine(id, z) {
+    if (id !== z) return fb(F, false, cfg.labBad[id]);
+    st.lab[z] = true; used(id); fb(F, true, cfg.labOk[z]);
+    if (st.lab.D && st.lab.S) toSocial(); else render();
+  }
+  function dropOn(id, z) { if (st.step === 'axes') placeAxis(id, z); else if (st.step === 'labels') placeLine(id, z); }
+  function toAxes() {
+    Pr.innerHTML = '<b>Build the axes.</b> Drag each label onto the correct axis, or click a label and then click the axis.';
+    setChips([{ id: 'Price', text: 'Price' }, { id: 'Costs', text: 'Costs' }, { id: 'Benefits', text: 'Benefits' }, { id: 'Quantity', text: 'Quantity' }]);
+    render();
+  }
+  function toLabels() { st.step = 'labels'; Pr.innerHTML = '<b>Label the private curves.</b> Drag each label onto its curve, or click a label and then click the curve.'; setChips(cfg.chips); render(); }
+  function toSocial() {
+    st.step = 'social'; st.k = 0; C.innerHTML = ''; Pr.innerHTML = cfg.socPrompt;
+    K.innerHTML = '<button class="btn-ghost" data-n="1" aria-label="Move curve up">▲ Up</button><button class="btn-ghost" data-n="-1" aria-label="Move curve down">▼ Down</button><button class="btn" data-act="check">Check</button>';
+    render();
+  }
+  function toRead() {
+    st.step = 'read'; K.innerHTML = '';
+    EX.innerHTML = `<details class="why"><summary>${cfg.parQ}</summary><p>${cfg.parA}</p></details><div class="tip"><span class="tip-k">Exam tip</span><p>${cfg.taxTip}</p></div>`;
+    nextRead(); render();
+  }
+  function nextRead() {
+    const r = cfg.read[st.ri];
+    Pr.innerHTML = r ? `<span class="stepno">Read the diagram · question ${st.ri + 1} of ${cfg.read.length}</span><b>${r.prompt}</b>` : '<b>Diagram complete.</b> All six answers are in your list. Scroll down for the extension, or move on with the Next button.';
+  }
+  function onHit(h) {
+    const r = cfg.read[st.ri]; if (!r) return;
+    if (h !== r.hit) return fb(F, false, (h ? 'Not that one. ' : '') + r.hint);
+    st.found.add(h);
+    $$('li', FD).forEach(li => li.classList.remove('new'));
+    const li = $$('li', FD)[st.ri]; li.innerHTML = r.explain; li.className = 'new';
+    $('.acount', root).textContent = `${st.ri + 1} of ${cfg.read.length}`;
+    fb(F, true, `Correct. Answer ${st.ri + 1} has been added to <b>Your answers</b>.`);
+    if (h === 'dwl') EX.insertAdjacentHTML('beforeend', ARROW_TIP);
+    st.ri++; nextRead(); render();
+    if (st.ri === cfg.read.length) { st.step = 'done'; onDone && onDone(); }
+  }
+
+  C.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; sel = sel === c ? null : c; $$('.chip', C).forEach(x => x.classList.toggle('sel', x === sel)); });
+  C.addEventListener('dragstart', e => { const c = e.target.closest('.chip'); if (c) e.dataTransfer.setData('text/plain', c.dataset.id); });
+  svg.addEventListener('dragover', e => e.preventDefault());
+  svg.addEventListener('drop', e => { e.preventDefault(); const id = e.dataTransfer.getData('text/plain'), z = e.target.closest('[data-zone]'); if (id && z) dropOn(id, z.dataset.zone); });
+  svg.addEventListener('click', e => {
+    if (st.step === 'axes' || st.step === 'labels') {
+      const z = e.target.closest('[data-zone]'); if (!z) return;
+      if (!sel) return fb(F, false, 'Pick a label first, then click where it goes.');
+      dropOn(sel.dataset.id, z.dataset.zone);
+    } else if (st.step === 'read') { const t = e.target.closest('[data-hit]'); onHit(t ? t.dataset.hit : null); }
+  });
+  const move = e => { const p = svgPt(svg, e); st.k = clamp(cfg.kFromP((290 - p.y) / 2.45), -0.45, 1.1); render(); };
+  svg.addEventListener('pointerdown', e => { if (st.step !== 'social') return; dragging = true; try { svg.setPointerCapture(e.pointerId); } catch (_) {} move(e); });
+  svg.addEventListener('pointermove', e => { if (dragging) move(e); });
+  ['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, () => { dragging = false; }));
+  K.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.n) { const p = cfg.social(40, st.k) + (+b.dataset.n) * 3; st.k = clamp(cfg.kFromP(p), -0.45, 1.1); render(); }
+    if (b.dataset.act === 'check') {
+      if (st.k < -0.05) return fb(F, false, cfg.socWrong);
+      if (st.k < 0.2) return fb(F, false, cfg.socSmall);
+      fb(F, true, cfg.socOk); toRead();
+    }
+  });
+  toAxes();
+}
+
+/* ================= surplus proof ================= */
+const PROD_P = {
+  id: 'prodP', D: q => 100 - q, S: q => 20 + q, soc: q => 40 + q, labD: 'MSB = MPB = D', labS: 'MPC = S', labSoc: 'MSC', socLab: [380, 54, 'start'], opt: [30, 70],
+  regions: { 1: [[0, 60], [20, 60], [30, 70], [0, 100]], 2: [[20, 60], [30, 70], [40, 60]], 3: [[0, 40], [20, 60], [0, 60]], 4: [[0, 20], [40, 60], [20, 60], [0, 40]], 5: [[30, 70], [40, 80], [40, 60]] },
+  CS: [1, 2], PS: [3, 4], EXT: [2, 4, 5], OPT: [1, 3], LOSS: 5,
+  texts: { cs: 'Consumer surplus is below demand (MSB = MPB) and above the market price Pm.', ps: 'Producer surplus is above supply (MPC) and below the market price Pm.', ext: 'The external cost is the whole corridor between MPC and MSC, from 0 to Qm. Parts of it sit inside consumer and producer surplus.', opt: 'At Q*, net welfare is the area between MSB and MSC up to Q*: total social benefit minus total social cost.' }
+};
+const CONS_P = {
+  id: 'consP', D: q => 100 - q, S: q => 20 + q, soc: q => 80 - q, labD: 'MPB = D', labS: 'MSC = MPC = S', labSoc: 'MSB', socLab: [380, 240, 'start'], opt: [30, 50],
+  regions: { 1: [[0, 60], [20, 60], [0, 80]], 2: [[0, 80], [20, 60], [40, 60], [0, 100]], 3: [[20, 60], [30, 50], [40, 60]], 4: [[30, 50], [40, 60], [40, 40]], 5: [[0, 20], [30, 50], [20, 60], [0, 60]] },
+  CS: [1, 2], PS: [3, 5], EXT: [2, 3, 4], OPT: [1, 5], LOSS: 4,
+  texts: { cs: 'Consumer surplus is below demand (MPB) and above the market price Pm.', ps: 'Producer surplus is above supply (MSC = MPC) and below the market price Pm.', ext: 'The external cost is the whole corridor between MPB and MSB, from 0 to Qm. Parts of it sit inside consumer and producer surplus.', opt: 'At Q*, net welfare is the area between MSB and MSC up to Q*: total social benefit minus total social cost.' }
+};
+function makeProof(root, cfg) {
+  root.innerHTML = `<div class="builder">
+    <figure class="fig"><svg viewBox="0 0 420 325" class="dg" role="img" aria-label="Externality diagram split into numbered areas"></svg>
+      <div class="legend" style="padding:.3rem .2rem 0"><span><i style="background:var(--green);opacity:.45"></i>Consumer surplus</span><span><i style="background:var(--gold);opacity:.5"></i>Producer surplus</span><span><i style="background:repeating-linear-gradient(45deg,var(--red) 0 2px,transparent 2px 5px)"></i>External cost</span></div></figure>
+    <div class="panel"><p class="prompt"></p><div class="row ctrls"></div><div class="fb" hidden></div><div class="calc"></div></div></div>`;
+  const svg = $('svg', root), Pr = $('.prompt', root), K = $('.ctrls', root), F = $('.fb', root), CL = $('.calc', root);
+  const st = { i: 0, sel: new Set(), shade: {}, hatch: false };
+  const steps = [
+    { set: cfg.CS, cls: 'cs', name: 'consumer surplus', label: 'Consumer surplus', prompt: '<b>Free market.</b> Click every numbered area that is <b>consumer surplus</b>, then press Check.', text: cfg.texts.cs },
+    { set: cfg.PS, cls: 'ps', name: 'producer surplus', label: 'Producer surplus', prompt: 'Now click every area that is <b>producer surplus</b>.', text: cfg.texts.ps },
+    { set: cfg.EXT, cls: 'ext', name: 'the external cost', label: 'External cost', prompt: 'Click every area that is the <b>external cost</b> to third parties when output is Qm.', text: cfg.texts.ext },
+    { calc: true },
+    { set: cfg.OPT, cls: 'opt', name: 'net welfare at Q*', label: '', prompt: '<b>Social optimum.</b> Click every area that is <b>net welfare</b> if output were Q*.', text: cfg.texts.opt },
+    { end: true }
+  ];
+  const list = a => a.join(' + ');
+  function netString() {
+    const items = [...cfg.CS, ...cfg.PS], neg = [];
+    cfg.EXT.forEach(e => { const i = items.indexOf(e); if (i > -1) items.splice(i, 1); else neg.push(e); });
+    return items.sort().join(' + ') + neg.map(n => ' − ' + n).join('');
+  }
+  function render() {
+    let h = defs(cfg.id) + axes('Price, costs and benefits', 'Quantity');
+    for (const [n, poly] of Object.entries(cfg.regions)) h += `<polygon class="rg ${st.shade[n] || ''} ${st.sel.has(+n) ? 'sel' : ''}" data-r="${n}" points="${pts(poly)}"/>`;
+    if (st.hatch) cfg.EXT.forEach(n => { h += `<polygon class="hatch" points="${pts(cfg.regions[n])}" fill="url(#hatch-${cfg.id})"/>`; });
+    h += `<path class="curve" d="${seg(cfg.D, 0, 58)}"/><path class="curve" d="${seg(cfg.S, 0, 58)}"/><path class="curve soc" d="${seg(cfg.soc, 0, 58)}"/>`;
+    h += T(404, 206, cfg.labD, 'b', 'end') + T(404, 90, cfg.labS, 'b', 'end') + T(cfg.socLab[0], cfg.socLab[1], cfg.labSoc, 'r', cfg.socLab[2]);
+    const [qo, po] = cfg.opt;
+    h += `<line class="guide" x1="${X(40)}" y1="${Y(60)}" x2="${X(40)}" y2="290"/><line class="guide" x1="50" y1="${Y(60)}" x2="${X(40)}" y2="${Y(60)}"/><line class="guide" x1="${X(qo)}" y1="${Y(po)}" x2="${X(qo)}" y2="290"/><line class="guide" x1="50" y1="${Y(po)}" x2="${X(qo)}" y2="${Y(po)}"/>`;
+    h += T(45, Y(60) + 4, 'Pm', 'b', 'end') + T(X(40), 306, 'Qm', 'b', 'middle') + T(45, Y(po) + 4, 'P*', 'b', 'end') + T(X(qo), 306, 'Q*', 'b', 'middle');
+    for (const [n, poly] of Object.entries(cfg.regions)) {
+      const cq = poly.reduce((s, p) => s + p[0], 0) / poly.length, cp = poly.reduce((s, p) => s + p[1], 0) / poly.length;
+      h += `<g class="badge"><circle cx="${f1(X(cq))}" cy="${f1(Y(cp))}" r="9"/><text x="${f1(X(cq))}" y="${f1(Y(cp) + 4)}" text-anchor="middle">${n}</text></g>`;
+    }
+    svg.innerHTML = h;
+  }
+  function show() {
+    const s = steps[st.i];
+    if (s.set) { Pr.innerHTML = s.prompt; K.innerHTML = '<button class="btn" data-a="check">Check</button><button class="btn-ghost" data-a="clear">Clear</button>'; }
+    else if (s.calc) { Pr.innerHTML = '<b>Net welfare in the free market</b> = consumer surplus + producer surplus − external cost.'; K.innerHTML = '<button class="btn" data-a="calc">Work it out</button>'; }
+    else {
+      st.shade = {}; cfg.OPT.forEach(n => st.shade[n] = 'opt'); st.shade[cfg.LOSS] = 'loss';
+      Pr.innerHTML = `<b>Proof complete.</b> Producing beyond Q* adds more to external cost than it adds to consumer and producer surplus. The difference is area ${cfg.LOSS}: the welfare loss triangle.`;
+      CL.insertAdjacentHTML('beforeend', `<div class="eq strong">Net welfare at the social optimum = ${list(cfg.OPT)}</div><div class="eq red">Welfare loss = (${list(cfg.OPT)}) − (${netString()}) = ${cfg.LOSS}</div>`);
+      K.innerHTML = '';
+    }
+    render();
+  }
+  svg.addEventListener('click', e => {
+    const r = e.target.closest('[data-r]'); if (!r || !steps[st.i].set) return;
+    const n = +r.dataset.r; st.sel.has(n) ? st.sel.delete(n) : st.sel.add(n); render();
+  });
+  K.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const s = steps[st.i];
+    if (b.dataset.a === 'clear') { st.sel.clear(); render(); return; }
+    if (b.dataset.a === 'check') {
+      const extra = [...st.sel].filter(n => !s.set.includes(n)).sort(), missing = s.set.filter(n => !st.sel.has(n));
+      if (!extra.length && !missing.length) {
+        fb(F, true, 'Correct. ' + s.text);
+        if (s.cls === 'ext') st.hatch = true; else s.set.forEach(n => st.shade[n] = s.cls);
+        if (s.label) CL.insertAdjacentHTML('beforeend', `<div class="eq">${s.label} = ${list(s.set)}</div>`);
+        st.sel.clear(); st.i++; show();
+      } else {
+        let m = '';
+        if (extra.length) m += `Area${extra.length > 1 ? 's' : ''} ${extra.join(' and ')} ${extra.length > 1 ? 'are' : 'is'} not part of ${s.name}. `;
+        if (missing.length) m += `You have missed ${missing.length === 1 ? 'one area' : missing.length + ' areas'}. `;
+        fb(F, false, m + s.text);
+      }
+    }
+    if (b.dataset.a === 'calc') {
+      CL.insertAdjacentHTML('beforeend', `<div class="eq strong">Net welfare in the free market = (${list(cfg.CS)}) + (${list(cfg.PS)}) − (${list(cfg.EXT)}) = ${netString()}</div>`);
+      fb(F, true, `Some of the external cost cancels out against consumer and producer surplus, but area ${cfg.LOSS} is left over as a pure loss.`);
+      K.innerHTML = '<button class="btn" data-a="next">Next: the social optimum</button>';
+    }
+    if (b.dataset.a === 'next') { st.shade = {}; st.hatch = false; F.hidden = true; st.i++; show(); }
+  });
+  show();
+}
+
+/* ================= TAB 1 ================= */
+makeFill($('#t-defs'));
+makeMatch($('#t-match'), {
+  lh: 'Term', rh: 'Meaning',
+  left: [{ id: 'pc', text: 'Private cost' }, { id: 'ec', text: 'External cost' }, { id: 'sc', text: 'Social cost' }, { id: 'pb', text: 'Private benefit' }, { id: 'eb', text: 'External benefit' }, { id: 'sb', text: 'Social benefit' }],
+  right: [{ id: 'pc', text: 'The cost paid by the producer or consumer directly involved' }, { id: 'ec', text: 'The cost that falls on third parties' }, { id: 'sc', text: 'The full cost to society: private cost + external cost' }, { id: 'pb', text: 'The benefit to the consumer or producer directly involved' }, { id: 'eb', text: 'The benefit that goes to third parties' }, { id: 'sb', text: 'The full benefit to society: private benefit + external benefit' }],
+  pairs: { pc: 'pc', ec: 'ec', sc: 'sc', pb: 'pb', eb: 'eb', sb: 'sb' },
+  good: 'All six matched.', onDone: () => { $('#t-eq').hidden = false; }
+});
+
+/* ================= TAB 2 ================= */
+makePick($('#p-pick'), {
+  items: [
+    { id: 'factory', text: 'A factory releasing smoke from its chimneys', ok: true },
+    { id: 'river', text: 'A chemical plant discharging waste into a river', ok: true },
+    { id: 'build', text: 'Builders putting up a house extension next door', ok: true },
+    { id: 'smoke', text: 'A smoker lighting up at a bus stop', why: 'This comes from consuming cigarettes, so it is a consumption externality.' },
+    { id: 'party', text: 'Loud music at a late-night house party', why: 'The harm comes from how the music is consumed, so it is a consumption externality.' },
+    { id: 'bees', text: 'A beekeeper\'s bees pollinating a nearby orchard', why: 'This comes from production, but it helps the third party: a positive externality.' },
+    { id: 'vacc', text: 'People getting a flu vaccination', why: 'This protects other people too: a positive consumption externality.' },
+    { id: 'traffic', text: 'Drivers adding to rush-hour congestion', why: 'The cost comes from using cars, so it is a consumption externality.' }
+  ],
+  good: 'Correct. Externalities can come from huge factories or from a single building job next door.',
+  onDone: () => reveal('p-match-step')
+});
+makeMatch($('#p-who'), {
+  lh: 'Externality', rh: 'Who is affected',
+  left: [{ id: 'f', text: 'Smoke from a factory' }, { id: 'r', text: 'Chemical waste in a river' }, { id: 'b', text: 'Building work on a house extension' }],
+  right: [{ id: 'res', text: 'Local residents' }, { id: 'fish', text: 'Fishermen downstream' }, { id: 'nb', text: 'Next-door neighbours' }],
+  pairs: { f: 'res', r: 'fish', b: 'nb' },
+  onDone: () => { $('#p-cost-wrap').hidden = false; }
+});
+makeMatch($('#p-cost'), {
+  lh: 'Who is affected', rh: 'The specific cost',
+  left: [{ id: 'res', text: 'Local residents' }, { id: 'fish', text: 'Fishermen downstream' }, { id: 'nb', text: 'Next-door neighbours' }],
+  right: [{ id: 'h', text: 'More asthma and lung disease' }, { id: 'm', text: 'Fewer fish to catch, so lower income' }, { id: 'q', text: 'Lost sleep when builders start at 8 a.m.' }],
+  pairs: { res: 'h', fish: 'm', nb: 'q' },
+  tags: { h: ['health', 'Health'], m: ['fin', 'Financial'], q: ['qol', 'Quality of life'] },
+  onDone: () => { $('#p-cost-note').hidden = false; reveal('p-build-step'); }
+});
+makeBuilder($('#p-build'), PROD, () => { $('#p-next').hidden = false; reveal('p-proof-step'); });
+makeProof($('#p-proof'), PROD_P);
+
+/* ================= TAB 3 ================= */
+makeSort($('#c-sort'), shuffle([
+  { id: 's1', a: 'self', text: 'The smoker\'s higher risk of lung cancer', why: 'This falls on the smoker. Underestimating it is an information failure.' },
+  { id: 's2', a: 'third', text: 'Children breathing in second-hand smoke at home', why: 'A third party is harmed: a negative externality.' },
+  { id: 's3', a: 'self', text: 'Spending a large share of income on cigarettes', why: 'This cost falls on the smoker.' },
+  { id: 's4', a: 'third', text: 'Taxpayers funding NHS treatment for smoking-related illness', why: 'Taxpayers are outside the transaction but bear a cost: an externality.' },
+  { id: 's5', a: 'self', text: 'Becoming addicted and finding it hard to quit', why: 'This harms the smoker: part of the information failure.' },
+  { id: 's6', a: 'third', text: 'Councils paying to clean up cigarette litter', why: 'The council, and so local taxpayers, bear this cost: an externality.' }
+]), () => { $('#c-sort-note').hidden = false; reveal('c-pick-step'); });
+makePick($('#c-pick'), {
+  items: [
+    { id: 'smoke', text: 'Smoking in a family home', ok: true },
+    { id: 'drink', text: 'Heavy drinking on a night out in town', ok: true },
+    { id: 'music', text: 'Playing loud music at a late-night party', ok: true },
+    { id: 'factory', text: 'A factory releasing smoke from its chimneys', why: 'The cost comes from making the good, so it is a production externality.' },
+    { id: 'pest', text: 'A farmer spraying pesticides on crops', why: 'This happens during production, so it is a production externality.' },
+    { id: 'build', text: 'Builders putting up a house extension', why: 'The noise comes from the building work itself: a production externality.' },
+    { id: 'vacc', text: 'Getting a flu vaccination', why: 'This protects others too: a positive consumption externality.' },
+    { id: 'garden', text: 'Planting flowers in your front garden', why: 'Neighbours and passers-by enjoy it: a positive consumption externality.' }
+  ],
+  good: 'Correct. With loud music, the problem is how and when it is consumed: too loud, too late.',
+  onDone: () => reveal('c-match-step')
+});
+makeMatch($('#c-who'), {
+  lh: 'Externality', rh: 'Who is affected',
+  left: [{ id: 's', text: 'Smoking in a family home' }, { id: 'd', text: 'Heavy drinking on a night out' }, { id: 'm', text: 'Loud music at a late-night party' }],
+  right: [{ id: 'kids', text: 'Children living in the household' }, { id: 'shops', text: 'Shop owners in the town centre' }, { id: 'next', text: 'People living next door' }],
+  pairs: { s: 'kids', d: 'shops', m: 'next' },
+  onDone: () => { $('#c-cost-wrap').hidden = false; }
+});
+makeMatch($('#c-cost'), {
+  lh: 'Who is affected', rh: 'The specific cost',
+  left: [{ id: 'kids', text: 'Children living in the household' }, { id: 'shops', text: 'Shop owners in the town centre' }, { id: 'next', text: 'People living next door' }],
+  right: [{ id: 'h', text: 'Higher risk of asthma and lung disease from second-hand smoke' }, { id: 'f', text: 'Paying to repair vandalised shop fronts' }, { id: 'q', text: 'Lost sleep before work the next day' }],
+  pairs: { kids: 'h', shops: 'f', next: 'q' },
+  tags: { h: ['health', 'Health'], f: ['fin', 'Financial'], q: ['qol', 'Quality of life'] },
+  onDone: () => reveal('c-build-step')
+});
+makeBuilder($('#c-build'), CONS, () => { $('#c-next').hidden = false; reveal('c-proof-step'); });
+makeProof($('#c-proof'), CONS_P);
+
+/* ================= TAB 4 ================= */
+const ex = { defs: new Set(), groups: { bee: false, fam: false }, diag: new Set(), ev: null };
+const KW = {
+  externalities: { def: 'An externality is a spillover cost or benefit onto a third party, which is not reflected in the market price.' },
+  'third parties': { def: 'Third parties are people outside the transaction: here, neither the farmers producing the crops nor the consumers buying them.' },
+  'market failure': { def: 'Market failure happens when the free market fails to allocate resources efficiently, so the wrong amount of resources goes to a market and society suffers a loss of welfare.' },
+  pesticides: { no: 'Not needed here. You don\'t need to define the product. Describe it in context instead.' },
+  yields: { no: 'Not needed here. Try again.' },
+  production: { no: 'Not needed here. It tells you which type of externality to look for.' },
+  discuss: { no: 'Not needed here. "Discuss" is the command word: it tells you to include evaluation.' },
+  diagram: { no: 'Not needed here. This tells you what to draw, not something to define.' }
+};
+const DEF_ORDER = ['externalities', 'third parties', 'market failure'];
+const DIAG = {
+  mkt: 'In a free market, farmers only take their private costs into account, so output is set where MPC = MPB, at Qm and price Pm.',
+  ext: 'However, the external costs to third parties such as beekeepers mean that the marginal social cost (MSC) lies above the marginal private cost (MPC). The vertical gap between them is the marginal external cost.',
+  opt: 'The socially optimal level of output is Q*, where MSC = MSB.',
+  pgap: 'The market price Pm is below the socially optimal price P*, because it does not include the external costs.',
+  qgap: 'As a result, the free market overproduces by Qm − Q*, so too many resources are allocated to pesticide-intensive farming.',
+  dwl: 'For every unit between Q* and Qm, the social cost is greater than the social benefit, so society suffers the welfare loss shown by the shaded triangle.'
+};
+const DIAG_ORDER = ['mkt', 'ext', 'opt', 'pgap', 'qgap', 'dwl'];
+const G1 = 'One group of third parties affected is local beekeepers. Pesticide drift kills bees, so beekeepers lose honey sales and must pay to replace their colonies. This is a financial cost.';
+const G2 = 'A second group affected is families living next to the fields, who may breathe in pesticide drift. This can cause breathing problems and other health risks, a health cost that also widens the gap between MSC and MPC and adds to the welfare loss.';
+const ph = s => `<span class="ph">${s}</span>`;
+function renderAnswer() {
+  $('#a-def').innerHTML = ex.defs.size ? DEF_ORDER.filter(k => ex.defs.has(k)).map(k => KW[k].def).join(' ') : ph('Click the key terms in Step 1.');
+  $('#a-g1').innerHTML = ex.groups.bee ? G1 : ph('Identify the third parties in Step 2.');
+  $('#a-diag').innerHTML = ex.diag.size ? 'This can be shown on a costs and benefits diagram. ' + DIAG_ORDER.filter(k => ex.diag.has(k)).map(k => DIAG[k]).join(' ') : ph('Click the parts of the diagram in Step 4.');
+  $('#a-g2').innerHTML = ex.groups.fam ? G2 : ph('Identify the third parties in Step 2.');
+  $('#a-ev').innerHTML = ex.ev ? ex.ev : ph('Rank your evaluation points in Step 5.');
+}
+renderAnswer();
+
+// Step 1: key terms
+$$('.kw').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.k, item = KW[k], F = $('#e1-fb');
+  if (item.no) { b.classList.add('no'); return fb(F, false, item.no); }
+  if (ex.defs.has(k)) return fb(F, true, 'Already added.');
+  ex.defs.add(k); b.classList.add('ok'); renderAnswer();
+  if (ex.defs.size === 3) { fb(F, true, 'All three found. Define them briefly at the start: it shows the examiner you know exactly what the question is about.'); reveal('e2'); }
+  else fb(F, true, `Yes, define "${k}". ${3 - ex.defs.size} more to find.`);
+}));
+
+// Step 2: third parties
+const GROUPS = [
+  { id: 'bee', text: 'Beekeepers near the farms', type: 'fin', ok: 'Financial: they lose honey sales and pay to replace bees.' },
+  { id: 'farm', text: 'The farmers spraying the crops', no: 'The farmers are the producers, so they are directly involved in the market. They are not a third party.' },
+  { id: 'fam', text: 'Families living next to the fields', type: 'health', ok: 'Health: breathing in pesticide drift can harm their health.' },
+  { id: 'shop', text: 'Shoppers buying the crops', no: 'Shoppers are the consumers in this market, so they are directly involved. They are not a third party.' }
+];
+const TYPES = [['fin', 'Financial'], ['health', 'Health'], ['qol', 'Quality of life']];
+$('#e2-groups').innerHTML = GROUPS.map(g => `<div class="gcard" data-g="${g.id}"><button class="gpick">${g.text}</button><div class="row gtypes" hidden>${TYPES.map(t => `<button class="btn-ghost" data-t="${t[0]}">${t[1]}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('');
+$('#e2-groups').addEventListener('click', e => {
+  const card = e.target.closest('.gcard'); if (!card) return;
+  const g = GROUPS.find(x => x.id === card.dataset.g), F = $('.fb', card);
+  if (e.target.closest('.gpick')) {
+    if (g.no) { card.classList.add('notthird'); return fb(F, false, g.no); }
+    card.classList.add('third'); $('.gtypes', card).hidden = false;
+    if (!ex.groups[g.id]) fb(F, true, 'Yes, a third party. What type of cost do they face?');
+    return;
+  }
+  const t = e.target.closest('[data-t]'); if (!t || ex.groups[g.id]) return;
+  if (t.dataset.t !== g.type) return fb(F, false, 'Look at the extract again. What do they actually lose?');
+  ex.groups[g.id] = true; t.classList.add('on');
+  fb(F, true, g.ok); renderAnswer();
+  if (ex.groups.bee && ex.groups.fam) reveal('e3');
+});
+
+// Step 3: choose a diagram
+function mini(o) {
+  let h = axes('Price, costs and benefits', 'Quantity');
+  h += `<polygon class="dwl" points="${pts(o.tri)}"/>`;
+  o.lines.forEach(l => { h += `<path class="curve ${l.r ? 'soc' : ''}" d="${seg(l.fn, l.q[0], l.q[1])}"/>` + T(l.p[0], l.p[1], l.t, l.r ? 'r' : 'b', l.p[2]); });
+  return `<svg viewBox="0 0 420 325" class="dg mini" aria-hidden="true">${h}</svg>`;
+}
+const D100 = q => 100 - q, S20 = q => 20 + q;
+const CHOICES = [
+  { id: 'A', tri: [[30.77, 50.77], [40, 60], [40, 36]], lines: [{ fn: D100, q: [0, 58], t: 'MPB = D', p: [404, 214, 'end'] }, { fn: S20, q: [0, 58], t: 'MSC = MPC = S', p: [404, 80, 'end'] }, { fn: q => 100 - 1.6 * q, q: [0, 56], t: 'MSB', p: [370, 270, 'start'], r: 1 }], fb: 'This shows a negative <b>consumption</b> externality: MSB is below MPB. Here the cost comes from <b>producing</b> the crops.' },
+  { id: 'B', ok: 1, tri: [[30.77, 69.23], [40, 84], [40, 60]], lines: [{ fn: D100, q: [0, 58], t: 'MSB = MPB = D', p: [404, 214, 'end'] }, { fn: S20, q: [0, 58], t: 'MPC = S', p: [404, 82, 'end'] }, { fn: q => 20 + 1.6 * q, q: [0, 52], t: 'MSC', p: [352, 42, 'start'], r: 1 }], fb: 'Correct. The external costs come from <b>producing</b> the crops, so MSC lies above MPC: a negative production externality.' },
+  { id: 'C', tri: [[40, 60], [40, 40], [50, 50]], lines: [{ fn: D100, q: [0, 58], t: 'MSB = MPB = D', p: [404, 214, 'end'] }, { fn: S20, q: [0, 58], t: 'MPC = S', p: [404, 82, 'end'] }, { fn: q => q, q: [0, 58], t: 'MSC', p: [404, 172, 'end'], r: 1 }], fb: 'Here MSC is <b>below</b> MPC, so production creates an external benefit: a positive production externality.' },
+  { id: 'D', tri: [[40, 80], [40, 60], [50, 70]], lines: [{ fn: D100, q: [0, 58], t: 'MPB = D', p: [404, 214, 'end'] }, { fn: S20, q: [0, 58], t: 'MSC = MPC = S', p: [404, 80, 'end'] }, { fn: q => 120 - q, q: [12, 58], t: 'MSB', p: [124, 22, 'start'], r: 1 }], fb: 'Here MSB is <b>above</b> MPB, so consumption creates an external benefit: a positive consumption externality.' }
+];
+$('#e3-choice').innerHTML = CHOICES.map(c => `<button class="dchoice" data-c="${c.id}"><span class="dl">Diagram ${c.id}</span>${mini(c)}</button>`).join('');
+let e3done = false;
+$('#e3-choice').addEventListener('click', e => {
+  const b = e.target.closest('.dchoice'); if (!b || e3done) return;
+  const c = CHOICES.find(x => x.id === b.dataset.c);
+  b.classList.add(c.ok ? 'ok' : 'bad'); fb($('#e3-fb'), !!c.ok, c.fb);
+  if (c.ok) { e3done = true; reveal('e4'); }
+});
+
+// Step 4: use the diagram
+const e4 = $('#e4-svg');
+const NOT_NEEDED = {
+  cs: 'Not needed here. Consumer surplus does not help explain the externality. Try again.',
+  lineD: 'Not needed on its own. Try a point, a gap or an area.',
+  lineS: 'Not needed on its own. Try a point, a gap or an area.'
+};
+function renderE4() {
+  let h = defs('exam') + axes('Price, costs and benefits', 'Quantity');
+  h += `<g class="hit" data-hit="cs"><polygon class="hitfill" points="${pts([[0, 60], [0, 100], [40, 60]])}"/><polygon class="hov" points="${pts([[0, 60], [0, 100], [40, 60]])}"/></g>`;
+  h += curvesFull(PROD, PROD.kT);
+  h += `<path class="lhit" data-hit="lineD" d="${seg(PROD.D, 0, 58)}"/><path class="lhit" data-hit="lineS" d="${seg(PROD.S, 0, 58)}"/><path class="lhit" data-hit="ext" d="${seg(q => PROD.social(q, PROD.kT), 0, 52)}"/>`;
+  h += readLayer(PROD, ex.diag, true, 'exam');
+  e4.innerHTML = h;
+}
+renderE4();
+e4.addEventListener('click', e => {
+  const t = e.target.closest('[data-hit]'), F = $('#e4-fb'); if (!t) return;
+  const h = t.dataset.hit;
+  if (NOT_NEEDED[h]) return fb(F, false, NOT_NEEDED[h]);
+  if (ex.diag.has(h)) return fb(F, true, 'Already in your answer.');
+  ex.diag.add(h); renderE4(); renderAnswer();
+  $('#e4-count').textContent = `${ex.diag.size} of 6 added`;
+  if (ex.diag.size === 6) { fb(F, true, 'All six parts added. Read your answer on the right: each sentence links back to the diagram.'); reveal('e5'); }
+  else fb(F, true, 'Added to your answer.');
+});
+
+// Step 5: evaluation
+const EVS = [
+  { id: 'val', title: 'It is hard to put a value on the external costs', good: 'It is hard to put a money value on a family\'s health or the loss of wild bees. If these costs are overestimated, the gap between MSC and MPC, and so the welfare loss, may be smaller than the diagram suggests.', weak: 'Externalities cannot be measured, so the diagram is wrong.', weakWhy: 'Too absolute. The costs are real; the point is that their size is hard to value precisely.', ans: 'it is hard to put a money value on a family\'s health or the loss of wild bees, so the size of the welfare loss is uncertain and may be smaller than the diagram suggests.' },
+  { id: 'ctx', title: 'The size of the externality depends on the context', good: 'The external cost depends on wind direction, how close hives and homes are to the fields, and how much and when farmers spray. A beekeeper five miles away, or spraying on a still day, may hardly be affected, so MSC may lie only slightly above MPC.', weak: 'It depends on the weather.', weakWhy: 'Too vague. Say which factors matter and link them back to the size of the gap between MSC and MPC.', ans: 'the size of the external cost depends on the context, such as wind, distance from the fields and how much farmers spray: a beekeeper five miles away may hardly be affected, so MSC may lie only slightly above MPC.' },
+  { id: 'time', title: 'The externality may change over time', good: 'In the short run the cost may look small, but spraying year after year can steadily reduce bee populations and build up health risks. In the long run the external cost, and the welfare loss, could be larger than it first appears.', weak: 'In the long run things might change.', weakWhy: 'Too vague. Explain how the cost changes over time and what that does to the welfare loss.', ans: 'over the long run, repeated spraying could steadily reduce bee populations, so the external cost and the welfare loss may be larger than they first appear.' },
+  { id: 'off', title: 'Positive externalities may offset the costs', good: 'Higher yields support rural jobs and a secure food supply, which benefit people beyond the farm. These external benefits partly offset the external costs, so the net welfare loss may be smaller.', weak: 'Farmers make more profit, which is good for the economy.', weakWhy: 'Profit is a private benefit to the farmer, not an external benefit to third parties.', ans: 'higher yields support rural jobs and food supply, which may partly offset the external costs and reduce the net welfare loss.' }
+];
+const evDone = new Set();
+$('#e5-list').innerHTML = EVS.map(v => {
+  const opts = shuffle([['good', v.good], ['weak', v.weak]]);
+  return `<div class="evcard" data-v="${v.id}"><button class="evhead" aria-expanded="false"><span>${v.title}</span><span class="state">Open</span></button>
+    <div class="evbody" hidden><p class="small muted">Yes, this could work. Which explanation develops it best?</p>${opts.map(o => `<button class="evopt" data-o="${o[0]}">${o[1]}</button>`).join('')}<div class="fb" hidden></div></div></div>`;
+}).join('');
+$('#e5-list').addEventListener('click', e => {
+  const card = e.target.closest('.evcard'); if (!card) return;
+  const v = EVS.find(x => x.id === card.dataset.v), body = $('.evbody', card), head = $('.evhead', card);
+  if (e.target.closest('.evhead')) { body.hidden = !body.hidden; head.setAttribute('aria-expanded', String(!body.hidden)); return; }
+  const o = e.target.closest('.evopt'); if (!o || evDone.has(v.id)) return;
+  const F = $('.fb', card);
+  if (o.dataset.o === 'weak') { o.classList.add('badpick'); return fb(F, false, v.weakWhy); }
+  o.classList.add('good'); evDone.add(v.id); card.classList.add('done'); $('.state', card).textContent = 'Done ✓';
+  fb(F, true, 'Yes. It is specific to pesticides and links back to the size of the external cost.');
+  if (evDone.size === EVS.length) { renderRank(); reveal('e5-rank'); }
+});
+let order = shuffle(EVS.map(v => v.id));
+function renderRank() {
+  $('#e5-ranklist').innerHTML = order.map((id, i) => `<li><span>${EVS.find(v => v.id === id).title}</span><span class="mv"><button data-m="-1" data-i="${i}" aria-label="Move up">▲</button><button data-m="1" data-i="${i}" aria-label="Move down">▼</button></span></li>`).join('');
+}
+$('#e5-ranklist').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  const i = +b.dataset.i, j = i + (+b.dataset.m); if (j < 0 || j >= order.length) return;
+  [order[i], order[j]] = [order[j], order[i]]; renderRank();
+});
+$('#e5-check').addEventListener('click', () => {
+  const top = order.slice(0, 2), best = top.includes('val') && top.includes('ctx');
+  const note = 'Time period is a valid point too. Offsetting benefits can be a strong point in other questions, but there isn\'t much to offset here.';
+  fb($('#e5-fb'), best, best
+    ? 'Great ranking. Valuation and context are the strongest here: both question the size of the external cost, which the whole diagram depends on. ' + note
+    : 'Think again. The strongest two here are valuation and context, because both question the size of the external cost, which the whole diagram depends on. ' + note);
+  const [a, b] = top.map(id => EVS.find(v => v.id === id).ans);
+  ex.ev = `However, ${a} In addition, ${b}`; renderAnswer();
+});
+
+// Copy the answer
+$('#a-copy').addEventListener('click', () => {
+  const text = ['a-def', 'a-g1', 'a-diag', 'a-g2', 'a-ev'].map(id => document.getElementById(id)).filter(p => !p.querySelector('.ph')).map(p => p.textContent).join('\n\n');
+  const msg = $('#a-copied');
+  if (!text) { msg.textContent = 'Nothing to copy yet.'; return; }
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($('.answer')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = 'Selected. Press Ctrl+C to copy.'; };
+  try { navigator.clipboard.writeText(text).then(() => { msg.textContent = 'Copied.'; }, fallback); } catch (_) { fallback(); }
+});
+</script>
+</body>
+</html>

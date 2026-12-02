@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPF revision walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, scholarly revision workbook in The RGSG Exchange house style
+   IDEA: a printed economics workbook on graph paper that marks itself
+   PICTURE: the live PPF graph in every task, plotted and labelled by the student
+   COLOUR and TYPE: cream paper, dark green ink, red for marks and points; EB Garamond headings + Source Sans 3
+   LAYOUT: five tabbed pages of tasks; graph beside its questions, stacked below 860px */
+:root{color-scheme:light dark;--bg:light-dark(#f8f3e6,#141e18);--paper:light-dark(#fffdf7,#1b2820);--ink:light-dark(#1b1b18,#eee8d8);--muted:light-dark(#5d5b52,#b5af9f);--green:light-dark(#1f4d2e,#8cc59c);--red:light-dark(#a3222b,#f08085);--rule:light-dark(#ddd3bd,#33473a);--grid:light-dark(#efe8d7,#213128);--okbg:light-dark(#e2eee4,#1f3a29);--badbg:light-dark(#f6e1df,#3b2225);--sel:light-dark(#fbeacc,#3a3420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(34px,5vw,50px);color:var(--green)}
+h2{font-size:34px;color:var(--green)}
+h3{font-size:25px}
+p{margin:0 0 .8em;max-width:70ch}
+header{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 0}
+.kick{color:var(--red);font-weight:700;margin:0 0 6px}
+.sub{color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--green);margin-top:14px}
+nav .in{display:flex;flex-wrap:wrap;gap:4px;max-width:1240px;margin:auto;padding:6px max(5vw,16px)}
+nav a{padding:8px 14px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:var(--grid)}
+nav a[aria-current=page]{background:var(--green);color:var(--bg)}
+main{max-width:1240px;margin:auto;padding:26px max(5vw,16px) 64px}
+section.page{display:none}section.page.on{display:block}
+.intro{margin-bottom:22px}
+.task{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:clamp(18px,3vw,32px);margin:0 0 24px}
+.task h3 .n{color:var(--red);margin-right:.3em}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:860px){.two,.pair{grid-template-columns:minmax(0,1fr)}}
+svg.g{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
+.g text{fill:var(--ink);font:15px "Source Sans 3",sans-serif}
+.g .lab{font-weight:700}
+.g .ax{stroke:var(--ink);stroke-width:2}
+.g .gr{stroke:var(--grid);stroke-width:1}
+.g .gr2{stroke:var(--rule);stroke-width:1}
+.g .cv{fill:none;stroke:var(--green);stroke-width:3.5;stroke-linecap:round}
+.g .cv0{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-dasharray:7 6}
+.g .pt{fill:var(--red)}.g .pt2{fill:var(--green)}
+.g .ghost{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.g .xmark{stroke:var(--red);stroke-width:3}
+.g .arr{stroke:var(--red);stroke-width:2.5;fill:none}
+.g .mk{fill:var(--red)}
+.g .dx{stroke:var(--green);stroke-width:2;stroke-dasharray:4 4}
+.g .dy{stroke:var(--red);stroke-width:4}
+.g .red{fill:var(--red);font-weight:700}
+.g .lead{stroke:var(--muted);stroke-width:1.5}
+.g .badge circle{fill:var(--paper);stroke:var(--red);stroke-width:2}
+.g .badge.f circle{fill:var(--sel)}.g .badge.ok circle{fill:var(--okbg);stroke:var(--green)}.g .badge.bad circle{fill:var(--badbg)}
+.g .badge text{font-weight:700;text-anchor:middle}
+.g .badge,.g .hit{cursor:pointer}.g .hit{fill:transparent}
+.g .ring{fill:none;stroke-width:3}.g .ring.ok{stroke:var(--green)}.g .ring.bad{stroke:var(--red)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.1s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}}
+.btn,.opt,.chip{font:inherit;color:var(--ink);cursor:pointer;border-radius:8px;min-height:44px}
+.btn{padding:8px 16px;border:1.5px solid var(--green);background:transparent;color:var(--green);font-weight:700}
+.btn.pri{background:var(--green);color:var(--paper)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chips,.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border:1.5px solid var(--rule);background:var(--bg);text-align:left;line-height:1.3}
+.chip.on{background:var(--sel);border-color:var(--ink)}
+.chip.ok,.opt.ok{background:var(--okbg);border-color:var(--green)}
+.chip.bad,.opt.bad{background:var(--badbg);border-color:var(--red)}
+.chip.miss{border:2px dashed var(--green)}
+.opts{display:grid;gap:8px}
+.opt{padding:10px 14px;border:1.5px solid var(--rule);background:var(--bg);text-align:left;line-height:1.35}
+.opt:hover,.chip:hover{border-color:var(--ink)}
+.q{font-weight:700;margin-bottom:10px}
+.mq{margin-bottom:24px}
+.fb{margin-top:10px;padding:10px 14px;border-left:4px solid var(--green);background:var(--okbg);max-width:70ch}
+.fb.bad{border-color:var(--red);background:var(--badbg)}
+.fb.info{border-color:var(--muted);background:var(--grid)}
+.key{border-left:4px solid var(--red);padding:12px 16px;background:var(--bg);margin:14px 0;max-width:72ch}
+.key p:last-child,.key ul:last-child{margin-bottom:0}
+.model{border:1.5px solid var(--green);border-radius:8px;padding:14px 18px;margin-top:16px}
+ul.tidy{margin:.2em 0 .8em;padding-left:1.2em}ul.tidy li{margin:.2em 0}
+table.t{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.t th,.t td{border-bottom:1px solid var(--rule);padding:8px 8px;text-align:right;white-space:nowrap}
+.t th:first-child,.t td:first-child{text-align:left}
+.t th{font-weight:700;font-size:15px;color:var(--muted);vertical-align:bottom;white-space:normal}
+.t tr.act td{background:var(--sel)}.t tr.done td{color:var(--green);font-weight:700}
+.t.words th,.t.words td{text-align:left;white-space:normal;vertical-align:top}
+.t tbody tr{cursor:default}#plotT tbody tr{cursor:pointer}
+.scroll{overflow-x:auto}
+input.num{width:5.2em;font:inherit;font-size:16px;padding:6px 8px;border:1.5px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);text-align:right}
+input.ok{border-color:var(--green);background:var(--okbg)}input.bad{border-color:var(--red);background:var(--badbg)}
+.tri{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.tri .bs{display:flex;gap:6px;flex-wrap:wrap}.tri .bs .opt{padding:6px 12px}
+.tri .fb{grid-column:1/-1;margin-top:0}
+@media(max-width:600px){.tri{grid-template-columns:minmax(0,1fr)}}
+.causes{display:grid;gap:8px}
+.cause{font:inherit;text-align:left;padding:10px 14px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;min-height:44px;display:flex;justify-content:space-between;gap:10px}
+.cause.on{border-color:var(--ink);background:var(--sel)}.cause .tick{color:var(--green);font-weight:700}
+ol.slots{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+ol.slots li{display:flex;gap:10px;align-items:center;padding:6px 8px;border:1.5px solid var(--rule);border-radius:8px;min-height:48px}
+ol.slots li.ok{border-color:var(--green);background:var(--okbg)}ol.slots li.bad{border-color:var(--red);background:var(--badbg)}
+.slot{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--red);background:var(--paper);font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.slots .tx{color:var(--ink)}.slots .tx.empty{color:var(--muted);font-style:italic}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sortrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+@media(max-width:600px){.sortrow{grid-template-columns:minmax(0,1fr)}}
+ol.built{padding-left:1.4em;margin:8px 0 14px}ol.built li{padding:6px 10px;margin:4px 0;border-radius:6px;background:var(--bg);border:1px solid var(--rule)}
+ol.built li.ok{background:var(--okbg);border-color:var(--green)}ol.built li.bad{background:var(--badbg);border-color:var(--red)}
+.placeholder{color:var(--muted);font-style:italic}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-weight:700;margin-bottom:8px}
+.next{display:flex;justify-content:flex-end;margin-top:8px}
+.next a{color:var(--green);font-weight:700;font-size:19px}
+.chainbox{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
+.small{font-size:15px;color:var(--muted)}
+@media(max-width:600px){table{font-size:14px}.t th,.t td{padding:6px 5px}}
+</style>
+</head>
+<body>
+<header>
+  <p class="kick">The RGSG Exchange · Edexcel A Level Economics · Theme 1 (1.1.4)</p>
+  <h1>Production possibility frontiers</h1>
+  <p class="sub">Work through each page in order. Nothing is scored; repeat it as often as you like.</p>
+</header>
+<nav><div class="in">
+  <a href="#frontier">The frontier</a>
+  <a href="#shifts">Shifting the PPF</a>
+  <a href="#macro">Macro PPF</a>
+  <a href="#shape">Straight or curved?</a>
+  <a href="#questions">Headline questions</a>
+</div></nav>
+<main>
+
+<!-- PAGE 1 -->
+<section class="page" data-page="frontier">
+  <div class="intro"><h2>The frontier</h2><p>What a PPF is, how to draw one from data, and what points on, inside and outside the line tell us.</p></div>
+
+  <div class="task">
+    <h3><span class="n">1</span>Build the definition</h3>
+    <p>Select every phrase that belongs in a full definition of a PPF. Some are traps.</p>
+    <div class="chips" id="defChips"></div>
+    <div class="row"><button class="btn pri" id="defCheck">Check</button><button class="btn" id="defReset">Clear</button></div>
+    <div id="defFb"></div>
+    <div class="model" id="defModel" hidden>
+      <p><strong>Model definition:</strong> a PPF shows the <em>maximum possible combinations</em> of two goods or services that an economy can produce in a given time period, when all resources are <em>fully and efficiently employed</em>, given a <em>fixed quantity and quality of factors of production</em> and a <em>given state of technology</em>.</p>
+      <p><strong>Why it exists:</strong> resources are scarce, so choices must be made, and every choice has an opportunity cost. The PPF is a picture of the basic economic problem.</p>
+      <p style="margin-bottom:.2em"><strong>A PPF can be used to show:</strong></p>
+      <ul class="tidy"><li>maximum productive potential</li><li>opportunity cost and trade-offs (including marginal opportunity cost)</li><li>efficient and inefficient use of resources</li><li>possible and unattainable production</li><li>economic growth or decline</li><li>the choice between capital and consumer goods</li></ul>
+    </div>
+  </div>
+
+  <div class="task">
+    <h3><span class="n">2</span>Plot the PPF from a table</h3>
+    <div class="two">
+      <div>
+        <p>An economy uses all its resources to make food and machines. Click a row (row A is selected to begin), then click its position on the graph. Points snap to the nearest 5.</p>
+        <table class="t" id="plotT"><thead><tr><th>Point</th><th>Food (units)</th><th>Machines (units)</th><th>Plotted</th></tr></thead><tbody></tbody></table>
+        <div id="plotFb" class="fb info">Food goes along the horizontal axis; machines up the vertical axis.</div>
+        <div class="row"><button class="btn pri" id="joinBtn" disabled>Join the points</button><button class="btn" id="plotReset">Start again</button></div>
+        <div id="labelStep" hidden>
+          <p class="q" style="margin-top:16px">What is this curve called? Choose the label.</p>
+          <div class="chips" id="labelBank"></div>
+          <div id="labelFb"></div>
+        </div>
+      </div>
+      <svg id="g1"></svg>
+    </div>
+  </div>
+
+  <div class="task">
+    <h3><span class="n">3</span>What happens along the frontier?</h3>
+    <div class="two">
+      <div>
+        <p>Point C is on the PPF. Decide whether each statement is true, false, or “it depends”.</p>
+        <div id="triBox"></div>
+      </div>
+      <div>
+        <svg id="g2"></svg>
+        <div class="key">
+          <p class="q">Calculate the opportunity cost of moving from C to D</p>
+          <p>Total machines given up for the extra 10 food: <input class="num" id="n1" inputmode="decimal" aria-label="Machines given up"></p>
+          <p>Machines given up per extra unit of food: <input class="num" id="n2" inputmode="decimal" aria-label="Machines per unit of food"></p>
+          <button class="btn pri" id="nCheck">Check</button>
+          <div id="nFb"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="task">
+    <h3><span class="n">4</span>Points inside and outside the line</h3>
+    <div class="two">
+      <svg id="g3"></svg>
+      <div>
+        <div class="mq" data-mcq="w1"></div>
+        <div class="mq" data-mcq="w2"></div>
+        <div class="mq" data-mcq="w3"></div>
+        <div class="mq" data-mcq="z1"></div>
+        <div class="mq" data-mcq="z2"></div>
+        <div class="key"><p><strong>Stretch:</strong> a country can <em>consume</em> at a point outside its PPF through specialisation and trade, even though it cannot <em>produce</em> there.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="next"><a href="#shifts">Next: shifting the PPF →</a></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" data-page="shifts">
+  <div class="intro"><h2>Shifting the PPF</h2><p>The PPF moves only when the economy’s <em>ability</em> to produce changes: the quantity or quality of factors of production, or technology. Choose an event, then predict what happens.</p></div>
+  <div class="task">
+    <div class="two">
+      <div>
+        <h3>Events</h3>
+        <div class="causes" id="causes"></div>
+      </div>
+      <div>
+        <svg id="g4"></svg>
+        <p class="q" id="causeQ">Choose an event from the list.</p>
+        <div class="opts" id="shiftOpts" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+        <div id="shiftFb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <h3>What each movement shows</h3>
+    <div class="scroll"><table class="t words">
+      <thead><tr><th>What you see</th><th>What it shows</th><th>Typical causes</th></tr></thead>
+      <tbody>
+        <tr><td>Outward shift</td><td style="white-space:normal;text-align:left">Higher productive capacity: potential economic growth (in macro terms, LRAS shifts right)</td><td style="white-space:normal;text-align:left">More or better labour, capital, land or enterprise; better technology</td></tr>
+        <tr><td>Inward shift</td><td style="white-space:normal;text-align:left">Lower productive capacity</td><td style="white-space:normal;text-align:left">War, natural disaster, emigration, ageing population, resources depleted</td></tr>
+        <tr><td>Pivot (one end moves)</td><td style="white-space:normal;text-align:left">Capacity changes in one industry only</td><td style="white-space:normal;text-align:left">Technology or resources specific to one good</td></tr>
+        <tr><td>Move along the PPF</td><td style="white-space:normal;text-align:left">A trade-off: more of one good means less of the other (opportunity cost)</td><td style="white-space:normal;text-align:left">A change in what is produced, e.g. after a price change</td></tr>
+        <tr><td>Move inside the PPF</td><td style="white-space:normal;text-align:left">Resources become idle; capacity is unchanged</td><td style="white-space:normal;text-align:left">Recession, cyclical unemployment</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="next"><a href="#macro">Next: the macro PPF →</a></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" data-page="macro">
+  <div class="intro"><h2>The macro PPF</h2><p>In macroeconomics the axes are usually capital goods and consumer goods, and the PPF shows the whole economy’s productive capacity.</p></div>
+  <div class="task">
+    <h3><span class="n">1</span>Label the diagram</h3>
+    <div class="two">
+      <svg id="g5"></svg>
+      <div>
+        <p>Tap a label, then tap the numbered circle (on the diagram or in the list) where it belongs. Tap a filled number to remove its label.</p>
+        <div class="bank" id="bank"></div>
+        <ol class="slots" id="slots"></ol>
+        <div class="row"><button class="btn pri" id="mCheck">Check</button><button class="btn" id="mReset">Start again</button></div>
+        <div id="mFb"></div>
+      </div>
+    </div>
+    <div class="key" id="mModel" hidden>
+      <p><strong>Actual growth</strong> is an increase in real GDP: the economy moves from A towards the frontier (B) by using idle resources. <strong>Potential growth</strong> is an increase in productive capacity: the frontier itself shifts out (PPF₁ to PPF₂).</p>
+      <p><strong>Link to AD/AS:</strong> demand-side policy mainly moves the economy from inside towards the frontier; supply-side policy shifts the frontier outward (like LRAS shifting right).</p>
+    </div>
+  </div>
+  <div class="task">
+    <h3><span class="n">2</span>Capital goods or consumer goods?</h3>
+    <p>Capital goods are used to produce other goods and services; consumer goods satisfy wants directly. Sort each item.</p>
+    <div id="sortBox"></div>
+  </div>
+  <div class="task">
+    <h3><span class="n">3</span>The trade-off today vs tomorrow</h3>
+    <div class="mq" data-mcq="m1"></div>
+    <div class="mq" data-mcq="m2"></div>
+    <div class="mq" data-mcq="m3"></div>
+  </div>
+  <div class="next"><a href="#shape">Next: straight or curved? →</a></div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" data-page="shape">
+  <div class="intro"><h2>Straight or curved?</h2><p>The shape of the PPF tells you what happens to opportunity cost as an economy specialises in one good.</p></div>
+  <div class="task">
+    <h3><span class="n">1</span>Constant vs increasing opportunity cost</h3>
+    <div class="pair">
+      <div><svg id="g6"></svg><p><strong>Straight line:</strong> a bakery with identical ovens and bakers. Every extra 100 white loaves costs 100 brown loaves, wherever you are on the line. Opportunity cost is <em>constant</em> because resources are equally suited to both goods.</p></div>
+      <div><svg id="g7"></svg><p><strong>Concave (bowed outwards):</strong> each extra 10 food costs 5, then 10, 15, 25 and 45 machines. Opportunity cost <em>rises</em> because resources are not equally suited to both goods.</p></div>
+    </div>
+    <div class="mq" data-mcq="s1"></div>
+  </div>
+  <div class="task">
+    <h3><span class="n">2</span>Case study: diminishing returns on Hillbrook Farm</h3>
+    <p>Hillbrook Farm has 100 fields. Some are flat, fertile valley land, ideal for wheat; others are steep hillside, only really good for grazing sheep. The farmer switches fields from sheep to wheat in five blocks of 20, valley fields first.</p>
+    <div id="case1"></div>
+  </div>
+  <div class="next"><a href="#questions">Next: headline questions →</a></div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" data-page="questions">
+  <div class="intro"><h2>Headline questions</h2><p>Some questions ask you to click a point on the graph; others are multiple choice, in the style of Section A.</p></div>
+  <div class="task">
+    <div class="two">
+      <svg id="g8"></svg>
+      <div>
+        <div class="qhead"><span id="qNum"></span><span><button class="btn" id="qPrev">Back</button> <button class="btn pri" id="qNext">Next</button></span></div>
+        <div id="qBox"></div>
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <h3>Final checklist: can you…</h3>
+    <ul class="tidy">
+      <li>write a full definition of a PPF, including all its assumptions?</li>
+      <li>plot a PPF from a table and calculate opportunity cost, in total and per unit?</li>
+      <li>explain points on, inside and outside the frontier, using productive, Pareto and allocative efficiency correctly?</li>
+      <li>tell a movement along the PPF from a movement inside it, and from a shift?</li>
+      <li>explain causes of outward shifts, inward shifts and pivots?</li>
+      <li>explain why a PPF is usually concave, using diminishing returns or over-specialisation?</li>
+      <li>use a macro PPF to show actual vs potential growth, an output gap, and the capital vs consumer goods choice?</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- routing ---------- */
+const PAGES=['frontier','shifts','macro','shape','questions'];
+function route(){let h=location.hash.slice(1);if(!PAGES.includes(h))h='frontier';
+  $$('section.page').forEach(s=>s.classList.toggle("on",s.dataset.page===h));
+  $$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
+addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+route();
+
+/* ---------- graph engine ---------- */
+const VW=520,VH=420,ML=64,MR=24,MT=22,MB=58,IW=VW-ML-MR,IH=VH-MT-MB;
+let gid=0;
+function smooth(p){let d=`M${p[0][0]},${p[0][1]}`;
+  for(let i=0;i<p.length-1;i++){const p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;
+    const c1=[(p1[0]+(p2[0]-p0[0])/6).toFixed(1),(p1[1]+(p2[1]-p0[1])/6).toFixed(1)];
+    const c2=[(p2[0]-(p3[0]-p1[0])/6).toFixed(1),(p2[1]-(p3[1]-p1[1])/6).toFixed(1)];
+    d+=` C${c1} ${c2} ${p2}`;}
+  return d;}
+function mkGraph(svg,o){
+  const id='mk'+(++gid);
+  const px=x=>+(ML+x/o.xmax*IW).toFixed(1),py=y=>+(VH-MB-y/o.ymax*IH).toFixed(1);
+  svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);svg.classList.add('g');
+  let b=`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mk" d="M0,0L10,5L0,10z"/></marker></defs>`;
+  const on=(v,s)=>s&&Math.abs(v/s-Math.round(v/s))<1e-6;
+  const gx=o.gx||o.xt,gy=o.gy||o.yt;
+  if(gx)for(let x=gx;x<=o.xmax+1e-6;x+=gx)b+=`<line class="${on(x,o.xt)?'gr2':'gr'}" x1="${px(x)}" x2="${px(x)}" y1="${py(0)}" y2="${py(o.ymax)}"/>`;
+  if(gy)for(let y=gy;y<=o.ymax+1e-6;y+=gy)b+=`<line class="${on(y,o.yt)?'gr2':'gr'}" y1="${py(y)}" y2="${py(y)}" x1="${px(0)}" x2="${px(o.xmax)}"/>`;
+  b+=`<line class="ax" x1="${px(0)}" y1="${py(0)}" x2="${px(0)}" y2="${MT-8}"/><line class="ax" x1="${px(0)}" y1="${py(0)}" x2="${VW-MR+8}" y2="${py(0)}"/>`;
+  if(o.xt)for(let x=0;x<=o.xmax+1e-6;x+=o.xt)b+=`<text x="${px(x)}" y="${py(0)+20}" text-anchor="middle">${x}</text>`;
+  if(o.yt)for(let y=o.yt;y<=o.ymax+1e-6;y+=o.yt)b+=`<text x="${px(0)-8}" y="${py(y)+5}" text-anchor="end">${y}</text>`;
+  else b+=`<text x="${px(0)-6}" y="${py(0)+18}" text-anchor="end">0</text>`;
+  if(o.xlab)b+=`<text class="lab" x="${px(o.xmax/2)}" y="${VH-12}" text-anchor="middle">${o.xlab}</text>`;
+  if(o.ylab)b+=`<text class="lab" transform="translate(15 ${py(o.ymax/2)}) rotate(-90)" text-anchor="middle">${o.ylab}</text>`;
+  const g={px,py,o,svg,
+    set(extra){svg.innerHTML=b+extra},
+    data(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[(p.x-ML)/IW*o.xmax,(VH-MB-p.y)/IH*o.ymax]},
+    path(pts,cls,extra=''){return `<path class="${cls}" ${extra} d="${smooth(pts.map(([x,y])=>[px(x),py(y)]))}"/>`},
+    dot(x,y,l,cls='pt',dx=9,dy=-9){return `<circle class="${cls}" cx="${px(x)}" cy="${py(y)}" r="6"/>`+(l?`<text class="lab" x="${px(x)+dx}" y="${py(y)+dy}">${l}</text>`:'')},
+    arrow(x1,y1,x2,y2){return `<line class="arr" x1="${px(x1)}" y1="${py(y1)}" x2="${px(x2)}" y2="${py(y2)}" marker-end="url(#${id})"/>`},
+    text(x,y,t,cls='lab',anchor='start'){return `<text class="${cls}" x="${px(x)}" y="${py(y)}" text-anchor="${anchor}">${t}</text>`}
+  };
+  g.set('');return g;}
+
+/* ---------- shared data ---------- */
+const BASE=[[0,100],[10,95],[20,85],[30,70],[40,45],[50,0]];
+const LET=['A','B','C','D','E','F'];
+const scale=(pts,sx,sy)=>pts.map(([x,y])=>[x*sx,y*sy]);
+
+/* ---------- multiple choice ---------- */
+const MCQ={
+ w1:{q:'Point W is inside the PPF. What does it show?',o:[
+  ['Productive inefficiency: some resources are unemployed or under-used',1,'The economy could produce more of both goods with the resources it already has.'],
+  ['The economy is producing its maximum possible output',0,'Maximum output is on the frontier, not inside it.'],
+  ['A combination that cannot be produced with current resources',0,'That describes a point outside the PPF, like Z.'],
+  ['Allocative efficiency',0,'Allocative efficiency needs productive efficiency first, so it can’t be inside the PPF.']]},
+ w2:{q:'The economy moves from W to C. What is the opportunity cost?',o:[
+  ['Zero: there is more of one good and no less of the other',1,'Using idle resources means nothing has to be given up: a Pareto improvement. In macro terms this is actual growth, closing a negative output gap.'],
+  ['35 machines',0,'Machines rise from 50 to 85. That is a gain, not a cost.'],
+  ['The food that could have been produced instead',0,'Food stays at 20; none is given up.']]},
+ w3:{q:'Which of these could put the economy at W?',o:[
+  ['A recession with high cyclical unemployment',1,'Workers and factories sit idle, so output falls below what is possible.'],
+  ['The discovery of new oil reserves',0,'That adds resources, shifting the PPF outward.'],
+  ['A rise in the working-age population',0,'More labour shifts the PPF outward.'],
+  ['A rise in the price of food',0,'Prices don’t appear on a PPF. Producers might move along it towards more food.']]},
+ z1:{q:'Point Z is outside the PPF. What does it show?',o:[
+  ['A combination that is unattainable with current resources and technology',1,'The economy doesn’t have enough resources, or good enough technology, to produce it.'],
+  ['An inefficient use of resources',0,'Inefficiency is shown inside the PPF.'],
+  ['An efficient combination that the economy currently produces',0,'Efficient points are on the frontier.'],
+  ['High unemployment',0,'Unemployment is shown inside the PPF.']]},
+ z2:{q:'What would make Z attainable?',o:[
+  ['An outward shift of the PPF, e.g. better technology or more capital',1,'Potential growth moves the frontier out so Z can be reached.'],
+  ['Putting unemployed workers back to work',0,'That only takes the economy to the frontier, not beyond it.'],
+  ['Producing fewer machines',0,'That is a movement along the PPF. You would still be on the frontier, not at Z.']]},
+ m1:{q:'Country K chooses a point near the capital goods axis; Country L chooses a point near the consumer goods axis. Which is likely to see the bigger outward shift of its PPF in future?',o:[
+  ['Country K',1,'More capital goods now (machinery, infrastructure) raises productive capacity later.'],
+  ['Country L',0,'Consumer goods are used up; they don’t add to future capacity.'],
+  ['Both the same, as both are on their PPF',0,'Both are efficient today, but they invest different amounts in future capacity.']]},
+ m2:{q:'What is the opportunity cost of Country K’s choice?',o:[
+  ['Fewer consumer goods now, so lower current living standards',1,'Growth tomorrow is paid for with consumption today.'],
+  ['Nothing, because capital goods pay for themselves',0,'Resources used for capital goods can’t also make consumer goods.'],
+  ['Higher unemployment',0,'K is on its PPF, so resources are fully employed.']]},
+ m3:{q:'During a recession the government cuts income tax to boost consumer spending. On a macro PPF this is best shown as…',o:[
+  ['A movement from inside the PPF towards the frontier',1,'Demand-side policy puts idle resources back to work: actual growth.'],
+  ['An outward shift of the PPF',0,'Demand-side policy doesn’t add productive capacity. Supply-side policy (training, infrastructure) does.'],
+  ['A movement along the frontier towards consumer goods',0,'In a recession the economy starts inside the PPF, not on it.']]},
+ s1:{q:'A PPF is a straight line when…',o:[
+  ['resources are equally suited to producing both goods, so opportunity cost is constant',1,'Switching any resource gives the same trade-off every time.'],
+  ['there is unemployment in the economy',0,'Unemployment puts the economy inside the PPF; it doesn’t change the PPF’s shape.'],
+  ['there are diminishing returns',0,'Diminishing returns make opportunity cost rise, so the PPF curves.'],
+  ['the economy has better technology',0,'Technology shifts the PPF; it doesn’t straighten it.']]}
+};
+function mcq(el,q){
+  el.innerHTML=`<p class="q">${q.q}</p><div class="opts">${shuffle(q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`)).join('')}</div><div class="fb" hidden></div>`;
+  el.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const o=q.o[+b.dataset.i];
+    $$('.opt',el).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(o[1]?'ok':'bad');
+    const f=el.querySelector('.fb');f.hidden=false;f.className='fb'+(o[1]?'':' bad');f.textContent=(o[1]?'Correct. ':'Not quite. ')+o[2];});
+}
+$$('[data-mcq]').forEach(el=>mcq(el,MCQ[el.dataset.mcq]));
+
+/* ---------- 1.1 definition ---------- */
+const DEF=shuffle([
+ ['shows the maximum possible combinations',1],['of two goods or services',1],['that an economy can produce',1],
+ ['when all resources are fully employed',1],['and used efficiently',1],
+ ['given a fixed quantity and quality of factors of production (land, labour, capital, enterprise)',1],
+ ['given the current state of technology',1],['in a given time period',1],
+ ['shows the combinations consumers are willing and able to buy',0,'That is demand. A PPF is about what can be produced, not what people want to buy.'],
+ ['at the current price level',0,'There are no prices on a PPF: both axes are quantities of goods.'],
+ ['shows the output the economy is actually producing today',0,'A PPF shows potential (maximum) output. Actual output can be inside it.'],
+ ['assuming resources are unlimited',0,'The opposite: resources are scarce, which is why there is a frontier at all.'],
+ ['shows how much profit firms can make',0,'A PPF shows physical output, not profit.']]);
+const dc=$('#defChips');
+dc.innerHTML=DEF.map((d,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${d[0]}</button>`).join('');
+dc.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;b.classList.remove('ok','bad','miss');const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+$('#defCheck').onclick=()=>{let hit=0,wrong=[],miss=0;
+  $$('.chip',dc).forEach(b=>{const d=DEF[+b.dataset.i],on=b.classList.contains('on');b.classList.remove('ok','bad','miss');
+    if(on&&d[1]){b.classList.add('ok');hit++}else if(on){b.classList.add('bad');wrong.push(d)}else if(d[1]){b.classList.add('miss');miss++}});
+  const f=$('#defFb');
+  f.innerHTML=`<div class="fb${wrong.length||miss?' bad':''}">${hit} of 8 correct phrases chosen.${miss?` Dashed outlines show the ${miss} you missed.`:''}${wrong.length?'<ul class="tidy">'+wrong.map(w=>`<li><strong>${w[0]}</strong>: ${w[2]}</li>`).join('')+'</ul>':''}</div>`;
+  $('#defModel').hidden=false;};
+$('#defReset').onclick=()=>{$$('.chip',dc).forEach(b=>{b.classList.remove('on','ok','bad','miss');b.setAttribute('aria-pressed','false')});$('#defFb').innerHTML=''};
+
+/* ---------- 1.2 plotting ---------- */
+const G1=mkGraph($('#g1'),{xmax:60,ymax:110,xt:10,yt:10,gx:5,gy:5,xlab:'Food (units)',ylab:'Machines (units)'});
+const P={done:BASE.map(()=>false),act:0,wrong:null,hover:null,joined:false,anim:false,label:false};
+const allDone=()=>P.done.every(Boolean);
+function rPlot(){
+  let s='';
+  if(P.joined){s+=G1.path(BASE,'cv'+(P.anim?' draw':''),'pathLength="1"');P.anim=false}
+  BASE.forEach(([x,y],i)=>{if(P.done[i])s+=G1.dot(x,y,LET[i])});
+  if(P.wrong){const[x,y]=P.wrong,X=G1.px(x),Y=G1.py(y);s+=`<path class="xmark" d="M${X-7},${Y-7}L${X+7},${Y+7}M${X+7},${Y-7}L${X-7},${Y+7}"/>`}
+  if(P.hover&&!allDone()){const[x,y]=P.hover;s+=`<circle class="ghost" cx="${G1.px(x)}" cy="${G1.py(y)}" r="8"/><text x="${Math.min(G1.px(x)+12,VW-90)}" y="${Math.max(G1.py(y)-12,16)}">(${x}, ${y})</text>`}
+  if(P.label)s+=G1.text(41,64,'PPF');
+  G1.set(s);
+  $('#plotT tbody').innerHTML=BASE.map(([x,y],i)=>`<tr data-i="${i}" class="${P.done[i]?'done':i===P.act?'act':''}"><td>${LET[i]}</td><td>${x}</td><td>${y}</td><td>${P.done[i]?'✓':''}</td></tr>`).join('');
+  $('#joinBtn').disabled=!allDone()||P.joined;
+}
+const plotMsg=(t,bad)=>{const f=$('#plotFb');f.className='fb'+(bad?' bad':'');f.textContent=t};
+$('#plotT tbody').addEventListener('click',e=>{const r=e.target.closest('tr');if(!r)return;const i=+r.dataset.i;if(P.done[i])return;P.act=i;rPlot()});
+const snap=e=>G1.data(e).map(v=>Math.round(v/5)*5);
+G1.svg.addEventListener('pointermove',e=>{if(allDone())return;const[x,y]=snap(e);if(x<0||y<0||x>60||y>110){if(P.hover){P.hover=null;rPlot()}return}
+  if(!P.hover||P.hover[0]!==x||P.hover[1]!==y){P.hover=[x,y];rPlot()}});
+G1.svg.addEventListener('pointerleave',()=>{P.hover=null;rPlot()});
+G1.svg.addEventListener('click',e=>{if(allDone())return;const[x,y]=snap(e);if(x<0||y<0||x>60||y>110)return;
+  const i=P.act,[rx,ry]=BASE[i];
+  if(x===rx&&y===ry){P.done[i]=true;P.wrong=null;P.act=P.done.indexOf(false);
+    plotMsg(allDone()?'All six points plotted. Now join them up.':`Point ${LET[i]} plotted. Now plot point ${LET[P.act]}.`);}
+  else{P.wrong=[x,y];plotMsg(`You clicked (${x}, ${y}) but point ${LET[i]} is (${rx}, ${ry}).${x===ry&&y===rx?' You have swapped the axes: food goes along the bottom.':''}`,true)}
+  rPlot();});
+$('#joinBtn').onclick=()=>{P.joined=true;P.anim=true;P.hover=null;rPlot();$('#labelStep').hidden=false;plotMsg('Joined. Notice the curve bows outwards: we will see why on the “Straight or curved?” page.')};
+const LBL=shuffle([['Production possibility frontier (PPF)',1,'Correct. It is sometimes called the production possibility curve or boundary.'],['Demand curve',0,'A demand curve has price on the vertical axis. Here both axes are quantities of goods.'],['Supply curve',0,'A supply curve shows price against quantity supplied of one good.'],['Average cost curve',0,'Cost curves show cost per unit against output for a firm.']]);
+$('#labelBank').innerHTML=LBL.map((l,i)=>`<button class="chip" data-i="${i}">${l[0]}</button>`).join('');
+$('#labelBank').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const l=LBL[+b.dataset.i];
+  $$('.chip',$('#labelBank')).forEach(c=>c.classList.remove('ok','bad'));b.classList.add(l[1]?'ok':'bad');
+  $('#labelFb').innerHTML=`<div class="fb${l[1]?'':' bad'}">${l[2]}</div>`;if(l[1]){P.label=true;rPlot()}});
+$('#plotReset').onclick=()=>{Object.assign(P,{done:BASE.map(()=>false),act:0,wrong:null,hover:null,joined:false,label:false});$('#labelStep').hidden=true;$('#labelFb').innerHTML='';$$('.chip',$('#labelBank')).forEach(c=>c.classList.remove('ok','bad'));plotMsg('Food goes along the horizontal axis; machines up the vertical axis.');rPlot()};
+rPlot();
+
+/* ---------- 1.3 along the frontier ---------- */
+const G2=mkGraph($('#g2'),{xmax:60,ymax:110,xt:10,yt:10,xlab:'Food (units)',ylab:'Machines (units)'});
+G2.set(G2.path(BASE,'cv')+BASE.map(([x,y],i)=>G2.dot(x,y,LET[i],i===2||i===3?'pt':'pt2')).join('')+G2.text(41,64,'PPF'));
+const TRI=[
+ ['Point C is productively efficient: the most output is produced from the resources available.','T','True. Every point on the frontier is productively efficient.'],
+ ['Point C is Pareto efficient: it is impossible to produce more food without producing fewer machines.','T','True. On the frontier, one good can only increase if the other falls.'],
+ ['Point C is allocatively efficient.','D','It depends. Only one point on the PPF matches what society values most. The PPF alone can’t tell us which one.'],
+ ['At point C, all resources are fully employed.','T','True. That is an assumption of being on the frontier.'],
+ ['Moving from C to D has no opportunity cost because both points are on the frontier.','F','False. Moving along the frontier is a trade-off: 10 more food costs 15 machines.'],
+ ['Every point on the PPF shows the economy’s maximum productive potential.','T','True. The PPF is the boundary of what is possible.']];
+const tb=$('#triBox');
+tb.innerHTML=TRI.map((t,i)=>`<div class="tri" data-i="${i}"><span>${t[0]}</span><span class="bs"><button class="opt" data-a="T">True</button><button class="opt" data-a="F">False</button><button class="opt" data-a="D">It depends</button></span><div class="fb" hidden></div></div>`).join('');
+tb.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const r=b.closest('.tri'),t=TRI[+r.dataset.i],ok=b.dataset.a===t[1];
+  $$('.opt',r).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(ok?'ok':'bad');const f=r.querySelector('.fb');f.hidden=false;f.className='fb'+(ok?'':' bad');f.textContent=ok?t[2]:'Not quite. Think again: '+(t[1]==='D'?'is this true of every point on the frontier?':'check what the frontier assumes.');});
+$('#nCheck').onclick=()=>{const a=parseFloat($('#n1').value),b=parseFloat($('#n2').value);
+  const ok1=a===15,ok2=Math.abs(b-1.5)<0.01;$('#n1').className='num '+(ok1?'ok':'bad');$('#n2').className='num '+(ok2?'ok':'bad');
+  $('#nFb').innerHTML=`<div class="fb${ok1&&ok2?'':' bad'}">${ok1&&ok2?'Correct.':'Not yet.'} Machines fall from 85 to 70, so 15 machines are given up for 10 extra food: 15 ÷ 10 = 1.5 machines per unit of food. This is the <em>marginal</em> opportunity cost.</div>`;};
+
+/* ---------- 1.4 inside / outside ---------- */
+const G3=mkGraph($('#g3'),{xmax:60,ymax:110,xt:10,yt:10,xlab:'Food (units)',ylab:'Machines (units)'});
+G3.set(G3.path(BASE,'cv')+G3.dot(20,85,'C','pt2')+G3.dot(20,50,'W')+G3.dot(40,80,'Z')+G3.text(51,6,'PPF','lab'));
+
+/* ---------- 2 shifts ---------- */
+const CAUSES=shuffle([
+ ['New digital technology is adopted across all industries','out','Better technology raises productivity in both industries, so maximum output of both goods rises: potential growth.'],
+ ['Government spends on education and training, raising labour productivity','out','A better quality of labour raises productive capacity in both industries.'],
+ ['Net inward migration of working-age people','out','A larger quantity of labour raises the maximum output of both goods.'],
+ ['Firms invest heavily in new factories and equipment','out','More capital raises productive capacity. This is why choosing capital goods today brings growth tomorrow.'],
+ ['A new fertiliser raises crop yields but is no use for making machines','pivF','Only the food industry gains, so the PPF pivots out along the food axis. The maximum number of machines is unchanged.'],
+ ['A robotics breakthrough in machine manufacturing only','pivM','Only machine production gains, so the PPF pivots out along the machines axis.'],
+ ['A major earthquake destroys factories, roads and power stations','in','Capital is destroyed, so productive capacity falls: the PPF shifts inward.'],
+ ['Large-scale emigration of skilled workers','in','Fewer, less skilled workers reduce productive capacity.'],
+ ['Severe flooding permanently destroys farmland','pivFin','Only food production is affected, so the PPF pivots inward along the food axis.'],
+ ['A recession: firms lay off workers and factories sit idle','noneIn','Trap! The resources still exist; they are just unemployed. Capacity is unchanged, so the economy moves to a point inside the PPF (C to W). Evaluation: a long recession can cause hysteresis, as skills are lost, which may shift the PPF inward over time.'],
+ ['The price of food rises relative to machines','noneAlong','Prices don’t change what the economy is able to produce. Producers may switch resources into food, which is a movement along the PPF (C to D).']]);
+const CAT={out:'out',in:'in',pivF:'pivot',pivM:'pivot',pivFin:'pivot',noneIn:'none',noneAlong:'none'};
+const SHOPTS=[['out','Outward shift'],['in','Inward shift'],['pivot','Pivot: one end only'],['none','No shift']];
+const G4=mkGraph($('#g4'),{xmax:70,ymax:130,xt:10,yt:10,xlab:'Food (units)',ylab:'Machines (units)'});
+const SH={i:-1,done:new Set()};
+function drawShift(kind){
+  let s=G4.path(BASE,kind?'cv0':'cv')+G4.text(50.5,3,'PPF₁');
+  const T={out:scale(BASE,1.2,1.2),in:scale(BASE,.75,.75),pivF:scale(BASE,1.3,1),pivM:scale(BASE,1,1.25),pivFin:scale(BASE,.7,1)}[kind];
+  if(T){s+=G4.path(T,'cv draw','pathLength="1"');const e=T[T.length-1];s+=G4.text(e[0]+.5,(kind==='in'||kind==='pivFin')?10:3,'PPF₂')}
+  if(kind==='noneIn')s=G4.path(BASE,'cv')+G4.text(50.5,3,'PPF')+G4.dot(20,85,'C')+G4.dot(20,50,'W')+G4.arrow(20,83,20,54);
+  if(kind==='noneAlong')s=G4.path(BASE,'cv')+G4.text(50.5,3,'PPF')+G4.dot(20,85,'C')+G4.dot(30,70,'D')+G4.arrow(21,83.5,29,72);
+  G4.set(s);}
+function rCauses(){$('#causes').innerHTML=CAUSES.map((c,i)=>`<button class="cause${i===SH.i?' on':''}" data-i="${i}"><span>${c[0]}</span><span class="tick">${SH.done.has(i)?'✓':''}</span></button>`).join('')}
+$('#causes').addEventListener('click',e=>{const b=e.target.closest('.cause');if(!b)return;SH.i=+b.dataset.i;rCauses();drawShift(null);
+  $('#causeQ').textContent=CAUSES[SH.i][0]+'. What happens to the PPF?';$('#shiftFb').innerHTML='';
+  $('#shiftOpts').innerHTML=SHOPTS.map(o=>`<button class="opt" data-a="${o[0]}">${o[1]}</button>`).join('');
+  if(innerWidth<860)$('#g4').scrollIntoView({behavior:'smooth',block:'start'});});
+$('#shiftOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||SH.i<0)return;const c=CAUSES[SH.i],ok=b.dataset.a===CAT[c[1]];
+  $$('.opt',$('#shiftOpts')).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(ok?'ok':'bad');
+  if(ok){SH.done.add(SH.i);rCauses();drawShift(c[1])}
+  $('#shiftFb').innerHTML=`<div class="fb${ok?'':' bad'}">${ok?'Correct. '+c[2]:'Not quite. Ask: does this change the quantity or quality of resources, or technology? If so, in one industry or both?'}</div>`;});
+rCauses();drawShift(null);
+
+/* ---------- 3 macro labelling ---------- */
+const G5=mkGraph($('#g5'),{xmax:10,ymax:10});
+const arc=r=>Array.from({length:13},(_,k)=>{const t=(90-k*7.5)*Math.PI/180;return[r*Math.cos(t),r*Math.sin(t)]});
+const pol=(r,d)=>[r*Math.cos(d*Math.PI/180),r*Math.sin(d*Math.PI/180)];
+const A=[2.6,3.1],B=pol(6.5,50);
+const SLOTS=[ // [label, badge px, badge py, leader target data or null]
+ ['Capital goods',30,G5.py(5),null],
+ ['Consumer goods',G5.px(5),VH-22,null],
+ ['PPF₁: current productive capacity',G5.px(1.3),G5.py(5.1),pol(6.5,70)],
+ ['PPF₂: productive capacity after potential growth',G5.px(3.7),G5.py(9.4),pol(8.5,70)],
+ ['Point A: spare capacity, a negative output gap (unemployed resources)',G5.px(1.2),G5.py(1.9),A],
+ ['Point B: full employment, on the frontier with no output gap',G5.px(5.4),G5.py(5.5),B],
+ ['Actual growth: using idle resources',G5.px(2.75),G5.py(4.75),[3.39,4.04]],
+ ['Potential growth: more or better resources, or better technology',G5.px(7.7),G5.py(1.45),pol(7.45,22)]];
+const MS={placed:SLOTS.map(()=>null),sel:null,checked:false};
+const order=shuffle(SLOTS.map((_,i)=>i));
+function rMacro(){
+  let s=G5.path(arc(6.5),'cv')+G5.path(arc(8.5),'cv')+G5.dot(A[0],A[1],'A','pt',-20,-6)+G5.dot(B[0],B[1],'B','pt',-4,-12)
+   +G5.arrow(A[0]+.15,A[1]+.18,B[0]-.15,B[1]-.18)+G5.arrow(...pol(6.65,22),...pol(8.3,22));
+  SLOTS.forEach((sl,i)=>{const st=MS.checked?(MS.placed[i]===i?'ok':'bad'):(MS.placed[i]!==null?'f':'');
+    if(sl[3])s+=`<line class="lead" x1="${sl[1]}" y1="${sl[2]}" x2="${G5.px(sl[3][0])}" y2="${G5.py(sl[3][1])}"/>`;
+    s+=`<g class="badge ${st}" data-s="${i}"><circle cx="${sl[1]}" cy="${sl[2]}" r="15"/><text x="${sl[1]}" y="${sl[2]+5}">${i+1}</text></g>`;});
+  G5.set(s);
+  const used=new Set(MS.placed.filter(v=>v!==null));
+  $('#bank').innerHTML=order.filter(i=>!used.has(i)).map(i=>`<button class="chip${MS.sel===i?' on':''}" data-l="${i}">${SLOTS[i][0]}</button>`).join('')||'<span class="small">All labels placed. Press Check.</span>';
+  $('#slots').innerHTML=SLOTS.map((_,i)=>{const p=MS.placed[i];const st=MS.checked?(p===i?'ok':'bad'):'';
+    return `<li class="${st}"><button class="slot" data-s="${i}" aria-label="Slot ${i+1}">${i+1}</button><span class="tx${p===null?' empty':''}">${p===null?'empty':SLOTS[p][0]}</span></li>`}).join('');}
+function place(i){if(MS.sel!==null){MS.placed[i]=MS.sel;MS.sel=null}else if(MS.placed[i]!==null){MS.placed[i]=null}MS.checked=false;$('#mFb').innerHTML='';rMacro()}
+$('#bank').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const l=+b.dataset.l;MS.sel=MS.sel===l?null:l;rMacro()});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(b)place(+b.dataset.s)});
+G5.svg.addEventListener('click',e=>{const b=e.target.closest('.badge');if(b)place(+b.dataset.s)});
+$('#mCheck').onclick=()=>{MS.checked=true;rMacro();const n=MS.placed.filter((p,i)=>p===i).length;
+  $('#mFb').innerHTML=`<div class="fb${n===8?'':' bad'}">${n} of 8 correct.${n<8?' Red rows are wrong: tap them to clear and try again.':''}</div>`;$('#mModel').hidden=false;};
+$('#mReset').onclick=()=>{MS.placed=SLOTS.map(()=>null);MS.sel=null;MS.checked=false;$('#mFb').innerHTML='';rMacro()};
+rMacro();
+
+/* capital vs consumer sort */
+const SORT=shuffle([['A delivery van bought by a bakery','Capital'],['A family’s new car','Consumer'],['A laptop an accountant uses for clients’ work','Capital'],['A laptop a student uses for gaming','Consumer'],['A tractor on a farm','Capital'],['A takeaway pizza','Consumer'],['A new MRI scanner for an NHS hospital','Capital']]);
+$('#sortBox').innerHTML=SORT.map((s,i)=>`<div class="sortrow" data-i="${i}"><span>${s[0]}</span><span class="bs" style="display:flex;gap:6px"><button class="opt" data-a="Capital">Capital good</button><button class="opt" data-a="Consumer">Consumer good</button></span></div>`).join('')+'<div class="fb info">Notice that a laptop can be either: it depends on how it is used.</div>';
+$('#sortBox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const r=b.closest('.sortrow'),ok=b.dataset.a===SORT[+r.dataset.i][1];
+  $$('.opt',r).forEach(x=>x.classList.remove('ok','bad'));b.classList.add(ok?'ok':'bad')});
+
+/* ---------- 4 shape ---------- */
+const G6=mkGraph($('#g6'),{xmax:500,ymax:500,xt:100,yt:100,xlab:'White loaves',ylab:'Brown loaves'});
+const BK=[[0,400],[100,300],[200,200],[300,100],[400,0]];
+G6.set(`<line class="cv" x1="${G6.px(0)}" y1="${G6.py(400)}" x2="${G6.px(400)}" y2="${G6.py(0)}"/>`+BK.map(([x,y])=>G6.dot(x,y,'')).join('')
+  +BK.slice(1).map(([x,y],i)=>`<line class="dx" x1="${G6.px(BK[i][0])}" y1="${G6.py(BK[i][1])}" x2="${G6.px(x)}" y2="${G6.py(BK[i][1])}"/><line class="dy" x1="${G6.px(x)}" y1="${G6.py(BK[i][1])}" x2="${G6.px(x)}" y2="${G6.py(y)}"/><text class="red" x="${G6.px(x)+6}" y="${G6.py(y+50)+5}">−100</text>`).join(''));
+const G7=mkGraph($('#g7'),{xmax:60,ymax:110,xt:10,yt:10,xlab:'Food (units)',ylab:'Machines (units)'});
+G7.set(G7.path(BASE,'cv')+BASE.map(([x,y])=>G7.dot(x,y,'')).join('')
+  +BASE.slice(1).map(([x,y],i)=>`<line class="dx" x1="${G7.px(BASE[i][0])}" y1="${G7.py(BASE[i][1])}" x2="${G7.px(x)}" y2="${G7.py(BASE[i][1])}"/><line class="dy" x1="${G7.px(x)}" y1="${G7.py(BASE[i][1])}" x2="${G7.px(x)}" y2="${G7.py(y)}"/><text class="red" x="${G7.px(x)+6}" y="${G7.py((y+BASE[i][1])/2)+5}">−${BASE[i][1]-y}</text>`).join(''));
+
+function chain(el,steps,title){
+  const ord=shuffle(steps.map((_,i)=>i));let picked=[],checked=false;
+  function r(){el.innerHTML=`<p class="q">${title}</p><p class="small">Click the steps in the right order to build the chain of reasoning.</p>
+    ${picked.length?`<ol class="built">${picked.map((p,k)=>`<li class="${checked?(p===k?'ok':'bad'):''}">${steps[p]}</li>`).join('')}</ol>`:'<p class="placeholder">Your chain will appear here.</p>'}
+    <div class="pool">${ord.filter(i=>!picked.includes(i)).map(i=>`<button class="chip" data-i="${i}">${steps[i]}</button>`).join('')}</div>
+    <div class="row"><button class="btn" data-a="undo">Undo</button><button class="btn pri" data-a="check">Check order</button><button class="btn" data-a="reset">Start again</button></div>
+    ${checked?`<div class="fb${picked.every((p,k)=>p===k)&&picked.length===steps.length?'':' bad'}">${picked.length<steps.length?'Place every step first.':picked.every((p,k)=>p===k)?'A complete chain. Practise writing it out in your own words.':'Red steps are out of place. Undo back to the first red step and try again.'}</div>`:''}`}
+  el.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){picked.push(+c.dataset.i);checked=false;r();return}
+    const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+    if(a==='undo'){picked.pop();checked=false}if(a==='reset'){picked=[];checked=false}if(a==='check')checked=true;r();});
+  r();}
+
+function caseStudy(el,c){
+  const pts=c.pts;
+  el.innerHTML=`<div class="two"><div>
+   <p>Fill in the last two columns. Opportunity cost per unit = ${c.yn.toLowerCase()} given up ÷ extra ${c.xn.toLowerCase()}.</p>
+   <div class="scroll"><table class="t"><thead><tr><th>Point</th><th>${c.xn} ${c.xu}</th><th>${c.yn} ${c.yu}</th><th>Extra ${c.xn.toLowerCase()}</th><th>${c.yn} given up</th><th>Opportunity cost per extra ${c.per}</th></tr></thead><tbody>
+   ${pts.map(([x,y],i)=>`<tr><td>${LET[i]}</td><td>${x}</td><td>${y}</td>${i?`<td>${x-pts[i-1][0]}</td><td><input class="num" data-k="g${i}" inputmode="decimal" aria-label="${c.yn} given up, point ${LET[i]}"></td><td><input class="num" data-k="o${i}" inputmode="decimal" aria-label="Opportunity cost, point ${LET[i]}"></td>`:'<td>–</td><td>–</td><td>–</td>'}</tr>`).join('')}
+   </tbody></table></div>
+   <div class="row"><button class="btn pri" data-a="check">Check</button><button class="btn" data-a="show">Show answers</button></div>
+   <div class="cfb"></div></div><svg></svg></div>
+   <div class="key" hidden data-x><p>${c.explain}</p></div><div class="chainbox"></div>`;
+  const g=mkGraph(el.querySelector('svg'),{xmax:c.xmax,ymax:c.ymax,xt:c.xt,yt:c.yt,xlab:`${c.xn} ${c.xu}`,ylab:`${c.yn} ${c.yu}`});
+  const base=g.path(pts,'cv')+pts.map(([x,y],i)=>g.dot(x,y,LET[i],'pt',6,-8)).join('');
+  const stairs=()=>pts.slice(1).map(([x,y],i)=>{const[x0,y0]=pts[i];return `<line class="dx" x1="${g.px(x0)}" y1="${g.py(y0)}" x2="${g.px(x)}" y2="${g.py(y0)}"/><line class="dy" x1="${g.px(x)}" y1="${g.py(y0)}" x2="${g.px(x)}" y2="${g.py(y)}"/><text class="red" x="${g.px(x)+7}" y="${g.py((y+y0)/2)+5}">−${y0-y}</text>`}).join('');
+  g.set(base);
+  const ans=i=>{const g0=pts[i-1][1]-pts[i][1];return[g0,g0/(pts[i][0]-pts[i-1][0])]};
+  const reveal=()=>{g.set(base+stairs());el.querySelector('[data-x]').hidden=false};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!el.contains(b)||b.closest('.chainbox'))return;
+    let n=0;
+    for(let i=1;i<pts.length;i++){const[a1,a2]=ans(i),i1=el.querySelector(`[data-k=g${i}]`),i2=el.querySelector(`[data-k=o${i}]`);
+      if(b.dataset.a==='show'){i1.value=a1;i2.value=+a2.toFixed(2)}
+      const v1=parseFloat(i1.value),v2=parseFloat(i2.value);
+      const ok1=v1===a1,ok2=Math.abs(v2-a2)<=Math.max(0.06,a2*0.03);i1.className='num '+(ok1?'ok':'bad');i2.className='num '+(ok2?'ok':'bad');n+=ok1+ok2;}
+    const tot=(pts.length-1)*2;
+    el.querySelector('.cfb').innerHTML=`<div class="fb${n===tot?'':' bad'}">${n===tot?c.done:`${n} of ${tot} correct. Check your subtraction, then divide by the extra ${c.xn.toLowerCase()}.`}</div>`;
+    if(n===tot)reveal();});
+  chain(el.querySelector('.chainbox'),c.chain,c.chainTitle);}
+
+caseStudy($('#case1'),{xn:'Wheat',xu:'(tonnes)',yn:'Sheep',yu:'',per:'tonne',pts:[[0,1000],[400,900],[700,750],[900,550],[1020,300],[1080,0]],xmax:1200,ymax:1100,xt:200,yt:200,
+ done:'All correct. Each extra tonne of wheat costs 0.25, then 0.5, 1, about 2.1 and finally 5 sheep: opportunity cost rises, so the PPF is concave.',
+ explain:'<strong>Diminishing returns:</strong> the red drops get longer while the green steps get shorter. Each block of fields adds less wheat and costs more sheep, because the land being switched is less and less suited to wheat and more and more suited to sheep.',
+ chainTitle:'Build the chain: why is Hillbrook’s PPF curved?',
+ chain:['The farmer switches the first block of fields to wheat: the flat, fertile valley land.','This land is ideal for wheat, so wheat output rises a lot while few sheep are lost.','Each further switch uses land less suited to wheat, ending with steep hillside.','Diminishing returns set in: each extra block of land adds less and less wheat…','…while costing more and more sheep, because hillside is the best grazing land.','So the opportunity cost of each extra tonne of wheat rises, and the PPF is concave to the origin.']});
+
+/* ---------- 5 headline questions ---------- */
+const G8=mkGraph($('#g8'),{xmax:70,ymax:130,xt:10,yt:10,xlab:'Food (units)',ylab:'Machines (units)'});
+const QP={A:[0,100],C:[20,85],D:[30,70],W:[20,50],G:[24,102],Z:[50,90]};
+const QPX={A:'A is on PPF₁ (all machines, no food).',C:'C is on PPF₁.',D:'D is on PPF₁.',W:'W is inside PPF₁: idle resources.',G:'G is outside PPF₁ but on PPF₂.',Z:'Z is outside both PPFs.'};
+const QS=[
+ {t:'click',q:'Click the point that shows unemployed or idle resources on PPF₁.',a:['W'],fb:'W is inside PPF₁: the economy could produce more of both goods with what it already has.'},
+ {t:'mcq',q:'The economy moves from W to C. This shows…',o:[['Actual growth with zero opportunity cost',1,'More machines from previously idle resources, with no food given up.'],['Potential growth: an outward shift of the PPF',0,'The PPF hasn’t moved; the economy has moved towards it.'],['A trade-off between food and machines',0,'Food stays at 20 while machines rise. Nothing is given up.'],['A fall in productive capacity',0,'Capacity is unchanged; only how much of it is used has changed.']]},
+ {t:'mcq',q:'What is the opportunity cost of moving from C to D?',o:[['15 machines',1,'Machines fall from 85 to 70 to gain 10 food.'],['10 food',0,'Food is what is gained, not what is given up.'],['70 machines',0,'That is the level at D, not the change.'],['Zero, because both points are on the PPF',0,'Moving along the frontier always involves a trade-off.']]},
+ {t:'mcq',q:'From C to D, the opportunity cost of one extra unit of food is…',o:[['1.5 machines',1,'15 machines ÷ 10 food = 1.5.'],['0.67 machines',0,'That is 10 ÷ 15. Divide the amount given up by the amount gained.'],['15 machines',0,'That is the cost of all 10 units.'],['10 food',0,'Opportunity cost is measured in the good given up.']]},
+ {t:'click',q:'Click any point that is productively efficient on PPF₁.',a:['A','C','D'],fb:'A, C and D all lie on PPF₁: you cannot get more of one good without less of the other.'},
+ {t:'click',q:'The PPF shifts from PPF₁ to PPF₂. Click the point that has more of BOTH goods than C and is only reachable after the shift.',a:['G'],fb:'G is outside PPF₁ but on PPF₂: it needs potential growth.'},
+ {t:'click',q:'Click the point that is unattainable even after the shift.',a:['Z'],fb:'Z lies beyond PPF₂.'},
+ {t:'mcq',q:'Which could cause the shift from PPF₁ to PPF₂?',o:[['Better technology across the economy',1,'Better technology raises the maximum output of both goods.'],['A fall in unemployment',0,'That moves the economy towards the frontier; it doesn’t move the frontier.'],['A rise in the price of machines',0,'Prices don’t change what can be produced.'],['A recession',0,'A recession moves the economy inside the PPF.']]},
+ {t:'mcq',q:'A deep recession hits. On this diagram that is best shown by…',o:[['A movement from C to W',1,'Resources become idle, but they still exist, so the PPF doesn’t shift.'],['A shift from PPF₂ to PPF₁',0,'Idle resources aren’t destroyed resources (though hysteresis could shrink capacity over time).'],['A movement from C to D',0,'That is a trade-off along the frontier.'],['A movement from W to Z',0,'Z is unattainable.']]},
+ {t:'mcq',q:'Which point on PPF₁ is allocatively efficient?',o:[['You can’t tell from the PPF alone',1,'Allocative efficiency depends on what consumers value most; the PPF shows only what is possible.'],['C, because it is in the middle',0,'Being central doesn’t mean society values it most.'],['A, because it produces the most machines',0,'At A there is no food at all, which is unlikely to be what society wants.'],['Every point on PPF₁',0,'Every point is productively efficient, but only one is allocatively efficient.']]},
+ {t:'mcq',q:'Why does the opportunity cost of food rise as the economy moves from A towards F?',o:[['Resources are not equally suited to producing both goods',1,'As more resources move into food, less suitable ones are used: diminishing returns.'],['The price of food rises as output rises',0,'There are no prices on a PPF.'],['Unemployment rises',0,'Every point from A to F is on the frontier, so resources are fully employed.'],['Technology gets worse',0,'Technology is held constant along a PPF.']]},
+ {t:'mcq',q:'A new fertiliser doubles crop yields but is no use in making machines. The PPF would…',o:[['pivot outwards along the food axis only',1,'Maximum food output rises; maximum machine output (point A) is unchanged.'],['shift outwards in parallel',0,'Only the food industry benefits.'],['shift inwards',0,'Productive capacity has risen, not fallen.'],['not move',0,'The maximum possible food output has risen, so the PPF must move.']]}
+];
+const QQ={i:0,click:null};
+function rG8(){
+  let s=G8.path(BASE,'cv')+G8.path(scale(BASE,1.2,1.2),'cv0')+G8.text(50.5,3,'PPF₁')+G8.text(60.5,3,'PPF₂');
+  for(const[k,[x,y]]of Object.entries(QP)){s+=G8.dot(x,y,k,k==='C'||k==='D'||k==='A'?'pt2':'pt',k==='A'?9:9,k==='A'?-9:-9);
+    if(QQ.click&&QQ.click[0]===k)s+=`<circle class="ring ${QQ.click[1]?'ok':'bad'}" cx="${G8.px(x)}" cy="${G8.py(y)}" r="13"/>`;
+    s+=`<circle class="hit" data-p="${k}" cx="${G8.px(x)}" cy="${G8.py(y)}" r="20"/>`;}
+  G8.set(s);}
+function rQ(){const q=QS[QQ.i];QQ.click=null;rG8();
+  $('#qNum').textContent=`Question ${QQ.i+1} of ${QS.length}`;$('#qPrev').disabled=QQ.i===0;$('#qNext').disabled=QQ.i===QS.length-1;
+  const box=$('#qBox');
+  if(q.t==='mcq')mcq(box,q);
+  else box.innerHTML=`<p class="q">${q.q}</p><p class="small">Click a point on the graph.</p><div class="fb" hidden></div>`;}
+G8.svg.addEventListener('click',e=>{const h=e.target.closest('.hit');const q=QS[QQ.i];if(!h||q.t!=='click')return;const k=h.dataset.p,ok=q.a.includes(k);
+  QQ.click=[k,ok];rG8();const f=$('#qBox .fb');f.hidden=false;f.className='fb'+(ok?'':' bad');f.textContent=ok?'Correct. '+q.fb:'Not quite. '+QPX[k]+' Try again.';});
+$('#qPrev').onclick=()=>{if(QQ.i>0){QQ.i--;rQ()}};
+$('#qNext').onclick=()=>{if(QQ.i<QS.length-1){QQ.i++;rQ()}};
+rQ();
+}
+</script>
+</body>
+</html>

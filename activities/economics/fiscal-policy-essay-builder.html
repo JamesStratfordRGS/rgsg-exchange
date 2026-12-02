@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiscal Policy 25-Mark Essay Builder | The RGSG Exchange</title>
+<style>
+:root{--cream:#FBF7EE;--paper:#FFFDF8;--green:#1F4E3D;--green-l:#E6EFE9;--red:#A32D2D;--red-l:#F8E9E7;--ink:#1d1d1b;--muted:#5c5a55;--line:#d9d2c3;--amber:#9a6a10;--amber-l:#FBF1DC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:var(--green)}
+h1{font-size:1.9rem;margin:.2em 0}
+h2{font-size:1.45rem;margin:1.2em 0 .4em;border-bottom:1px solid var(--line);padding-bottom:.2em}
+h3{font-size:1.15rem;margin:.2em 0 .4em}
+header.site{background:var(--green);color:#fff;padding:.7rem 1rem}
+header.site a{color:#fff;text-decoration:none;font-family:Georgia,serif;font-size:1.1rem}
+header.site span{opacity:.8;font-size:.85rem;margin-left:.6rem}
+main{max-width:900px;margin:0 auto;padding:1rem 1rem 4rem}
+.kicker{color:var(--red);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:600}
+.progress{display:flex;flex-wrap:wrap;gap:.35rem;margin:1rem 0 1.4rem}
+.progress button{border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:.25rem .7rem;font-size:.8rem;cursor:pointer}
+.progress button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.progress button:disabled{opacity:.45;cursor:default}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;margin:1rem 0}
+.card.ing{border-left:4px solid var(--green);border-radius:0 6px 6px 0}
+.card.ev{border-left-color:var(--red)}
+.ingnum{display:inline-block;background:var(--green);color:#fff;border-radius:50%;width:1.6rem;height:1.6rem;text-align:center;line-height:1.6rem;font-size:.85rem;margin-right:.4rem}
+.ev .ingnum{background:var(--red)}
+.question{background:#fff;border:2px solid var(--ink);padding:1.2rem 1.3rem;font-family:Georgia,serif;font-size:1.08rem}
+.question .stem{display:block;margin-bottom:.9rem;color:#333}
+.hot{background:linear-gradient(transparent 60%,#f3e3b5 60%);cursor:pointer;border-radius:2px;position:relative}
+.hot.found{background:linear-gradient(transparent 60%,#bfdcca 60%)}
+.marks{float:right;font-weight:bold}
+.counter{margin:.6rem 0;font-weight:600;color:var(--green)}
+.reveal{background:var(--green-l);border:1px solid #c3d8ca;border-radius:6px;padding:.7rem .9rem;margin:.5rem 0}
+.reveal.warn{background:var(--amber-l);border-color:#ecd49d}
+.reveal.bad{background:var(--red-l);border-color:#e6c1bc}
+.tip{border-bottom:1px dotted var(--green);cursor:help;position:relative;color:var(--green);font-weight:600}
+.tip .tipbox{display:none;position:absolute;left:0;top:1.6em;z-index:20;width:min(320px,80vw);background:var(--ink);color:#fff;font-weight:normal;font-size:.85rem;line-height:1.45;padding:.6rem .7rem;border-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.tip:hover .tipbox,.tip.open .tipbox,.tip:focus .tipbox{display:block}
+.info{display:inline-block;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--green);color:#fff;text-align:center;font-size:.75rem;line-height:1.2rem;border:none;font-style:italic;font-family:Georgia,serif}
+.opts{display:grid;gap:.5rem;margin:.6rem 0}
+.opt{text-align:left;background:#fff;border:1px solid var(--line);border-radius:5px;padding:.6rem .8rem;cursor:pointer;font:inherit;color:inherit}
+.opt:hover{border-color:var(--green)}
+.opt.right{background:var(--green-l);border-color:var(--green)}
+.opt.valid{background:#eef5ef;border-color:#7aa98a}
+.opt.wrong{background:var(--red-l);border-color:var(--red)}
+.opt.sel{border-color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.opt[disabled]{cursor:default}
+.fb{font-size:.92rem;margin-top:.3rem}
+.btn{background:var(--green);color:#fff;border:none;border-radius:5px;padding:.55rem 1rem;font:inherit;cursor:pointer;margin:.3rem .3rem .3rem 0}
+.btn.red{background:var(--red)}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+.btn:disabled{opacity:.4;cursor:default}
+.locked{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:680px){.grid2{grid-template-columns:1fr}}
+.chip{display:block;background:#fff;border:1px solid var(--line);border-radius:5px;padding:.5rem .7rem;margin:.35rem 0;cursor:pointer;font-size:.93rem;user-select:none}
+.chip.k{border-left:4px solid var(--green)}
+.chip.e{border-left:4px solid var(--red)}
+.chip.j{border-left:4px solid var(--amber)}
+.chip.picked{background:var(--green-l)}
+.chip.ok{background:var(--green-l);border-color:var(--green)}
+.chip.no{background:var(--red-l);border-color:var(--red)}
+.chip.sel{box-shadow:0 0 0 2px var(--green)}
+.chip.off{opacity:.55;cursor:not-allowed}
+.chip .rank{float:right;background:var(--green);color:#fff;border-radius:50%;width:1.4rem;height:1.4rem;text-align:center;font-size:.8rem;line-height:1.4rem}
+.chip .cf{display:block;font-size:.85rem;color:var(--muted);margin-top:.25rem}
+.plan{display:grid;grid-template-columns:1fr auto 1fr;gap:.6rem;align-items:stretch;margin:.8rem 0}
+.plan .plus{align-self:center;font-family:Georgia,serif;font-size:1.6rem;color:var(--red)}
+.slot{min-height:84px;border:2px dashed var(--line);border-radius:6px;padding:.5rem;background:#fff}
+.slot.over{border-color:var(--green);background:var(--green-l)}
+.slot .lab{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.slot.j{grid-column:1 / -1}
+.pairfb{grid-column:1 / -1;font-size:.9rem;margin-top:-.3rem}
+@media(max-width:600px){.plan{grid-template-columns:1fr}.plan .plus{text-align:center}}
+.five{display:grid;grid-template-columns:1fr auto 1fr;gap:.4rem;margin:.6rem 0}
+.five div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:.4rem;text-align:center;font-size:.85rem}
+.five .p{border:none;background:none;color:var(--red);font-size:1.2rem;padding:0}
+.five .jj{grid-column:1/-1}
+.chain{list-style:none;padding:0;margin:.6rem 0;counter-reset:c}
+.chain li{counter-increment:c;position:relative;padding:.45rem .6rem .45rem 2.4rem;margin:.3rem 0;background:#fff;border:1px solid var(--line);border-radius:5px;animation:pop .3s}
+.chain li:before{content:counter(c);position:absolute;left:.6rem;top:.45rem;background:var(--green);color:#fff;border-radius:50%;width:1.3rem;height:1.3rem;font-size:.75rem;text-align:center;line-height:1.3rem}
+.ev .chain li:before{background:var(--red)}
+.chain li.dg{background:var(--amber-l);border-color:#ecd49d}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.depth{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:.3rem 0 .6rem}
+.depth i{display:block;height:100%;background:var(--green);width:0;transition:width .4s}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:6px;padding:.5rem;margin:.6rem 0;text-align:center}
+.diagram svg{width:100%;max-width:420px;height:auto}
+.model{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ink);padding:.9rem 1rem;font-family:Georgia,serif;line-height:1.75}
+.hl-ex{background:#dbeee2;border-radius:2px}
+.hl-as{background:#f3e3b5;border-radius:2px}
+.hl-dg{background:#e3dcf2;border-radius:2px}
+.hl-mx{background:#f6d9d4;border-radius:2px}
+.legend span{display:inline-block;padding:0 .4rem;margin:.15rem .3rem .15rem 0;font-size:.82rem;border-radius:3px}
+textarea{width:100%;min-height:150px;font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:5px;background:#fff}
+.note{background:var(--amber-l);border:1px solid #ecd49d;border-radius:6px;padding:.6rem .8rem;font-size:.93rem;margin:.6rem 0}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.6rem 0}
+.timeline div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:4px;padding:.5rem;font-size:.85rem;opacity:.25;transition:opacity .4s}
+.timeline div.show{opacity:1}
+.timeline b{display:block;color:var(--red);font-family:Georgia,serif}
+@media(max-width:600px){.timeline{grid-template-columns:1fr 1fr}}
+.navrow{display:flex;justify-content:space-between;margin-top:1.6rem;gap:.5rem;flex-wrap:wrap}
+.hidden{display:none}
+.small{font-size:.88rem;color:var(--muted)}
+.build p{margin:.3rem 0;animation:pop .3s}
+</style>
+</head>
+<body>
+<header class="site"><a href="#">The RGSG Exchange</a><span>Edexcel A Level Economics · Theme 2</span></header>
+<main>
+<div class="kicker">25-mark essay builder</div>
+<h1>Fiscal policy and recovery</h1>
+<p class="small">Walk through a full 25-mark answer, one ingredient at a time. Every choice you make shapes the model essay you build at the end.</p>
+<nav class="progress" id="progress"></nav>
+<div id="pages"></div>
+</main>
+
+<script>
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const el=(tag,attrs={},html="")=>{const e=document.createElement(tag);for(const k in attrs){if(k==="class")e.className=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}if(html)e.innerHTML=html;return e;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const tip=(label,text)=>`<span class="tip" tabindex="0">${label}<span class="tipbox">${text}</span></span>`;
+const info=text=>`<span class="tip" tabindex="0"><span class="info">i</span><span class="tipbox">${text}</span></span>`;
+document.addEventListener("click",e=>{const t=e.target.closest(".tip");document.querySelectorAll(".tip.open").forEach(x=>{if(x!==t)x.classList.remove("open")});if(t)t.classList.toggle("open");});
+
+/* ---------- diagrams ---------- */
+const DG={green:"#1F4E3D",red:"#A32D2D",grey:"#777",ink:"#222",guide:"#aaa"};
+function asPoints(dx){const p=[[50,200]];for(let t=0;t<=1.0001;t+=0.02)p.push([160+dx+102*t,200-170*Math.pow(t,4)]);p.push([262+dx,22]);return p;}
+function adSeg(s){return [[60+s,130],[180+s,250]];}
+function intersect(a1,a2,b1,b2){const d=(a2[0]-a1[0])*(b2[1]-b1[1])-(a2[1]-a1[1])*(b2[0]-b1[0]);if(Math.abs(d)<1e-9)return null;const t=((b1[0]-a1[0])*(b2[1]-b1[1])-(b1[1]-a1[1])*(b2[0]-b1[0]))/d;const u=((b1[0]-a1[0])*(a2[1]-a1[1])-(b1[1]-a1[1])*(a2[0]-a1[0]))/d;if(t>=0&&t<=1&&u>=0&&u<=1)return[a1[0]+t*(a2[0]-a1[0]),a1[1]+t*(a2[1]-a1[1])];return null;}
+function adAs(s,dx){const ad=adSeg(s),pts=asPoints(dx);for(let i=0;i<pts.length-1;i++){const r=intersect(ad[0],ad[1],pts[i],pts[i+1]);if(r)return r;}return null;}
+/* state: {as:[{dx,label,color,dash}], ad:[{s,label,color,dash}], eq:[{ad:i,as:j,y:"Y1",p:"P1",dash}]} */
+function keynesSVG(st){
+  let g=`<svg viewBox="0 0 380 290" role="img" aria-label="Keynesian AD/AS diagram"><path d="M50 18 L50 250 L350 250" fill="none" stroke="${DG.ink}" stroke-width="1.2"/>`;
+  g+=`<text x="56" y="22" font-size="12" fill="#333">Price level</text><text x="350" y="284" font-size="12" fill="#333" text-anchor="end">Real GDP</text>`;
+  const pl=[],yl=[];
+  (st.eq||[]).forEach(q=>{const a=st.ad[q.ad],b=st.as[q.as];const r=adAs(a.s,b.dx);if(!r)return;g+=`<line x1="50" y1="${r[1]}" x2="${r[0]}" y2="${r[1]}" stroke="${DG.guide}" stroke-dasharray="3 3"/><line x1="${r[0]}" y1="${r[1]}" x2="${r[0]}" y2="250" stroke="${DG.guide}" stroke-dasharray="3 3"/><circle cx="${r[0]}" cy="${r[1]}" r="3" fill="${DG.ink}"/>`;const yy=yl.some(v=>Math.abs(v-r[0])<18)?277:264;yl.push(r[0]);g+=`<text x="${r[0]}" y="${yy}" font-size="12" text-anchor="middle" fill="#333">${q.y}</text>`;if(q.p&&!pl.some(v=>Math.abs(v-r[1])<9)){pl.push(r[1]);g+=`<text x="44" y="${r[1]+4}" font-size="12" text-anchor="end" fill="#333">${q.p}</text>`;}});
+  st.as.forEach(a=>{const pts=asPoints(a.dx);g+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${a.color||DG.green}" stroke-width="2" ${a.dash?'stroke-dasharray="6 4"':""}/><text x="${268+a.dx}" y="30" font-size="12" fill="${a.color||DG.green}">${a.label}</text>`;});
+  st.ad.forEach(a=>{const s=adSeg(a.s);g+=`<line x1="${s[0][0]}" y1="${s[0][1]}" x2="${s[1][0]}" y2="${s[1][1]}" stroke="${a.color||DG.grey}" stroke-width="2" ${a.dash?'stroke-dasharray="6 4"':""}/><text x="${s[0][0]-4}" y="${s[0][1]-6}" font-size="12" fill="${a.color||DG.grey}">${a.label}</text>`;});
+  (st.arrows||[]).forEach(a=>{g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="${DG.red}" stroke-width="1.5" marker-end="url(#ah)"/>`;});
+  g+=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="${DG.red}" stroke-width="1.6"/></marker></defs></svg>`;
+  return g;
+}
+function loanableSVG(shifted){
+  let g=`<svg viewBox="0 0 380 290" role="img" aria-label="Loanable funds diagram"><path d="M50 18 L50 250 L350 250" fill="none" stroke="${DG.ink}" stroke-width="1.2"/><text x="56" y="22" font-size="12" fill="#333">Real interest rate</text><text x="350" y="284" font-size="12" fill="#333" text-anchor="end">Quantity of loanable funds</text>`;
+  g+=`<line x1="80" y1="230" x2="320" y2="70" stroke="${DG.green}" stroke-width="2"/><text x="324" y="68" font-size="12" fill="${DG.green}">S</text>`;
+  g+=`<line x1="60" y1="80" x2="220" y2="240" stroke="${DG.grey}" stroke-width="2"/><text x="222" y="236" font-size="12" fill="${DG.grey}">D1</text>`;
+  g+=`<line x1="50" y1="178" x2="158" y2="178" stroke="${DG.guide}" stroke-dasharray="3 3"/><line x1="158" y1="178" x2="158" y2="250" stroke="${DG.guide}" stroke-dasharray="3 3"/><text x="44" y="182" font-size="12" text-anchor="end">r1</text><text x="158" y="264" font-size="12" text-anchor="middle">Q1</text>`;
+  if(shifted){g+=`<line x1="150" y1="80" x2="310" y2="240" stroke="${DG.red}" stroke-width="2"/><text x="312" y="236" font-size="12" fill="${DG.red}">D2</text><line x1="50" y1="142" x2="212" y2="142" stroke="${DG.guide}" stroke-dasharray="3 3"/><line x1="212" y1="142" x2="212" y2="250" stroke="${DG.guide}" stroke-dasharray="3 3"/><text x="44" y="146" font-size="12" text-anchor="end">r2</text><text x="212" y="264" font-size="12" text-anchor="middle">Q2</text><line x1="84" y1="100" x2="166" y2="100" stroke="${DG.red}" stroke-width="1.5" marker-end="url(#ah2)"/><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="${DG.red}" stroke-width="1.6"/></marker></defs>`;}
+  return g+"</svg>";
+}
+function lafferSVG(showA){
+  let g=`<svg viewBox="0 0 380 290" role="img" aria-label="Laffer curve"><path d="M50 18 L50 250 L350 250" fill="none" stroke="${DG.ink}" stroke-width="1.2"/><text x="56" y="22" font-size="12">Tax revenue</text><text x="350" y="284" font-size="12" text-anchor="end">Tax rate</text>`;
+  g+=`<path d="M50 250 Q190 -50 330 250" fill="none" stroke="${DG.green}" stroke-width="2"/><line x1="190" y1="100" x2="190" y2="250" stroke="${DG.guide}" stroke-dasharray="4 4"/><text x="190" y="266" font-size="12" text-anchor="middle">t*</text><text x="50" y="266" font-size="12" text-anchor="middle">0%</text><text x="330" y="266" font-size="12" text-anchor="middle">100%</text>`;
+  g+=`<circle cx="134" cy="136" r="4" fill="${DG.ink}"/><text x="124" y="128" font-size="13" font-weight="bold" text-anchor="end">A</text><circle cx="246" cy="136" r="4" fill="${DG.ink}"/><text x="256" y="128" font-size="13" font-weight="bold">B</text>`;
+  if(showA){g+=`<circle cx="100" cy="168" r="4" fill="${DG.red}"/><path d="M128 142 L106 162" stroke="${DG.red}" stroke-width="1.5" marker-end="url(#ah3)" fill="none"/><line x1="50" y1="136" x2="134" y2="136" stroke="${DG.guide}" stroke-dasharray="3 3"/><line x1="50" y1="168" x2="100" y2="168" stroke="${DG.red}" stroke-dasharray="3 3"/><text x="44" y="140" font-size="11" text-anchor="end">R1</text><text x="44" y="172" font-size="11" text-anchor="end" fill="${DG.red}">R2</text><defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="${DG.red}" stroke-width="1.6"/></marker></defs>`;}
+  return g+"</svg>";
+}
+
+/* ---------- content ---------- */
+const DEF="Expansionary fiscal policy is the use of lower taxation and/or higher government spending to increase aggregate demand. ";
+
+const KAA={
+ tax:{name:"Cut income tax / National Insurance",short:"Tax cut (NI)",
+  opening:[
+   {t:"Fiscal policy can support a recovery by cutting direct taxes such as National Insurance, which raises households' disposable income and so boosts consumption.",ok:true,fb:"Just right: one clear point, naming the policy and the mechanism it works through."},
+   {t:"Fiscal policy can help the economy by changing taxes, which is good for growth.",ok:false,fb:"Too vague. Which tax? Up or down? Good for growth how?"},
+   {t:"The government could cut National Insurance and also increase spending on infrastructure to boost both AD and LRAS.",ok:false,fb:"Two points crammed into one line. Each policy needs its own paragraph and its own chain."},
+   {t:"Cutting National Insurance would increase consumption.",ok:false,fb:"Right idea, but thin: it skips the link through disposable income and gives the examiner nothing to build on."}],
+  examples:[
+   {t:"In 2024, Jeremy Hunt cut employee National Insurance from 12% to 10% in January and then to 8% in April.",ok:true,fb:"Our model uses this: specific, recent, with names, dates and numbers."},
+   {t:"In December 2008, Alistair Darling cut VAT from 17.5% to 15% for 13 months to boost spending.",ok:"valid",fb:"Valid. It's an indirect tax rather than income tax, but the consumption chain still works. Our model uses the NI cut to match the opening line."},
+   {t:"HS2 is being built between London and Birmingham.",ok:false,fb:"Wrong lever: that's government spending, not a tax cut. Save it for the infrastructure paragraph."},
+   {t:"The government has cut taxes several times in recent years.",ok:false,fb:"Too vague to earn credit as an example: no tax, no date, no numbers."}],
+  choiceNote:"<b>Your choice:</b> other levers work just as well: raising the personal allowance, cutting the basic rate of income tax, or raising the higher-rate threshold. The chain is the same; only the example changes.",
+  assumptions:[
+   {t:"Households have a relatively high marginal propensity to consume (MPC).",ok:true},
+   {t:"There is spare capacity in the economy.",ok:true},
+   {t:"The tax cut is not offset by other tax rises, such as frozen thresholds.",ok:true},
+   {t:"The Bank of England will cut interest rates at the same time.",ok:false},
+   {t:"The government is running a budget surplus.",ok:false}],
+  assumeFb:"Three are valid. The interest rate one is monetary policy, so the chain doesn't rely on it; a budget surplus isn't needed either.",
+  modelPick:"We'll state the <b>MPC assumption</b>, because it sets up our best evaluation: what if households save the tax cut instead?",
+  chainStart:"National Insurance is cut from 12% to 8%.",
+  chain:[
+   {o:[{t:"Workers keep more of each pound they earn, so their real disposable income rises.",ok:true},{t:"So real GDP rises and unemployment falls.",fb:"Jump! You've skipped straight to the conclusion."},{t:"So firms' labour costs fall and they invest more.",fb:"Off track: the cut was to employee NI, so it's workers' take-home pay that changes."}]},
+   {o:[{t:"Assuming a relatively high MPC, households spend much of this extra income, so consumption (C) rises.",ok:true},{t:"So the economy recovers from recession.",fb:"Jump! How does extra income become extra demand?"},{t:"So households put more into their pensions.",fb:"That's a limitation, not the next link. Save it for your evaluation."}]},
+   {o:[{t:"As consumption is the largest component of aggregate demand (AD = C + I + G + (X − M)), AD shifts right from AD1 to AD2.",ok:true},{t:"So inflation rises sharply.",fb:"Jump, and not necessarily true: it depends on spare capacity."},{t:"So imports fall.",fb:"Off track: higher consumption would, if anything, raise imports."}]},
+   {d:"Diagram time. Shift AD to the right and watch what happens to Y and P.",btn:"Shift AD1 → AD2",act:"ad2"},
+   {o:[{t:"Because there is spare capacity, AD shifts along the flat section of the Keynesian AS curve, so real output rises from Y1 to Y2 with little rise in the price level.",ok:true},{t:"So the economy is now at full employment.",fb:"Too far: one shift along the flat section doesn't close the whole output gap."},{t:"So the price level rises sharply from P1 to P2.",fb:"Look at the diagram: on the flat section the price level barely moves."}]},
+   {o:[{t:"Firms need more workers to produce the extra output, so demand for labour rises and cyclical unemployment falls.",ok:true},{t:"So the budget deficit disappears.",fb:"Jump: tax revenue may rise a little, but that's a different chain."},{t:"So workers demand higher wages and firms cut output.",fb:"Off track: that's not what happens when demand is rising."}]},
+   {o:[{t:"These newly employed workers spend part of their wages, creating further rounds of income and spending: the multiplier effect.",ok:true},{t:"So GDP keeps rising forever.",fb:"No: each round is smaller because of withdrawals (saving, tax, imports)."},{t:"So the government has to raise taxes again.",fb:"Off track."}]},
+   {d:"The multiplier shifts AD again. Add the second shift.",btn:"Multiplier: AD2 → AD3",act:"ad3"},
+   {o:[{t:"If the marginal propensity to withdraw is 0.5, the multiplier is 1 ÷ 0.5 = 2, so each £1bn of extra consumption could raise national income by £2bn.",ok:true},{t:"If the MPC is 0.8, the multiplier is 1 ÷ 0.8 = 1.25.",fb:"Wrong formula: the multiplier is 1 ÷ MPW (or 1 ÷ (1 − MPC))."},{t:"So the multiplier is always very large.",fb:"Not true: the OBR assumes a tax multiplier of only about 0.33 in the first year."}]},
+   {o:[{t:"Overall, the National Insurance cut raises real GDP from Y1 to Y3, helping the economy recover from low growth.",ok:true},{t:"Therefore fiscal policy always works.",fb:"Too absolute. Leave room for your evaluation."},{t:"Therefore interest rates should be cut too.",fb:"Off track: that's monetary policy."}]}],
+  diagram:{start:{as:[{dx:0,label:"AS"}],ad:[{s:0,label:"AD1"}],eq:[{ad:0,as:0,y:"Y1",p:"P1"}]},
+   ad2:{as:[{dx:0,label:"AS"}],ad:[{s:0,label:"AD1"},{s:45,label:"AD2",color:DG.red}],eq:[{ad:0,as:0,y:"Y1",p:"P1"},{ad:1,as:0,y:"Y2",p:""}],arrows:[[72,150,108,150]]},
+   ad3:{as:[{dx:0,label:"AS"}],ad:[{s:0,label:"AD1"},{s:45,label:"AD2",color:DG.red},{s:90,label:"AD3",color:DG.red,dash:true}],eq:[{ad:0,as:0,y:"Y1",p:"P1"},{ad:1,as:0,y:"Y2",p:""},{ad:2,as:0,y:"Y3",p:""}],arrows:[[72,150,108,150],[118,150,152,150]]}},
+  model:p=>`${p===0?`<span class="hl-mx">${DEF}</span>`:""}Fiscal policy can support a recovery by cutting direct taxes such as National Insurance, which raises households' disposable income and so boosts consumption. <span class="hl-ex">For example, in 2024 Jeremy Hunt cut employee National Insurance from 12% to 10% in January and then to 8% in April.</span> Workers keep more of each pound they earn, so their real disposable income rises. <span class="hl-as">Assuming a relatively high marginal propensity to consume,</span> households spend much of this extra income, so consumption rises. As consumption is the largest component of aggregate demand (AD = C + I + G + (X − M)), <span class="hl-dg">AD shifts right from AD1 to AD2.</span> Because the economy has spare capacity after a period of low growth, <span class="hl-dg">this shift happens along the flat section of the Keynesian AS curve, so real output rises from Y1 to Y2 with little rise in the price level.</span> Firms need more workers to produce this output, so demand for labour rises and cyclical unemployment falls. <span class="hl-ex">The workers who benefit from the 8% rate</span> then spend part of their extra wages, creating further rounds of income and spending: the multiplier effect, <span class="hl-dg">which shifts AD again to AD3.</span> If the marginal propensity to withdraw is 0.5, the multiplier is 1 ÷ 0.5 = 2, so each £1bn of extra consumption could raise national income by £2bn. Overall, the National Insurance cut raises real GDP from Y1 to Y3, helping the economy recover from low growth.`},
+
+ infra:{name:"Increase government spending on infrastructure",short:"Infrastructure spending",
+  opening:[
+   {t:"Fiscal policy can also support recovery through higher government capital spending on infrastructure, which boosts AD in the short run and LRAS in the long run.",ok:true,fb:"Just right: one policy, and it signposts both stages of the chain."},
+   {t:"The government could spend more money to help the economy.",ok:false,fb:"Too vague. Spend on what? Help it how?"},
+   {t:"The government could spend on infrastructure and cut income tax to boost growth.",ok:false,fb:"Two policies in one line. Keep each paragraph to a single argument."},
+   {t:"Government spending on infrastructure increases AD.",ok:false,fb:"True but thin. It misses the long-run LRAS effect, which is what makes this argument special."}],
+  examples:[
+   {t:"HS2, the high-speed railway between London and Birmingham, now expected to cost £87.7–102.7bn.",ok:true,fb:"Our model uses this: a major, current UK project with up-to-date figures."},
+   {t:"Government investment in new nuclear power, such as Sizewell C.",ok:"valid",fb:"Valid: another large infrastructure project with a clear supply-side link. Our model uses HS2."},
+   {t:"In 2024, National Insurance was cut from 12% to 8%.",ok:false,fb:"Wrong lever: that's a tax cut, not government spending."},
+   {t:"The government builds lots of roads and things.",ok:false,fb:"Too vague: name a project and give a figure."}],
+  choiceNote:"<b>Your choice:</b> other projects work just as well, such as new nuclear power, road upgrades or broadband roll-out. The chain is the same; only the example changes.",
+  assumptions:[
+   {t:"There is spare capacity, so unemployed workers and resources are available.",ok:true},
+   {t:"Government borrowing does not push up interest rates.",ok:true},
+   {t:"The project is delivered on time and used productively.",ok:true},
+   {t:"Households have a marginal propensity to consume of zero.",ok:false},
+   {t:"The exchange rate is fixed.",ok:false}],
+  assumeFb:"Three are valid. The MPC of zero would kill the multiplier, and the exchange rate isn't part of this chain.",
+  modelPick:"We'll state the <b>interest rate assumption</b>, because it sets up crowding out. (If you paired this with time lags, the 'delivered on time' assumption does the same job.)",
+  chainStart:"The government increases capital spending on HS2.",
+  chain:[
+   {o:[{t:"Government spending (G) is a direct injection into the circular flow and a component of AD, so AD shifts right immediately from AD1 to AD2.",ok:true},{t:"So productivity rises straight away.",fb:"Jump: productivity only rises once the railway is finished and in use."},{t:"So households save more.",fb:"Off track."}]},
+   {d:"Diagram time. Show the short-run boost to demand.",btn:"Shift AD1 → AD2",act:"ad2"},
+   {o:[{t:"Construction firms hire workers and buy materials such as steel and concrete, so employment and incomes rise along the HS2 route.",ok:true},{t:"So unemployment is eliminated.",fb:"Too far: one project won't remove all unemployment."},{t:"So import prices fall.",fb:"Off track."}]},
+   {o:[{t:"In the long run, the finished railway cuts journey times and adds rail capacity, so firms' transport costs fall and labour becomes more mobile, raising productivity.",ok:true},{t:"So the UK becomes the fastest-growing economy in the G7.",fb:"Jump, and not something you can show."},{t:"So house prices in London fall.",fb:"Off track."}]},
+   {o:[{t:"This increases the productive capacity of the economy, shifting the vertical section of the Keynesian AS curve right from AS1 to AS2.",ok:true},{t:"So AD shifts right again.",fb:"Careful: higher productivity is a supply-side effect, so it's AS that shifts."},{t:"So AS shifts left.",fb:"Wrong direction: more capacity shifts AS right."}]},
+   {d:"Now the long-run effect. Shift the vertical section of AS.",btn:"Shift AS1 → AS2",act:"as2"},
+   {o:[{t:"Real output can rise further to Y3 while the price level falls back from P2 towards P1, so growth is sustainable rather than inflationary.",ok:true},{t:"So there will never be a recession again.",fb:"Too absolute."},{t:"So the government's tax revenue falls.",fb:"Off track: higher output would raise revenue."}]},
+   {o:[{t:"This makes infrastructure spending especially valuable: it supports demand now and raises the trend rate of growth later.",ok:true},{t:"So infrastructure is always better than tax cuts.",fb:"Save comparisons for your judgement."},{t:"So the Bank of England should raise interest rates.",fb:"Off track."}]}],
+  diagram:{start:{as:[{dx:0,label:"AS1"}],ad:[{s:0,label:"AD1"}],eq:[{ad:0,as:0,y:"Y1",p:"P1"}]},
+   ad2:{as:[{dx:0,label:"AS1"}],ad:[{s:0,label:"AD1"},{s:110,label:"AD2",color:DG.red}],eq:[{ad:0,as:0,y:"Y1",p:"P1"},{ad:1,as:0,y:"Y2",p:"P2"}],arrows:[[72,150,170,150]]},
+   as2:{as:[{dx:0,label:"AS1"},{dx:50,label:"AS2",color:DG.red}],ad:[{s:0,label:"AD1"},{s:110,label:"AD2",color:DG.red}],eq:[{ad:0,as:0,y:"Y1",p:"P1"},{ad:1,as:0,y:"Y2",p:"P2"},{ad:1,as:1,y:"Y3",p:""}],arrows:[[268,48,296,48]]}},
+  model:p=>`${p===0?`<span class="hl-mx">${DEF}</span>`:""}Fiscal policy can also support recovery through higher government capital spending on infrastructure, which boosts AD in the short run and LRAS in the long run. <span class="hl-ex">A clear example is HS2, the high-speed railway between London and Birmingham, now expected to cost £87.7–102.7bn.</span> <span class="hl-as">Assuming the spending is funded by borrowing without pushing up interest rates,</span> government spending is a direct injection into the circular flow, so <span class="hl-dg">AD shifts right immediately from AD1 to AD2, raising real output from Y1 to Y2.</span> Construction firms hire workers and buy materials such as steel and concrete, so employment and incomes rise <span class="hl-ex">along the HS2 route.</span> In the long run, the finished railway will cut journey times and add rail capacity, lowering firms' transport costs and making labour more mobile, so productivity rises. This increases the productive capacity of the economy, <span class="hl-dg">shifting the vertical section of the Keynesian AS curve right from AS1 to AS2. Real output can therefore rise further to Y3, while the price level falls back from P2 towards P1,</span> so growth is sustainable rather than inflationary. This makes infrastructure spending especially valuable: it supports demand now and raises the trend rate of growth later.`}
+};
+
+const EV={
+ mpc:{name:"Households may save the tax cut (low confidence, Ricardian equivalence)",short:"Saving (MPC)",best:"tax",
+  opening:[
+   {t:"However, this argument assumes a high MPC; if households save the National Insurance cut rather than spend it, the rise in AD will be much smaller.",ok:true,fb:"Just right: it targets the exact assumption the analysis relied on."},
+   {t:"However, fiscal policy does not always work.",ok:false,fb:"Generic. It could sit under any paragraph, so it isn't evaluating this one."},
+   {t:"However, government spending can cause crowding out.",ok:false,fb:"Unlinked: the analysis was about a tax cut, not government spending."},
+   {t:"Also, a tax cut increases the incentive to work.",ok:false,fb:"That's more analysis, not a limitation."}],
+  chain:[
+   {o:[{t:"After a period of low growth, confidence is often low and households fear losing their jobs, so they save for precautionary reasons.",ok:true},{t:"So the policy fails completely.",fb:"Too strong: the effect is smaller, not zero."},{t:"So imports rise.",fb:"Off track."}]},
+   {o:[{t:"Some may also expect higher taxes in future to repay the borrowing (Ricardian equivalence), or use the money to pay down debt.",ok:true},{t:"So the government cuts spending.",fb:"Off track."},{t:"So the tax cut increases inflation.",fb:"Off track: if anything, more saving means less inflationary pressure."}]},
+   {o:[{t:"The marginal propensity to save rises, so consumption grows by less than planned and AD shifts only to AD2 instead of the intended AD3.",ok:true},{t:"So AD shifts left.",fb:"Too far: AD still rises, just by less."},{t:"So AS shifts right.",fb:"Off track."}]},
+   {d:"Show the gap between the shift the government intended and the one it got.",btn:"Show intended vs actual",act:"gap"},
+   {o:[{t:"Because saving is a withdrawal, the multiplier is also smaller, so real GDP and employment rise by much less than intended.",ok:true},{t:"So the multiplier gets bigger.",fb:"Wrong way round: more saving means more leakage."},{t:"So unemployment rises.",fb:"Too far."}]}],
+  diagram:{start:{as:[{dx:0,label:"AS"}],ad:[{s:0,label:"AD1"}],eq:[{ad:0,as:0,y:"Y1",p:"P1"}]},
+   gap:{as:[{dx:0,label:"AS"}],ad:[{s:0,label:"AD1"},{s:22,label:"AD2",color:DG.red},{s:90,label:"AD3",color:DG.grey,dash:true}],eq:[{ad:0,as:0,y:"Y1",p:"P1"},{ad:1,as:0,y:"Y2",p:""},{ad:2,as:0,y:"Y3?",p:""}]}},
+  diagramNote:"AD3 (dashed) is what the government hoped for; AD2 is what it got.",
+  cases:[
+   {t:"2020: the household saving ratio jumped from 6.0% to a record 23.9% even though furlough protected most incomes.",ok:true,fb:"Best fit: incomes held up but spending didn't. Add the caveat that the ONS thinks much of this was forced saving during lockdown."},
+   {t:"2008: the temporary VAT cut raised retail sales, but mainly by bringing purchases forward, and sales fell once it ended.",ok:"valid",fb:"Valid, but it shows a timing problem more than a saving problem."},
+   {t:"HS2's opening has been delayed to 2036–2039.",ok:false,fb:"Wrong point: that's about time lags."}],
+  depends:[
+   {t:"This limitation is strongest in a deep recession with low confidence and high household debt, and weakest when the tax cut is permanent and aimed at lower earners, who have a higher MPC.",ok:true,fb:"Just right: it says when the limitation bites and when it doesn't."},
+   {t:"This limitation always applies, so tax cuts never work.",ok:false,fb:"Too absolute: evaluation should weigh, not dismiss."},
+   {t:"This limitation is strongest when confidence is high.",ok:false,fb:"Wrong way round: high confidence means people spend."}],
+  model:`However, this argument assumes a high marginal propensity to consume; if households save the National Insurance cut rather than spend it, the rise in AD will be much smaller. After a period of low growth, confidence is often low and households fear losing their jobs, so they save for precautionary reasons. Some may also expect higher taxes in future to repay government borrowing (Ricardian equivalence), or use the extra income to pay down debt. As a result, the marginal propensity to save rises, consumption grows by less than planned, and <span class="hl-dg">AD shifts only to AD2 instead of the intended AD3.</span> Because saving is a withdrawal, the multiplier is also smaller, so real GDP and employment rise by much less than the government intended. <span class="hl-ex">During the 2020 pandemic, for example, the household saving ratio jumped from 6.0% to a record 23.9% even though furlough protected most incomes, although the ONS estimates that much of this was forced saving during lockdown.</span> This limitation is strongest in a deep recession with low confidence and high household debt, and weakest when the tax cut is permanent and aimed at lower earners, who have a higher MPC.`},
+
+ laffer:{name:"Laffer curve: a tax cut may reduce revenue, forcing cuts to G or more borrowing",short:"Laffer curve",best:"tax",
+  opening:[
+   {t:"However, cutting National Insurance reduces tax revenue unless rates are above the revenue-maximising rate (t*), so the cut may not pay for itself.",ok:true,fb:"Just right: it challenges the tax cut directly and names the key idea."},
+   {t:"However, the Laffer curve shows that cutting taxes always raises revenue.",ok:false,fb:"Wrong: that's only true above t*."},
+   {t:"However, fiscal policy can be expensive.",ok:false,fb:"Generic, with no mechanism."},
+   {t:"However, infrastructure takes years to build.",ok:false,fb:"Unlinked: the analysis was about a tax cut."}],
+  chain:[
+   {o:[{t:"UK tax rates are probably below t*, at a point like A, so a cut will not pay for itself through extra work and growth.",ok:true},{t:"So the UK must be above t*.",fb:"Unlikely for National Insurance: rates are well below the peak most economists estimate."},{t:"So tax revenue rises.",fb:"Only above t*."}]},
+   {d:"Show what a tax cut does at point A.",btn:"Cut the tax rate at A",act:"a"},
+   {o:[{t:"Tax revenue falls and the budget deficit widens, so the government must either cut its own spending or borrow more.",ok:true},{t:"So the policy is cancelled.",fb:"Jump."},{t:"So exports rise.",fb:"Off track."}]},
+   {o:[{t:"Cutting G offsets the rise in consumption, so the net rise in AD is smaller; borrowing more risks higher interest rates and crowding out.",ok:true},{t:"So AD rises by even more.",fb:"Wrong way round."},{t:"So the multiplier rises.",fb:"Off track."}]}],
+  laffer:true,
+  cases:[
+   {t:"2022: the mini-budget's £45bn of unfunded tax cuts led to a gilt sell-off and Bank of England intervention, and most cuts were reversed.",ok:true,fb:"Best fit: markets didn't believe the cuts would pay for themselves."},
+   {t:"2010–13: the 50p additional rate raised much less than forecast, according to HMRC's 2012 review.",ok:"valid",fb:"Valid Laffer evidence, but it's about a tax rise, so it fits less well here."},
+   {t:"2020: the household saving ratio hit a record 23.9%.",ok:false,fb:"Wrong point: that's about saving."}],
+  depends:[
+   {t:"This limitation is strongest when tax cuts are unfunded and debt is already high, and weakest for very high rates on mobile tax bases, where a cut may lose little revenue.",ok:true,fb:"Just right."},
+   {t:"This limitation shows tax cuts are always a mistake.",ok:false,fb:"Too absolute."},
+   {t:"This limitation matters most when tax rates are very low.",ok:false,fb:"Not quite: low rates mean revenue falls, but the Laffer debate matters most at high rates."}],
+  model:`However, cutting National Insurance reduces the government's tax revenue unless rates are above the revenue-maximising rate, t*, on the Laffer curve. UK tax rates are probably below t*, at a point like A, so <span class="hl-dg">a cut moves revenue down the curve from R1 to R2</span> and will not pay for itself through extra work and growth. Revenue falls and the budget deficit widens, so the government must either cut its own spending or borrow more. Cutting government spending offsets the rise in consumption, so the net increase in AD is smaller; borrowing more risks pushing up interest rates and crowding out private investment. <span class="hl-ex">The 2022 mini-budget shows this: Kwasi Kwarteng announced around £45bn of unfunded tax cuts, markets doubted they would pay for themselves, gilt prices fell sharply and the Bank of England had to intervene before most of the cuts were reversed.</span> This limitation is strongest when tax cuts are unfunded and public debt is already high, and weakest for very high tax rates on mobile tax bases, where a cut may lose little revenue.`},
+
+ crowd:{name:"Crowding out: borrowing raises interest rates and reduces private investment",short:"Crowding out",best:"infra",
+  opening:[
+   {t:"However, if the infrastructure spending is funded by borrowing, it may crowd out private sector spending.",ok:true,fb:"Just right: it challenges the borrowing assumption behind the analysis."},
+   {t:"However, the government may not be re-elected.",ok:false,fb:"Political, not economic."},
+   {t:"However, households may save their tax cut.",ok:false,fb:"Unlinked: the analysis was about government spending."},
+   {t:"However, there are many disadvantages of government spending.",ok:false,fb:"Generic: which one?"}],
+  chain:[
+   {o:[{t:"To borrow, the government sells more gilts, which increases the demand for loanable funds.",ok:true},{t:"So interest rates fall.",fb:"Wrong way round."},{t:"So the government prints money.",fb:"Off track."}]},
+   {d:"Show the extra government borrowing in the loanable funds market.",btn:"Government borrows: D1 → D2",act:"lf"},
+   {o:[{t:"The real interest rate rises from r1 to r2, making borrowing more expensive for firms and households.",ok:true},{t:"So savers lose out.",fb:"Off track: savers actually gain from higher rates."},{t:"So the policy fails.",fb:"Jump."}]},
+   {o:[{t:"Private investment and credit-funded consumption fall, so AD shifts partly back to the left and the net rise in real GDP is smaller.",ok:true},{t:"So AD shifts left below AD1.",fb:"Too far: crowding out is usually partial."},{t:"So exports rise.",fb:"Off track."}]}],
+  loanable:true,
+  cases:[
+   {t:"2022: after the mini-budget, planned gilt sales for 2022–23 rose from £131.5bn to £193.9bn and 30-year gilt yields rose by more than one percentage point in under a week.",ok:true,fb:"Best fit: more borrowing quickly meant higher interest rates."},
+   {t:"2009 and 2020: heavy government borrowing, but Bank Rate at record lows (0.5% and 0.1%).",ok:"valid",fb:"Valid, but this is evidence of weak crowding out. Use it in your 'it depends' sentence."},
+   {t:"HS2's costs have risen to £87.7–102.7bn.",ok:false,fb:"That's about cost overruns, not interest rates."}],
+  depends:[
+   {t:"Crowding out is weakest in a deep recession, when firms are not borrowing and interest rates are low (2009, 2020), and strongest near full capacity or when markets doubt the public finances (2022).",ok:true,fb:"Just right."},
+   {t:"Crowding out always cancels out all government spending.",ok:false,fb:"Too absolute: full crowding out is rare."},
+   {t:"Crowding out is strongest in a recession.",ok:false,fb:"Wrong way round: in a recession there are spare savings and low rates."}],
+  model:`However, if the infrastructure spending is funded by borrowing, it may crowd out private sector spending. To borrow, the government sells more gilts, which <span class="hl-dg">increases the demand for loanable funds from D1 to D2. This pushes the real interest rate up from r1 to r2,</span> making borrowing more expensive for firms and households. Private investment and credit-funded consumption fall, so AD shifts partly back to the left, and the net increase in real GDP is smaller than the original shift suggested. <span class="hl-ex">After the 2022 mini-budget, for example, planned gilt sales for 2022–23 rose from £131.5bn to £193.9bn and 30-year gilt yields rose by more than one percentage point in under a week.</span> However, crowding out is weakest in a deep recession, when firms are not borrowing and interest rates are low, as in 2009 and 2020, and strongest near full capacity or when markets doubt the public finances.`},
+
+ lags:{name:"Time lags: infrastructure takes years to plan and build",short:"Time lags",best:"infra",
+  opening:[
+   {t:"However, infrastructure projects take years to plan and build, so their boost to AD may arrive too late to help the recovery.",ok:true,fb:"Just right: it challenges the timing of the analysis."},
+   {t:"However, fiscal policy takes time.",ok:false,fb:"Too vague: how long, and why does it matter?"},
+   {t:"However, a tax cut may be saved.",ok:false,fb:"Unlinked: the analysis was about spending."},
+   {t:"However, HS2 is very expensive.",ok:false,fb:"A cost point, not a timing point, and it doesn't explain why it limits the recovery."}],
+  chain:[
+   {o:[{t:"First, the government must recognise the slowdown and decide on a policy, then projects need planning permission, legal approval and contracts.",ok:true},{t:"So nothing ever gets built.",fb:"Too absolute."},{t:"So interest rates rise.",fb:"Off track."}]},
+   {d:"Reveal the stages of the time lag.",btn:"Show the time lags",act:"tl"},
+   {o:[{t:"By the time spending peaks, the economy may already have recovered, so the extra AD arrives when there is little spare capacity.",ok:true},{t:"So the spending has no effect.",fb:"Too strong."},{t:"So exports fall.",fb:"Off track."}]},
+   {o:[{t:"AD then shifts along the steep section of the AS curve, causing inflation rather than growth, so the policy becomes pro-cyclical.",ok:true},{t:"So unemployment rises.",fb:"Off track."},{t:"So the multiplier rises.",fb:"Off track."}]}],
+  timeline:true,
+  cases:[
+   {t:"HS2: the first phase was originally due to open by the end of 2026; the government now expects the opening stage between 2036 and 2039.",ok:true,fb:"Best fit: a decade of delay on the flagship project."},
+   {t:"2024: National Insurance was cut twice within four months.",ok:false,fb:"That shows tax changes can be quick, the opposite point."},
+   {t:"2022: gilt yields rose sharply after the mini-budget.",ok:false,fb:"That's crowding out."}],
+  depends:[
+   {t:"This limitation is strongest for large, complex capital projects, and weakest for smaller 'shovel-ready' projects or tax changes, which affect spending much faster.",ok:true,fb:"Just right."},
+   {t:"This limitation means governments should never build infrastructure.",ok:false,fb:"Too absolute: the long-run LRAS gains may still be worth it."},
+   {t:"This limitation is strongest for tax cuts.",ok:false,fb:"Wrong way round: tax changes act quickly."}],
+  model:`However, infrastructure projects take years to plan and build, so their boost to AD may arrive too late to help the recovery. First, the government must recognise the slowdown and decide on a policy; then projects need planning permission, legal approval and contracts before construction begins. By the time spending peaks, the economy may already have recovered, so the extra AD arrives when there is little spare capacity, <span class="hl-dg">shifting AD along the steep section of the AS curve and causing inflation rather than growth.</span> <span class="hl-ex">HS2 shows this clearly: its first phase was originally due to open by the end of 2026, but the government now expects the opening stage between 2036 and 2039.</span> This limitation is strongest for large, complex capital projects, and weakest for smaller 'shovel-ready' projects or tax changes, which affect spending much more quickly.`}
+};
+
+const PAIR={
+ "tax|mpc":["best","Best pair: saving directly challenges the MPC assumption and shrinks the multiplier."],
+ "tax|laffer":["good","Strong pair: the Laffer curve challenges whether the tax cut can be afforded."],
+ "tax|crowd":["ok","This can work if the tax cut is funded by borrowing, but crowding out pairs best with government spending."],
+ "tax|lags":["weak","Weaker: tax cuts act fairly quickly. Time lags pair best with infrastructure."],
+ "infra|crowd":["best","Best pair: infrastructure is usually funded by borrowing, so crowding out hits it directly."],
+ "infra|lags":["good","Strong pair: big projects like HS2 are famous for delays."],
+ "infra|mpc":["weak","Weak: saving is about tax cuts. Government spending is a direct injection, so it doesn't rely on households choosing to spend."],
+ "infra|laffer":["weak","Weak: the Laffer curve is about tax rates, and this paragraph is about spending."]
+};
+
+/* ---------- state ---------- */
+const S={found:{},plan:{s1k:null,s1e:null,s2k:null,s2e:null,sj:null},pages:[],cur:0,judgeChoice:null};
+
+/* ---------- page 1 ---------- */
+function page1(){
+ const p=el("section",{id:"p-plan"});
+ p.innerHTML=`<h2>1. Read the question like an examiner</h2>
+ <p>Find the <b>four hidden features</b> in the question (hover or tap on them) to unlock your essay plan.</p>
+ <div class="question"><span class="stem hot" data-k="stem">UK economic growth has slowed sharply and consumer spending remains weak. Some economists are calling on the government to step in and stimulate the economy.</span>
+ <span class="hot" data-k="discuss">Discuss</span> how <span class="hot" data-k="fiscal">fiscal policy</span> could be used to help an economy recover from a period of recession or low growth. <span class="marks hot" data-k="marks">(25)</span><div style="clear:both"></div></div>
+ <div class="counter" id="found">Features found: 0 / 4</div>
+ <div id="reveals"></div>
+ <div id="shot" class="locked"></div>`;
+ const R={
+  stem:`<b>The stem.</b> A 25-mark question has only a short stem and <b>no extract</b>. That means no case study is handed to you: you must bring your own relevant, recent examples to support every argument.`,
+  marks:`<b>25 marks.</b> Allow <b>30–35 minutes</b>. That's enough time for five well-developed paragraphs, not a list of ten thin points.`,
+  discuss:`<b>Discuss.</b> You need two sides: arguments for (KAA) and limitations (evaluation), then an overall judgement. That means <b>five paragraphs</b>:<div class="five"><div>KAA 1</div><div class="p">+</div><div>EV 1</div><div>KAA 2</div><div class="p">+</div><div>EV 2</div><div class="jj">Final judgement</div></div>`,
+  fiscal:"__defs"};
+ p.querySelectorAll(".hot").forEach(h=>{const go=()=>{const k=h.dataset.k;if(S.found[k])return;S.found[k]=1;h.classList.add("found");const r=el("div",{class:"reveal"});if(k==="fiscal")r.appendChild(defsActivity());else r.innerHTML=R[k];$("#reveals",p).appendChild(r);const n=Object.keys(S.found).length;$("#found",p).textContent=`Features found: ${n} / 4`;if(n===4){$("#found",p).textContent="All four found. Your planning tools are unlocked below.";$("#shot",p).classList.remove("locked");}};h.addEventListener("click",go);h.addEventListener("mouseenter",go);});
+ $("#shot",p).appendChild(shotSelection());
+ return p;
+}
+function defsActivity(){
+ const d=el("div");
+ d.innerHTML=`<b>Fiscal policy: knowledge check.</b> Which definitions should you weave into your first paragraph? Tick all that apply, then check.`;
+ const terms=[["Fiscal policy",true,"The use of government spending and taxation to influence the economy."],["Expansionary fiscal policy",true,"Lower taxes and/or higher government spending to increase aggregate demand. This is the key term for this question."],["Government spending",true,"Spending by the state on goods, services and investment: the G in AD."],["Taxation",true,"Compulsory charges on income, spending or wealth; cutting them raises disposable income."],["Monetary policy",false,"Interest rates and quantitative easing, set by the Bank of England. Not in the question."],["Supply-side policy",false,"Not needed up front, though you may mention LRAS effects later."],["Economic growth",false,"Relevant, but not a definition you need in your opening; you can embed it later."],["Quantitative easing",false,"Monetary policy, so not part of this question."]];
+ const box=el("div",{class:"opts"});terms.forEach(([t,ok,fb])=>{const b=el("button",{class:"opt"},t);b.dataset.ok=ok;b.dataset.fb=fb;b.onclick=()=>b.classList.toggle("sel");box.appendChild(b);});
+ d.appendChild(box);
+ d.appendChild(el("button",{class:"btn",onclick:e=>{box.querySelectorAll(".opt").forEach(b=>{const ok=b.dataset.ok==="true",s=b.classList.contains("sel");b.classList.remove("right","wrong");b.classList.add(ok===s?"right":"wrong");b.innerHTML=`<b>${b.textContent.split(" —")[0]}</b> — ${b.dataset.fb}`;b.disabled=true;});e.target.remove();}},"Check my choices"));
+ return d;
+}
+
+const CARDS=[
+ {id:"tax",type:"k",t:KAA.tax.name,valid:true,fb:"Valid: a classic demand-side tax lever."},
+ {id:"infra",type:"k",t:KAA.infra.name,valid:true,fb:"Valid: hits both AD and LRAS."},
+ {id:"bus",type:"k",t:"Cut corporation tax to boost business investment",valid:true,fb:"Valid, and a really good line of argument. For this model we'll use the other two."},
+ {id:"rate",type:"k",t:"Cut Bank Rate to make borrowing cheaper",valid:false,fb:"Not fiscal policy: Bank Rate is monetary policy, set by the Bank of England."},
+ {id:"qe",type:"k",t:"Use quantitative easing to lower long-term interest rates",valid:false,fb:"Not fiscal: QE is monetary policy."},
+ {id:"dereg",type:"k",t:"Deregulate the labour market",valid:false,fb:"That's a supply-side policy, not taxation or spending."},
+ {id:"mpc",type:"e",t:EV.mpc.name,valid:true,fb:"Valid: challenges the MPC assumption."},
+ {id:"laffer",type:"e",t:EV.laffer.name,valid:true,fb:"Valid: challenges whether a tax cut is affordable."},
+ {id:"crowd",type:"e",t:EV.crowd.name,valid:true,fb:"Valid: the classic limitation of borrowing-funded spending."},
+ {id:"lags",type:"e",t:EV.lags.name,valid:true,fb:"Valid: especially for capital projects."},
+ {id:"cap",type:"j",t:"It depends on how much spare capacity there is",valid:true,fb:"Valid, and a perfect 'depends on' factor. Save it for your judgement."},
+ {id:"cycle",type:"j",t:"It depends on where we are in the economic cycle",valid:true,fb:"Valid, and another great judgement factor."},
+ {id:"elect",type:"e",t:"The government might lose the next election",valid:false,fb:"Political, not economic."},
+ {id:"boost",type:"e",t:"Lower interest rates would also boost AD",valid:false,fb:"That strengthens the argument rather than limiting it, and it's monetary policy."},
+ {id:"always",type:"e",t:"Government spending always causes high inflation",valid:false,fb:"Too absolute, and wrong when there's spare capacity."}
+];
+
+function shotSelection(){
+ const w=el("div");
+ w.innerHTML=`<h2>2. Shot selection</h2><p>Good essays come from good choices. First spot which arguments are <b>valid</b> for this question. Tap every valid point, then check.</p>`;
+ const g=el("div",{class:"grid2"});const ck=el("div"),ce=el("div");ck.innerHTML=`<h3>Possible analysis (KAA)</h3>`;ce.innerHTML=`<h3>Possible evaluation (EV)</h3>`;
+ const sel={};
+ shuffle(CARDS.filter(c=>c.type==="k")).forEach(c=>ck.appendChild(card(c)));
+ shuffle(CARDS.filter(c=>c.type!=="k")).forEach(c=>ce.appendChild(card(c)));
+ function card(c){const d=el("div",{class:"chip "+c.type},c.t);d.onclick=()=>{if(d.dataset.done)return;sel[c.id]=!sel[c.id];d.classList.toggle("picked",sel[c.id]);};d.dataset.id=c.id;return d;}
+ g.append(ck,ce);w.appendChild(g);
+ const msg=el("div");
+ const btn=el("button",{class:"btn"},"Check my selection");
+ btn.onclick=()=>{let wrong=0;w.querySelectorAll(".chip[data-id]").forEach(d=>{const c=CARDS.find(x=>x.id===d.dataset.id);const s=!!sel[c.id];d.classList.remove("ok","no");const right=s===c.valid;if(!right)wrong++;d.classList.add(right?"ok":"no");d.querySelector(".cf")?.remove();d.appendChild(el("span",{class:"cf"},(right?"✓ ":"✗ ")+c.fb));});
+  msg.innerHTML=wrong?`<div class="reveal warn">${wrong} to rethink. Read the feedback, change your picks and check again.</div>`:`<div class="reveal">All correct. Now rank your best shots.</div>`;
+  if(!wrong){btn.remove();w.querySelectorAll(".chip[data-id]").forEach(d=>d.dataset.done=1);w.appendChild(ranking());}};
+ w.append(btn,msg);
+ return w;
+}
+function ranking(){
+ const w=el("div");
+ w.innerHTML=`<h2>3. Rank your shots</h2><p>Tap the valid points in order, strongest first. There's no single right answer: this is your judgement.</p>`;
+ const g=el("div",{class:"grid2"});const a=el("div"),b=el("div");a.innerHTML="<h3>Analysis</h3>";b.innerHTML="<h3>Evaluation and judgement</h3>";
+ const order={k:[],e:[]};
+ CARDS.filter(c=>c.valid).forEach(c=>{const grp=c.type==="k"?"k":"e";const d=el("div",{class:"chip "+c.type},c.t);d.onclick=()=>{const o=order[grp];const i=o.indexOf(c.id);if(i>-1)o.splice(i,1);else o.push(c.id);draw();};d.dataset.id=c.id;d.dataset.g=grp;(grp==="k"?a:b).appendChild(d);});
+ function draw(){w.querySelectorAll(".chip").forEach(d=>{d.querySelector(".rank")?.remove();const i=order[d.dataset.g].indexOf(d.dataset.id);d.classList.toggle("picked",i>-1);if(i>-1)d.prepend(el("span",{class:"rank"},i+1));});done.disabled=!(order.k.length>=2&&order.e.length>=3);}
+ g.append(a,b);w.appendChild(g);
+ const done=el("button",{class:"btn",disabled:"true"},"I've ranked my top choices");
+ const out=el("div");
+ done.onclick=()=>{done.remove();out.innerHTML=`<div class="reveal"><b>Our model's thinking.</b> We'll build the <b>tax cut</b> and <b>infrastructure</b> chains because they end differently: one on the multiplier, one on LRAS. Corporation tax is a good line of argument too, but we're leaving it out of this model. For evaluation, the best limitations attack the assumption behind each chain: <b>saving</b> or <b>Laffer</b> for the tax cut, <b>crowding out</b> or <b>time lags</b> for infrastructure. Spare capacity and the economic cycle are 'depends on' factors, so they make the strongest <b>judgements</b>.</div>`;w.appendChild(planner());};
+ w.append(done,out);
+ return w;
+}
+function planner(){
+ const w=el("div");
+ w.innerHTML=`<h2>4. Build your plan</h2><p>Drag (or tap, then tap a box) to place your final choices. Pair each analysis with an evaluation that limits <i>that</i> argument.</p>`;
+ const pool=el("div",{class:"grid2"});const pk=el("div"),pe=el("div");pk.innerHTML="<h3>Analysis</h3>";pe.innerHTML="<h3>Evaluation and judgement</h3>";
+ const usable=["tax","infra","bus","mpc","laffer","crowd","lags","cap","cycle"];
+ let selected=null;
+ const chips={};
+ usable.forEach(id=>{const c=CARDS.find(x=>x.id===id);const d=el("div",{class:"chip "+c.type+(id==="bus"?" off":""),draggable:id==="bus"?"false":"true"},id==="bus"?c.t+`<span class="cf">Valid, but not modelled here. Could also work!</span>`:c.t);d.dataset.id=id;chips[id]=d;
+  if(id!=="bus"){d.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",id);});d.onclick=()=>{if(d.parentElement.classList.contains("slot")){home(id);return;}w.querySelectorAll(".chip.sel").forEach(x=>x.classList.remove("sel"));selected=selected===id?null:id;if(selected)d.classList.add("sel");};}
+  (c.type==="k"?pk:pe).appendChild(d);});
+ function home(id){const c=CARDS.find(x=>x.id===id);(c.type==="k"?pk:pe).appendChild(chips[id]);for(const s in S.plan)if(S.plan[s]===id)S.plan[s]=null;update();}
+ pool.append(pk,pe);
+ const plan=el("div",{class:"plan"});
+ const lab={k:tip("Analysis (KAA)","Up to Level 4: detailed, in-depth explanation of <b>how and why</b> your chosen policy will work, with a full chain, a diagram and a real example."),e:tip("+ Evaluation (EV)","Evaluation must be a <b>limitation of the argument right beside it</b>, not a new argument or a generic 'however'."),j:tip("Final judgement","Not a recap of what you've just said. Give an overall verdict on whether fiscal policy is an effective tool, usually justified with an <b>'it depends on…'</b> statement. We'll build this on the final page.")};
+ const slots={};
+ [["s1k","k","Paragraph 1"],["plus"],["s1e","e","Paragraph 2"],["f1"],["s2k","k","Paragraph 3"],["plus"],["s2e","e","Paragraph 4"],["f2"],["sj","j","Paragraph 5"]].forEach(([id,t,n])=>{
+  if(id==="plus"){plan.appendChild(el("div",{class:"plus"},"+"));return;}
+  if(id==="f1"||id==="f2"){const f=el("div",{class:"pairfb",id:"pf-"+id});plan.appendChild(f);return;}
+  const s=el("div",{class:"slot"+(t==="j"?" j":"")});s.innerHTML=`<div class="lab">${n} · ${lab[t]}</div>`;s.dataset.id=id;s.dataset.t=t;slots[id]=s;
+  s.addEventListener("dragover",e=>{e.preventDefault();s.classList.add("over");});s.addEventListener("dragleave",()=>s.classList.remove("over"));
+  s.addEventListener("drop",e=>{e.preventDefault();s.classList.remove("over");place(e.dataTransfer.getData("text/plain"),id);});
+  s.addEventListener("click",e=>{if(e.target.closest(".chip")||e.target.closest(".tip"))return;if(selected){place(selected,id);selected=null;w.querySelectorAll(".chip.sel").forEach(x=>x.classList.remove("sel"));}});
+  plan.appendChild(s);});
+ const warn=el("div");
+ function place(id,sid){const c=CARDS.find(x=>x.id===id);const t=slots[sid].dataset.t;
+  const okType=(t==="k"&&c.type==="k")||(t==="e"&&c.type==="e")||(t==="j"&&c.type==="j");
+  if(!okType){warn.innerHTML=`<div class="reveal warn">${t==="j"?"The judgement box needs a 'depends on' factor: spare capacity or the economic cycle.":c.type==="j"?"That's a 'depends on' factor. It belongs in the judgement box.":t==="k"?"That box needs an analysis point.":"That box needs an evaluation point."}</div>`;return;}
+  warn.innerHTML="";
+  for(const s in S.plan)if(S.plan[s]===id)S.plan[s]=null;
+  const prev=S.plan[sid];if(prev){const pc=CARDS.find(x=>x.id===prev);(pc.type==="k"?pk:pe).appendChild(chips[prev]);}
+  S.plan[sid]=id;slots[sid].appendChild(chips[id]);update();}
+ function update(){
+  [["s1k","s1e","pf-f1"],["s2k","s2e","pf-f2"]].forEach(([a,b,f])=>{const k=S.plan[a],e=S.plan[b];const box=$("#"+f,w);if(!k||!e){box.innerHTML="";return;}const r=PAIR[k+"|"+e];box.innerHTML=`<div class="reveal ${r[0]==="weak"?"bad":r[0]==="ok"?"warn":""}">${r[0]==="best"?"★ ":""}${r[1]}</div>`;});
+  const full=Object.values(S.plan).every(Boolean);
+  go.disabled=!full;
+ }
+ const go=el("button",{class:"btn red",disabled:"true"},"Start building my essay →");
+ go.onclick=()=>{if(S.plan.s1k===S.plan.s2k){warn.innerHTML=`<div class="reveal warn">Use two different analysis points.</div>`;return;}buildPages();show(1);};
+ w.append(pool,plan,warn,go);
+ return w;
+}
+
+/* ---------- ingredient builders ---------- */
+function ingCard(n,title,tipText,ev){const c=el("div",{class:"card ing"+(ev?" ev":"")});c.innerHTML=`<h3><span class="ingnum">${n}</span>${title} ${tipText?info(tipText):""}</h3>`;return c;}
+function choose(c,opts,onDone,shuffleIt=true){
+ const box=el("div",{class:"opts"});const fb=el("div",{class:"fb"});
+ (shuffleIt?shuffle(opts):opts).forEach(o=>{const b=el("button",{class:"opt"},o.t);b.onclick=()=>{if(c.dataset.done)return;if(o.ok===true||o.ok==="valid"){b.classList.add(o.ok===true?"right":"valid");fb.innerHTML=`<div class="reveal">${o.fb||"Correct."}</div>`;c.dataset.done=1;box.querySelectorAll(".opt").forEach(x=>x.disabled=true);if(o.ok==="valid"){const best=opts.find(x=>x.ok===true);if(best)fb.innerHTML+=`<div class="small">Model line: ${best.t}</div>`;}onDone&&onDone();}else{b.classList.add("wrong");fb.innerHTML=`<div class="reveal bad">${o.fb}</div>`;}};box.appendChild(b);});
+ c.append(box,fb);
+}
+function chainBuilder(c,start,steps,diag,onDone){
+ const depth=el("div",{class:"depth"},"<i></i>");const ol=el("ol",{class:"chain"});ol.appendChild(el("li",{},start));
+ const stage=el("div");c.append(el("div",{class:"small"},"Chain depth"),depth,ol,stage);
+ let i=0;const total=steps.length;
+ function next(){depth.firstChild.style.width=Math.round(i/total*100)+"%";stage.innerHTML="";
+  if(i>=total){stage.innerHTML=`<div class="reveal">Chain complete: ${ol.children.length} links. Every link is spelled out, with no jumps: that is what top-band answers look like.</div>`;onDone&&onDone();return;}
+  const st=steps[i];
+  if(st.d){const n=el("div",{class:"note"},`<b>📐 ${st.d}</b>`);const b=el("button",{class:"btn red"},st.btn);b.onclick=()=>{diag(st.act);ol.appendChild(el("li",{class:"dg"},`Diagram: ${st.btn}`));i++;next();};n.appendChild(el("br"));n.appendChild(b);stage.appendChild(n);return;}
+  stage.appendChild(el("p",{class:"small"},"<b>So what?</b> Choose the next link."));
+  const box=el("div",{class:"opts"});const fb=el("div");
+  shuffle(st.o).forEach(o=>{const b=el("button",{class:"opt"},o.t);b.onclick=()=>{if(o.ok){ol.appendChild(el("li",{},o.t));i++;next();}else{b.classList.add("wrong");fb.innerHTML=`<div class="reveal bad">${o.fb}</div>`;}};box.appendChild(b);});
+  stage.append(box,fb);}
+ next();
+}
+function tickAll(c,opts,fbText,pick,onDone){
+ const box=el("div",{class:"opts"});opts.forEach(o=>{const b=el("button",{class:"opt"},"☐ "+o.t);b.onclick=()=>{if(c.dataset.done)return;b.classList.toggle("sel");b.textContent=(b.classList.contains("sel")?"☑ ":"☐ ")+o.t;};b._o=o;box.appendChild(b);});
+ const btn=el("button",{class:"btn"},"Check");const out=el("div");
+ btn.onclick=()=>{c.dataset.done=1;box.querySelectorAll(".opt").forEach(b=>{const s=b.classList.contains("sel");b.classList.add(s===b._o.ok?"right":"wrong");b.disabled=true;});out.innerHTML=`<div class="reveal">${fbText}</div><div class="note">${pick}</div>`;btn.remove();onDone&&onDone();};
+ c.append(box,btn,out);
+}
+function modelCard(n,html,ev){const c=ingCard(n,"The model paragraph",null,ev);c.innerHTML+=`<div class="legend small"><span class="hl-ex">real example</span><span class="hl-as">assumption</span><span class="hl-dg">diagram</span><span class="hl-mx">definition</span></div><div class="model">${html}</div><p class="small" style="margin-top:.8rem">Now write your own version. Change the example or the wording; keep the ingredients.</p><textarea placeholder="Write your paragraph here…"></textarea>`;return c;}
+
+/* ---------- KAA page ---------- */
+function kaaPage(id,pos,pairedEv){
+ const K=KAA[id];const p=el("section");const flow=el("div");
+ p.innerHTML=`<div class="kicker">Paragraph ${pos+1} · Analysis</div><h2>${K.name}</h2><p class="small">Ingredients, not order: top paragraphs can be written in different orders, but they always contain these ingredients.</p>`;
+ p.appendChild(flow);
+ const steps=[
+  ()=>{const c=ingCard(1,"A single clear opening line","Every KAA paragraph starts with one sentence that states one argument clearly. The examiner should know exactly what's coming.");c.appendChild(el("p",{},"Which is the best first sentence?"));choose(c,K.opening,nx);return c;},
+  ()=>{const c=ingCard(2,"A real-world example","The best paragraphs <b>embed</b> their example throughout: introduce it early, then come back to it later in the chain. 25-markers have no extract, so this must come from you.");c.appendChild(el("p",{},"Which example would you use today?"));choose(c,K.examples,()=>{c.appendChild(el("div",{class:"note"},K.choiceNote));nx();});return c;},
+  ()=>{const c=ingCard(3,"State an assumption","Stating an assumption shows depth, and it sets up your evaluation: the best EV challenges the exact assumption you made.");c.appendChild(el("p",{},"Which assumptions does this chain rely on? Tick all that apply."));tickAll(c,K.assumptions,K.assumeFb,K.modelPick,nx);return c;},
+  ()=>{const c=ingCard(4,"Build the chain, with the diagram woven in","Level 4 chains spell out every link. Jumping straight to 'so GDP rises' loses marks. Put the diagram where the shift happens, not at the end.");const dg=el("div",{class:"diagram"});dg.innerHTML=keynesSVG(K.diagram.start);c.appendChild(dg);chainBuilder(c,K.chainStart,K.chain,act=>{dg.innerHTML=keynesSVG(K.diagram[act]);},nx);return c;},
+  ()=>modelCard(5,K.model(pos))];
+ let i=0;function nx(){if(i<steps.length){const c=steps[i++]();flow.appendChild(c);if(i===steps.length)return;if(c.classList.contains("auto"))nx();}}
+ nx();
+ return p;
+}
+/* ---------- EV page ---------- */
+function evPage(id,pos,kaaId){
+ const E=EV[id];const p=el("section");const flow=el("div");
+ p.innerHTML=`<div class="kicker" style="color:var(--red)">Paragraph ${pos+1} · Evaluation</div><h2>${E.short}</h2>`;
+ if(kaaId!==E.best){const r=PAIR[kaaId+"|"+id];p.appendChild(el("div",{class:"note"},`This evaluation is modelled against its best-fit analysis (<b>${KAA[E.best].short}</b>). You paired it with <b>${KAA[kaaId].short}</b>. ${r?r[1]:""}`));}
+ p.appendChild(flow);
+ const steps=[
+  ()=>{const c=ingCard(1,"A linking opening line","Evaluation must be a limitation of the argument right beside it. The best opening lines pick up the analysis paragraph's assumption or mechanism and challenge it.",true);c.appendChild(el("p",{},"Which is the best first sentence?"));choose(c,E.opening,nx);return c;},
+  ()=>{const c=ingCard(2,"A short counter-chain","Evaluation needs its own chain of reasoning. Explain why the policy may not work, step by step.",true);const dg=el("div",{class:"diagram"});
+   let draw;
+   if(E.laffer){dg.innerHTML=lafferSVG(false);draw=()=>{dg.innerHTML=lafferSVG(true);};}
+   else if(E.loanable){dg.innerHTML=loanableSVG(false);draw=()=>{dg.innerHTML=loanableSVG(true);};}
+   else if(E.timeline){dg.innerHTML=`<div class="timeline"><div><b>Recognition</b>Spotting the slowdown in the data</div><div><b>Decision</b>Budget, planning, legal approval</div><div><b>Implementation</b>Contracts and construction</div><div><b>Impact</b>HS2 phase one: first due by end of 2026, now 2036–2039</div></div>`;draw=()=>{dg.querySelectorAll(".timeline div").forEach((d,k)=>setTimeout(()=>d.classList.add("show"),k*350));};}
+   else{dg.innerHTML=keynesSVG(E.diagram.start);draw=a=>{dg.innerHTML=keynesSVG(E.diagram[a]);if(E.diagramNote)dg.appendChild(el("div",{class:"small"},E.diagramNote));};}
+   c.appendChild(dg);chainBuilder(c,E.opening.find(o=>o.ok===true).t,E.chain,draw,nx);return c;},
+  ()=>{const c=ingCard(3,"Back it up with a case study","Evidence turns a theoretical limitation into a convincing one.",true);c.appendChild(el("p",{},"Which case study fits best?"));choose(c,E.cases,nx);return c;},
+  ()=>{const c=ingCard(4,"When is this limitation strong, and when is it weak?","Top evaluation weighs the limitation: say the conditions under which it matters most and least. This feeds straight into your judgement.",true);choose(c,E.depends,nx);return c;},
+  ()=>modelCard(5,E.model,true)];
+ let i=0;function nx(){if(i<steps.length)flow.appendChild(steps[i++]());}
+ nx();
+ return p;
+}
+/* ---------- judgement ---------- */
+const JUDGE={
+ cap:{title:"It depends on spare capacity",steps:["Overall, how far fiscal policy can help a recovery depends most on how much spare capacity there is in the economy.","With a large negative output gap, AD shifts along the flat section of the Keynesian AS curve, so output rises with little inflation, and crowding out is weak because interest rates are low.","Near full capacity, the same shift mainly raises the price level, and the Bank of England may raise interest rates to offset it, as in November 2022 when Bank Rate rose by 0.75 percentage points to 3%.","So fiscal policy is most effective early in a deep recession, and infrastructure spending is the better tool because it also raises capacity, helping to avoid inflation later."]},
+ cycle:{title:"It depends on the point in the economic cycle (spent or saved?)",steps:["Overall, the effectiveness of fiscal policy depends on where the economy is in the economic cycle, and therefore how much of the stimulus is spent rather than saved.","In a deep recession, confidence is low, so tax cuts are partly saved and the multiplier is small, even though this is when spare capacity is greatest.","Government spending avoids this problem because it is a direct injection into AD, so it does not rely on households choosing to spend.","So in a recession, increasing government spending is likely to be more effective than cutting taxes, as long as projects can start quickly."]}
+};
+function judgePage(pos){
+ const p=el("section");const flow=el("div");
+ p.innerHTML=`<div class="kicker">Paragraph ${pos+1} · Judgement</div><h2>The final judgement</h2>`;p.appendChild(flow);
+ const c1=ingCard(1,"What is the judgement for?","Many students lose marks here by just summarising.");c1.appendChild(el("p",{},"Choose the best description."));
+ choose(c1,[{t:"To give an overall verdict on how effective fiscal policy is, justified with an 'it depends on…' factor.",ok:true,fb:"Exactly. A wider, overall point, not a summary."},{t:"To recap the arguments you've just made.",ok:false,fb:"No: the examiner has just read them. Repetition earns nothing."},{t:"To add one more analysis point you didn't have room for.",ok:false,fb:"No: new KAA at the end isn't judgement."},{t:"To say both sides are equally strong.",ok:false,fb:"Sitting on the fence avoids a judgement. Commit, but conditionally."}],()=>{flow.appendChild(c2());});
+ flow.appendChild(c1);
+ function c2(){const c=ingCard(2,"See how a 'depends on' judgement builds","A strong judgement: (1) states the deciding factor, (2) explains when fiscal policy works well, (3) explains when it doesn't, with evidence, (4) reaches a clear verdict.");
+  const dg=el("div",{class:"diagram"});const sc={rec:{as:[{dx:0,label:"AS"}],ad:[{s:0,label:"AD1"},{s:45,label:"AD2",color:DG.red}],eq:[{ad:0,as:0,y:"Y1",p:"P1"},{ad:1,as:0,y:"Y2",p:""}]},full:{as:[{dx:0,label:"AS"}],ad:[{s:115,label:"AD1"},{s:150,label:"AD2",color:DG.red}],eq:[{ad:0,as:0,y:"Y1",p:"P1"},{ad:1,as:0,y:"Y2",p:"P2"}]}};
+  dg.innerHTML=keynesSVG(sc.rec);const cap=el("div",{class:"small"},"Recession: the same AD shift raises output, not prices.");
+  const t1=el("button",{class:"btn ghost"},"Recession"),t2=el("button",{class:"btn ghost"},"Near full capacity");t1.onclick=()=>{dg.innerHTML=keynesSVG(sc.rec);cap.textContent="Recession: the same AD shift raises output, not prices.";};t2.onclick=()=>{dg.innerHTML=keynesSVG(sc.full);cap.textContent="Near full capacity: the same AD shift mainly raises the price level.";};
+  c.append(dg,t1,t2,cap);
+  const g=el("div",{class:"grid2"});
+  ["cap","cycle"].forEach(k=>{const J=JUDGE[k];const b=el("div",{class:"card"});b.innerHTML=`<h3>${J.title}</h3>`;const bd=el("div",{class:"build"});const btn=el("button",{class:"btn"},"Build the next sentence");let n=0;btn.onclick=()=>{bd.appendChild(el("p",{},`<b>${["Factor","When it works","When it doesn't","Verdict"][n]}:</b> ${J.steps[n]}`));n++;if(n===J.steps.length){btn.remove();b.appendChild(useBtn(k));}};b.append(bd,btn);g.appendChild(b);});
+  c.appendChild(g);const pickOut=el("div");c.appendChild(pickOut);
+  function useBtn(k){return el("button",{class:"btn ghost",onclick:()=>{S.judgeChoice=k;pickOut.innerHTML=`<div class="reveal">You'll use <b>${JUDGE[k].title.toLowerCase()}</b>. Either is valid; what matters is that it's justified.</div>`;flow.querySelector(".mj")?.remove();flow.appendChild(mj());}},"Use this judgement");}
+  return c;}
+ function mj(){const c=modelCard(3,JUDGE[S.judgeChoice].steps.join(" "));c.classList.add("mj");return c;}
+ return p;
+}
+/* ---------- final ---------- */
+function finalPage(){
+ const p=el("section");p.innerHTML=`<div class="kicker">Finished</div><h2>Your model essay</h2><p class="small">Here's the full answer your plan produced, in the order you chose. Read it through: notice how each evaluation attacks the paragraph above it.</p>`;
+ const out=el("div",{class:"model"});p.appendChild(out);
+ const cp=el("button",{class:"btn"},"Copy the essay");cp.onclick=()=>{try{navigator.clipboard.writeText(out.innerText);cp.textContent="Copied";}catch(e){cp.textContent="Select and copy the text above";}};p.appendChild(cp);
+ p._refresh=()=>{const k1=S.plan.s1k,e1=S.plan.s1e,k2=S.plan.s2k,e2=S.plan.s2e;const j=S.judgeChoice||(S.plan.sj);out.innerHTML=`<p>${KAA[k1].model(0)}</p><p>${EV[e1].model}</p><p>${KAA[k2].model(1)}</p><p>${EV[e2].model}</p><p>${JUDGE[j].steps.join(" ")}</p>`;};
+ return p;
+}
+
+/* ---------- navigation ---------- */
+function buildPages(){
+ const host=$("#pages");host.querySelectorAll("section:not(#p-plan)").forEach(s=>s.remove());
+ S.pages=[{label:"Plan",node:$("#p-plan")}];
+ const k1=S.plan.s1k,e1=S.plan.s1e,k2=S.plan.s2k,e2=S.plan.s2e;
+ S.pages.push({label:"P1 · "+KAA[k1].short,node:kaaPage(k1,0,e1)});
+ S.pages.push({label:"P2 · "+EV[e1].short,node:evPage(e1,1,k1)});
+ S.pages.push({label:"P3 · "+KAA[k2].short,node:kaaPage(k2,2,e2)});
+ S.pages.push({label:"P4 · "+EV[e2].short,node:evPage(e2,3,k2)});
+ S.judgeChoice=S.plan.sj;
+ S.pages.push({label:"P5 · Judgement",node:judgePage(4)});
+ S.pages.push({label:"Full essay",node:finalPage()});
+ S.pages.forEach((pg,i)=>{if(i>0){host.appendChild(pg.node);const nav=el("div",{class:"navrow"});nav.appendChild(el("button",{class:"btn ghost",onclick:()=>show(i-1)},"← Back"));if(i<S.pages.length-1)nav.appendChild(el("button",{class:"btn",onclick:()=>show(i+1)},"Next →"));pg.node.appendChild(nav);}});
+ drawProgress();
+}
+function drawProgress(){const pr=$("#progress");pr.innerHTML="";(S.pages.length?S.pages:[{label:"Plan"}]).forEach((pg,i)=>{const b=el("button",{class:i===S.cur?"on":""},pg.label);if(!S.pages.length)b.disabled=true;b.onclick=()=>show(i);pr.appendChild(b);});}
+function show(i){S.cur=i;S.pages.forEach((pg,j)=>pg.node.classList.toggle("hidden",j!==i));const pg=S.pages[i];if(pg.node._refresh)pg.node._refresh();drawProgress();window.scrollTo({top:0,behavior:"smooth"});}
+
+$("#pages").appendChild(page1());
+drawProgress();
+</script>
+</body>
+</html>
