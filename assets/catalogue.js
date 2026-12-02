@@ -85,6 +85,9 @@ window.EXCHANGE = {
 
   activities: [
     // ---------- ECONOMICS ----------
+        { subject: "economics", theme: 1, section: "1.1", title: "The PPF", type: "Diagram",
+      desc: "Plot a PPF, work out opportunity cost, shift and pivot the frontier, and practise the classic exam questions.",
+      file: "activities/economics/PPF%20revision%20walkthrough.html" },
      { subject: "economics", theme: 1, section: "1.2", title: "Demand: from a class survey to shifting the line", type: "Diagram",
   desc: "Plot a class survey on sixth-form café doughnuts as a demand curve, then work out what shifts it and why.",
   file: "activities/business/demand-class-survey.html" },
@@ -94,14 +97,20 @@ window.EXCHANGE = {
     { subject: "economics", theme: 1, section: "1.2", title: "Shifting the Curves", type: "Diagram",
       desc: "Read real chocolate headlines, decide which curve shifts and which way, then show it on the diagram.",
       file: "activities/economics/shifting-the-curves.html" },
-
+    { subject: "economics", theme: 1, section: "1.3", title: "Negative Externalities", type: "Diagram",
+      desc: "Spot production and consumption externalities, build and read the diagrams, then build a 12-mark answer.",
+      file: "activities/economics/negative-externalities.html" },
+     
     { subject: "economics", theme: 2, section: "2.1", title: "Who's out of work?", type: "Diagram",
       desc: "Five people, five stories. Name each type of unemployment, pick the right diagram and show it.",
       file: "activities/economics/whos-out-of-work.html" },
     { subject: "economics", theme: 2, section: "2.6", title: "Fiscal Policy Card Sort", type: "Card sort",
       desc: "Sort government revenue and spending into groups, then rank them by size against the real figures.",
       file: "activities/economics/fiscal-policy-card-sort.html" },
-
+    { subject: "economics", theme: 2, section: "2.6", title: "Fiscal Policy Essay Builder", type: "25-mark essay",
+      desc: "Pick your best analysis and evaluation points, then build a 25-mark essay on using fiscal policy to fight a recession.",
+      file: "activities/economics/fiscal-policy-essay-builder.html" },
+     
     { subject: "economics", theme: 3, section: "3.2", title: "Who Wants What?", type: "Diagram",
       desc: "Build the costs and revenues diagram line by line, then match seven firms and stakeholders to their objectives.",
       file: "activities/economics/who-wants-what.html" },
