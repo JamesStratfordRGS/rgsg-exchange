@@ -114,6 +114,9 @@ window.EXCHANGE = {
     { subject: "economics", theme: 2, section: "2.6", title: "Fiscal Policy Essay Builder", type: "25-mark essay",
       desc: "Pick your best analysis and evaluation points, then build a 25-mark essay on using fiscal policy to fight a recession.",
       file: "activities/economics/fiscal-policy-essay-builder.html" },
+    { subject: "economics", theme: 2, section: "2.6", title: "Automatic Stabilisers", type: "Diagram",
+      desc: "See how progressive tax and benefits cushion a recession on their own, then test it against EU and US evidence.",
+      file: "activities/economics/automatic-stabilisers.html" },
      
     { subject: "economics", theme: 3, section: "3.2", title: "Who Wants What?", type: "Diagram",
       desc: "Build the costs and revenues diagram line by line, then match seven firms and stakeholders to their objectives.",
