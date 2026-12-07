@@ -1,0 +1,162 @@
+/* The RGSG Exchange
+   Layout: a journal-style masthead between a heavy green rule and a thin red one;
+   home = title page plus two subject entries; subject = four theme entries;
+   theme = a table of contents, then each spec section (§) with its activities beneath.
+   Economics is coded green, Business red, after the school colours. */
+:root{
+  color-scheme: light;
+  --cream:#FAF6EC;
+  --paper:#FFFDF7;
+  --sand:#F1EBDC;
+  --line:#DCD1BA;
+  --ink:#1A1714;
+  --muted:#5E574B;
+  --green:#1D4A36;
+  --green-tint:#E4EEE6;
+  --red:#A8191F;
+  --red-tint:#F6E3DF;
+  --display:"EB Garamond", Garamond, "Times New Roman", serif;
+  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--cream);color:var(--ink);
+  font-family:var(--body);font-size:1.0625rem;line-height:1.6;
+  font-variant-numeric:oldstyle-nums;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+a{color:inherit}
+.wrap{
+  width:100%;max-width:1040px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.sc-label{font-variant:small-caps;font-variant-numeric:lining-nums;letter-spacing:.08em;text-transform:lowercase}
+
+/* ---------- masthead ---------- */
+.mast{border-top:7px solid var(--green)}
+.mast .wrap{display:flex;flex-direction:column;align-items:center;gap:4px;padding-block:14px 12px;text-align:center}
+.mast .rules{border-bottom:1px solid var(--red);box-shadow:0 3px 0 -2px var(--cream),0 4px 0 -2px var(--red)}
+.brand{text-decoration:none;color:var(--green);font:600 1.35rem/1.1 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.crumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:0;padding:0;list-style:none;
+  font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em;font-size:1rem;color:var(--muted)}
+.crumbs li+li::before{content:"·";margin-right:8px;color:var(--red)}
+.crumbs a{text-decoration:none;color:var(--green)}
+.crumbs a:hover{text-decoration:underline;text-underline-offset:3px}
+
+main{flex:1}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
+.eyebrow{margin:0;color:var(--red);font-variant:small-caps;text-transform:lowercase;letter-spacing:.12em;font-size:1.05rem}
+.lede{margin:0;color:var(--muted);font-style:italic;font-size:1.2rem;max-width:58ch}
+
+/* ---------- title page (home) ---------- */
+.hero{padding-block:clamp(44px,9vw,96px) clamp(28px,5vw,52px);text-align:center}
+.hero .wrap{display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(3rem,10vw,6rem);line-height:.95;color:var(--green);margin:16px 0 20px;letter-spacing:-.01em}
+.hero h1 em{display:block;color:var(--red);font-style:italic}
+.hero .lede{font-size:clamp(1.15rem,2.4vw,1.4rem)}
+.ornament{display:flex;align-items:center;gap:14px;color:var(--red);margin:26px 0 0;width:min(320px,80%)}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:var(--line)}
+.board{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:18px 0 0;
+  font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em;color:var(--muted)}
+.board div{display:flex;gap:8px;align-items:baseline}
+.board dd{margin:0;font:500 1.35rem var(--display);color:var(--ink);font-variant-numeric:oldstyle-nums;letter-spacing:0}
+
+/* ---------- entries (subject and theme buttons) ---------- */
+.tiles{display:grid;gap:22px;padding-bottom:60px}
+.tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.tiles.two{grid-template-columns:minmax(0,1fr)}}
+.tile{
+  --c:var(--green);--tint:var(--green-tint);
+  display:flex;flex-direction:column;gap:12px;min-width:0;
+  text-decoration:none;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:inset 0 4px 0 var(--c), inset 0 6px 0 var(--paper), inset 0 7px 0 var(--c);
+  padding:28px 26px 22px;
+}
+.tile.business,.business .tile{--c:var(--red);--tint:var(--red-tint)}
+@media (prefers-reduced-motion:no-preference){.tile{transition:border-color .15s,background .15s}}
+.tile:hover{border-color:var(--c);background:#fff}
+.tile .code{color:var(--c);font-variant:small-caps;text-transform:lowercase;letter-spacing:.1em;font-size:1rem}
+.tile h2{font-size:clamp(2.3rem,5.5vw,3.1rem);line-height:1;color:var(--c)}
+.tile h3{font-size:1.6rem;line-height:1.12}
+.tile p{margin:0;color:var(--muted);font-size:.98rem}
+.tile ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.tile ol li{display:flex;gap:12px;align-items:baseline}
+.tile ol b{font:italic 500 1.05rem var(--display);color:var(--c);min-width:4.6em}
+.tile .foot{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.tile .go{color:var(--c);font-weight:600;white-space:nowrap}
+.count{font-style:italic;color:var(--muted)}
+.theme-head{display:flex;align-items:baseline;gap:12px}
+.theme-num{font:italic 500 3rem/0.9 var(--display);color:var(--c)}
+
+/* ---------- page headers ---------- */
+.pagehead{padding-block:clamp(36px,6vw,64px) 30px;text-align:center}
+.pagehead .wrap{display:flex;flex-direction:column;align-items:center}
+.pagehead h1{font-size:clamp(2.4rem,6.5vw,4rem);line-height:1.02;color:var(--green);margin:10px 0 14px}
+.business .pagehead h1{color:var(--red)}
+.business .eyebrow{color:var(--green)}
+
+/* ---------- contents (theme page) ---------- */
+.contents{width:100%;max-width:640px;margin:30px auto 0;text-align:left;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0}
+.contents h2{font-size:1rem;font-family:var(--body);font-weight:400;font-variant:small-caps;text-transform:lowercase;letter-spacing:.14em;color:var(--muted);text-align:center;margin-bottom:6px}
+.contents ol{list-style:none;margin:0;padding:0}
+.contents a{display:flex;align-items:baseline;gap:10px;padding:4px 0;text-decoration:none}
+.contents a .no{font-variant-numeric:lining-nums;color:var(--green);min-width:2.6em}
+.business .contents a .no{color:var(--red)}
+.contents a .t{min-width:0}
+.contents a .lead{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:16px}
+.contents a .k{font-style:italic;color:var(--muted);white-space:nowrap}
+.contents a:hover .t{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- sections and activities ---------- */
+.sections{display:flex;flex-direction:column;gap:40px;padding:10px 0 72px}
+.section{scroll-margin-top:16px}
+.section-head{display:flex;align-items:baseline;gap:14px;padding-bottom:8px;margin-bottom:16px;
+  border-bottom:1px solid var(--ink);box-shadow:0 3px 0 -2px var(--cream),0 4px 0 -2px var(--ink)}
+.section-head .sc{font:500 1.5rem var(--display);color:var(--red);font-variant-numeric:lining-nums;white-space:nowrap}
+.economics .section-head .sc{color:var(--green)}
+.section-head h2{font-size:1.7rem;line-height:1.15}
+.section-head .n{margin-left:auto;font-style:italic;color:var(--muted);white-space:nowrap;font-size:.95rem}
+@media (max-width:520px){.section-head{flex-wrap:wrap}.section-head .n{margin-left:0;width:100%}}
+
+.acts{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.acts{grid-template-columns:minmax(0,1fr)}}
+.act{
+  display:flex;flex-direction:column;gap:6px;min-width:0;text-decoration:none;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--green);padding:16px 20px 14px;
+}
+.business .act{border-left-color:var(--red)}
+@media (prefers-reduced-motion:no-preference){.act{transition:background .15s,border-color .15s}}
+.act:hover{background:#fff;border-color:var(--green)}
+.business .act:hover{border-color:var(--red)}
+.act .type{font-variant:small-caps;text-transform:lowercase;letter-spacing:.1em;color:var(--green);font-size:.98rem}
+.business .act .type{color:var(--red)}
+.act h3{font-size:1.5rem;line-height:1.15}
+.act p{margin:0;color:var(--muted);font-size:.98rem}
+.act .open{margin-top:auto;padding-top:8px;font-weight:600;color:var(--green)}
+.business .act .open{color:var(--red)}
+
+.soon{margin:0;color:var(--muted);font-style:italic;padding:2px 0 0}
+
+/* ---------- footer ---------- */
+.foot-site{border-top:1px solid var(--line)}
+.foot-site .wrap{padding-block:22px 28px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--muted);font-size:.92rem}
+.foot-site b{font:500 1.05rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+
+/* ---------- revision resources ---------- */
+.rev-band{padding-bottom:60px}
+.rev-band .tiles{padding-bottom:0}
+.rev-title{text-align:center;font-size:clamp(1.8rem,4vw,2.3rem);color:var(--green);
+  border-top:1px solid var(--ink);box-shadow:0 -3px 0 -2px var(--cream),0 -4px 0 -2px var(--ink);padding-top:18px}
+.rev-sub{text-align:center;color:var(--muted);font-style:italic;margin:4px 0 20px}
+.tile.rev h3{color:var(--c)}
+.tile.wide{grid-column:1/-1}
+.back-themes{margin:0}
+.back-themes a{color:var(--green);font-weight:600;text-decoration:none}
+.business .back-themes a{color:var(--red)}
+.back-themes a:hover{text-decoration:underline;text-underline-offset:3px}

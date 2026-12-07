@@ -1,0 +1,541 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-4.html">← The RGSG Exchange</a><span>Economics · Theme 4 · <b>§ 4.5</b></span></div></nav>
+<title>Automatic Stabilisers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+/* Layout: a single teaching column; each Part is a numbered step, diagrams sit in a two-up grid that stacks on phones */
+:root{
+  --bg:#f5f7f4; --surface:#ffffff; --ink:#15201a; --muted:#5b6a61; --line:#d4dcd6;
+  --green:#0b4d2c; --red:#b3112e; --green-soft:#e2efe6; --red-soft:#f9e4e7;
+  --band:#0b4d2c; --on-band:#ffffff; --on-band-muted:#bcd8c7;
+  --display:"EB Garamond",Garamond,Georgia,serif;
+  --body:"Source Serif 4",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1512; --surface:#17201b; --ink:#e5ece7; --muted:#9aa9a0; --line:#2d3a33;
+  --green:#62c08d; --red:#f06d82; --green-soft:#16342a; --red-soft:#3b1b22;
+  --band:#0c3a22; --on-band:#ffffff; --on-band-muted:#a9cdb7; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1512; --surface:#17201b; --ink:#e5ece7; --muted:#9aa9a0; --line:#2d3a33;
+  --green:#62c08d; --red:#f06d82; --green-soft:#16342a; --red-soft:#3b1b22;
+  --band:#0c3a22; --on-band:#ffffff; --on-band-muted:#a9cdb7; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+.hero{background:var(--band);color:var(--on-band);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:2rem}
+.hero .eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-band-muted);font-weight:600}
+.hero h1{font-size:clamp(2rem,6vw,3rem);margin:.4rem 0 .6rem}
+.hero p{max-width:62ch;color:var(--on-band-muted)}
+.hero .accent{display:inline-block;width:56px;height:4px;background:#d4374f;margin-top:1rem;border-radius:2px}
+main{display:flex;flex-direction:column;gap:2.5rem;padding-block:2rem 3rem}
+section{display:flex;flex-direction:column;gap:1rem}
+.part{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700}
+h2{font-size:clamp(1.4rem,3.6vw,1.9rem)}
+h3{font-size:1.1rem}
+.lead{max-width:68ch}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.scenario{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);padding:1rem 1.1rem;border-radius:6px;max-width:72ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.75rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.fig h3{font-size:.95rem}
+.fig svg{width:100%;height:auto;display:block;touch-action:none}
+.fig svg.drag{cursor:ew-resize}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.8rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:18px;height:0;border-top:3px solid var(--green);vertical-align:middle;margin-right:6px}
+.legend .lg-ghost::before{border-top:2px dashed var(--red)}
+.legend .lg-base::before{border-top:2px dashed var(--muted)}
+.legend .lg-ev::before{border-top:2px dotted var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--green);color:var(--surface);border:0;border-radius:6px;padding:.55rem 1rem;font-weight:600}
+:root .btn{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0f1512}}
+:root[data-theme="dark"] .btn{color:#0f1512}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.45rem .8rem}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{background:transparent;border:0;padding:.5rem .85rem;color:var(--ink);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--green);color:var(--surface);font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#0f1512}}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0f1512}
+button:focus-visible,[role="button"]:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.fb{padding:.7rem .9rem;border-radius:6px;font-size:.95rem;max-width:72ch}
+.fb.good{background:var(--green-soft);border-left:4px solid var(--green)}
+.fb.bad{background:var(--red-soft);border-left:4px solid var(--red)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.6rem .9rem;max-width:72ch}
+details summary{cursor:pointer;font-weight:600}
+details > div{margin-top:.5rem;color:var(--muted)}
+.q{display:flex;flex-direction:column;gap:.5rem}
+.note{background:var(--green-soft);border-radius:8px;padding:1rem 1.1rem;max-width:72ch}
+.note strong{color:var(--green)}
+
+/* Tax tables */
+.taxgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+@media (max-width:760px){.taxgrid{grid-template-columns:1fr}}
+.taxcard{background:var(--surface);border:2px solid var(--line);border-radius:8px;padding:.8rem;cursor:pointer;min-width:0}
+.taxcard:hover{border-color:var(--muted)}
+.taxcard.right{border-color:var(--green);background:var(--green-soft)}
+.taxcard.wrong{border-color:var(--red);background:var(--red-soft)}
+.taxcard h3{font-size:1rem;margin-bottom:.4rem}
+table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.3rem .35rem;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted)}
+td:last-child,th:last-child{text-align:right}
+
+/* Simulator readout */
+.readout{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+@media (max-width:720px){.readout{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.6rem .7rem;min-width:0}
+.stat .k{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat .v{font-family:var(--display);font-size:1.05rem;font-weight:600;margin-top:.2rem}
+.stat .v.up{color:var(--green)} .stat .v.down{color:var(--red)}
+.stagebox{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:6px;padding:.8rem 1rem;max-width:72ch}
+
+/* Bars */
+.bars{display:flex;flex-direction:column;gap:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem;max-width:560px}
+.bar{display:grid;grid-template-columns:3.2rem 1fr 3rem;gap:.6rem;align-items:center;font-variant-numeric:tabular-nums}
+.track{height:22px;background:var(--bg);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--green)}
+.fill.low{background:var(--red)}
+.mcq{display:flex;flex-direction:column;gap:.5rem;max-width:72ch}
+.mcq button.opt{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.6rem .8rem;color:var(--ink)}
+.mcq button.opt.picked-good{border-color:var(--green);background:var(--green-soft)}
+.mcq button.opt.picked-bad{border-color:var(--red);background:var(--red-soft)}
+.sources{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem}
+.sources a{color:var(--green)}
+ol.eval{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.6rem;max-width:72ch}
+
+/* SVG */
+.axis{stroke:var(--ink);stroke-width:1.5}
+.as{fill:none;stroke:var(--ink);stroke-width:3}
+.ad{stroke:var(--green);stroke-width:3.5}
+.ad-base{stroke:var(--muted);stroke-width:2;stroke-dasharray:6 4}
+.ad-ghost{stroke:var(--red);stroke-width:2.5;stroke-dasharray:7 4}
+.ad-ev{stroke:var(--ink);stroke-width:2;stroke-dasharray:2 4}
+.guide{stroke:var(--green);stroke-width:1;stroke-dasharray:3 3}
+.dot{fill:var(--green)} .dot-base{fill:var(--muted)}
+.lbl{fill:var(--ink);font-family:var(--body);font-size:11px}
+.t-green{fill:var(--green);font-weight:600} .t-red{fill:var(--red);font-weight:600} .t-muted{fill:var(--muted)}
+.trend{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+.cyc{fill:none;stroke:var(--green);stroke-width:3}
+.cyc-ghost{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:6 4}
+.shock{stroke:var(--line);stroke-width:1.5}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">A Level Economics · Fiscal policy</div>
+    <h1>Automatic Stabilisers</h1>
+    <p>How the tax and benefit system cushions recessions and booms on its own, with no new decisions from the government. Work through the four parts in order.</p>
+    <span class="accent"></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- PART 1 -->
+<section id="p1">
+  <div class="part">Part 1 · The shock</div>
+  <h2>A collapse in confidence</h2>
+  <div class="scenario">
+    A global financial crisis hits. Households worry about their jobs and cut back on spending. Firms cancel investment plans. Consumption (C) and investment (I) both fall sharply.
+  </div>
+  <p class="lead"><strong>Your task:</strong> drag the AD curve to show what happens, then press <em>Check</em>.</p>
+  <div class="grid2">
+    <div class="fig">
+      <h3>Keynesian AD/AS</h3>
+      <svg id="introADAS" class="drag" viewBox="0 0 340 260" role="img" aria-label="AD/AS diagram with a draggable AD curve"></svg>
+      <div class="row">
+        <button class="btn-ghost" id="introL" aria-label="Shift AD left">◀ Left</button>
+        <button class="btn-ghost" id="introR" aria-label="Shift AD right">Right ▶</button>
+        <button class="btn" id="introCheck">Check</button>
+      </div>
+    </div>
+    <div class="fig">
+      <h3>Business cycle</h3>
+      <svg id="introCycle" viewBox="0 0 340 260" role="img" aria-label="Business cycle diagram"></svg>
+      <div class="legend"><span>Actual real GDP</span><span class="lg-base">Trend growth</span></div>
+    </div>
+  </div>
+  <div id="introFb" class="fb" hidden></div>
+
+  <div id="introEval" class="q" hidden>
+    <h3>What has happened?</h3>
+    <details><summary>1. What happens to real GDP, the price level and unemployment?</summary>
+      <div>Real GDP falls. Because the economy moves onto the flatter part of the Keynesian AS curve, where there is spare capacity, the price level falls only a little. Firms need fewer workers, so cyclical unemployment rises.</div></details>
+    <details><summary>2. Where is the economy on the business cycle?</summary>
+      <div>Actual GDP drops below trend into a downturn, then a recession. A negative output gap opens up.</div></details>
+    <details><summary>3. What could the government do about it?</summary>
+      <div>It could use discretionary fiscal policy: raise government spending or cut taxes to shift AD back to the right. But this suffers from time lags. The government has to recognise the problem, decide on a policy, pass it and put it in place, and by then the recession may be well under way.</div></details>
+    <div class="note">
+      <strong>The big idea.</strong> If the tax and benefit system is designed in a certain way, some of this support happens <em>automatically</em> the moment incomes change. Tax revenue falls and benefit spending rises without anyone making a new decision. These features are called <strong>automatic stabilisers</strong>. The rest of this activity builds them up one at a time.
+    </div>
+  </div>
+</section>
+
+<!-- PART 2 -->
+<section id="p2">
+  <div class="part">Part 2 · Progressive income tax</div>
+  <h2>Which tax system is progressive?</h2>
+  <p class="lead">The first automatic stabiliser is a <strong>progressive income tax</strong>. Here are three income tax systems. Click the one that is progressive.</p>
+  <div class="taxgrid" id="taxgrid"></div>
+  <div id="taxFb" class="fb" hidden></div>
+  <div id="taxWhy" class="note" hidden>
+    <strong>Why does this stabilise the economy?</strong> In a recession, incomes fall and some people drop into lower tax bands. Tax revenue therefore falls <em>faster</em> than income, so disposable income falls by less than gross income. Consumption falls by less, and AD shifts left by less than it would otherwise. In a boom the opposite happens: tax revenue rises faster than income, which takes some heat out of spending.
+  </div>
+</section>
+
+<!-- PART 3 -->
+<section id="p3">
+  <div class="part">Part 3 · The simulator</div>
+  <h2>Switching on the stabilisers</h2>
+  <p class="lead">Choose which stabilisers the economy has, choose a shock, then press <em>Run shock</em>. Start with none, then add progressive income tax, then add welfare benefits.</p>
+
+  <div class="row">
+    <div class="seg" id="stageSeg" role="group" aria-label="Stabilisers in place">
+      <button data-v="0" aria-pressed="true">No stabilisers</button>
+      <button data-v="1" aria-pressed="false">Progressive income tax</button>
+      <button data-v="2" aria-pressed="false">Tax + benefits</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="seg" id="shockSeg" role="group" aria-label="Type of shock">
+      <button data-v="rec" aria-pressed="true">Recession shock</button>
+      <button data-v="boom" aria-pressed="false">Boom shock</button>
+    </div>
+    <button class="btn" id="runBtn">Run shock</button>
+  </div>
+
+  <div class="stagebox" id="stageBox"></div>
+
+  <div class="grid2">
+    <div class="fig">
+      <h3>Keynesian AD/AS</h3>
+      <svg id="simADAS" viewBox="0 0 340 260" role="img" aria-label="AD/AS diagram showing the simulated shock"></svg>
+      <div class="legend"><span>With these stabilisers</span><span class="lg-ghost">No stabilisers</span><span class="lg-base">Before the shock</span></div>
+    </div>
+    <div class="fig">
+      <h3>Business cycle</h3>
+      <svg id="simCycle" viewBox="0 0 340 260" role="img" aria-label="Business cycle diagram showing the simulated shock"></svg>
+      <div class="legend"><span>With these stabilisers</span><span class="lg-ghost">No stabilisers</span></div>
+    </div>
+  </div>
+
+  <div class="readout" id="readout"></div>
+  <p class="small muted">Diagram figures are illustrative, chosen to show the direction and rough size of the effects.</p>
+  <details id="stageQ"><summary></summary><div></div></details>
+</section>
+
+<!-- PART 4 -->
+<section id="p4">
+  <div class="part">Part 4 · The real-world evidence</div>
+  <h2>How big are automatic stabilisers?</h2>
+  <p class="lead">Economists have used tax and benefit models of real countries to measure how much of a fall in income the system soaks up. Read the facts, then use them.</p>
+
+  <div class="scenario">
+    <strong>Fact:</strong> In a recession where people lose their jobs, the tax and benefit system absorbs about <strong>47%</strong> of the lost income in the EU, but only about <strong>34%</strong> in the US. <span class="muted">(Dolls, Fuest and Peichl, 2012)</span>
+  </div>
+  <p class="lead"><strong>Task A:</strong> Both economies are hit by the same shock. The red dashed line shows where AD would end up with no stabilisers. Drag each green AD curve to where you think it ends up, then press <em>Check</em>.</p>
+  <div class="grid2">
+    <div class="fig">
+      <h3>European Union</h3>
+      <svg id="euADAS" class="drag" viewBox="0 0 340 260" role="img" aria-label="EU AD/AS diagram with a draggable AD curve"></svg>
+      <div class="row"><button class="btn-ghost" data-nudge="eu" data-d="-4">◀ Left</button><button class="btn-ghost" data-nudge="eu" data-d="4">Right ▶</button></div>
+    </div>
+    <div class="fig">
+      <h3>United States</h3>
+      <svg id="usADAS" class="drag" viewBox="0 0 340 260" role="img" aria-label="US AD/AS diagram with a draggable AD curve"></svg>
+      <div class="row"><button class="btn-ghost" data-nudge="us" data-d="-4">◀ Left</button><button class="btn-ghost" data-nudge="us" data-d="4">Right ▶</button></div>
+    </div>
+  </div>
+  <div class="legend"><span>Your AD₂</span><span class="lg-ghost">No stabilisers</span><span class="lg-base">AD₁ before the shock</span><span class="lg-ev">Evidence-based position</span></div>
+  <div class="row"><button class="btn" id="euusCheck">Check</button></div>
+  <div id="euusFb" class="fb" hidden></div>
+  <details><summary>Why are Europe's stabilisers bigger?</summary>
+    <div>Most EU countries have higher, more progressive taxes and more generous unemployment benefits than the US, so more of any fall in income is cushioned. The study also found big differences inside Europe: stabilisers are much weaker in Eastern and Southern Europe than in Central and Northern Europe.</div></details>
+
+  <h3 style="margin-top:.75rem">Task B: The euro area after the financial crisis</h3>
+  <p class="lead">A follow-up study measured the share of income shocks absorbed by the tax and benefit system across the euro area.</p>
+  <div class="bars" role="img" aria-label="Share of income shocks absorbed: 48% in 2008, 24% in 2011">
+    <div class="bar"><span>2008</span><div class="track"><div class="fill" style="width:96%"></div></div><strong>48%</strong></div>
+    <div class="bar"><span>2011</span><div class="track"><div class="fill low" style="width:48%"></div></div><strong>24%</strong></div>
+    <span class="small muted">Share of income shocks absorbed, euro area (Dolls, Fuest, Peichl and Wittneben, 2019). Bars scaled 0 to 50%.</span>
+  </div>
+  <div class="mcq" id="mcqEuro">
+    <p><strong>Why did the cushion halve between 2008 and 2011?</strong></p>
+    <button class="opt" data-k="a">Tax systems became more progressive</button>
+    <button class="opt" data-k="b">Governments cut spending and raised taxes (austerity), which worked against the stabilisers</button>
+    <button class="opt" data-k="c">Unemployment fell back to its pre-crisis level</button>
+    <button class="opt" data-k="d">The European Central Bank raised interest rates</button>
+    <div class="fb" hidden></div>
+  </div>
+
+  <h3 style="margin-top:.75rem">Task C: COVID-19</h3>
+  <div class="mcq" id="mcqCovid">
+    <p><strong>The UK furlough scheme paid 80% of the wages of workers who could not work during lockdown. Was furlough an automatic stabiliser?</strong></p>
+    <button class="opt" data-k="a">Yes, because it paid out more as the economy shrank</button>
+    <button class="opt" data-k="b">No, because it was a new policy the government had to design and announce in March 2020</button>
+    <button class="opt" data-k="c">Yes, because it is part of the progressive income tax system</button>
+    <div class="fb" hidden></div>
+  </div>
+
+  <h3 style="margin-top:.75rem">Evaluate</h3>
+  <ol class="eval">
+    <li><details><summary>Can automatic stabilisers prevent a recession?</summary><div>No. They reduce its size but cannot stop it. Even in the EU, roughly half of the income loss still feeds through. For very large shocks like 2008 or COVID, governments also needed discretionary policy.</div></details></li>
+    <li><details><summary>Does a bigger cushion to income mean a bigger cushion to AD?</summary><div>Not fully. If households save some of the income the system protects, consumption is cushioned by less. The 2012 study estimates the effect on demand at up to about 30% in the EU and 20% in the US, smaller than the effect on income.</div></details></li>
+    <li><details><summary>What are the costs of strong automatic stabilisers?</summary><div>They need high, progressive taxes and generous benefits, which some argue weaken incentives to work and invest. They also widen budget deficits in recessions, which raises national debt.</div></details></li>
+    <li><details><summary>Why might a government stop its stabilisers from working?</summary><div>Fiscal rules or worries about debt can lead to austerity in a downturn, as in the euro area after 2010. Cutting spending and raising taxes during a recession cancels out part of the automatic cushion.</div></details></li>
+  </ol>
+
+  <div class="sources">
+    <strong>Sources</strong><br>
+    Dolls, Fuest and Peichl (2012), <a href="https://econpapers.repec.org/RePEc:eee:pubeco:v:96:y:2012:i:3:p:279-294" target="_blank" rel="noopener">Automatic stabilizers and economic crisis: US vs. Europe</a>, Journal of Public Economics.<br>
+    Dolls, Fuest, Peichl and Wittneben (2019), <a href="https://www.ifo.de/DocDL/EconPol_Working_Paper_39_2020.pdf" target="_blank" rel="noopener">Fiscal Consolidation and Automatic Stabilization: New Results</a>, EconPol Working Paper 39.<br>
+    Christl et al., <a href="https://openknowledge.worldbank.org/bitstreams/e1c16249-8806-4b53-8295-18e8532e0c77/download" target="_blank" rel="noopener">tax-benefit policies and the COVID-19 income shock in the EU</a>.
+  </div>
+</section>
+</main>
+
+<script>
+const BASE = 48;
+const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Keynesian AD/AS ---------- */
+function asY(x){ if (x <= 170) return 170; return 170 - 150 * Math.pow((x - 170) / 80, 2); }
+function adY(x, s){ return 40 + (x - 60 - s) * 1.125; }
+function eq(s){
+  for (let x = 41; x < 250; x += 0.25){ if (adY(x, s) >= asY(x)) return { x: x, y: asY(x) }; }
+  return { x: 250, y: Math.max(14, adY(250, s)) };
+}
+const AS_PATH = (() => { let p = 'M40,170 L170,170'; for (let x = 172; x <= 250; x += 2) p += ` L${x},${asY(x).toFixed(1)}`; return p + ' L250,12'; })();
+function adLine(s, cls, label, tcls){
+  let h = `<line class="${cls}" x1="${60 + s}" y1="40" x2="${220 + s}" y2="220"/>`;
+  if (label) h += `<text class="lbl ${tcls || ''}" x="${224 + s}" y="214">${label}</text>`;
+  return h;
+}
+function drawADAS(svg, o){
+  const moved = Math.abs(o.s - BASE) > 0.5;
+  let h = `<line class="axis" x1="40" y1="230" x2="324" y2="230"/><line class="axis" x1="40" y1="230" x2="40" y2="8"/>
+    <text class="lbl" x="16" y="120" transform="rotate(-90 16 120)" text-anchor="middle">Price level</text>
+    <text class="lbl" x="324" y="250" text-anchor="end">Real GDP</text>
+    <text class="lbl t-muted" x="250" y="246" text-anchor="middle">Yfe</text>
+    <path class="as" d="${AS_PATH}"/><text class="lbl" x="256" y="22">AS</text>`;
+  if (o.ghost != null) h += adLine(o.ghost, 'ad-ghost', '', '');
+  (o.marks || []).forEach(m => h += adLine(m, 'ad-ev', '', ''));
+  if (moved){
+    const b = eq(BASE);
+    h += adLine(BASE, 'ad-base', 'AD₁', 't-muted') + `<circle class="dot-base" cx="${b.x}" cy="${b.y}" r="3.5"/>`;
+  }
+  const e = eq(o.s);
+  h += adLine(o.s, 'ad', moved ? 'AD₂' : 'AD', 't-green');
+  h += `<line class="guide" x1="${e.x}" y1="${e.y}" x2="${e.x}" y2="230"/><line class="guide" x1="40" y1="${e.y}" x2="${e.x}" y2="${e.y}"/>
+        <circle class="dot" cx="${e.x}" cy="${e.y}" r="4.5"/>`;
+  svg.innerHTML = h;
+}
+
+/* ---------- Business cycle ---------- */
+function cycY(t, A, sign){
+  const tr = 175 - t * 0.15, w = 4 * Math.sin(t / 9);
+  const d = t > 100 ? sign * A * Math.sin(Math.PI * (t - 100) / 200) : 0;
+  return tr + w + d;
+}
+function cycPath(A, sign, upto){ let p = ''; for (let t = 0; t <= upto; t += 2) p += (t ? 'L' : 'M') + (40 + t * 0.9).toFixed(1) + ',' + cycY(t, A, sign).toFixed(1) + ' '; return p; }
+function drawCycle(svg, o){
+  let h = `<line class="axis" x1="40" y1="230" x2="324" y2="230"/><line class="axis" x1="40" y1="230" x2="40" y2="8"/>
+    <text class="lbl" x="16" y="120" transform="rotate(-90 16 120)" text-anchor="middle">Real GDP</text>
+    <text class="lbl" x="324" y="250" text-anchor="end">Time</text>
+    <line class="trend" x1="40" y1="175" x2="310" y2="130"/><text class="lbl t-muted" x="312" y="126" text-anchor="end">Trend</text>`;
+  if (o.shock){ h += `<line class="shock" x1="130" y1="12" x2="130" y2="230"/><text class="lbl t-muted" x="134" y="22">Shock</text>`; }
+  if (o.ghostA != null) h += `<path class="cyc-ghost" d="${cycPath(o.ghostA, o.sign, o.upto)}"/>`;
+  h += `<path class="cyc" d="${cycPath(o.A, o.sign, o.upto)}"/>`;
+  if (o.upto >= 200 && o.A > 0){
+    const yy = cycY(200, o.A, o.sign) + (o.sign > 0 ? 18 : -10);
+    h += `<text class="lbl t-green" x="220" y="${yy}" text-anchor="middle">${o.sign > 0 ? 'Recession' : 'Boom'}</text>`;
+  }
+  svg.innerHTML = h;
+}
+function animateCycle(svg, o){
+  cancelAnimationFrame(svg._raf);
+  if (reduceMotion){ drawCycle(svg, { ...o, upto: 300 }); return; }
+  let t = 100;
+  const step = () => { t = Math.min(300, t + 4); drawCycle(svg, { ...o, upto: t }); if (t < 300) svg._raf = requestAnimationFrame(step); };
+  drawCycle(svg, { ...o, upto: t }); svg._raf = requestAnimationFrame(step);
+}
+
+/* ---------- Drag helper ---------- */
+function draggable(svg, get, set){
+  let drag = false, last = 0;
+  const toX = e => { const r = svg.getBoundingClientRect(); return (e.clientX - r.left) * 340 / r.width; };
+  svg.addEventListener('pointerdown', e => { if (svg.dataset.locked) return; drag = true; last = toX(e); svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener('pointermove', e => { if (!drag) return; const x = toX(e); set(get() + x - last); last = x; });
+  ['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, () => drag = false));
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function showFb(el, ok, text){ el.hidden = false; el.className = 'fb ' + (ok ? 'good' : 'bad'); el.textContent = text; }
+
+/* ---------- Part 1 ---------- */
+const iA = document.getElementById('introADAS'), iC = document.getElementById('introCycle');
+let introS = BASE, introDone = false;
+function setIntro(v){ if (introDone) return; introS = clamp(v, -60, 100); drawADAS(iA, { s: introS }); }
+draggable(iA, () => introS, setIntro);
+document.getElementById('introL').onclick = () => setIntro(introS - 5);
+document.getElementById('introR').onclick = () => setIntro(introS + 5);
+drawADAS(iA, { s: introS });
+drawCycle(iC, { A: 0, sign: 1, upto: 100, shock: false });
+document.getElementById('introCheck').onclick = () => {
+  const fb = document.getElementById('introFb');
+  if (introDone) return;
+  if (introS <= BASE - 30){
+    introDone = true; iA.dataset.locked = '1'; iA.classList.remove('drag');
+    showFb(fb, true, 'Correct. Falling consumption and investment shift AD to the left. Real GDP falls and the economy slides into recession on the business cycle.');
+    animateCycle(iC, { A: 48, sign: 1, shock: true });
+    document.getElementById('introEval').hidden = false;
+  } else if (introS > BASE + 5){
+    showFb(fb, false, 'Not quite. C and I are components of AD. If they fall, which way should AD move?');
+  } else {
+    showFb(fb, false, 'Right direction, but this is a big fall in spending. Shift AD further.');
+  }
+};
+
+/* ---------- Part 2 ---------- */
+const systems = {
+  A: { name: 'System A', bands: [['All income', '20%']], f: i => 0.2 * i },
+  B: { name: 'System B', bands: [['£0 – £12,570', '0%'], ['£12,571 – £50,270', '20%'], ['£50,271 – £125,140', '40%'], ['Over £125,140', '45%']],
+       f: i => Math.max(0, Math.min(i, 50270) - 12570) * 0.2 + Math.max(0, Math.min(i, 125140) - 50270) * 0.4 + Math.max(0, i - 125140) * 0.45 },
+  C: { name: 'System C', bands: [['£0 – £30,000', '30%'], ['Over £30,000', '10%']], f: i => Math.min(i, 30000) * 0.3 + Math.max(0, i - 30000) * 0.1 }
+};
+const incomes = [20000, 50000, 150000];
+const tg = document.getElementById('taxgrid');
+Object.entries(systems).forEach(([k, s]) => {
+  const d = document.createElement('div');
+  d.className = 'taxcard'; d.setAttribute('role', 'button'); d.tabIndex = 0; d.dataset.k = k;
+  d.innerHTML = `<h3>${s.name}</h3><table><thead><tr><th>Taxable income</th><th>Marginal rate</th></tr></thead><tbody>${s.bands.map(b => `<tr><td>${b[0]}</td><td>${b[1]}</td></tr>`).join('')}</tbody></table>`;
+  const pick = () => chooseTax(k);
+  d.addEventListener('click', pick);
+  d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(); } });
+  tg.appendChild(d);
+});
+function avgTable(k){
+  const s = systems[k];
+  return `<table style="margin-top:.5rem;max-width:420px"><thead><tr><th>Income</th><th>Tax paid</th><th>Average rate</th></tr></thead><tbody>${
+    incomes.map(i => { const t = s.f(i); return `<tr><td>£${i.toLocaleString('en-GB')}</td><td>£${Math.round(t).toLocaleString('en-GB')}</td><td>${(t / i * 100).toFixed(1)}%</td></tr>`; }).join('')}</tbody></table>`;
+}
+function chooseTax(k){
+  tg.querySelectorAll('.taxcard').forEach(c => c.classList.remove('right', 'wrong'));
+  const card = tg.querySelector(`[data-k="${k}"]`);
+  const fb = document.getElementById('taxFb');
+  fb.hidden = false;
+  if (k === 'B'){
+    card.classList.add('right'); fb.className = 'fb good';
+    fb.innerHTML = `<strong>Correct.</strong> The marginal tax rate rises as income rises, so the average tax rate (tax paid as a percentage of income) also rises with income.` + avgTable(k);
+    document.getElementById('taxWhy').hidden = false;
+  } else if (k === 'A'){
+    card.classList.add('wrong'); fb.className = 'fb bad';
+    fb.innerHTML = `<strong>Not quite.</strong> This is a <em>proportional</em> tax. Everyone pays the same percentage, so the average rate stays the same at every income.` + avgTable(k);
+  } else {
+    card.classList.add('wrong'); fb.className = 'fb bad';
+    fb.innerHTML = `<strong>Not quite.</strong> This is a <em>regressive</em> tax. The marginal rate falls as income rises, so higher earners pay a smaller percentage of their income.` + avgTable(k);
+  }
+}
+
+/* ---------- Part 3 ---------- */
+const sA = document.getElementById('simADAS'), sC = document.getElementById('simCycle');
+let stage = 0, shock = 'rec';
+const damp = [1, 0.7, 0.5];
+const FULL = { rec: -70, boom: 40 }, AMP = { rec: 48, boom: 36 };
+const stageText = [
+  '<strong>No stabilisers.</strong> Imagine an economy where tax is a fixed amount per person and there are no welfare benefits. Nothing in the system responds when incomes change.',
+  '<strong>Progressive income tax.</strong> As incomes fall, people move into lower tax bands, so tax revenue falls faster than income. As incomes rise, the reverse happens.',
+  '<strong>Progressive income tax plus welfare benefits.</strong> Benefits are payments to people whose income falls, such as those who lose their job. When unemployment rises, more people claim, so government spending rises automatically. In a boom, fewer people claim.'
+];
+const stageQs = [
+  ['Why might the fall in AD be even bigger than the first fall in C and I?', 'The multiplier. Workers who lose their jobs spend less, which cuts other firms’ revenue, so they cut jobs too. With no stabilisers, nothing slows this chain down.'],
+  ['Explain how a progressive income tax reduces the size of the shock.', 'In a recession tax revenue falls faster than income, so disposable income and consumption fall by less, and AD shifts left by less. In a boom tax revenue rises faster than income, holding consumption back. This also weakens the multiplier, because more of each change in income leaks out in tax.'],
+  ['Why does the budget deficit widen in a recession even if the Chancellor does nothing?', 'Tax revenue falls automatically as incomes fall, and benefit spending rises automatically as unemployment rises. Both widen the gap between spending and revenue, with no new policy decision.']
+];
+function readoutFor(){
+  const r = shock === 'rec';
+  const none = 'No automatic change';
+  const tax = stage >= 1 ? (r ? ['↓ Falls faster than income', 'down'] : ['↑ Rises faster than income', 'up']) : [none, ''];
+  const ben = stage >= 2 ? (r ? ['↑ More people claim', 'up'] : ['↓ Fewer people claim', 'down']) : [none, ''];
+  const bud = stage === 0 ? [none, ''] : (r ? [stage === 2 ? 'Larger deficit' : 'Towards deficit', 'down'] : [stage === 2 ? 'Larger surplus' : 'Towards surplus', 'up']);
+  return { tax, ben, bud };
+}
+function renderSim(animate){
+  document.querySelectorAll('#stageSeg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === stage)));
+  document.querySelectorAll('#shockSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === shock)));
+  document.getElementById('stageBox').innerHTML = stageText[stage];
+  const sign = shock === 'rec' ? 1 : -1;
+  const s = BASE + FULL[shock] * damp[stage];
+  const ghost = stage > 0 ? BASE + FULL[shock] : null;
+  drawADAS(sA, { s, ghost });
+  const co = { A: AMP[shock] * damp[stage], ghostA: stage > 0 ? AMP[shock] : null, sign, shock: true };
+  if (animate) animateCycle(sC, co); else drawCycle(sC, { ...co, upto: 300 });
+  const b = eq(BASE), e = eq(s);
+  const gdp = (100 + (e.x - b.x) * 0.1).toFixed(1), pl = (100 + (b.y - e.y) * 0.1).toFixed(1);
+  const r = readoutFor();
+  const cell = (k, v, c) => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`;
+  document.getElementById('readout').innerHTML =
+    cell('Real GDP index', gdp + ' <span class="small muted">(was 100)</span>', '') +
+    cell('Income tax revenue', r.tax[0], r.tax[1]) +
+    cell('Benefit spending', r.ben[0], r.ben[1]) +
+    cell('Budget balance', r.bud[0], r.bud[1]);
+  const q = document.getElementById('stageQ');
+  q.open = false; q.querySelector('summary').textContent = 'Question: ' + stageQs[stage][0]; q.querySelector('div').textContent = stageQs[stage][1];
+}
+document.querySelectorAll('#stageSeg button').forEach(b => b.onclick = () => { stage = +b.dataset.v; renderSim(true); });
+document.querySelectorAll('#shockSeg button').forEach(b => b.onclick = () => { shock = b.dataset.v; renderSim(true); });
+document.getElementById('runBtn').onclick = () => renderSim(true);
+renderSim(false);
+
+/* ---------- Part 4: EU vs US ---------- */
+const FULL4 = 80, ghost4 = BASE - FULL4;
+const target = { eu: BASE - FULL4 * (1 - 0.47), us: BASE - FULL4 * (1 - 0.34) };
+const pos = { eu: BASE, us: BASE };
+const svg4 = { eu: document.getElementById('euADAS'), us: document.getElementById('usADAS') };
+let euusDone = false;
+function draw4(k){ drawADAS(svg4[k], { s: pos[k], ghost: ghost4, marks: euusDone ? [target[k]] : [] }); }
+function set4(k, v){ if (euusDone) return; pos[k] = clamp(v, ghost4 - 15, BASE + 30); draw4(k); }
+['eu', 'us'].forEach(k => { draggable(svg4[k], () => pos[k], v => set4(k, v)); draw4(k); });
+document.querySelectorAll('[data-nudge]').forEach(b => b.onclick = () => set4(b.dataset.nudge, pos[b.dataset.nudge] + (+b.dataset.d)));
+document.getElementById('euusCheck').onclick = () => {
+  const fb = document.getElementById('euusFb');
+  const eu = BASE - pos.eu, us = BASE - pos.us;
+  if (eu < 8 || us < 8){ showFb(fb, false, 'Both economies suffer the same shock, so AD should shift left in both. Move each curve left.'); return; }
+  if (pos.eu < ghost4 - 2 || pos.us < ghost4 - 2){ showFb(fb, false, 'Stabilisers cushion the shock, so AD should not fall further than the red "no stabilisers" line.'); return; }
+  if (us <= eu + 3){ showFb(fb, false, 'Check the fact again. Which economy absorbs less of the shock? Its AD should fall further.'); return; }
+  euusDone = true;
+  ['eu', 'us'].forEach(k => { svg4[k].dataset.locked = '1'; svg4[k].classList.remove('drag'); draw4(k); });
+  showFb(fb, true, 'Correct. The EU absorbs 47% of the lost income, so only about 53% of the shock feeds through. The US absorbs 34%, so about 66% feeds through and AD falls further. The dotted lines show these evidence-based positions. One caution: this treats protected income as protected spending, which overstates the effect if people save some of it.');
+};
+
+/* ---------- MCQs ---------- */
+function mcq(id, correct, fbs){
+  const box = document.getElementById(id), fb = box.querySelector('.fb');
+  box.querySelectorAll('button.opt').forEach(btn => btn.addEventListener('click', () => {
+    box.querySelectorAll('button.opt').forEach(b => b.classList.remove('picked-good', 'picked-bad'));
+    const ok = btn.dataset.k === correct;
+    btn.classList.add(ok ? 'picked-good' : 'picked-bad');
+    showFb(fb, ok, fbs[btn.dataset.k]);
+  }));
+}
+mcq('mcqEuro', 'b', {
+  a: 'Not quite. A more progressive tax would make the cushion bigger, not smaller.',
+  b: 'Correct. The study measures stabilisers and discretionary policy together. From 2010 many euro-area governments, worried about debt, cut spending and raised taxes. That austerity worked against the automatic stabilisers and cancelled out about half of the cushion.',
+  c: 'Not quite. Unemployment in much of the euro area was still high in 2011, and some countries went back into recession in 2012.',
+  d: 'Not quite. Interest rates are monetary policy. This measure is about the tax and benefit system.'
+});
+mcq('mcqCovid', 'b', {
+  a: 'Close, it did grow with the size of the shock. But an automatic stabiliser is already built into the system before the shock. Furlough had to be created first.',
+  b: 'Correct. Furlough was discretionary fiscal policy. Research on the EU finds that in most countries, schemes like this did more to protect household income during COVID than the automatic stabilisers did. For a shock that size, stabilisers alone were not enough.',
+  c: 'Not quite. Furlough was a payment to support wages, not part of the tax system, and it was newly created in 2020.'
+});
+</script>
+
+<link rel="stylesheet" href="../../assets/activity-theme.css"><style id="rgsg-tokens">:root{color-scheme:light!important;--bg:#FAF6EC!important;--surface:#FFFDF7!important;--ink:#1A1714!important;--muted:#5E574B!important;--line:#DCD1BA!important;--green:#1D4A36!important;--red:#A8191F!important;--green-soft:#E4EEE6!important;--red-soft:#F6E3DF!important;--band:#1D4A36!important;--on-band:#FFFDF7!important;--on-band-muted:#C9DACE!important}.hero .accent{background:#A8191F!important}.btn{color:#FFFDF7!important}.seg button[aria-pressed="true"]{color:#FFFDF7!important}</style></body></html>
