@@ -147,3 +147,16 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
 .foot-site{border-top:1px solid var(--line)}
 .foot-site .wrap{padding-block:22px 28px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--muted);font-size:.92rem}
 .foot-site b{font:500 1.05rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+
+/* ---------- revision resources ---------- */
+.rev-band{padding-bottom:60px}
+.rev-band .tiles{padding-bottom:0}
+.rev-title{text-align:center;font-size:clamp(1.8rem,4vw,2.3rem);color:var(--green);
+  border-top:1px solid var(--ink);box-shadow:0 -3px 0 -2px var(--cream),0 -4px 0 -2px var(--ink);padding-top:18px}
+.rev-sub{text-align:center;color:var(--muted);font-style:italic;margin:4px 0 20px}
+.tile.rev h3{color:var(--c)}
+.tile.wide{grid-column:1/-1}
+.back-themes{margin:0}
+.back-themes a{color:var(--green);font-weight:600;text-decoration:none}
+.business .back-themes a{color:var(--red)}
+.back-themes a:hover{text-decoration:underline;text-underline-offset:3px}

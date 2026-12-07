@@ -19,6 +19,10 @@
       return a.subject === s && (t == null || a.theme === t) && (sec == null || a.section === sec);
     });
   }
+  function revs(s) {
+    return (X.revision || []).filter(function (r) { return r.subject === s; });
+  }
+  function nRes(n) { return n === 1 ? "1 resource" : n + " resources"; }
   function nActs(n) { return n === 1 ? "1 activity" : n + " activities"; }
   function word(n) { return WORDS[n] || String(n); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -29,6 +33,10 @@
   var crumbs = [];
   if (page !== "home") crumbs.push('<li><a href="index.html">Home</a></li>');
   if (page === "subject") crumbs.push("<li>" + esc(X.subjects[subj].name) + "</li>");
+  if (page === "revision") {
+    crumbs.push('<li><a href="' + subj + '.html">' + esc(X.subjects[subj].name) + "</a></li>");
+    crumbs.push("<li>Revision resources</li>");
+  }
   if (page === "theme") {
     crumbs.push('<li><a href="' + subj + '.html">' + esc(X.subjects[subj].name) + "</a></li>");
     crumbs.push("<li>Theme " + themeN + "</li>");
@@ -69,7 +77,21 @@
         '<span class="foot"><span class="count">' + cap(word(n)) + (n === 1 ? " activity" : " activities") +
         '</span><span class="go">Open ' + S.name + " →</span></span></a>";
     });
-    $main.innerHTML = html + "</div></div>";
+    html += "</div>" +
+      '<div class="rev-band"><h2 class="rev-title">Revision resources</h2>' +
+      '<p class="rev-sub">Tools that cover the whole course, for revising across every theme.</p>' +
+      '<div class="tiles two">';
+    ["economics", "business"].forEach(function (k) {
+      var S = X.subjects[k], n = revs(k).length;
+      html +=
+        '<a class="tile rev ' + k + '" href="' + k + '-revision.html">' +
+        '<span class="code">' + esc(S.name) + "</span>" +
+        "<h3>" + S.name + " Revision Resources</h3>" +
+        "<p>" + (n ? revs(k).map(function (r) { return esc(r.title); }).join(" · ") : "Coming soon.") + "</p>" +
+        '<span class="foot"><span class="count">' + (n ? cap(nRes(n)) : "Coming soon") + '</span>' +
+        '<span class="go">Open →</span></span></a>';
+    });
+    $main.innerHTML = html + "</div></div></div>";
     return;
   }
 
@@ -94,8 +116,41 @@
         '<span class="foot"><span class="count">' + (n ? cap(word(n)) + (n === 1 ? " activity" : " activities") : "Coming soon") + "</span>" +
         '<span class="go">Open theme →</span></span></a>';
     });
+    var nr = revs(subj).length;
+    h +=
+      '<a class="tile rev wide" href="' + subj + '-revision.html">' +
+      '<span class="code">Whole course</span>' +
+      "<h3>" + S.name + " Revision Resources</h3>" +
+      "<p>" + (nr ? revs(subj).map(function (r) { return esc(r.title); }).join(" · ") : "Tools for revising across all four themes. Coming soon.") + "</p>" +
+      '<span class="foot"><span class="count">' + (nr ? cap(nRes(nr)) : "Coming soon") + '</span><span class="go">Open →</span></span></a>';
     $main.innerHTML = h + "</div></div>";
     document.title = S.name + " · The RGSG Exchange";
+    return;
+  }
+
+  // ---------- revision resources ----------
+  if (page === "revision") {
+    var list = revs(subj);
+    var r =
+      '<header class="pagehead"><div class="wrap">' +
+      '<p class="eyebrow">' + esc(S.qual) + " · " + S.code + "</p>" +
+      "<h1>" + S.name + " Revision Resources</h1>" +
+      '<p class="lede">Tools that cover the whole course. Choose the themes you want, then test yourself across them.</p>' +
+      '</div></header><div class="wrap"><div class="sections"><section class="section">';
+    if (list.length) {
+      r += '<div class="acts">' + list.map(function (a) {
+        return '<a class="act" href="' + esc(a.file) + '">' +
+          '<span class="type">' + esc(a.type) + "</span>" +
+          "<h3>" + esc(a.title) + "</h3>" +
+          "<p>" + esc(a.desc) + "</p>" +
+          '<span class="open">Open →</span></a>';
+      }).join("") + "</div>";
+    } else {
+      r += '<p class="soon">Revision resources for ' + esc(S.name) + " are on their way.</p>";
+    }
+    r += '</section><p class="back-themes"><a href="' + subj + '.html">← Back to the ' + esc(S.name) + " themes</a></p></div></div>";
+    $main.innerHTML = r;
+    document.title = S.name + " Revision Resources · The RGSG Exchange";
     return;
   }
 

@@ -13,6 +13,10 @@
         desc     one sentence saying what students do
         file     the path to the file
    3. Save and upload. The theme page, subject page and home page counts all update.
+
+   REVISION RESOURCES (tools that cover the whole course, e.g. the fruit machine)
+   go in the REVISION list at the bottom instead. They appear on
+   economics-revision.html or business-revision.html.
    ===================================================================== */
 
 window.EXCHANGE = {
@@ -133,6 +137,9 @@ window.EXCHANGE = {
     { subject: "economics", theme: 4, section: "4.3", title: "Malawi: from Level 2 to Level 3", type: "Improve an answer",
       desc: "Fix weak sentences paragraph by paragraph to lift a savings gap answer up to Level 3.",
       file: "activities/economics/malawi-level-2-to-level-3.html" },
+    { subject: "economics", theme: 4, section: "4.5", title: "Automatic Stabilisers", type: "Diagram",
+      desc: "See how progressive tax and benefits cushion a recession on their own, then test it against EU and US evidence.",
+      file: "activities/economics/automatic-stabilisers.html" },
 
     // ---------- BUSINESS ----------
     { subject: "business", theme: 1, section: "1.1", title: "Coffee Chain Market Maps", type: "Market map",
@@ -160,5 +167,14 @@ window.EXCHANGE = {
     { subject: "business", theme: 4, section: "4.4", title: "Who Else Pays the Price?", type: "Chain builder",
       desc: "Build the chain from an MNC's environmental decision, such as VW's emissions cheat, to the people who end up paying for it.",
       file: "activities/business/who-else-pays-the-price.html" }
+  ],
+
+  // ---------- REVISION RESOURCES (whole-course tools) ----------
+  // Same as an activity, but with no theme or section.
+  revision: [
+    { subject: "economics", title: "Revision Fruit Machine", type: "Definitions and diagrams",
+      desc: "Pick your themes, pull the lever, then define every term and draw every diagram that lands. 504 definitions and 120 diagrams.",
+      file: "activities/economics/economics-fruit-machine.html" }
+    // { subject: "business", title: "...", type: "...", desc: "...", file: "activities/business/..." }
   ]
 };
