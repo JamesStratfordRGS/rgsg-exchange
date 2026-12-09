@@ -21,6 +21,11 @@
 
 window.EXCHANGE = {
 
+  // ---------- FEEDBACK FORM ----------
+  // Paste your Microsoft Form link between the quotes, e.g. "https://forms.office.com/r/abc123".
+  // While it is empty, the "Suggest an activity" links stay hidden.
+  feedback: "",
+
   subjects: {
     economics: {
       name: "Economics",

@@ -37,6 +37,7 @@
     crumbs.push('<li><a href="' + subj + '.html">' + esc(X.subjects[subj].name) + "</a></li>");
     crumbs.push("<li>Revision resources</li>");
   }
+  if (page === "about") crumbs.push("<li>About us</li>");
   if (page === "theme") {
     crumbs.push('<li><a href="' + subj + '.html">' + esc(X.subjects[subj].name) + "</a></li>");
     crumbs.push("<li>Theme " + themeN + "</li>");
@@ -44,11 +45,14 @@
   document.getElementById("mast").innerHTML =
     '<div class="rules"><div class="wrap"><a class="brand" href="index.html">The RGSG Exchange</a>' +
     (crumbs.length ? '<nav aria-label="Breadcrumb"><ol class="crumbs">' + crumbs.join("") + "</ol></nav>" : "") +
+    (page === "about" ? "" : '<nav class="topnav" aria-label="Site"><a href="about.html">About us</a>' +
+    (X.feedback ? '<a href="' + esc(X.feedback) + '">Suggest an activity</a>' : "") + "</nav>") +
     "</div></div>";
 
   document.getElementById("foot").innerHTML =
     '<div class="wrap"><b>The RGSG Exchange</b><span>Interactive revision tools for A Level Economics and Business</span>' +
-    "<span>Edexcel A Level Economics A (9EC0) · Edexcel A Level Business (9BS0)</span></div>";
+    "<span>Edexcel A Level Economics A (9EC0) · Edexcel A Level Business (9BS0)</span>" +
+    '<span><a href="about.html">About us</a>' + (X.feedback ? ' · <a href="' + esc(X.feedback) + '">Suggest an activity</a>' : "") + "</span></div>";
 
   // ---------- home ----------
   if (page === "home") {
@@ -58,6 +62,7 @@
       '<p class="eyebrow">Royal Grammar School, Guildford</p>' +
       "<h1>The RGSG <em>Exchange</em></h1>" +
       '<p class="lede">Interactive revision tools for A Level Economics and Business</p>' +
+      '<p class="made">Built by the Economics department at RGS Guildford, free for every student and teacher. <a href="about.html">About us →</a></p>' +
       '<div class="ornament" aria-hidden="true">§</div>' +
       '<dl class="board">' +
       "<div><dt>Activities</dt><dd>" + (e + b) + "</dd></div>" +
@@ -92,6 +97,30 @@
         '<span class="go">Open →</span></span></a>';
     });
     $main.innerHTML = html + "</div></div></div>";
+    return;
+  }
+
+  // ---------- about ----------
+  if (page === "about") {
+    $main.innerHTML =
+      '<header class="pagehead"><div class="wrap">' +
+      '<p class="eyebrow">Royal Grammar School, Guildford</p>' +
+      "<h1>About us</h1>" +
+      '<p class="lede">Interactive revision tools, free for every student and teacher.</p>' +
+      '</div></header><div class="wrap"><div class="about">' +
+      "<section><h2>Who we are</h2><p>The RGSG Exchange was built by the Economics department at the Royal Grammar School, Guildford.</p></section>" +
+      "<section><h2>What it is for</h2><p>It hosts the interactive activities we use in our lessons, and gives our students a place to revise whenever they like. " +
+      "Every activity can be used again and again, so students can come back, try again and improve.</p></section>" +
+      "<section><h2>Free for everyone</h2><p>Everything here is free for any student or teacher to use. If you find something useful, please share it with your class or your department.</p></section>" +
+      "<section><h2>The courses</h2><p>The activities follow the Edexcel A Level Economics A (9EC0) and Edexcel A Level Business (9BS0) specifications.</p></section>" +
+      "<section><h2>Feedback and suggestions</h2>" +
+      "<p>We are constantly updating the site with new activities that teachers and students will find useful. " +
+      "If you have an idea for something you would like to see added, please let us know and we will do our best to make it happen.</p>" +
+      (X.feedback
+        ? '<p><a class="btn-link" href="' + esc(X.feedback) + '">Send us your suggestion →</a></p>'
+        : "<p><i>The suggestion form is coming soon.</i></p>") +
+      "</section></div></div>";
+    document.title = "About us · The RGSG Exchange";
     return;
   }
 

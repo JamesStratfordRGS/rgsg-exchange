@@ -54,10 +54,10 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
 .lede{margin:0;color:var(--muted);font-style:italic;font-size:1.2rem;max-width:58ch}
 
 /* ---------- title page (home) ---------- */
-.hero{padding-block:clamp(44px,9vw,96px) clamp(28px,5vw,52px);text-align:center}
+.hero{padding-block:clamp(30px,5vw,56px) clamp(22px,4vw,40px);text-align:center}
 .hero .wrap{display:flex;flex-direction:column;align-items:center}
-.hero h1{font-size:clamp(3rem,10vw,6rem);line-height:.95;color:var(--green);margin:16px 0 20px;letter-spacing:-.01em}
-.hero h1 em{display:block;color:var(--red);font-style:italic}
+.hero h1{font-size:clamp(2.3rem,6.2vw,4.4rem);line-height:1;color:var(--green);margin:12px 0 14px;letter-spacing:-.01em}
+.hero h1 em{color:var(--red);font-style:italic}
 .hero .lede{font-size:clamp(1.15rem,2.4vw,1.4rem)}
 .ornament{display:flex;align-items:center;gap:14px;color:var(--red);margin:26px 0 0;width:min(320px,80%)}
 .ornament::before,.ornament::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -160,3 +160,17 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
 .back-themes a{color:var(--green);font-weight:600;text-decoration:none}
 .business .back-themes a{color:var(--red)}
 .back-themes a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- site links, about page ---------- */
+.topnav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:.95rem}
+.topnav a{color:var(--red);text-decoration:none;font-weight:600}
+.topnav a:hover{text-decoration:underline;text-underline-offset:3px}
+.foot-site a{color:var(--green)}
+.hero .made{margin:14px 0 0;color:var(--muted);font-size:1rem;max-width:56ch}
+.hero .made a{color:var(--red);font-weight:600;text-decoration:none;white-space:nowrap}
+.hero .made a:hover{text-decoration:underline}
+.about{max-width:680px;margin:0 auto;padding:6px 0 72px;display:flex;flex-direction:column;gap:26px}
+.about h2{font-size:1.7rem;color:var(--green);padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.about p{margin:0 0 10px}
+.btn-link{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border:1px solid var(--green)}
+.btn-link:hover{background:var(--paper);color:var(--green)}
