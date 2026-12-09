@@ -1,0 +1,386 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Source+Serif+4:wght@400&display=swap">
+<style id="rgsg-back-style">.rgsg-back{border-top:5px solid #1D4A36;border-bottom:1px solid #DCD1BA;background:#FAF6EC;font-family:"Source Serif 4",Georgia,serif;font-size:15px;line-height:1.4;position:relative;z-index:20}
+.rgsg-back div{max-width:1200px;margin:0 auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rgsg-back a{color:#1D4A36;text-decoration:none;font-family:"EB Garamond",Garamond,serif;font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.rgsg-back a:hover{text-decoration:underline;text-underline-offset:3px}.rgsg-back a:focus-visible{outline:2px solid #A8191F;outline-offset:3px}
+.rgsg-back span{color:#5E574B;font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em}.rgsg-back span b{color:#A8191F;font-weight:400}</style>
+</head><body>
+<nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-1.html">← The RGSG Exchange</a><span>Economics · Theme 1 · <b>§ 1.4</b></span></div></nav>
+
+<title>Pollution Permits Simulation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday revision tool, scholarly RGSG Exchange look
+   IDEA a strategy-board map of Great Britain: three car factories trading permits, with wind turbines and solar panels appearing as firms cut pollution
+   PICTURE the map itself, beside the firm decision cards, with the permit market, car market and market-share pie underneath
+   COLOUR cream ground and land, pale sea, dark green (Scotland), gold (South), red (Midlands)
+   TYPE Libre Baskerville headings + Source Sans 3 text
+   LAYOUT laptop: map left, decisions right, three charts in a row below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e4,#101a14);--paper:light-dark(#fffdf6,#18241c);--ink:light-dark(#151515,#eef0ea);--muted:light-dark(#5e5c53,#a9b3aa);--line:light-dark(#d8d0bc,#2d3b31);--green:light-dark(#0f4a2e,#6cc293);--red:light-dark(#a3121c,#f07c84);--gold:light-dark(#b07d0c,#e4b54a);--soft:light-dark(#efe8d4,#1c2a21);--sea:light-dark(#dfe9ea,#13252a);--land:light-dark(#fbf7ea,#22302a);--blue:light-dark(#2a4f7a,#8fb3dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1260px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));padding-bottom:40px}
+header{padding-top:20px}
+.site{font:400 15px "Libre Baskerville",Georgia,serif;color:var(--red)}
+h1{font:700 clamp(28px,3.6vw,42px)/1.1 "Libre Baskerville",Georgia,serif;margin:2px 0 4px;color:var(--green)}
+h2{font:700 21px/1.25 "Libre Baskerville",Georgia,serif;margin:0 0 6px;color:var(--green)}
+h3{font:700 17px/1.3 "Libre Baskerville",Georgia,serif;margin:0 0 4px}
+p{margin:0 0 8px}
+.intro{color:var(--muted);margin:0 0 14px;max-width:76ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:3px double var(--green);margin-bottom:18px}
+.tabs button{font:700 16px "Source Sans 3",sans-serif;border:1px solid var(--line);border-bottom:0;background:var(--soft);color:var(--ink);padding:10px 16px;border-radius:6px 6px 0 0;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);padding:8px}
+.mapbox svg{display:block;width:100%;height:auto;max-height:640px}
+.brief{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);padding:12px 14px;margin-bottom:14px}
+.brief ul{margin:6px 0 0;padding-left:20px}
+.firm{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--c);padding:12px 14px;margin-bottom:12px}
+.firm .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.firm .hd span{color:var(--muted);font-size:14px;font-weight:600}
+.firm .why{font-size:15px;margin:4px 0 8px}
+.cut{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cut b{font-size:15px;margin-right:4px}
+.cut button{font:700 15px "Source Sans 3",sans-serif;min-width:44px;min-height:40px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+.cut button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.cut button:focus-visible,.btn:focus-visible,.tabs button:focus-visible,.choice button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.acct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.acct{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.acct div{background:var(--soft);padding:6px 8px}
+.acct span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.acct b{font-size:17px;white-space:nowrap}
+.verdict{margin:8px 0 0;font-size:15px;font-weight:600}
+.verdict.ok{color:var(--green)}.verdict.no{color:var(--red)}
+.cap{background:var(--paper);border:1px solid var(--line);padding:12px 14px;margin-bottom:12px}
+.meter{height:14px;background:var(--soft);position:relative;margin:6px 0 4px}
+.meter span{position:absolute;inset:0 auto 0 0;background:var(--green)}
+.meter i{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);left:50%}
+.btn{font:700 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:6px;cursor:pointer;border:1.5px solid var(--green);background:var(--green);color:#fff}
+.btn.ghost{background:transparent;color:var(--green)}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:1000px){.charts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.charts{grid-template-columns:minmax(0,1fr)}}
+.chart{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);padding:12px 14px}
+.chart svg{display:block;width:100%;height:auto}
+.chart p{font-size:15px;margin:6px 0 0}
+.result{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--gold);padding:16px 18px}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bars .r{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:10px;align-items:center}
+@media(max-width:560px){.bars .r{grid-template-columns:minmax(0,1fr) auto}.bars .r .bar{grid-column:1/-1;grid-row:2}}
+.bars .bar{height:16px;background:var(--soft)}
+.bars .bar span{display:block;height:100%}
+.bars b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.choice{display:grid;gap:8px;margin-top:8px}
+.choice button{font:600 15px "Source Sans 3",sans-serif;text-align:left;background:var(--soft);color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer}
+.choice button b{display:block;font-size:16px}
+.choice button[aria-pressed=true]{border-color:var(--red);background:var(--paper);box-shadow:inset 4px 0 0 var(--red)}
+.year{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;margin-top:10px}
+.year output{font:700 22px "Libre Baskerville",Georgia,serif}
+.year input{grid-column:1/-1;width:100%;accent-color:var(--green);height:32px}
+.yrfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;font-variant-numeric:tabular-nums}
+.yrfacts div{background:var(--soft);padding:6px 8px}
+.yrfacts span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.yrfacts b{font-size:18px}
+.evals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:10px}
+.eval{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);padding:10px 12px;font-size:15px}
+.eval b{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:15px;margin-bottom:2px}
+.tip{color:var(--muted);font-size:14px}
+svg text{font-family:"Source Sans 3",sans-serif}
+.ax{stroke:var(--ink);stroke-width:1.5;fill:none}
+.tk{fill:var(--muted);font-size:11px;font-weight:600}
+.al{fill:var(--ink);font-size:12px;font-weight:700}
+.ln{stroke:var(--ink);stroke-width:2.4;fill:none}
+.lnr{stroke:var(--red);stroke-width:2.4;fill:none}
+.lng{stroke:var(--green);stroke-width:2.4;fill:none}
+.old{stroke:var(--muted);stroke-width:2;stroke-dasharray:6 4;fill:none}
+.gd{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.lb{font-size:12px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px}
+.lb.r{fill:var(--red)}.lb.g{fill:var(--green)}.lb.m{fill:var(--muted)}
+.wl{fill:var(--gold);fill-opacity:.45}
+.sea{fill:var(--sea)}
+.landp{fill:var(--land);stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round}
+.region{font:700 12px "Source Sans 3",sans-serif;fill:var(--muted);letter-spacing:.02em}
+.fname{font:700 12.5px "Source Sans 3",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3.5px}
+.smoke{fill:#8b8b85;opacity:.55}
+.trade{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:6 4;fill:none}
+.tradet{font:700 12px "Source Sans 3",sans-serif;fill:var(--blue);paint-order:stroke;stroke:var(--land);stroke-width:3.5px}
+@media(prefers-reduced-motion:no-preference){.grow{animation:grow .5s ease-out both}@keyframes grow{from{opacity:0;transform:scale(.4)}}}
+.grow{transform-box:fill-box;transform-origin:center bottom}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="site">The RGSG Exchange</div>
+  <h1>The Pollution Permit Game</h1>
+  <p class="intro">Three car factories, one pollution cap. Make each firm's decision: cut pollution or trade permits? Then see why tradable permits cut pollution at the lowest cost, and what happens five years later.</p>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab1" aria-selected="true">1. Trading permits</button>
+    <button role="tab" id="tab2" aria-selected="false">2. Five years later</button>
+  </nav>
+</header>
+
+<section id="p1">
+  <div class="top">
+    <div class="mapbox"><svg id="map1" viewBox="0 0 360 490" role="img" aria-label="Map of Great Britain with three car factories"></svg></div>
+    <div>
+      <div class="brief">
+        <h2>The rules</h2>
+        <p style="margin:0">Each factory makes cars and emits <b>20 units</b> of pollution a year (1 unit = 1,000 tonnes of CO₂). The government caps total pollution at <b>30 units</b>, half today's 60.</p>
+        <ul>
+          <li>Each firm is given <b>10 permits</b>. One permit lets a firm emit 1 unit.</li>
+          <li>A firm can cut its own pollution, or <b>buy and sell permits</b> at the market price of <b>£30k</b>.</li>
+          <li>Your job: make each firm's choice as cheap as possible for that firm.</li>
+        </ul>
+      </div>
+      <div id="firms"></div>
+      <div class="cap">
+        <h3>Permit market check</h3>
+        <div class="meter" aria-hidden="true"><span id="capBar"></span><i></i></div>
+        <p id="capText" style="margin:0;font-weight:600"></p>
+      </div>
+      <button class="btn" id="check">Check my decisions</button>
+      <button class="btn ghost" id="reset1" style="margin-left:6px">Reset</button>
+    </div>
+  </div>
+
+  <div class="result" id="result" hidden></div>
+
+  <div class="charts">
+    <div class="chart"><h3>The market for permits</h3><svg id="permitChart" viewBox="0 0 360 270"></svg><p id="permitNote"></p></div>
+    <div class="chart"><h3>The market for cars</h3><svg id="carChart" viewBox="0 0 360 270"></svg><p id="carNote"></p></div>
+    <div class="chart"><h3>Share of car production</h3><svg id="pie1" viewBox="0 0 320 210"></svg><p id="pieNote"></p></div>
+  </div>
+</section>
+
+<section id="p2" hidden>
+  <div class="top">
+    <div class="mapbox"><svg id="map2" viewBox="0 0 360 490" role="img" aria-label="Map of Great Britain five years after permits"></svg></div>
+    <div>
+      <div class="brief">
+        <h2>Five years later</h2>
+        <p style="margin:0">Each year the government issues <b>2 fewer permits</b>, so the cap falls from 30 to 20 units and the permit price climbs. Highland Motors keeps earning money from selling permits; Trent Autos keeps paying for them. Move the slider to watch the years pass.</p>
+      </div>
+      <div class="cap">
+        <div class="year"><label for="yr"><b>Years since permits began</b></label><output id="yrOut">0</output><input type="range" id="yr" min="0" max="5" step="1" value="0"></div>
+        <div class="yrfacts"><div><span>Cap</span><b id="fCap"></b></div><div><span>Permit price</span><b id="fPrice"></b></div><div><span>Trent Autos pays each year</span><b id="fPay"></b></div></div>
+      </div>
+      <div class="cap">
+        <h3>Trent Autos must decide: what next?</h3>
+        <p class="tip" style="margin:0">Pick a choice, then move the slider to year 5 to see where it leads.</p>
+        <div class="choice" id="choice">
+          <button data-c="filter" aria-pressed="true"><b>Fit the scrubbing filter and stay</b>Cuts pollution at £50k a unit, but keeps costs high in the Midlands.</button>
+          <button data-c="move" aria-pressed="false"><b>Relocate to Scotland</b>Build a new wind-powered factory where cutting pollution is cheap.</button>
+          <button data-c="close" aria-pressed="false"><b>Close down</b>Leave the market; rivals take its customers.</button>
+        </div>
+      </div>
+      <div class="cap" id="story2" style="border-left:4px solid var(--gold)"></div>
+    </div>
+  </div>
+  <div class="charts">
+    <div class="chart"><h3>Permits: the cap tightens</h3><svg id="permit2" viewBox="0 0 360 270"></svg><p>A smaller supply of permits each year pushes the price up, so polluting gets steadily more expensive.</p></div>
+    <div class="chart"><h3>Two firms' supply curves</h3><svg id="firmCurves" viewBox="0 0 360 270"></svg><p id="firmNote"></p></div>
+    <div class="chart"><h3>Share of car production by location</h3><svg id="pie2" viewBox="0 0 320 210"></svg><p id="pie2Note"></p></div>
+  </div>
+  <h2 style="margin-top:24px">Evaluate it</h2>
+  <div class="evals">
+    <div class="eval"><b>Setting the cap</b>If the cap is too generous, permits are cheap and nobody changes. Too tight, and costs and car prices jump. The government needs good information about the external cost.</div>
+    <div class="eval"><b>Carbon leakage</b>Trent Autos could relocate abroad to a country with no permits, not to Scotland. Then UK pollution falls but global pollution doesn't.</div>
+    <div class="eval"><b>Jobs in the Midlands</b>Relocation or closure means structural unemployment in the Midlands, even if the economy as a whole is cleaner.</div>
+    <div class="eval"><b>Free or auctioned permits?</b>Giving permits away free hands firms a windfall. Auctioning them raises government revenue, which could fund retraining.</div>
+    <div class="eval"><b>Dynamic efficiency</b>A rising permit price rewards firms that invest in clean technology, so pollution keeps falling over time.</div>
+    <div class="eval"><b>Admin and enforcement</b>Emissions must be measured and checked, or firms may cheat. Monitoring has costs.</div>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fk=v=>(v<0?'−':'')+'£'+Math.abs(Math.round(v))+'k';
+/* ---------- firms ---------- */
+const PRICE=30,ALLOC=10,EMIT=20;
+const FIRMS=[
+ {id:'sc',name:'Highland Motors',place:'Central Scotland',c:'var(--green)',pos:[150,160],
+  why:'Windy hills nearby. Switching to wind power cuts pollution for just <b>£10k a unit</b>.',cost:a=>10*a,best:20,
+  explain:'Each unit cut costs £10k, but each spare permit sells for £30k. So cut all 20 units and sell all 10 permits: the firm actually <b>gains £100k</b>.'},
+ {id:'so',name:'Solent Cars',place:'Southampton',c:'var(--gold)',pos:[200,428],
+  why:'Sunny, with a little wind. Solar panels cut the first 10 units for <b>£20k a unit</b>; any more costs <b>£45k a unit</b>.',cost:a=>a<=10?20*a:200+45*(a-10),best:10,
+  explain:'The first 10 units cost £20k each, cheaper than a £30k permit, so cut them. Beyond 10, cuts cost £45k, dearer than a permit. So cut exactly 10 and keep its own 10 permits.'},
+ {id:'mi',name:'Trent Autos',place:'East Midlands',c:'var(--red)',pos:[228,345],
+  why:'Little wind or sun. The only option is a scrubbing filter on the chimney, at <b>£50k a unit</b>.',cost:a=>50*a,best:0,
+  explain:'Cutting costs £50k a unit, but a permit costs only £30k. So cut nothing and buy 10 permits from Highland Motors.'}];
+const cut={sc:0,so:0,mi:0};let checked=false;
+$('firms').innerHTML=FIRMS.map(f=>`<div class="firm" style="--c:${f.c}" id="f_${f.id}"><div class="hd"><h3>${f.name}</h3><span>${f.place}</span></div><p class="why">${f.why}</p>
+ <div class="cut" role="group" aria-label="Units of pollution to cut"><b>Cut pollution by</b>${[0,5,10,15,20].map(a=>`<button data-a="${a}" aria-pressed="${a===0}">${a}</button>`).join('')}<span class="tip">units</span></div>
+ <div class="acct"><div><span>Still emits</span><b class="e"></b></div><div><span>Cost of cutting</span><b class="ac"></b></div><div><span class="tl">Permits</span><b class="pt"></b></div><div><span>Total cost to firm</span><b class="tc"></b></div></div>
+ <p class="verdict" hidden></p></div>`).join('');
+const acct=f=>{const a=cut[f.id],need=EMIT-a,trade=need-ALLOC,ab=f.cost(a);return{a,need,trade,ab,tp:trade*PRICE,total:ab+trade*PRICE};};
+FIRMS.forEach(f=>{$('f_'+f.id).querySelectorAll('.cut button').forEach(b=>b.onclick=()=>{cut[f.id]=+b.dataset.a;$('f_'+f.id).querySelectorAll('.cut button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(checked)hideResult();update();});});
+function update(){
+ let need=0;FIRMS.forEach(f=>{const r=acct(f),el=$('f_'+f.id);need+=r.need;
+  el.querySelector('.e').textContent=r.need+' units';el.querySelector('.ac').textContent=fk(r.ab);
+  el.querySelector('.tl').textContent=r.trade>0?`Buys ${r.trade} permits`:r.trade<0?`Sells ${-r.trade} permits`:'Uses its own 10';
+  el.querySelector('.pt').textContent=r.trade===0?'£0':(r.trade>0?'':'+')+fk(Math.abs(r.tp)).replace('£','£');
+  el.querySelector('.pt').style.color=r.trade>0?'var(--red)':r.trade<0?'var(--green)':'';
+  el.querySelector('.tc').textContent=r.total<0?'Gains '+fk(-r.total):fk(r.total);});
+ $('capBar').style.width=Math.min(100,need/60*100)+'%';$('capBar').style.background=need===30?'var(--green)':'var(--red)';
+ $('capText').innerHTML=need===30?`Permits wanted: <b>30</b> of 30. Every permit is used and the cap is met.`:need>30?`Permits wanted: <b>${need}</b>, but only 30 exist. Some firms must cut more.`:`Permits wanted: <b>${need}</b> of 30. ${30-need} permits would go unused, so their price would fall.`;
+ drawMap1();
+}
+/* ---------- map ---------- */
+const GB='M150 20 L190 25 L200 45 L185 60 L200 75 L215 95 L225 120 L205 140 L190 150 L200 165 L215 175 L225 200 L235 225 L250 255 L265 270 L270 290 L290 305 L300 320 L285 325 L310 330 L325 345 L320 370 L330 380 L310 395 L330 405 L335 420 L310 430 L270 432 L240 438 L210 440 L180 445 L150 450 L120 465 L95 475 L85 465 L110 445 L135 430 L155 420 L150 405 L120 410 L95 400 L110 385 L125 360 L115 340 L100 330 L120 320 L145 318 L155 300 L150 275 L140 250 L150 235 L120 230 L100 225 L110 205 L95 180 L80 170 L90 150 L70 130 L85 110 L60 95 L80 75 L70 55 L100 40 L120 25 Z';
+function factory(x,y,col,emit,filter,faded){
+ const s=emit/20;let o=`<g transform="translate(${x} ${y})" ${faded?'opacity=".35"':''}><polygon points="-20,12 -20,-2 -12,-10 -12,-2 -4,-10 -4,-2 6,-2 6,-22 13,-22 13,-2 20,-2 20,12" style="fill:${col}"/><rect x="-16" y="2" width="5" height="5" style="fill:var(--land)"/><rect x="-8" y="2" width="5" height="5" style="fill:var(--land)"/>`;
+ if(filter)o+=`<rect x="3.5" y="-30" width="12" height="9" rx="2" style="fill:var(--ink)"/><line x1="5" y1="-26" x2="14" y2="-26" style="stroke:var(--land);stroke-width:1.2"/>`;
+ if(s>0)o+=`<circle class="smoke" cx="${12+4*s}" cy="${filter?-36:-30}" r="${3+4*s}"/><circle class="smoke" cx="${18+10*s}" cy="${(filter?-44:-38)-8*s}" r="${3+7*s}"/>`;
+ return o+'</g>';}
+const turbine=(x,y,i)=>`<g class="grow" style="animation-delay:${i*.08}s" transform="translate(${x} ${y})"><line x1="0" y1="0" x2="0" y2="-24" style="stroke:var(--ink);stroke-width:1.8"/><g transform="translate(0 -24)">${[0,120,240].map(r=>`<line x1="0" y1="0" x2="0" y2="-11" transform="rotate(${r+20})" style="stroke:var(--ink);stroke-width:2;stroke-linecap:round"/>`).join('')}<circle r="2" style="fill:var(--ink)"/></g></g>`;
+const panel=(x,y,i)=>`<g class="grow" style="animation-delay:${i*.08}s" transform="translate(${x} ${y})"><polygon points="-8,0 8,0 11,-7 -5,-7" style="fill:var(--blue);stroke:var(--ink);stroke-width:.8"/><line x1="0" y1="0" x2="0" y2="4" style="stroke:var(--ink);stroke-width:1.2"/></g>`;
+function baseMap(){return `<rect class="sea" width="360" height="490"/><path class="landp" d="${GB}"/><path d="M142 240 L178 212 L215 177" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4"/><text class="region" x="105" y="95">SCOTLAND · windy</text><text class="region" x="190" y="292" text-anchor="middle">MIDLANDS</text><text class="region" x="190" y="304" text-anchor="middle">little wind or sun</text><text class="region" x="170" y="470" text-anchor="middle">SOUTH · sunny</text>`;}
+function label(f,dx=0,dy=26,txt){return `<text class="fname" x="${f.pos[0]+dx}" y="${f.pos[1]+dy}" text-anchor="middle">${txt||f.name}</text>`;}
+const TP=[[118,170],[104,152],[126,140],[96,176],[140,128],[110,120]];
+const SP=[[172,438],[172,424],[156,438],[156,424]];
+function drawMap1(){
+ let s=baseMap();const [sc,so,mi]=FIRMS;
+ for(let i=0;i<cut.sc/5;i++)s+=turbine(...TP[i],i);
+ for(let i=0;i<cut.so/5;i++)s+=panel(...SP[i],i);
+ FIRMS.forEach(f=>{s+=factory(...f.pos,f.c,EMIT-cut[f.id],f.id==='mi'&&cut.mi>0)+label(f);});
+ if(checked){const sellers=FIRMS.map(f=>({f,t:acct(f).trade})).filter(o=>o.t<0),buyers=FIRMS.map(f=>({f,t:acct(f).trade})).filter(o=>o.t>0);
+  sellers.forEach(sl=>{let left=-sl.t;buyers.forEach(b=>{if(left<=0||b.t<=0)return;const n=Math.min(left,b.t);left-=n;b.t-=n;const[x1,y1]=sl.f.pos,[x2,y2]=b.f.pos;const mx=(x1+x2)/2+40,my=(y1+y2)/2;
+   s+=`<path class="trade" d="M${x1+22} ${y1+6} Q${mx} ${my} ${x2+18} ${y2-14}" marker-end="url(#ahb)"/><text class="tradet" x="${mx-8}" y="${my}">${n} permits →</text><text class="tradet" x="${mx-8}" y="${my+15}">£${n*PRICE}k ←</text>`;});});}
+ $('map1').innerHTML=`<defs><marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker></defs>`+s;
+}
+/* ---------- charts ---------- */
+const mk=(W,H,m,xm,ym)=>({X:x=>m.l+x/xm*(W-m.l-m.r),Y:y=>H-m.b-y/ym*(H-m.t-m.b)});
+const axes=(g,W,H,m,xl,yl)=>`<path class="ax" d="M${m.l} ${m.t-4}V${H-m.b}H${W-m.r+4}"/><text class="al" x="4" y="12">${yl}</text><text class="al" x="${W-m.r}" y="${H-4}" text-anchor="end">${xl}</text>`;
+function permitChart(after){
+ const W=360,H=270,m={l:44,r:16,t:22,b:30},g=mk(W,H,m,65,60);const{X,Y}=g;
+ let s=axes(g,W,H,m,'Quantity of permits','Price per permit (£k)');
+ [10,20,30,45,50].forEach(p=>s+=`<text class="tk" x="${m.l-5}" y="${Y(p)+4}" text-anchor="end">${p}</text>`);
+ [20,30,40,60].forEach(q=>s+=`<text class="tk" x="${X(q)}" y="${H-m.b+13}" text-anchor="middle">${q}</text>`);
+ const D=[[0,58],[0,50],[20,50],[20,45],[30,45],[30,20],[40,20],[40,10],[60,10],[60,0]];
+ s+=`<path class="ln" d="M${D.map(([q,p])=>X(q)+' '+Y(p)).join('L')}"/>`;
+ s+=`<text class="lb m" x="${X(1)}" y="${Y(50)-5}">Midlands filter £50k</text><text class="lb m" x="${X(21)}" y="${Y(45)-5}">South £45k</text><text class="lb m" x="${X(31)}" y="${Y(20)-5}">South solar £20k</text><text class="lb m" x="${X(41)}" y="${Y(10)-5}">Scotland wind £10k</text><text class="lb" x="${X(60)+4}" y="${Y(14)}">D</text>`;
+ s+=`<line class="lnr" x1="${X(30)}" y1="${Y(0)}" x2="${X(30)}" y2="${Y(58)}"/><text class="lb r" x="${X(30)+5}" y="${Y(56)}">S: cap of 30</text>`;
+ if(after){s+=`<line class="gd" x1="${X(0)}" y1="${Y(30)}" x2="${X(30)}" y2="${Y(30)}"/><circle cx="${X(30)}" cy="${Y(30)}" r="5" style="fill:var(--ink)"/><text class="lb" x="${X(30)-8}" y="${Y(30)-8}" text-anchor="end">£30k</text>`;}
+ $('permitChart').innerHTML=s;
+ $('permitNote').innerHTML=after?'Demand for permits steps down as each firm\'s cost of cutting pollution is reached. Supply is fixed by the cap, so any price between £20k and £45k clears the market. Here trading settles at £30k.':'Each step is a firm deciding whether cutting pollution is cheaper than holding a permit. Supply is the cap: a vertical line at 30.';}
+function carChart(after){
+ const W=360,H=270,m={l:30,r:46,t:22,b:30},g=mk(W,H,m,10,10);const{X,Y}=g;
+ const D=[1,9,9,1],MPC=[1,1,9,7],MSC=[1,2.6,9,8.6];
+ const I=(a,b)=>{const s1=(a[3]-a[1])/(a[2]-a[0]),s2=(b[3]-b[1])/(b[2]-b[0]);const x=(b[1]-s2*b[0]-(a[1]-s1*a[0]))/(s1-s2);return[x,a[1]+s1*(x-a[0])];};
+ const yAt=(l,x)=>l[1]+(l[3]-l[1])*(x-l[0])/(l[2]-l[0]);
+ const L=(l,c)=>`<line class="${c}" x1="${X(l[0])}" y1="${Y(l[1])}" x2="${X(l[2])}" y2="${Y(l[3])}"/>`;
+ const qm=I(D,MPC),qs=I(D,MSC);
+ let s=axes(g,W,H,m,'Quantity of cars','Price, costs');
+ s+=L(D,'ln')+`<text class="lb" x="${X(9)+4}" y="${Y(1)}">D = MSB</text>`;
+ s+=L(MPC,after?'old':'ln')+`<text class="lb${after?' m':''}" x="${X(9)+4}" y="${Y(7)+4}">MPC = S1</text>`;
+ s+=L(MSC,'lng')+`<text class="lb g" x="${X(9)+4}" y="${Y(8.6)+4}">${after?'MSC = S2':'MSC'}</text>`;
+ if(!after){s+=`<polygon class="wl" points="${X(qs[0])},${Y(qs[1])} ${X(qm[0])},${Y(yAt(MSC,qm[0]))} ${X(qm[0])},${Y(qm[1])}"/>`+
+   `<line class="gd" x1="${X(qm[0])}" y1="${Y(qm[1])}" x2="${X(qm[0])}" y2="${Y(0)}"/><text class="tk" x="${X(qm[0])}" y="${H-m.b+13}" text-anchor="middle">Qm</text><line class="gd" x1="${X(0)}" y1="${Y(qm[1])}" x2="${X(qm[0])}" y2="${Y(qm[1])}"/><text class="tk" x="${m.l-4}" y="${Y(qm[1])+4}" text-anchor="end">P1</text>`+
+   `<line class="gd" x1="${X(qs[0])}" y1="${Y(qs[1])}" x2="${X(qs[0])}" y2="${Y(0)}"/><text class="tk" x="${X(qs[0])}" y="${H-m.b+13}" text-anchor="middle">Q*</text><text class="lb" x="${X(qm[0])+6}" y="${Y((qm[1]+yAt(MSC,qm[0]))/2)+4}">Welfare loss</text>`;}
+ else{s+=`<circle cx="${X(qs[0])}" cy="${Y(qs[1])}" r="5" style="fill:var(--ink)"/>`+
+   `<line class="gd" x1="${X(qs[0])}" y1="${Y(qs[1])}" x2="${X(qs[0])}" y2="${Y(0)}"/><text class="tk" x="${X(qs[0])}" y="${H-m.b+13}" text-anchor="middle">Q2 = Q*</text><line class="gd" x1="${X(qm[0])}" y1="${Y(qm[1])}" x2="${X(qm[0])}" y2="${Y(0)}"/><text class="tk" x="${X(qm[0])+4}" y="${H-m.b+13}" text-anchor="start">Q1</text>`+
+   `<line class="gd" x1="${X(0)}" y1="${Y(qs[1])}" x2="${X(qs[0])}" y2="${Y(qs[1])}"/><text class="tk" x="${m.l-4}" y="${Y(qs[1])+4}" text-anchor="end">P2</text><line class="gd" x1="${X(0)}" y1="${Y(qm[1])}" x2="${X(qm[0])}" y2="${Y(qm[1])}"/><text class="tk" x="${m.l-4}" y="${Y(qm[1])+4}" text-anchor="end">P1</text>`;}
+ $('carChart').innerHTML=s;
+ $('carNote').innerHTML=after?'Paying for permits or cleaner energy adds the cost of pollution to firms\' costs: supply shifts up to MSC. Car prices rise a little and output falls a little, to the <b>social optimum Q*</b>. The externality has been internalised and the welfare loss is gone.':'Without permits, firms ignore the cost of their pollution. They produce Qm, more than the social optimum Q*, creating a welfare loss.';}
+function pie(id,sh,labels,cols){
+ const cx=88,cy=105,r=78;let a0=-Math.PI/2,s='';const tot=sh.reduce((a,b)=>a+b,0);
+ sh.forEach((v,i)=>{if(v<=0.01)return;const a1=a0+v/tot*2*Math.PI;const big=a1-a0>Math.PI?1:0;
+  s+=v/tot>.999?`<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:${cols[i]}"/>`:`<path d="M${cx} ${cy}L${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)}A${r} ${r} 0 ${big} 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}Z" style="fill:${cols[i]};stroke:var(--paper);stroke-width:2"/>`;
+  const am=(a0+a1)/2;if(v/tot>.08)s+=`<text x="${cx+r*.62*Math.cos(am)}" y="${cy+r*.62*Math.sin(am)+5}" text-anchor="middle" style="font:700 14px 'Source Sans 3';fill:#fff">${Math.round(v/tot*100)}%</text>`;a0=a1;});
+ s+=labels.map((l,i)=>`<rect x="184" y="${62+i*34}" width="14" height="14" style="fill:${cols[i]}"/><text x="204" y="${74+i*34}" style="font:600 13px 'Source Sans 3';fill:var(--ink)">${l}</text><text x="204" y="${89+i*34}" style="font:700 13px 'Source Sans 3';fill:var(--muted)">${Math.round(sh[i]/tot*100)}%</text>`).join('');
+ $(id).innerHTML=s;}
+const COLS=['var(--green)','var(--gold)','var(--red)'];
+function charts1(){permitChart(checked);carChart(checked);
+ const sh=checked?[35,33,32]:[33.33,33.33,33.34];pie('pie1',sh,['Highland (Scotland)','Solent (South)','Trent (Midlands)'],COLS);
+ $('pieNote').innerHTML=checked?'Trent Autos\' costs have risen most, so it nudges up its prices and loses a few sales. Highland Motors, earning money from permits, can keep prices low and wins a little share. <b>See page 2 for where this leads.</b>':'Before permits, the three factories share the market equally.';}
+/* ---------- check ---------- */
+function hideResult(){checked=false;$('result').hidden=true;FIRMS.forEach(f=>$('f_'+f.id).querySelector('.verdict').hidden=true);charts1();}
+$('check').onclick=()=>{
+ const need=FIRMS.reduce((s,f)=>s+acct(f).need,0);let right=0;
+ FIRMS.forEach(f=>{const v=$('f_'+f.id).querySelector('.verdict'),ok=cut[f.id]===f.best;right+=ok;v.hidden=false;v.className='verdict '+(ok?'ok':'no');
+  v.innerHTML=(ok?'Cheapest choice. ':`Not the cheapest. The best is to cut ${f.best} units. `)+f.explain;});
+ checked=true;update();charts1();
+ const total=FIRMS.reduce((s,f)=>s+f.cost(cut[f.id]),0),cmd=FIRMS.reduce((s,f)=>s+f.cost(10),0);
+ const r=$('result');r.hidden=false;
+ r.innerHTML=`<h2>${right===3&&need===30?'You found the efficient outcome':'How did you do?'}</h2>`+
+  (need!==30?`<p><b>Check the cap:</b> your firms want ${need} permits, but there are exactly 30. ${need>30?'Some firms need to cut more pollution.':'Permits are left unused, so firms are cutting more than they need to.'}</p>`:'')+
+  `<p>Pollution is cut from 60 to 30 units either way. The question is <b>how much it costs</b> the economy to cut it.</p>
+  <div class="bars">
+   <div class="r"><span>Your choices: real cost of cutting pollution</span><div class="bar"><span style="width:${Math.min(100,total/cmd*100)}%;background:${right===3?'var(--green)':'var(--gold)'}"></span></div><b>${fk(total)}</b></div>
+   <div class="r"><span>Permit trading at its best</span><div class="bar"><span style="width:50%;background:var(--green)"></span></div><b>£400k</b></div>
+   <div class="r"><span>Regulation: every firm told to cut 10 units</span><div class="bar"><span style="width:100%;background:var(--red)"></span></div><b>£800k</b></div>
+  </div>
+  <p style="margin:0">With trading, pollution is cut <b>where it is cheapest</b>: Scotland cuts the most, the Midlands the least. The same cap is met at <b>half the cost</b> of telling every firm to cut the same amount. Permit payments between firms don't count as a cost to the economy: one firm's spending is another's revenue.</p>`;
+ r.scrollIntoView({behavior:'smooth',block:'nearest'});};
+$('reset1').onclick=()=>{FIRMS.forEach(f=>{cut[f.id]=0;$('f_'+f.id).querySelectorAll('.cut button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a==='0'));});hideResult();update();};
+
+/* ---------- page 2 ---------- */
+let yr=0,choice='filter';
+const capAt=t=>30-2*t,priceAt=t=>30+4*t;
+const END={filter:[45,35,20],move:[64,36,0],close:[58,42,0]};
+const START=[35,33,32];
+const sharesAt=t=>START.map((v,i)=>v+(END[choice][i]-v)*t/5);
+function drawMap2(){
+ let s=baseMap();const [sc,so,mi]=FIRMS;const t=yr,done=t===5;
+ const nT=4+Math.min(2,Math.floor(t/2));for(let i=0;i<nT;i++)s+=turbine(...TP[i],0);
+ for(let i=0;i<2;i++)s+=panel(...SP[i],0);
+ s+=factory(...sc.pos,sc.c,0,false)+label(sc)+factory(...so.pos,so.c,10,false)+label(so);
+ if(done&&choice==='move'){s+=factory(...mi.pos,'var(--muted)',0,false,true)+label(mi,0,26,'Trent Autos (closed)')+factory(132,206,mi.c,0,false)+`<text class="fname" x="140" y="232" text-anchor="middle">Trent Autos (new site)</text>`+turbine(104,216,0)+turbine(92,204,1);}
+ else if(done&&choice==='close'){s+=factory(...mi.pos,'var(--muted)',0,false,true)+label(mi,0,26,'Trent Autos (closed)');}
+ else{const filt=done&&choice==='filter';s+=factory(...mi.pos,mi.c,filt?6:20,filt)+label(mi);}
+ s+=`<rect x="10" y="10" width="120" height="44" rx="6" style="fill:var(--paper);stroke:var(--line)"/><text x="20" y="30" style="font:700 15px 'Libre Baskerville';fill:var(--green)">Year ${t}</text><text x="20" y="46" style="font:600 12px 'Source Sans 3';fill:var(--muted)">Cap ${capAt(t)} · £${priceAt(t)}k a permit</text>`;
+ $('map2').innerHTML=s;}
+function permit2(){
+ const W=360,H=270,m={l:44,r:16,t:22,b:30},{X,Y}=mk(W,H,m,45,80);const t=yr;
+ let s=axes({},W,H,m,'Quantity of permits','Price per permit (£k)');
+ [30,50,70].forEach(p=>s+=`<text class="tk" x="${m.l-5}" y="${Y(p)+4}" text-anchor="end">${p}</text>`);[20,30,40].forEach(q=>s+=`<text class="tk" x="${X(q)}" y="${H-m.b+13}" text-anchor="middle">${q}</text>`);
+ const D=q=>90-2*q;s+=`<line class="ln" x1="${X(5)}" y1="${Y(D(5))}" x2="${X(43)}" y2="${Y(D(43))}"/><text class="lb" x="${X(43)+3}" y="${Y(D(43))}">D</text>`;
+ s+=`<line class="old" x1="${X(30)}" y1="${Y(0)}" x2="${X(30)}" y2="${Y(78)}"/><text class="lb m" x="${X(30)+4}" y="${Y(76)}">Year 0</text>`;
+ if(t>0)s+=`<line class="lnr" x1="${X(capAt(t))}" y1="${Y(0)}" x2="${X(capAt(t))}" y2="${Y(78)}"/><text class="lb r" x="${X(capAt(t))-4}" y="${Y(76)}" text-anchor="end">Year ${t}</text>`;
+ const q=capAt(t),p=priceAt(t);s+=`<line class="gd" x1="${X(0)}" y1="${Y(p)}" x2="${X(q)}" y2="${Y(p)}"/><circle cx="${X(q)}" cy="${Y(p)}" r="5" style="fill:var(--ink)"/><text class="lb" x="${X(q)+8}" y="${Y(p)+4}">£${p}k</text>`;
+ $('permit2').innerHTML=s;}
+function firmCurves(){
+ const W=360,H=270,t=yr;let s='';
+ const panelC=(x0,title,col,shift,closed)=>{const m={l:x0+22,r:W-(x0+165),t:34,b:30},{X,Y}=mk(W,H,m,10,10);
+  let o=`<path class="ax" d="M${m.l} ${m.t-4}V${H-m.b}H${x0+168}"/><text class="al" x="${x0+92}" y="16" text-anchor="middle">${title}</text><text class="tk" x="${x0+168}" y="${H-6}" text-anchor="end">Cars</text><text class="tk" x="${m.l-4}" y="${m.t+6}" text-anchor="end">£</text>`;
+  const L=(dx,c)=>`<line class="${c}" x1="${X(Math.max(0,1+dx))}" y1="${Y(Math.max(0,1+dx)-dx)}" x2="${X(Math.min(10,9+dx))}" y2="${Y(Math.min(10,9+dx)-dx)}"/>`;
+  o+=L(0,shift?'old':'ln')+`<text class="lb m" x="${X(8.6)}" y="${Y(8.6)-6}" text-anchor="end">S0</text>`;
+  if(closed)return o+`<text class="lb r" x="${X(5)}" y="${Y(5)}" text-anchor="middle">${closed}</text>`;
+  if(shift){o+=L(shift,col)+`<text class="lb ${col==='lng'?'g':'r'}" x="${X(Math.min(9.6,8.6+shift))}" y="${Y(8.6)+14}" text-anchor="end">S${t}</text>`;
+   o+=`<line x1="${X(4.5)}" y1="${Y(4.5)}" x2="${X(4.5+shift)}" y2="${Y(4.5)}" style="stroke:var(--ink);stroke-width:1.5" marker-end="url(#ahk2)"/>`;}
+  const P=5;o+=`<line class="gd" x1="${X(0)}" y1="${Y(P)}" x2="${X(9.8)}" y2="${Y(P)}"/><text class="tk" x="${m.l-4}" y="${Y(P)+4}" text-anchor="end">P</text>`;
+  return o;};
+ const mShift=-0.5*t,closed=t===5&&choice!=='filter'?(choice==='move'?'Moved to Scotland':'Closed'):null;
+ s=`<defs><marker id="ahk2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>`+panelC(0,'Highland Motors (Scotland)','lng',0.5*t,null)+panelC(185,'Trent Autos (Midlands)','lnr',mShift,closed);
+ $('firmCurves').innerHTML=s;
+ $('firmNote').innerHTML=t===0?'Move the slider. Permit sales and cheap wind power cut Highland\'s costs, so its supply shifts right. Rising permit prices push Trent\'s costs up, so its supply shifts left.':`After ${t} year${t>1?'s':''}, Highland sells ${10} permits at £${priceAt(t)}k (<b>£${10*priceAt(t)}k</b> a year) and can supply more at every price. Trent pays the same amount, so it supplies less at every price.`;}
+const STORY={
+ filter:'Trent Autos fits the scrubbing filter. It now cuts pollution itself, but at £50k a unit its costs stay high, so it slowly loses customers to cleaner, cheaper rivals. It survives with a smaller share.',
+ move:'Trent Autos builds a new factory in Scotland, where wind power makes cutting pollution cheap. The Midlands site closes. Around two thirds of Britain\'s cars are now made in Scotland, in the cleanest location.',
+ close:'Trent Autos can\'t compete with rising permit costs and closes. Highland Motors and Solent Cars take its customers, so all cars are now made where cutting pollution is cheapest. But the Midlands loses jobs.'};
+function update2(){
+ const t=yr;$('yrOut').textContent=t;$('fCap').textContent=capAt(t)+' units';$('fPrice').textContent='£'+priceAt(t)+'k';$('fPay').textContent='£'+10*priceAt(t)+'k';
+ drawMap2();permit2();firmCurves();
+ const sh=sharesAt(t);pie('pie2',sh,['Scotland','South of England','Midlands'],COLS);
+ const clean=Math.round(sh[0]);
+ $('pie2Note').innerHTML=t<5?`Year ${t}: production is drifting towards Scotland, where clean energy is cheapest.`:`Year 5: <b>${clean}%</b> of cars are made in Scotland${choice!=='filter'?' and none in the Midlands':''}.`;
+ $('story2').innerHTML=t<5?`<h3>Year ${t}</h3><p style="margin:0">The cap is ${capAt(t)} permits and the price is £${priceAt(t)}k. ${t===0?'Highland Motors sells its 10 spare permits to Trent Autos every year.':`Trent Autos now pays £${10*priceAt(t)}k a year for permits. ${priceAt(t)>=46?'Fitting the £50k filter is almost as cheap as buying permits.':'Buying permits is still cheaper than fitting the £50k filter.'}`}</p>`:`<h3>Year 5: ${{filter:'Fit the filter',move:'Relocate to Scotland',close:'Close down'}[choice]}</h3><p style="margin:0">${STORY[choice]} The permit price is now £50k, the same as the filter, so carrying on as before is no longer cheaper.</p>`;}
+$('yr').addEventListener('input',e=>{yr=+e.target.value;update2();});
+$('choice').querySelectorAll('button').forEach(b=>b.onclick=()=>{choice=b.dataset.c;$('choice').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));update2();});
+
+/* ---------- tabs ---------- */
+function show(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('tab1').setAttribute('aria-selected',n===1);$('tab2').setAttribute('aria-selected',n===2);if(n===2)update2();window.scrollTo({top:0});}
+$('tab1').onclick=()=>show(1);$('tab2').onclick=()=>show(2);
+update();charts1();
+}
+</script>
+
+<script data-goatcounter="https://rgsg-exchange.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

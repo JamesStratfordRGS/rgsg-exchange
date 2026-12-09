@@ -1,0 +1,477 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Source+Serif+4:wght@400&display=swap">
+<style id="rgsg-back-style">.rgsg-back{border-top:5px solid #1D4A36;border-bottom:1px solid #DCD1BA;background:#FAF6EC;font-family:"Source Serif 4",Georgia,serif;font-size:15px;line-height:1.4;position:relative;z-index:20}
+.rgsg-back div{max-width:1200px;margin:0 auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rgsg-back a{color:#1D4A36;text-decoration:none;font-family:"EB Garamond",Garamond,serif;font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.rgsg-back a:hover{text-decoration:underline;text-underline-offset:3px}.rgsg-back a:focus-visible{outline:2px solid #A8191F;outline-offset:3px}
+.rgsg-back span{color:#5E574B;font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em}.rgsg-back span b{color:#A8191F;font-weight:400}</style>
+</head><body>
+<nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-2.html">← The RGSG Exchange</a><span>Economics · Theme 2 · <b>§ 2.4</b></span></div></nav>
+
+<title>Circular Flow Builder</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday revision tool, scholarly RGSG Exchange look
+   IDEA a plumbing diagram of the economy that students assemble, then switch on
+   PICTURE the circular flow itself, large: households and firms with real and money loops, leak and injection pipes
+   COLOUR cream ground, ink real flows, green money and injections, red withdrawals
+   TYPE Libre Baskerville headings + Source Sans 3 text
+   LAYOUT laptop: diagram left, steps and controls right; phone: diagram, then controls */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e4,#101a14);--paper:light-dark(#fffdf6,#18241c);--ink:light-dark(#151515,#eef0ea);--muted:light-dark(#5e5c53,#a9b3aa);--line:light-dark(#d8d0bc,#2d3b31);--green:light-dark(#0f4a2e,#6cc293);--red:light-dark(#a3121c,#f07c84);--gold:light-dark(#b8860b,#e4b54a);--soft:light-dark(#efe8d4,#1c2a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1260px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));padding-bottom:40px}
+header{padding-top:20px}
+.site{font:400 15px "Libre Baskerville",Georgia,serif;color:var(--red)}
+h1{font:700 clamp(28px,3.6vw,42px)/1.1 "Libre Baskerville",Georgia,serif;margin:2px 0 4px;color:var(--green)}
+h2{font:700 21px/1.25 "Libre Baskerville",Georgia,serif;margin:0 0 6px;color:var(--green)}
+h3{font:700 17px/1.3 "Libre Baskerville",Georgia,serif;margin:0 0 4px}
+.intro{color:var(--muted);margin:0 0 14px;max-width:72ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:3px double var(--green);margin-bottom:18px}
+.tabs button{font:700 16px "Source Sans 3",sans-serif;border:1px solid var(--line);border-bottom:0;background:var(--soft);color:var(--ink);padding:10px 16px;border-radius:6px 6px 0 0;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.tabs button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.board{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);padding:8px;position:sticky;top:8px}
+@media(max-width:900px){.board{position:static}}
+.board svg{display:block;width:100%;height:auto;touch-action:none}
+.panel{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--red);padding:14px 16px}
+.panel+.panel{margin-top:14px}
+.stageno{font:700 13px "Source Sans 3",sans-serif;color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:600 15px "Source Sans 3",sans-serif;background:var(--soft);color:var(--ink);border:1.5px solid var(--ink);border-radius:20px;padding:7px 14px;cursor:grab;touch-action:none;user-select:none;min-height:40px}
+.chip.sel{background:var(--ink);color:var(--bg)}
+.chip.used{display:none}
+.ghost{position:fixed;pointer-events:none;z-index:50;transform:translate(-50%,-50%);box-shadow:0 6px 16px #0004}
+.fb{min-height:1.5em;margin:6px 0 0;font-weight:600}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.done{background:var(--soft);border-left:4px solid var(--green);padding:10px 12px;margin-top:10px}
+.btn{font:700 15px "Source Sans 3",sans-serif;min-height:42px;padding:0 16px;border-radius:6px;cursor:pointer;border:1.5px solid var(--green);background:var(--green);color:#fff}
+.btn.ghostb{background:transparent;color:var(--green)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.tabs button:focus-visible,.opt:focus-visible,.slot:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin-top:22px}
+.term{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--green);padding:10px 12px}
+.term b{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:15px;margin-bottom:2px}
+.term.w{border-left-color:var(--red)}
+.term.lock{opacity:.45;border-left-color:var(--line)}
+.term.lock p{filter:blur(3px)}
+.term p{margin:0;font-size:15px}
+.secth{font:700 20px "Libre Baskerville",Georgia,serif;color:var(--green);margin:28px 0 4px;border-bottom:1px solid var(--line);padding-bottom:6px}
+/* svg */
+svg text{font-family:"Source Sans 3",sans-serif}
+.agent rect{fill:var(--soft);stroke:var(--ink);stroke-width:2}
+.agent text{font:700 17px "Libre Baskerville",Georgia,serif;fill:var(--ink)}
+.agent .sub{font:600 12px "Source Sans 3",sans-serif;fill:var(--muted)}
+.real{fill:none;stroke:var(--ink);stroke-width:3}
+.money{fill:none;stroke:var(--green);stroke-width:5}
+.wd{fill:none;stroke:var(--red);stroke-width:4}
+.inj{fill:none;stroke:var(--green);stroke-width:4}
+.ph{opacity:.25}
+.flowing{stroke-dasharray:14 10;animation:run 1.2s linear infinite}
+@keyframes run{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.flowing{animation:none}}
+.slot rect{fill:var(--paper);stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+.slot text{font:600 13px "Source Sans 3",sans-serif;fill:var(--muted)}
+.slot{cursor:pointer}
+.slot.hot rect{stroke:var(--gold);stroke-width:3;stroke-dasharray:none}
+.slot.bad rect{stroke:var(--red);stroke-width:3;stroke-dasharray:none}
+.slot.filled rect{stroke:none;fill:var(--paper)}
+.slot.filled text{fill:var(--ink);font-weight:700}
+.slot.filled.m text{fill:var(--green)}
+.slot.filled.w text{fill:var(--red)}
+.cap{font:600 12px "Source Sans 3",sans-serif;fill:var(--muted)}
+.val{font:700 13px "Source Sans 3",sans-serif}
+.val.w{fill:var(--red)}.val.i{fill:var(--green)}
+.big{font:700 22px "Libre Baskerville",Georgia,serif;fill:var(--green)}
+.mk{fill:context-stroke}
+/* simulator */
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;margin-top:8px}
+.ctl label{font-weight:600}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--green);height:30px}
+.ctl.w input{accent-color:var(--red)}
+.ctl.w output{color:var(--red)}.ctl.i output{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{background:var(--soft);padding:8px 10px}
+.stat span{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.stat b{font:700 22px "Libre Baskerville",Georgia,serif;font-variant-numeric:tabular-nums}
+.leverwrap{display:flex;gap:16px;align-items:center;margin-top:14px}
+.lever{position:relative;width:60px;height:130px;border:0;background:none;padding:0;cursor:pointer;flex:none}
+.lever .slotb{position:absolute;left:22px;bottom:0;width:16px;height:52px;background:var(--green);border-radius:4px}
+.lever .rod{position:absolute;left:26px;bottom:20px;width:8px;height:90px;background:linear-gradient(90deg,#8d8d86,#e9e7df,#8d8d86);border-radius:4px;transition:height .3s cubic-bezier(.3,1.4,.5,1)}
+.lever .knob{position:absolute;left:8px;bottom:96px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a82,#a3121c 55%,#5e0a10);box-shadow:0 4px 8px #0005;transition:bottom .3s cubic-bezier(.3,1.4,.5,1)}
+.lever.down .rod{height:28px}.lever.down .knob{bottom:34px}
+.lever:disabled{opacity:.5;cursor:not-allowed}
+.status{font-weight:600}
+.rounds{list-style:none;padding:0;margin:10px 0 0;max-height:190px;overflow:auto;font-variant-numeric:tabular-nums;font-size:15px;border-top:1px solid var(--line)}
+.rounds li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);align-items:center}
+.rounds .bar{height:10px;background:var(--green);border-radius:2px}
+.warn{color:var(--red);font-weight:600;margin:6px 0 0}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;margin-top:12px}
+.q{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.q p{margin:0}
+.opts{display:grid;gap:6px}
+.opt{font:600 15px "Source Sans 3",sans-serif;text-align:left;background:var(--soft);color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;min-height:40px}
+.opt.right{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.exp{background:var(--soft);padding:8px 10px;font-size:15px}
+.tip{font-size:14px;color:var(--muted)}
+.ask{background:var(--soft);border-left:4px solid var(--red);padding:10px 12px;font-weight:700;margin:10px 0 0}
+.prog{height:6px;background:var(--soft);margin-bottom:10px}.prog span{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+#stText p{margin:0 0 8px}.done p{margin:0 0 8px}
+#mc{margin-top:12px}
+.chip{text-align:left;line-height:1.25}
+</style>
+
+
+<div class="wrap">
+<header>
+  <div class="site">The RGSG Exchange</div>
+  <h1>Circular Flow Builder</h1>
+  <p class="intro">Build the circular flow of income from first principles, one step at a time. Then switch it on: change injections and marginal propensities and watch national income grow or shrink.</p>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab1" aria-selected="true">1. Build the flow</button>
+    <button role="tab" id="tab2" aria-selected="false">2. Run the economy</button>
+  </nav>
+</header>
+
+<section id="p1">
+  <div class="grid">
+    <div class="board"><svg id="svg1" viewBox="0 85 900 400" role="img" aria-label="Circular flow of income diagram, built step by step"></svg></div>
+    <div>
+      <div class="panel">
+        <div class="prog"><span id="progBar"></span></div>
+        <div class="stageno" id="stNo"></div>
+        <h2 id="stTitle"></h2>
+        <div id="stText"></div>
+        <div class="ask" id="stQ"></div>
+        <div class="chips" id="chips"></div>
+        <div class="opts" id="mc"></div>
+        <p class="tip" id="tip">Drag each label onto the diagram, or tap a label and then tap its place.</p>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="done" id="stDone" hidden></div>
+        <div class="row"><button class="btn ghostb" id="back">← Back</button><button class="btn" id="next" disabled>Next →</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="secth">Key terms</div>
+  <p class="tip" style="margin:4px 0 0">Terms unlock as you work through the steps.</p>
+  <div class="terms" id="terms"></div>
+</section>
+
+<section id="p2" hidden>
+  <div class="grid">
+    <div class="board"><svg id="svg2" viewBox="0 85 900 400" role="img" aria-label="Working circular flow model"></svg></div>
+    <div>
+      <div class="panel" style="border-top-color:var(--green)">
+        <h2>Set up the economy</h2>
+        <p class="tip" style="margin:0">Figures are £bn per year. Change any setting, then pull the lever.</p>
+        <h3 style="margin-top:12px;color:var(--green)">Injections</h3>
+        <div id="injCtl"></div>
+        <h3 style="margin-top:12px;color:var(--red)">Marginal propensities (from each extra £1 of income)</h3>
+        <div id="mpCtl"></div>
+        <p class="warn" id="warn" hidden>Withdrawals can't take more than 90p of each £1 here. Lower one of the propensities.</p>
+        <div class="stats">
+          <div class="stat"><span>MPW = MPS + MPT + MPM</span><b id="sMPW"></b></div>
+          <div class="stat"><span>MPC on UK output = 1 − MPW</span><b id="sMPC"></b></div>
+          <div class="stat"><span>Multiplier = 1 ÷ MPW</span><b id="sK"></b></div>
+          <div class="stat"><span>New equilibrium income</span><b id="sY"></b></div>
+        </div>
+        <div class="leverwrap">
+          <button class="lever" id="lever" aria-label="Pull the lever to run the economy"><span class="slotb"></span><span class="rod"></span><span class="knob"></span></button>
+          <div><p class="status" id="status" aria-live="polite" style="margin:0"></p><button class="btn ghostb" id="resetSim" style="margin-top:8px">Reset to start</button></div>
+        </div>
+        <ol class="rounds" id="rounds"></ol>
+      </div>
+    </div>
+  </div>
+  <div class="secth">Marginal propensities and the multiplier</div>
+  <div class="terms" id="terms2"></div>
+  <div class="secth">Use the model</div>
+  <p class="tip" style="margin:4px 0 0">Answer each question, then press "Try it on the model" to check it with the lever.</p>
+  <div class="qs" id="qs"></div>
+</section>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ---------- geometry ---------- */
+const H={x:30,y:200,w:190,h:160},F={x:680,y:200,w:190,h:160};
+const ROWS={fin:{y:240,name:'Banks',icon:'bank',w:'S',i:'I'},gov:{y:280,name:'Government',icon:'gov',w:'T',i:'G'},row:{y:320,name:'Rest of the world',icon:'globe',w:'M',i:'X'}};
+const AX=370,AW=160;
+const PATH={
+ spend:'M125 200 V140 Q125 120 145 120 H755 Q775 120 775 140 V194',
+ factors:'M175 200 V170 H725 V194',
+ goods:'M725 360 V390 H175 V366',
+ income:'M775 360 V430 Q775 450 755 450 H145 Q125 450 125 430 V366'};
+const SLOT={spend:[450,120,240],factors:[450,170,350],goods:[450,390,220],income:[450,450,300]};
+const defs=`<defs><marker id="ahk" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--green)"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker></defs>`;
+/* ---------- icons (drawn around 0,0, about 90 wide) ---------- */
+const person=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-24" r="10" style="fill:${c}"/><path d="M-15 20 Q-15 -10 0 -11 Q15 -10 15 20 Z" style="fill:${c}"/></g>`;
+const ICON={
+ family:()=>person(-24,0,1,'var(--green)')+person(24,0,1,'var(--red)')+person(0,8,.7,'var(--gold)'),
+ factory:()=>`<polygon points="-42,28 -42,-4 -28,-18 -28,-4 -14,-18 -14,-4 0,-18 0,-4 14,-4 14,-36 26,-36 26,-4 42,-4 42,28" style="fill:var(--green)"/><rect x="-34" y="6" width="10" height="10" style="fill:var(--paper)"/><rect x="-18" y="6" width="10" height="10" style="fill:var(--paper)"/><rect x="-2" y="6" width="10" height="10" style="fill:var(--paper)"/><rect x="22" y="10" width="12" height="18" style="fill:var(--paper)"/><circle cx="24" cy="-44" r="5" style="fill:var(--muted);opacity:.5"/><circle cx="32" cy="-52" r="7" style="fill:var(--muted);opacity:.35"/>`,
+ bank:()=>`<polygon points="-40,-14 0,-34 40,-14" style="fill:var(--ink)"/><rect x="-36" y="-12" width="72" height="5" style="fill:var(--ink)"/>${[-28,-12,4,20].map(x=>`<rect x="${x}" y="-5" width="8" height="28" style="fill:var(--ink)"/>`).join('')}<rect x="-40" y="24" width="80" height="6" style="fill:var(--ink)"/>`,
+ gov:()=>`<path d="M-18 -14 A18 18 0 0 1 18 -14 Z" style="fill:var(--red)"/><line x1="0" y1="-32" x2="0" y2="-44" style="stroke:var(--ink);stroke-width:2"/><path d="M0 -44 L12 -40 L0 -36 Z" style="fill:var(--red)"/><rect x="-36" y="-14" width="72" height="5" style="fill:var(--ink)"/>${[-30,-16,-2,12,26].map(x=>`<rect x="${x-3}" y="-8" width="7" height="30" style="fill:var(--ink)"/>`).join('')}<rect x="-40" y="22" width="80" height="6" style="fill:var(--ink)"/>`,
+ globe:()=>`<circle r="30" style="fill:var(--green);fill-opacity:.15;stroke:var(--green);stroke-width:3"/><ellipse rx="13" ry="30" style="fill:none;stroke:var(--green);stroke-width:2.5"/><line x1="-30" x2="30" style="stroke:var(--green);stroke-width:2.5"/><path d="M-26 -14 H26 M-26 14 H26" style="stroke:var(--green);stroke-width:2;fill:none"/>`};
+const icon=(k,x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${ICON[k]()}</g>`;
+const LABEL={H:'Households',F:'Firms',spend:'Consumer spending (C)',factors:'Factors of production (labour, land, capital, enterprise)',goods:'Goods and services',income:'Factor incomes: wages, rent, interest, profit',
+ fin:'Banks',S:'Savings (S)',I:'Investment (I)',gov:'Government',T:'Taxation (T)',G:'Government spending (G)',row:'Rest of the world',M:'Imports (M)',X:'Exports (X)'};
+const KIND={spend:'m',income:'m',I:'m',G:'m',X:'m',S:'w',T:'w',M:'w'};
+const SUB={H:'own the factors of production',F:'produce goods and services'};
+function card(b,k,ic,named){const cx=b.x+b.w/2;
+ return `<g class="agent"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="10"/>${icon(ic,cx,b.y+58)}`+(named?`<text x="${cx}" y="${b.y+124}" text-anchor="middle">${LABEL[k]}</text><text class="sub" x="${cx}" y="${b.y+145}" text-anchor="middle">${SUB[k]}</text>`:'')+`</g>`;}
+const boxes=card(H,'H','family',1)+card(F,'F','factory',1);
+function miniAgent(k,named,dashed){const r=ROWS[k];return `<g class="agent"><rect x="${AX}" y="${r.y-17}" width="${AW}" height="34" rx="6"${dashed?' style="stroke-dasharray:5 4"':''}/>${icon(r.icon,AX+18,r.y+1,.36)}${named?`<text x="${AX+AW/2+14}" y="${r.y+5}" text-anchor="middle" style="font-size:13px">${LABEL[k]}</text>`:''}</g>`;}
+const wdPath=y=>`M220 ${y} H${AX-6}`,injPath=y=>`M${AX+AW} ${y} H674`;
+
+/* ---------- page 1: the story, step by step ---------- */
+const STEPS=[
+ {t:'Who is in the economy?',show:[],
+  x:'<p>An economy is millions of people buying, selling and working. To make sense of it, economists group them into a few types of decision-maker, called <b>economic agents</b>.</p>',
+  q:'What are the two main agents in a simple model of the economy? Drag each name onto its picture.',
+  targets:['H','F'],chips:[['Households','H','Families and individuals: they own the factors of production and buy goods and services.'],['Firms','F','Businesses: they hire factors of production and produce goods and services.'],['Banks',null,'Banks matter, but we add them later. Start with the two agents every economy needs.'],['The government',null,'The government matters, but we add it later. Start with the two agents every economy needs.']],
+  done:'<p><b>Households</b> are people living together who own the factors of production (land, labour, capital and enterprise) and buy goods and services.</p><p style="margin:0"><b>Firms</b> are organisations that hire factors of production to produce goods and services for sale.</p>'},
+ {t:'The circular flow of stuff',show:['outline','goods'],
+  x:'<p>Here is the outline of the model. Start with the real, physical things that move between the two agents: the <b>real flow</b>.</p>',
+  q:'What do firms provide for households? Drop it on the arrow from firms to households.',
+  targets:['goods'],chips:[['Goods and services','goods',''],['Labour',null,'Labour comes from households, not firms. What do firms make?'],['Wages',null,'Wages are money. We are following physical things first.']],
+  done:'<p style="margin:0">Firms produce <b>goods</b> (things you can touch, like trainers) and <b>services</b> (things done for you, like a haircut). Households consume them.</p>'},
+ {t:'What do households give back?',show:['factors'],
+  x:'<p>Firms can\'t make anything without inputs. Households supply them.</p>',
+  q:'What do households give firms in return? Drop it on the arrow from households to firms.',
+  targets:['factors'],chips:[['Factors of production (labour, land, capital, enterprise)','factors',''],['Profit',null,'Profit is money: the reward for enterprise. What do households actually supply?'],['Goods and services',null,'Those come from firms. Look at the direction of this arrow.']],
+  done:'<p style="margin:0">Mostly households give their <b>labour</b>: their hours of work. They also own <b>land</b>, <b>capital</b> and <b>enterprise</b>. These are the <b>factors of production</b>. The two inner arrows together make the real flow.</p>'},
+ {t:'Follow the money',show:['spend'],
+  x:'<p>Nobody hands over goods or hours of work for free. Every real flow is matched by a flow of money going the opposite way. In this model we care most about the money: the <b>circular flow of income</b>.</p>',
+  q:'Households pay firms for the goods and services they buy. What is this flow of money called?',
+  targets:['spend'],chips:[['Consumer spending (C)','spend',''],['Factor incomes',null,'Factor incomes go the other way, from firms to households.'],['Investment',null,'Investment is firms buying capital. You will meet it later.']],
+  done:'<p style="margin:0"><b>Consumer spending (C)</b> is the money households spend on goods and services. It is the biggest part of total spending in the UK economy.</p>'},
+ {t:'Paying for the factors',show:['income'],
+  x:'<p>Firms use the money they receive to pay for the factors of production they hire.</p>',
+  q:'Firms pay households for the factors of production. What is this flow of money called?',
+  targets:['income'],chips:[['Factor incomes: wages, rent, interest, profit','income',''],['Taxes',null,'Taxes go to the government. Which money do firms pay to households?'],['Savings',null,'Savings are money households keep. Which money do firms pay to households?']],
+  done:'<p style="margin:0">Each factor earns its own reward: labour earns <b>wages</b>, land earns <b>rent</b>, capital earns <b>interest</b> and enterprise earns <b>profit</b>. Together these are <b>factor incomes</b>.</p>'},
+ {t:'A very simple economy',show:['flow'],
+  x:'<p>Watch the money go round. Households spend all their income with firms, and firms pay all their revenue back to households as factor incomes.</p>',
+  q:'What happens to national income over time in this economy?',
+  mc:{o:['It keeps growing','It keeps shrinking','It stays the same'],a:2},
+  done:'<p style="margin:0">Every pound goes round and comes back. Nothing leaks out and nothing new comes in, so <b>national income stays the same</b>. It also shows that national income = national spending = national output. Real economies are not this simple, though.</p>'},
+ {t:'Not every pound is spent',show:['finBox'],
+  x:'<p>Households don\'t always spend all their income straight away. They might <b>defer spending</b>: save now and spend later, perhaps on a house deposit or a holiday.</p><p>They could hide cash under the bed, but that earns nothing and could be stolen. Economies have developed a safer place to keep savings, one that even pays interest.</p>',
+  q:'Where do households put their savings? Drag it onto the new box.',
+  targets:['fin'],chips:[['Banks','fin',''],['Under the bed',null,'Possible, but it earns no interest and isn\'t safe. Economies developed something better.'],['Firms',null,'Not directly. Households usually keep savings somewhere safe that pays interest.']],
+  done:'<p style="margin:0"><b>Banks</b> and other financial institutions (building societies, pension funds) make up the <b>financial sector</b>.</p>'},
+ {t:'Money leaks out',show:['S'],
+  x:'<p>Money that households save doesn\'t go to firms as spending. It leaves the loop between households and firms.</p>',
+  q:'Label the flow of money from households to the banks.',
+  targets:['S'],chips:[['Savings (S)','S',''],['Investment (I)',null,'Investment goes from banks to firms. This flow leaves households.'],['Consumer spending (C)',null,'Spending goes to firms. This money goes to the bank instead.']],
+  done:'<p style="margin:0">Saving is income that is not spent, so it leaks out of the circular flow. Economists call this a <b style="color:var(--red)">withdrawal</b> (or <b style="color:var(--red)">leakage</b>). On its own, it makes the flow of income smaller.</p>'},
+ {t:'How do banks make money?',show:['I'],
+  x:'<p>Banks don\'t just store savings. They make a profit by <b>lending</b> them to others and charging interest. Firms borrow to buy new machinery, buildings and technology.</p>',
+  q:'Label the flow of money from the banks to firms.',
+  targets:['I'],chips:[['Investment (I)','I',''],['Government spending (G)',null,'That comes from the government. This money comes from banks.'],['Exports (X)',null,'Exports come from abroad. This money comes from banks.']],
+  done:'<p style="margin:0">Investment is spending on capital goods that enters the flow from outside the household–firm loop. It is an <b style="color:var(--green)">injection</b>: it adds to the flow of income.</p>'},
+ {t:'Enter the government',show:['govBox','T'],
+  x:'<p>A slice of every pay packet and every purchase goes somewhere else before it can be spent with firms.</p>',
+  q:'Who collects money from households? Name the new box, then label the flow of money into it.',
+  targets:['gov','T'],chips:[['Government','gov',''],['Taxation (T)','T',''],['Imports (M)',null,'Imports go abroad. This money goes to the government.'],['Savings (S)',null,'Savings go to banks. This money is taken by the government.']],
+  done:'<p style="margin:0">Income tax, National Insurance and VAT take money out of households\' spending power. <b style="color:var(--red)">Taxation is a withdrawal.</b></p>'},
+ {t:'The government spends',show:['G'],
+  x:'<p>The government uses tax revenue to pay for schools, hospitals, the armed forces and roads. It buys these from firms.</p>',
+  q:'Label the flow of money from the government to firms.',
+  targets:['G'],chips:[['Government spending (G)','G',''],['Benefits',null,'Benefits are transfer payments: nothing is produced in return, so they are not counted as G.'],['Exports (X)',null,'Exports come from abroad. This money comes from the government.']],
+  done:'<p style="margin:0"><b style="color:var(--green)">Government spending is an injection.</b> Note that benefits and state pensions are <b>transfer payments</b>, not part of G, because nothing is produced in return.</p>'},
+ {t:'Trading with the world',show:['rowBox','M'],
+  x:'<p>UK households don\'t only buy from UK firms. When someone in Guildford buys a German car or a Spanish holiday, the money leaves the UK.</p>',
+  q:'Name the new box, then label the flow of money from UK households to it.',
+  targets:['row','M'],chips:[['Rest of the world','row',''],['Imports (M)','M',''],['Exports (X)',null,'Exports are UK goods sold abroad: money coming in, not going out.'],['Taxation (T)',null,'Tax goes to the government. This money goes abroad.']],
+  done:'<p style="margin:0">Spending on foreign goods and services leaves the UK flow. <b style="color:var(--red)">Imports are a withdrawal.</b></p>'},
+ {t:'Money from abroad',show:['X'],
+  x:'<p>Foreign buyers also spend money on UK output: Scotch whisky in Japan, Premier League TV rights in the USA, UK university places for overseas students.</p>',
+  q:'Label the flow of money from the rest of the world to UK firms.',
+  targets:['X'],chips:[['Exports (X)','X',''],['Imports (M)',null,'Imports are money going out. This money is coming in.'],['Investment (I)',null,'Investment comes through banks. This money comes from foreign buyers.']],
+  done:'<p style="margin:0"><b style="color:var(--green)">Exports are an injection.</b> The model is complete: three withdrawals (S, T, M) and three injections (I, G, X).</p>'},
+ {t:'Putting it together',show:[],
+  x:'<p>Withdrawals make the flow smaller; injections make it bigger. Each pair doesn\'t need to balance on its own: only the totals matter.</p>',
+  q:'When is national income in equilibrium (no pressure to change)?',
+  mc:{o:['When savings equal investment','When exports equal imports','When total injections equal total withdrawals: I + G + X = S + T + M'],a:2},
+  done:'<p>Correct. If <b>I + G + X &gt; S + T + M</b>, more is going in than leaking out, so national income grows. If withdrawals are bigger, it shrinks.</p><p style="margin:0">Now run the model yourself: change injections and marginal propensities, and pull the lever.</p>'}
+];
+const TERMS=[
+ [0,'Households','People living together who own the factors of production and buy goods and services.'],
+ [0,'Firms','Organisations that hire factors of production to produce goods and services.'],
+ [1,'Goods and services','Goods are physical products; services are tasks done for people.'],
+ [2,'Factors of production','Land, labour, capital and enterprise: the inputs used to produce output.'],
+ [2,'Real flow','The flow of factors of production to firms and of goods and services to households.'],
+ [3,'Money flow','The flow of spending to firms and of income to households, in the opposite direction to the real flow.'],
+ [3,'Consumer spending (C)','Money spent by households on goods and services.'],
+ [4,'Factor incomes','The rewards for the factors of production: wages, rent, interest and profit.'],
+ [5,'Circular flow of income','A model showing how income flows between the agents in the economy, with real flows going the other way.'],
+ [5,'National income','The total income earned in an economy in a year. National income = national output = national expenditure.'],
+ [6,'Financial sector','Banks and other institutions that take in savings and lend them out.'],
+ [7,'Withdrawal (leakage)','Income that leaves the circular flow instead of being spent on domestic output: S, T and M.','w'],
+ [7,'Savings (S)','Income that households do not spend.','w'],
+ [8,'Injection','Spending that enters the circular flow from outside households\' consumption: I, G and X.'],
+ [8,'Investment (I)','Spending by firms on capital goods such as machinery and buildings.'],
+ [9,'Taxation (T)','Money taken by the government from incomes and spending.','w'],
+ [10,'Government spending (G)','Government spending on goods and services. Excludes transfer payments such as benefits.'],
+ [11,'Imports (M)','Goods and services bought from other countries.','w'],
+ [12,'Exports (X)','Goods and services sold to other countries.'],
+ [13,'Equilibrium national income','Where injections equal withdrawals, so there is no pressure for income to change.']];
+let cur=0,maxDone=-1;const filled=new Set(),doneSteps=new Set();let sel=null;
+const svg1=$('svg1');
+function slotSVG(k,cx,cy,w,h=26){return `<g class="slot" data-k="${k}" tabindex="0" role="button" aria-label="Empty label"><rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="5"/><text x="${cx}" y="${cy+5}" text-anchor="middle">drop here</text></g>`;}
+function filledLabel(k,cx,cy,w,h=26){const c=KIND[k]==='w'?'w':KIND[k]==='m'?'m':'r';return `<g class="slot filled ${c}"><rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="5"/><text x="${cx}" y="${cy+5}" text-anchor="middle">${LABEL[k]}</text></g>`;}
+function lab(k,cx,cy,w,h){return filled.has(k)?filledLabel(k,cx,cy,w,h):STEPS[cur].targets&&STEPS[cur].targets.includes(k)?slotSVG(k,cx,cy,w,h):'';}
+function draw1(){
+ const vis=new Set();for(let i=0;i<=cur;i++)STEPS[i].show.forEach(v=>vis.add(v));
+ const fl=vis.has('flow')?' flowing':'';
+ let s=defs;
+ if(vis.has('outline'))s+=Object.values(PATH).map(d=>`<path d="${d}" style="fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:6 6"/>`).join('');
+ if(vis.has('factors'))s+=`<path class="real" d="${PATH.factors}" marker-end="url(#ahk)"/>`;
+ if(vis.has('goods'))s+=`<path class="real" d="${PATH.goods}" marker-end="url(#ahk)"/>`;
+ if(vis.has('spend'))s+=`<path class="money${fl}" d="${PATH.spend}" marker-end="url(#ahg)"/>`;
+ if(vis.has('income'))s+=`<path class="money${fl}" d="${PATH.income}" marker-end="url(#ahg)"/>`;
+ [['fin','finBox'],['gov','govBox'],['row','rowBox']].forEach(([k,b])=>{if(!vis.has(b))return;const r=ROWS[k];
+  if(vis.has(r.w))s+=`<path class="wd${fl}" d="${wdPath(r.y)}" marker-end="url(#ahr)"/>`;
+  if(vis.has(r.i))s+=`<path class="inj${fl}" d="${injPath(r.y)}" marker-end="url(#ahg)"/>`;
+  s+=miniAgent(k,filled.has(k),!filled.has(k));
+  s+=lab(k,AX+AW/2+14,r.y,AW-40,24);
+  if(vis.has(r.w))s+=lab(r.w,292,r.y-1,136,22);
+  if(vis.has(r.i))s+=lab(r.i,602,r.y-1,140,22);});
+ s+=card(H,'H','family',filled.has('H'))+card(F,'F','factory',filled.has('F'));
+ if(!filled.has('H'))s+=lab('H',H.x+H.w/2,H.y+124,150,30);
+ if(!filled.has('F'))s+=lab('F',F.x+F.w/2,F.y+124,150,30);
+ ['spend','factors','goods','income'].forEach(k=>{if(vis.has(k)){const[cx,cy,w]=SLOT[k];s+=lab(k,cx,cy,w);}});
+ if(vis.has('spend'))s+=`<text class="cap" x="450" y="100" text-anchor="middle">Outer loop: money flows</text>`;
+ if(vis.has('goods')&&!vis.has('spend'))s+=`<text class="cap" x="450" y="425" text-anchor="middle">Inner loop: real flows</text>`;
+ svg1.innerHTML=s;
+ svg1.querySelectorAll('.slot:not(.filled)').forEach(g=>{g.addEventListener('click',()=>{if(sel)place(sel,g);});g.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&sel){e.preventDefault();place(sel,g);}});});
+}
+function renderStep(){
+ const st=STEPS[cur],isDone=doneSteps.has(cur);
+ $('stNo').textContent=`Step ${cur+1} of ${STEPS.length}`;$('progBar').style.width=((cur+(isDone?1:0))/STEPS.length*100)+'%';
+ $('stTitle').textContent=st.t;$('stText').innerHTML=st.x;$('stQ').textContent=st.q;
+ const fb=$('fb');fb.textContent='';fb.className='fb';sel=null;
+ if(st.chips){const ch=[...st.chips].sort(()=>Math.random()-.5);
+  $('chips').innerHTML=isDone?'':ch.filter(c=>!(c[1]&&filled.has(c[1]))).map(c=>`<button class="chip" data-t="${c[1]||''}" data-h="${c[2].replace(/"/g,'&quot;')}">${c[0]}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(bindChip);$('tip').hidden=isDone;$('mc').innerHTML='';}
+ else{$('chips').innerHTML='';$('tip').hidden=true;
+  $('mc').innerHTML=st.mc.o.map((o,j)=>`<button class="opt${isDone&&j===st.mc.a?' right':''}" data-j="${j}">${o}</button>`).join('');
+  $('mc').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(doneSteps.has(cur))return;if(+b.dataset.j===st.mc.a){b.classList.add('right');complete();}else{b.classList.add('wrong');fb.className='fb no';fb.textContent='Not quite. Think about what happens to the money each time it goes round.';}});}
+ $('stDone').hidden=!isDone;$('stDone').innerHTML=st.done;
+ $('next').disabled=!isDone;$('next').textContent=cur===STEPS.length-1?'Run the economy →':'Next →';$('back').disabled=cur===0;
+ draw1();renderTerms();
+}
+function complete(){doneSteps.add(cur);if(cur>maxDone)maxDone=cur;renderStep();$('fb').className='fb ok';$('fb').textContent='Well done.';$('next').focus({preventScroll:true});}
+function bindChip(c){
+ let start=null,ghost=null,moved=false;
+ c.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];moved=false;c.setPointerCapture(e.pointerId);});
+ c.addEventListener('pointermove',e=>{if(!start)return;if(!moved&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>6){moved=true;ghost=c.cloneNode(true);ghost.classList.add('ghost');document.body.appendChild(ghost);}
+  if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';svg1.querySelectorAll('.slot').forEach(s=>s.classList.remove('hot'));const t=slotAt(e.clientX,e.clientY);t&&t.classList.add('hot');}});
+ c.addEventListener('pointerup',e=>{if(!start)return;start=null;if(ghost){ghost.remove();ghost=null;svg1.querySelectorAll('.slot').forEach(s=>s.classList.remove('hot'));const t=slotAt(e.clientX,e.clientY);if(t)place(c,t);}
+  else{if(sel===c){c.classList.remove('sel');sel=null;}else{sel&&sel.classList.remove('sel');sel=c;c.classList.add('sel');$('fb').className='fb';$('fb').textContent='Now tap the place on the diagram where this label belongs.';}}});
+ c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel&&sel.classList.remove('sel');sel=c;c.classList.add('sel');$('fb').className='fb';$('fb').textContent='Now choose its place on the diagram (Tab to it, then Enter).';}});
+ c.addEventListener('pointercancel',()=>{start=null;if(ghost){ghost.remove();ghost=null;}});
+}
+function slotAt(x,y){for(const el of document.elementsFromPoint(x,y)){const g=el.closest&&el.closest('#svg1 .slot:not(.filled)');if(g)return g;}return null;}
+function place(chip,g){
+ const t=chip.dataset.t,k=g.dataset.k,fb=$('fb');sel&&sel.classList.remove('sel');sel=null;
+ if(!t){g.classList.add('bad');setTimeout(()=>g.classList.remove('bad'),700);fb.className='fb no';fb.textContent=chip.dataset.h;return;}
+ if(t!==k){g.classList.add('bad');setTimeout(()=>g.classList.remove('bad'),700);fb.className='fb no';fb.textContent='Right label, wrong place. Try the other empty space.';return;}
+ filled.add(k);chip.remove();
+ if(STEPS[cur].targets.every(x=>filled.has(x)))complete();
+ else{draw1();fb.className='fb ok';fb.textContent='Correct. Now place the other label.';}
+}
+$('next').onclick=()=>{if(cur<STEPS.length-1){cur++;renderStep();window.scrollTo({top:Math.min(window.scrollY,$('p1').offsetTop),behavior:'smooth'});}else showPage(2);};
+$('back').onclick=()=>{if(cur>0){cur--;renderStep();}};
+function renderTerms(){$('terms').innerHTML=TERMS.map(([s,t,d,w])=>{const open=s<=maxDone;return `<div class="term${w?' w':''}${open?'':' lock'}"><b>${t}</b><p>${open?d:'Unlocks at step '+(s+1)+'.'}</p></div>`;}).join('');}
+
+
+/* ---------- page 2: simulator ---------- */
+const BASE={I:60,G:80,X:60,mps:.1,mpt:.2,mpm:.2};
+let set={...BASE},Y=null,running=false;
+const INJ=[['I','Investment (I)'],['G','Government spending (G)'],['X','Exports (X)']],MP=[['mps','MPS: marginal propensity to save'],['mpt','MPT: marginal propensity to tax'],['mpm','MPM: marginal propensity to import']];
+$('injCtl').innerHTML=INJ.map(([k,l])=>`<div class="ctl i"><label for="c_${k}">${l}</label><output id="o_${k}"></output><input type="range" id="c_${k}" min="0" max="150" step="5"></div>`).join('');
+$('mpCtl').innerHTML=MP.map(([k,l])=>`<div class="ctl w"><label for="c_${k}">${l}</label><output id="o_${k}"></output><input type="range" id="c_${k}" min="0.05" max="0.5" step="0.05"></div>`).join('');
+const J=()=>set.I+set.G+set.X,MPW=()=>+(set.mps+set.mpt+set.mpm).toFixed(2),target=()=>J()/MPW();
+const fm=v=>'£'+(Math.round(v*10)/10).toLocaleString('en-GB')+'bn';
+function syncCtl(){[...INJ,...MP].forEach(([k])=>{$('c_'+k).value=set[k];$('o_'+k).textContent=k.startsWith('mp')?set[k].toFixed(2):fm(set[k]);});stats();}
+function stats(){const w=MPW(),bad=w>0.9;$('warn').hidden=!bad;$('lever').disabled=bad||running;
+ $('sMPW').textContent=w.toFixed(2);$('sMPC').textContent=(1-w).toFixed(2);$('sK').textContent=bad?'–':(1/w).toFixed(2);$('sY').textContent=bad?'–':fm(target());
+ if(!running)$('status').innerHTML=Math.abs(target()-Y)<0.05?`In equilibrium at <b>${fm(Y)}</b>: injections ${fm(J())} = withdrawals ${fm(Y*w)}.`:`Settings changed. Pull the lever to see income move from ${fm(Y)} to ${fm(target())}.`;}
+[...INJ,...MP].forEach(([k])=>$('c_'+k).addEventListener('input',e=>{set[k]=+e.target.value;$('o_'+k).textContent=k.startsWith('mp')?set[k].toFixed(2):fm(set[k]);stats();}));
+const svg2=$('svg2');
+function draw2(y,flows){/* flows: {S,T,M,I,G,X,C} */
+ const wid=v=>Math.max(2,Math.min(18,2+v/40));const cw=wid(flows.C),iw=wid(y);
+ let s=defs+boxes+`<path class="money flowing" d="${PATH.spend}" style="stroke-width:${cw}px" marker-end="url(#ahg)"/><path class="real" d="${PATH.factors}" marker-end="url(#ahk)"/><path class="real" d="${PATH.goods}" marker-end="url(#ahk)"/><path class="money flowing" d="${PATH.income}" style="stroke-width:${iw}px" marker-end="url(#ahg)"/>`;
+ Object.keys(ROWS).forEach(k=>{const r=ROWS[k];s+=`<path class="wd flowing" d="M220 ${r.y} H${AX-6}" style="stroke-width:${wid(flows[r.w])}px" marker-end="url(#ahr)"/><path class="inj flowing" d="M${AX+AW} ${r.y} H674" style="stroke-width:${wid(flows[r.i])}px" marker-end="url(#ahg)"/>`+
+  miniAgent(k,1,0)+
+  `<text class="val w" x="292" y="${r.y-12}" text-anchor="middle">${r.w} ${fm(flows[r.w])}</text><text class="val i" x="602" y="${r.y-12}" text-anchor="middle">${r.i} ${fm(flows[r.i])}</text>`;});
+ s+=`<rect x="290" y="105" width="320" height="30" rx="5" style="fill:var(--paper)"/><text class="val i" x="450" y="124" text-anchor="middle">Consumer spending on UK output ${fm(flows.C)}</text>`;
+ s+=`<rect x="300" y="434" width="300" height="32" rx="5" style="fill:var(--paper)"/><text class="big" x="450" y="458" text-anchor="middle">National income ${fm(y)}</text>`;
+ s+=`<text class="cap" x="450" y="162" text-anchor="middle">Factors of production</text><text class="cap" x="450" y="408" text-anchor="middle">Goods and services</text>`;
+ svg2.innerHTML=s;}
+function flowsAt(y,prevY){/* withdrawals out of this round's income; injections fixed */return{S:set.mps*y,T:set.mpt*y,M:set.mpm*y,I:set.I,G:set.G,X:set.X,C:(1-MPW())*y};}
+function resetSim(to=BASE){set={...to};Y=target();syncCtl();$('rounds').innerHTML='';draw2(Y,flowsAt(Y));stats();}
+$('resetSim').onclick=()=>resetSim();
+function pull(){
+ if(running||MPW()>0.9)return;const lv=$('lever');lv.classList.add('down');setTimeout(()=>lv.classList.remove('down'),350);
+ const T=target();if(Math.abs(T-Y)<0.05){$('status').innerHTML=`Nothing has changed, so income stays at <b>${fm(Y)}</b>. Change a setting first.`;return;}
+ running=true;$('lever').disabled=true;const c=1-MPW(),start=Y,list=$('rounds');list.innerHTML='';let n=0;
+ const maxBar=Math.max(start,T);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const step=()=>{n++;const prev=Y;Y=J()+c*prev;/* income this round = injections + re-spent income */
+  const f=flowsAt(Y);draw2(Y,f);const dir=Y>prev?'rising':'falling';
+  list.insertAdjacentHTML('beforeend',`<li><span>Round ${n}</span><span class="bar" style="width:${(Y/maxBar*100).toFixed(1)}%"></span><b>${fm(Y)}</b></li>`);list.scrollTop=list.scrollHeight;
+  $('status').innerHTML=`Round ${n}: injections ${fm(J())} vs withdrawals ${fm(prev*MPW())}, so income is ${dir}.`;
+  if(Math.abs(Y-T)<0.5||n>=14){Y=T;draw2(Y,flowsAt(Y));list.insertAdjacentHTML('beforeend',`<li><span>Settles</span><span class="bar" style="width:${(Y/maxBar*100).toFixed(1)}%;background:var(--gold)"></span><b>${fm(Y)}</b></li>`);
+   const d=T-start;$('status').innerHTML=`New equilibrium: <b>${fm(T)}</b> (${d>0?'up':'down'} ${fm(Math.abs(d))}). Injections ${fm(J())} = withdrawals ${fm(T*MPW())}.`;running=false;stats();return;}
+  setTimeout(step,reduce?60:550);};
+ step();}
+$('lever').onclick=pull;
+
+const TERMS2=[['Marginal propensity to consume (MPC)','The proportion of each extra £1 of income spent on consumption. Here it is the share spent on UK output: 1 − MPW.'],
+ ['Marginal propensity to save (MPS)','The proportion of each extra £1 of income that is saved.','w'],['Marginal propensity to tax (MPT)','The proportion of each extra £1 of income taken in tax.','w'],
+ ['Marginal propensity to import (MPM)','The proportion of each extra £1 of income spent on imports.','w'],['Marginal propensity to withdraw (MPW)','MPS + MPT + MPM: the share of each extra £1 that leaves the circular flow.','w'],
+ ['The multiplier','The process by which a change in an injection causes a bigger final change in national income. Multiplier = 1 ÷ (1 − MPC) = 1 ÷ MPW.']];
+$('terms2').innerHTML=TERMS2.map(([t,d,w])=>`<div class="term${w?' w':''}"><b>${t}</b><p>${d}</p></div>`).join('');
+
+const QS=[
+ {q:'Households are worried about losing their jobs, so they save more. The <b>MPS rises from 0.1 to 0.2</b>. What happens to national income?',o:['It rises, because savings are good for the economy','It falls, because more income leaks out of the flow','It stays the same, because savings go to banks'],a:1,
+  e:'A higher MPS means more of each £1 leaks out, so less is passed on as spending. MPW rises from 0.5 to 0.6, and income falls from £400bn to about £333bn. This is the <b>paradox of thrift</b>: if everyone saves more at once, income falls.',set:{mps:.2}},
+ {q:'The government spends an extra <b>£20bn</b> on hospitals. MPS = 0.1, MPT = 0.2, MPM = 0.2. What is the final rise in national income?',o:['£10bn','£20bn','£40bn','£100bn'],a:2,
+  e:'MPW = 0.1 + 0.2 + 0.2 = 0.5, so the multiplier is 1 ÷ 0.5 = 2. The £20bn injection raises income by 2 × £20bn = <b>£40bn</b>.',set:{G:100}},
+ {q:'A recession in Europe cuts UK <b>exports by £10bn</b>. MPW = 0.5. What happens to national income?',o:['Falls by £5bn','Falls by £10bn','Falls by £20bn','Rises by £20bn'],a:2,
+  e:'Exports are an injection, so a fall in exports shrinks the flow. The multiplier is 2, so income falls by 2 × £10bn = <b>£20bn</b>.',set:{X:50}},
+ {q:'Income tax rates are cut, so the <b>MPT falls from 0.2 to 0.1</b>. What happens to the size of the multiplier?',o:['Falls from 2 to 1.67','Stays at 2','Rises from 2 to 2.5','Rises from 2 to 10'],a:2,
+  e:'MPW falls from 0.5 to 0.4, so the multiplier rises from 1 ÷ 0.5 = 2 to 1 ÷ 0.4 = <b>2.5</b>. Less leaks out of each round of spending.',set:{mpt:.1}},
+ {q:'Which change would make the multiplier <b>bigger</b>?',o:['Households buy more imported goods','The government raises income tax rates','Households save a smaller share of extra income','Firms invest more'],a:2,
+  e:'The multiplier is 1 ÷ MPW. A lower MPS reduces MPW, so the multiplier gets bigger. Higher imports or taxes raise MPW. More investment raises income, but it does not change the size of the multiplier.'},
+ {q:'National income is in <b>equilibrium</b> when…',o:['savings equal investment','exports equal imports','injections equal withdrawals','consumption equals income'],a:2,
+  e:'Equilibrium needs <b>I + G + X = S + T + M</b>. Individual pairs need not balance: the UK can save more than it invests if the government or trade sectors make up the difference.'}];
+$('qs').innerHTML=QS.map((q,i)=>`<div class="q" data-i="${i}"><h3>Question ${i+1}</h3><p>${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="exp" hidden>${q.e}</div>${q.set?'<div><button class="btn ghostb try" hidden>Try it on the model ↑</button></div>':''}</div>`).join('');
+document.querySelectorAll('.q').forEach(card=>{const q=QS[+card.dataset.i];
+ card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(card.dataset.done)return;const j=+b.dataset.j;
+  if(j===q.a){card.dataset.done=1;b.classList.add('right');card.querySelector('.exp').hidden=false;const t=card.querySelector('.try');t&&(t.hidden=false);}
+  else{b.classList.add('wrong');}});
+ const t=card.querySelector('.try');if(t)t.onclick=()=>{resetSim();set={...set,...q.set};syncCtl();$('p2').scrollIntoView({behavior:'smooth'});$('lever').focus({preventScroll:true});};});
+
+/* ---------- tabs ---------- */
+function showPage(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('tab1').setAttribute('aria-selected',n===1);$('tab2').setAttribute('aria-selected',n===2);if(n===2&&Y===null)resetSim();window.scrollTo({top:0});}
+$('tab1').onclick=()=>showPage(1);$('tab2').onclick=()=>showPage(2);
+renderStep();
+}
+</script>
+
+<script data-goatcounter="https://rgsg-exchange.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

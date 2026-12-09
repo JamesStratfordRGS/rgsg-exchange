@@ -1,0 +1,451 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Source+Serif+4:wght@400&display=swap">
+<style id="rgsg-back-style">.rgsg-back{border-top:5px solid #1D4A36;border-bottom:1px solid #DCD1BA;background:#FAF6EC;font-family:"Source Serif 4",Georgia,serif;font-size:15px;line-height:1.4;position:relative;z-index:20}
+.rgsg-back div{max-width:1200px;margin:0 auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rgsg-back a{color:#1D4A36;text-decoration:none;font-family:"EB Garamond",Garamond,serif;font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.rgsg-back a:hover{text-decoration:underline;text-underline-offset:3px}.rgsg-back a:focus-visible{outline:2px solid #A8191F;outline-offset:3px}
+.rgsg-back span{color:#5E574B;font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em}.rgsg-back span b{color:#A8191F;font-weight:400}</style>
+</head><body>
+<nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-1.html">← The RGSG Exchange</a><span>Economics · Theme 1 · <b>§ 1.2</b></span></div></nav>
+
+<title>Consumer and Producer Surplus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and scholarly (RGSG Exchange house style)
+   IDEA a textbook diagram you can take apart: bars per buyer that build into the surplus triangle
+   PICTURE the live supply-and-demand diagram, large, beside each step
+   COLOUR cream ground, ink, dark green (consumers), red (producers), gold (new entrants)
+   TYPE Source Serif 4 headings + Source Sans 3 text
+   LAYOUT laptop: diagram left, steps right; phone: title, diagram, controls stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2e4,#121a15);--paper:light-dark(#fffcf4,#1a251f);--ink:light-dark(#1b1b18,#efe9da);--muted:light-dark(#5e5c53,#b3ad9e);--line:light-dark(#ddd3bb,#34443a);--green:light-dark(#1d5236,#76c497);--red:light-dark(#a01f2b,#f08088);--gold:light-dark(#c08a12,#e5b64a);--soft:light-dark(#efe8d4,#1f2c25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(24px,2.6vw,30px)}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(24px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--green);color:#fffcf4;padding-bottom:0}
+.top h1{color:#fffcf4}
+.top p{color:#e3eadf;margin-top:6px;max-width:60ch}
+.tabs{display:flex;gap:4px;margin-top:22px;flex-wrap:wrap}
+.tabs button{font:600 16px "Source Sans 3",sans-serif;border:0;background:transparent;color:#e3eadf;padding:12px 18px;border-radius:8px 8px 0 0;cursor:pointer;min-height:44px}
+.tabs button:hover{background:#ffffff1a}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs b{color:var(--gold);margin-right:6px}
+.alt{background:var(--soft)}
+.head2{margin-bottom:18px;max-width:72ch}
+.lede{color:var(--muted);margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px}
+.fig{position:relative;height:clamp(320px,44vw,440px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.q-card{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:10px;padding:20px 22px;max-width:760px}
+.q-card form{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.money{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);padding-left:10px;font-weight:700}
+.money input{font:600 17px "Source Sans 3",sans-serif;width:6.5em;border:0;background:transparent;color:var(--ink);padding:10px 8px;outline:none}
+.out{margin-top:12px;font-weight:600}
+.btn{font:700 16px "Source Sans 3",sans-serif;background:var(--green);color:#fffcf4;border:0;border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.tabs button:focus-visible,.seg button:focus-visible,.pick button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.agents{display:grid;gap:10px}
+.agent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.agent .nm{font-weight:700}
+.agent .rl{color:var(--muted);font-size:15px}
+.agent .calc{grid-column:1/-1;font-size:16px;border-top:1px dashed var(--line);padding-top:6px;margin-top:4px}
+.agent .calc b{color:var(--acc)}
+.agent.wait{opacity:.55}
+.total{font-size:18px;margin-top:12px;font-weight:600}
+.more{margin-top:28px}
+.rlabel{display:block;font-weight:600;margin:16px 0 4px}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 0}
+.readout div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.readout span{display:block;color:var(--muted);font-size:15px}
+.readout b{font:700 28px "Source Serif 4",serif;font-variant-numeric:tabular-nums}
+.defbox{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--acc);border-radius:10px;padding:18px 20px}
+.formula{font:500 22px/1.5 "Source Serif 4",serif;margin:10px 0 14px}
+.formula b{color:var(--acc)}
+.def{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.bigprice{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 14px;align-items:baseline;margin:6px 0 14px}
+.bigprice span{color:var(--muted)}
+.bigprice b{font:700 30px "Source Serif 4",serif;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.seg button{font:600 15px "Source Sans 3",sans-serif;border:0;background:transparent;color:var(--ink);padding:9px 14px;min-height:42px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.read table{width:100%;border-collapse:collapse;font-size:16px}
+.read th{text-align:left;color:var(--muted);font-weight:600;font-size:14px;border-bottom:1px solid var(--line);padding:4px 6px}
+.read td{padding:6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.read td.n{text-align:right;white-space:nowrap}
+.read tr.sum td{font-weight:700;border-bottom:0}
+.read .up{color:var(--acc);font-weight:700}
+.keys{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.keys li{display:flex;gap:10px;align-items:flex-start}
+.keys i{flex:none;width:18px;height:18px;border-radius:3px;margin-top:3px}
+.k1{background:var(--acc)}.k2{background:var(--gold)}
+#pg-consumer{--acc:var(--green)}#pg-producer{--acc:var(--red)}#pg-predict{--acc:var(--green)}
+.next{display:flex;justify-content:flex-end;margin-top:22px}
+.scen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.scen{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card .tag{font-size:15px;color:var(--muted)}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
+.pick .opts{display:flex;gap:6px;flex-wrap:wrap}
+.pick button{font:600 15px "Source Sans 3",sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:8px;padding:7px 12px;min-height:40px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pick button.right{background:var(--green);border-color:var(--green);color:#fffcf4}
+.pick button.wrong{background:var(--red);border-color:var(--red);color:#fffcf4}
+.mini{position:relative;height:250px;margin-top:6px}
+.mini>svg{position:absolute;inset:0;width:100%;height:100%}
+.res{font-size:16px}
+.res .nums{display:flex;gap:18px;flex-wrap:wrap;font-weight:700;margin-bottom:6px}
+.res .nums span{white-space:nowrap}
+.cs-t{color:var(--green)}.ps-t{color:var(--red)}
+.takeaway{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:18px 22px}
+.score{font-weight:700;margin-bottom:14px}
+svg text{font-family:"Source Sans 3",sans-serif}
+.ax{stroke:var(--ink);stroke-width:1.5}
+.tk{fill:var(--muted);font-size:13px}
+.axt{fill:var(--ink);font-size:14px;font-weight:600}
+.main,.other{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.old{stroke:var(--muted);stroke-width:2.5;stroke-dasharray:7 5}
+.pline{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4}
+.oldp{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 4}
+.lbl{font-size:14px;fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.crv{font-size:16px;font-weight:700}
+.dot{fill:var(--ink)}
+.hollow{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.c-bar{fill:var(--green);fill-opacity:.75}.p-bar{fill:var(--red);fill-opacity:.7}
+.c-base{fill:var(--green);fill-opacity:.28}.p-base{fill:var(--red);fill-opacity:.25}
+.c-strip{fill:var(--green)}.p-strip{fill:var(--red)}
+.c-area{fill:var(--green);fill-opacity:.22}.p-area{fill:var(--red);fill-opacity:.2}
+.faint{fill-opacity:.3}
+.gap{fill:var(--gold);fill-opacity:.75}
+.newtri{fill:var(--gold);fill-opacity:.9}
+@media(prefers-reduced-motion:no-preference){.fig rect{transition:none}}
+</style>
+
+<header class="band top"><div class="wrap">
+  <h1>Consumer and producer surplus</h1>
+  <p>Where the triangles come from, and why they grow or shrink when the curves shift.</p>
+  <nav class="tabs" role="tablist" aria-label="Pages">
+    <button role="tab" data-p="consumer" aria-selected="true"><b>1</b>Consumer surplus</button>
+    <button role="tab" data-p="producer" aria-selected="false"><b>2</b>Producer surplus</button>
+    <button role="tab" data-p="predict" aria-selected="false"><b>3</b>Predict the shift</button>
+  </nav>
+</div></header>
+
+<main>
+<div id="pg-consumer" class="page">
+  <section class="band"><div class="wrap">
+    <div class="q-card">
+      <h2>Start here: what would you pay?</h2>
+      <p class="lede">A new pair of trainers is in the shops for <b>£60</b>. What is the most you would be willing to pay for a pair?</p>
+      <form id="wtpForm">
+        <label for="wtp">Most I'd pay</label>
+        <span class="money">£<input id="wtp" type="number" min="0" max="999" inputmode="numeric" placeholder="e.g. 75"></span>
+        <button class="btn">Check</button>
+      </form>
+      <p id="wtpOut" class="out" hidden></p>
+    </div>
+  </div></section>
+  <div id="c-root"></div>
+  <section class="band"><div class="wrap next"><button class="btn" data-go="producer">Next: producer surplus →</button></div></section>
+</div>
+
+<div id="pg-producer" class="page" hidden>
+  <div id="p-root"></div>
+  <section class="band"><div class="wrap next"><button class="btn" data-go="predict">Next: predict the shift →</button></div></section>
+</div>
+
+<div id="pg-predict" class="page" hidden>
+  <section class="band"><div class="wrap">
+    <div class="head2">
+      <h2>Predict, then check</h2>
+      <p class="lede">The trainer market starts at £60 with 3 pairs sold. For each event, decide whether consumer surplus (CS) and producer surplus (PS) go up or down, then check on the diagram.</p>
+    </div>
+    <p class="score" id="score" aria-live="polite">0 of 8 predictions checked</p>
+    <div class="scen" id="scen"></div>
+    <div class="takeaway" id="takeaway" hidden>
+      <h3>Spot the pattern</h3>
+      <p>In all four cases CS and PS moved <b>the same way as quantity</b>. A shift to the right makes the market bigger, so there is more surplus to share. A shift to the left makes it smaller.</p>
+      <p>The price change tells you something different: who is helped or hurt by the price itself. When supply shifts right, the price falls but producers still gain, because their costs fell by more than the price did and they sell more.</p>
+      <p class="lede">This holds for parallel shifts of straight-line curves, like the ones here.</p>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=v=>{const r=Math.round(v*10)/10;return '£'+(Math.abs(r-Math.round(r))<1e-9?Math.round(r):r.toFixed(1));};
+const nq=v=>String(+v.toFixed(2));
+let hatchN=0;
+
+function chart(el,dom,paint,opt={}){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  el.appendChild(svg);
+  const draw=()=>{
+    const W=el.clientWidth,H=el.clientHeight;if(W<40)return;
+    const m={l:46,r:34,t:30,b:38};
+    const X=q=>m.l+q/dom.q*(W-m.l-m.r),Y=p=>H-m.b-p/dom.p*(H-m.t-m.b);
+    const g={
+      seg(f){const c=f(0),k=f(1)-c;let a=0,b=dom.q;if(k){const qa=(0-c)/k,qb=(dom.p-c)/k;a=Math.max(a,Math.min(qa,qb));b=Math.min(b,Math.max(qa,qb));}return[a,f(a),b,f(b)];},
+      line(f,cls,lab,lq){const[a,pa,b,pb]=g.seg(f);let s=`<line class="${cls}" x1="${X(a)}" y1="${Y(pa)}" x2="${X(b)}" y2="${Y(pb)}"/>`;if(lab)s+=`<text class="lbl crv" x="${X(lq)+8}" y="${Y(f(lq))+5}">${lab}</text>`;return s;},
+      poly(pts,cls){return `<polygon class="${cls}" points="${pts.map(([q,p])=>X(q).toFixed(1)+','+Y(p).toFixed(1)).join(' ')}"/>`;},
+      rect(q0,q1,p0,p1,cls){const y0=Y(Math.max(p0,p1)),y1=Y(Math.min(p0,p1));return `<rect class="${cls}" x="${X(q0)}" y="${y0}" width="${Math.max(0,X(q1)-X(q0))}" height="${Math.max(0,y1-y0)}"/>`;},
+      dot(q,p,cls='dot'){return `<circle class="${cls}" cx="${X(q)}" cy="${Y(p)}" r="5.5"/>`;},
+      text(q,p,s,dx=0,dy=0,anchor='start',cls='lbl'){return `<text class="${cls}" x="${X(q)+dx}" y="${Y(p)+dy}" text-anchor="${anchor}">${s}</text>`;},
+      hl(p,q,cls='pline'){return `<line class="${cls}" x1="${X(0)}" x2="${X(q)}" y1="${Y(p)}" y2="${Y(p)}"/>`;},
+      vl(q,p,cls='pline'){return `<line class="${cls}" x1="${X(q)}" x2="${X(q)}" y1="${Y(0)}" y2="${Y(p)}"/>`;}
+    };
+    const step=H<300||dom.p>140?40:20;
+    let ax=`<line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(dom.q)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${m.t-6}"/>`;
+    for(let p=step;p<=dom.p;p+=step)ax+=`<line class="ax" x1="${X(0)-4}" x2="${X(0)}" y1="${Y(p)}" y2="${Y(p)}"/><text class="tk" x="${X(0)-8}" y="${Y(p)+4}" text-anchor="end">£${p}</text>`;
+    const qs=W<420?2:1;
+    for(let q=qs;q<=dom.q;q+=qs)ax+=`<text class="tk" x="${X(q)}" y="${Y(0)+18}" text-anchor="middle">${q}</text>`;
+    ax+=`<text class="axt" x="${X(0)-8}" y="${m.t-12}">Price</text><text class="axt" x="${X(dom.q)}" y="${Y(0)+34}" text-anchor="end">${opt.qLabel||'Quantity (pairs)'}</text>`;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    svg.innerHTML=ax+paint(g);
+  };
+  const ro=new ResizeObserver(draw);ro.observe(el);
+  return draw;
+}
+
+const NS=[1,2,4,8,16];
+const CFG=[
+ {id:'c',side:'c',curve:q=>120-20*q,other:q=>30+10*q,dom:{q:6.5,p:130},curveLab:'D',curveQ:5.1,otherLab:'S',otherQ:6,
+  h:'Three buyers, one price',intro:'Everyone pays the market price of £60, but each buyer values the trainers differently. Reveal the buyers one at a time, starting with the keenest.',
+  agents:[{n:'Maya',r:'Trainer collector',v:100},{n:'Raj',r:'Well-paid lawyer',v:80},{n:'Tom',r:'Weekend runner',v:60}],
+  extra:{n:'Ella',r:'Sixth-form student',v:40},
+  vWord:'Would pay',calc:(v,P)=>`${fmt(v)} − ${fmt(P)}`,unit:'buyer',
+  gaps:'Look at the gaps between the bars and the demand curve. Real markets have thousands of buyers spread all along the curve. Add more buyers: the bars get thinner, the gaps shrink and the total creeps up towards the true figure.',
+  nLabel:'Buyers in the market',height:'(£120 − £60)',
+  tri:'Base = the 3 pairs sold. Height = from the market price (£60) up to where demand meets the price axis (£120).',
+  term:'Consumer surplus',def:'is the difference between the price consumers are willing to pay and the price they actually pay. On a diagram it is the area below the demand curve and above the price.',
+  sh:'What happens when the price falls?',sintro:'A new automated factory cuts the cost of making trainers, so supply shifts to the right. Drag the slider and watch the price fall from £60 to £40.',
+  tLabel:'Shift supply to the right',
+  r1:'Buyers already in the market pay less, so each bar gets a strip added to the bottom.',r2:'New buyers join because the trainers are now worth the price to them.',
+  eq:t=>{const a=30-30*t,Q=(120-a)/30;return{Q,P:120-20*Q,moved:q=>a+10*q};},
+  oldMoved:q=>30+10*q,movedLab:['S₁','S₂'],fixedLab:'D',movedQ:6,fixedQ:5.1},
+ {id:'p',side:'p',curve:q=>20*q,other:q=>120-20*q,dom:{q:7,p:170},curveLab:'S',curveQ:6.3,otherLab:'D',otherQ:5.3,
+  h:'Three firms, one price',intro:'Every firm receives the market price of £60, but each has different costs. The lowest price a firm will accept is what it costs to make a pair. Reveal the firms, starting with the cheapest.',
+  agents:[{n:'MegaStep',r:'Huge automated factory in China',v:20},{n:'Stride & Co',r:'Mid-sized factory in Portugal',v:40},{n:'Hampton Shoes',r:'Small UK workshop',v:60}],
+  extra:{n:'Studio Sole',r:'Hand-stitched boutique maker',v:80},
+  vWord:'Would accept',calc:(v,P)=>`${fmt(P)} − ${fmt(v)}`,unit:'firm',
+  gaps:'Again the bars leave gaps, this time between the supply curve and the bottom of each bar. Add more firms and the bars fill the space above supply and below the price.',
+  nLabel:'Firms in the market',height:'(£60 − £0)',
+  tri:'Base = the 3 pairs sold. Height = from where supply meets the price axis (£0) up to the market price (£60).',
+  term:'Producer surplus',def:'is the difference between the price producers are willing to accept and the price they actually receive. On a diagram it is the area above the supply curve and below the price.',
+  sh:'What happens when the price rises?',sintro:'A footballer wears the trainers in a cup final, so demand shifts to the right. Drag the slider and watch the price rise from £60 to £80.',
+  tLabel:'Shift demand to the right',
+  r1:'Firms already selling get a higher price, so each bar gets a strip added to the top.',r2:'New firms join because the price now covers their costs.',
+  eq:t=>{const b=120+40*t;return{Q:b/40,P:b/2,moved:q=>b-20*q};},
+  oldMoved:q=>120-20*q,movedLab:['D₁','D₂'],fixedLab:'S',movedQ:6.6,fixedQ:6.3}
+];
+
+function tpl(c){return `
+<section class="band"><div class="wrap">
+ <div class="head2"><h2>${c.h}</h2><p class="lede">${c.intro}</p></div>
+ <div class="two">
+  <div class="panel"><div class="fig" id="${c.id}-fig" role="img" aria-label="Diagram with a bar for each ${c.unit}"></div></div>
+  <div><div class="agents" id="${c.id}-agents"></div><p class="total" id="${c.id}-total" aria-live="polite"></p></div>
+ </div>
+ <div class="more" id="${c.id}-more" hidden>
+  <div class="two">
+   <div>
+    <h3>Why the bars are not the whole story</h3>
+    <p>${c.gaps}</p>
+    <button class="btn ghost" id="${c.id}-gapsBtn" aria-pressed="false">Show the gaps</button>
+    <label class="rlabel" for="${c.id}-n">${c.nLabel}: <b id="${c.id}-nOut">3</b></label>
+    <input type="range" id="${c.id}-n" min="0" max="4" step="1" value="0">
+    <div class="readout"><div><span>Bars add up to</span><b id="${c.id}-bars">£60</b></div><div><span>Whole triangle</span><b id="${c.id}-triV">?</b></div></div>
+   </div>
+   <div class="defbox">
+    <h3>The whole market: one triangle</h3>
+    <p>The accurate way to measure the whole market's surplus is to find the area of the triangle. Have a go at the base and height first.</p>
+    <button class="btn" id="${c.id}-triBtn">Work out the triangle</button>
+    <div id="${c.id}-triBox" hidden>
+     <p class="formula">½ × base × height<br>= ½ × 3 × ${c.height}<br>= <b>£90</b></p>
+     <p>${c.tri}</p>
+     <p class="def"><b>${c.term}</b> ${c.def}</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</div></section>
+<section class="band alt"><div class="wrap">
+ <div class="head2"><h2>${c.sh}</h2><p class="lede">${c.sintro}</p></div>
+ <div class="two">
+  <div class="panel"><div class="fig" id="${c.id}-fig2" role="img" aria-label="Diagram showing the shift and the change in surplus"></div></div>
+  <div>
+   <label class="rlabel" for="${c.id}-t" style="margin-top:0">${c.tLabel}</label>
+   <input type="range" id="${c.id}-t" min="0" max="100" value="0">
+   <div class="bigprice"><span>Price</span><b id="${c.id}-p2">£60</b><span>Quantity</span><b id="${c.id}-q2">3</b></div>
+   <div class="seg" role="group" aria-label="View" id="${c.id}-view"><button aria-pressed="true" data-v="bars">Each ${c.unit}</button><button aria-pressed="false" data-v="tri">Whole market</button></div>
+   <div class="read" id="${c.id}-read" aria-live="polite"></div>
+   <ul class="keys"><li><i class="k1"></i>${c.r1}</li><li><i class="k2"></i>${c.r2}</li></ul>
+  </div>
+ </div>
+</div></section>`;}
+
+function build(c){
+  $('#'+c.id+'-root').innerHTML=tpl(c);
+  const f=c.curve,P=60,a0=f(0),bar=c.side+'-bar',area=c.side+'-area';
+  const st={rev:0,n:1,gaps:false,tri:false,t:0,view:'bars'};
+  const barsSum=n=>{let s=0;for(let j=1;j<=3*n;j++)s+=Math.abs(P-f(j/n))/n;return s;};
+  const lblDy=c.side==='c'?-10:18;
+
+  const draw1=chart($(`#${c.id}-fig`),c.dom,g=>{
+    let s='';
+    if(st.tri)s+=g.poly([[0,a0],[0,P],[3,P]],area);
+    const n=st.rev>=3?st.n:1,pad=n===1?.05:0;
+    for(let j=1;j<=3*n;j++){
+      if(n===1&&j>st.rev)continue;
+      const q0=(j-1)/n,q1=j/n,v=f(q1);
+      s+=g.rect(q0+pad,q1-pad,P,v,bar+(st.tri?' faint':''));
+      if(st.gaps)s+=g.poly([[q0,f(q0)],[q1,v],[q0,v]],'gap');
+    }
+    s+=g.line(c.other,'other',c.otherLab,c.otherQ)+g.line(f,'main',c.curveLab,c.curveQ)+g.hl(P,3);
+    s+=g.text(0,P,'£60 market price',6,c.side==='c'?18:-8);
+    if(n===1)for(let k=1;k<=st.rev;k++){const a=c.agents[k-1];s+=g.dot(k,f(k))+g.text(k,f(k),`${a.n} ${fmt(a.v)}`,8,lblDy);}
+    return s;
+  });
+
+  const box=$(`#${c.id}-agents`);
+  box.innerHTML=c.agents.map((a,i)=>`<div class="agent${i?' wait':''}" id="${c.id}-a${i}"><div><div class="nm">${a.n}</div><div class="rl">${a.r}</div></div><button class="btn ghost" ${i?'disabled':''}>Reveal</button><div class="calc" hidden></div></div>`).join('');
+  const totalEl=$(`#${c.id}-total`);
+  c.agents.forEach((a,i)=>{
+    const card=$(`#${c.id}-a${i}`),btn=card.querySelector('button'),calc=card.querySelector('.calc');
+    btn.addEventListener('click',()=>{
+      st.rev=i+1;btn.hidden=true;calc.hidden=false;
+      const sv=Math.abs(P-a.v);
+      calc.innerHTML=`${c.vWord} <b>${fmt(a.v)}</b>. Surplus: ${c.calc(a.v,P)} = <b>${fmt(sv)}</b>${sv===0?' (only just worth it)':''}`;
+      const nx=$(`#${c.id}-a${i+1}`);if(nx){nx.classList.remove('wait');nx.querySelector('button').disabled=false;}
+      const parts=c.agents.slice(0,i+1).map(x=>fmt(Math.abs(P-x.v)));
+      totalEl.innerHTML=`Total so far: ${parts.join(' + ')} = <b>${fmt(c.agents.slice(0,i+1).reduce((s,x)=>s+Math.abs(P-x.v),0))}</b>`;
+      if(i===2)$(`#${c.id}-more`).hidden=false;
+      draw1();
+    });
+  });
+  const gb=$(`#${c.id}-gapsBtn`);
+  gb.addEventListener('click',()=>{st.gaps=!st.gaps;gb.setAttribute('aria-pressed',st.gaps);gb.textContent=st.gaps?'Hide the gaps':'Show the gaps';draw1();});
+  $(`#${c.id}-n`).addEventListener('input',e=>{st.n=NS[+e.target.value];$(`#${c.id}-nOut`).textContent=3*st.n;$(`#${c.id}-bars`).textContent=fmt(barsSum(st.n));draw1();});
+  $(`#${c.id}-triBtn`).addEventListener('click',e=>{st.tri=true;e.target.hidden=true;$(`#${c.id}-triBox`).hidden=false;$(`#${c.id}-triV`).textContent='£90';draw1();});
+
+  const draw2=chart($(`#${c.id}-fig2`),c.dom,g=>{
+    const e=c.eq(st.t),d=Math.abs(e.P-P);let s='';
+    if(st.view==='tri'){
+      s+=g.poly([[0,a0],[0,P],[3,P]],area);
+      if(d>.05)s+=g.rect(0,3,P,e.P,c.side+'-strip');
+    }else{
+      for(let k=1;k<=3;k++){s+=g.rect(k-1+.05,k-.05,P,f(k),c.side+'-base');if(d>.05)s+=g.rect(k-1+.05,k-.05,P,e.P,c.side+'-strip');}
+    }
+    if(d>.05)s+=g.poly([[3,P],[3,e.P],[e.Q,e.P]],'newtri');
+    if(d>.05)s+=g.line(c.oldMoved,'old',c.movedLab[0],c.movedQ)+g.hl(P,3,'oldp');
+    s+=g.line(e.moved,'other',d>.05?c.movedLab[1]:c.movedLab[0],c.movedQ)+g.line(f,'main',c.fixedLab,c.fixedQ)+g.hl(e.P,e.Q)+g.vl(e.Q,e.P);
+    s+=(d>.05?g.dot(3,P,'hollow'):'')+g.dot(e.Q,e.P);
+    if(st.view==='bars'){
+      for(let k=1;k<=3;k++)s+=g.text(k-.5,Math.max(P,f(k)),c.agents[k-1].n.split(' ')[0],0,-8,'middle');
+      if(e.Q>3.99)s+=g.text(4,f(4),c.extra.n,10,c.side==='c'?-8:-10);
+    }
+    return s;
+  });
+  const read=$(`#${c.id}-read`);
+  const upd2=()=>{
+    const e=c.eq(st.t),d=Math.abs(e.P-P);
+    $(`#${c.id}-p2`).textContent=fmt(e.P);$(`#${c.id}-q2`).textContent=nq(e.Q);
+    if(st.view==='bars'){
+      let rows=c.agents.map(a=>`<tr><td>${a.n}</td><td class="n">${fmt(Math.abs(P-a.v))}</td><td class="n${d>.05?' up':''}">${fmt(Math.abs(e.P-a.v))}</td></tr>`).join('');
+      const joined=e.Q>3.99;
+      rows+=`<tr><td>${c.extra.n}<br><span class="lede" style="font-size:14px">${c.extra.r}, ${c.vWord.toLowerCase()} ${fmt(c.extra.v)}</span></td><td class="n">not buying</td><td class="n">${joined?'joins, £0':(c.side==='c'?'not buying':'not selling')}</td></tr>`;
+      read.innerHTML=`<table><thead><tr><th>${c.unit[0].toUpperCase()+c.unit.slice(1)}</th><th class="n">At £60</th><th class="n">At ${fmt(e.P)}</th></tr></thead><tbody>${rows}</tbody></table><p class="lede" style="margin-top:8px;font-size:15px">${c.extra.n} only just ${c.side==='c'?'buys':'sells'} at ${fmt(c.extra.v)}, so gets no surplus. In a real market, lots of ${c.unit}s sit between £60 and ${fmt(c.extra.v)}: together they make the gold triangle.</p>`;
+    }else{
+      const ex=3*d,nw=.5*(e.Q-3)*d,after=.5*e.Q*Math.abs(a0-e.P);
+      read.innerHTML=`<table><tbody>
+       <tr><td>Before</td><td>½ × 3 × £60</td><td class="n">£90</td></tr>
+       <tr><td>Existing ${c.unit}s</td><td>3 × ${fmt(d)}</td><td class="n up">+${fmt(ex)}</td></tr>
+       <tr><td>New ${c.unit}s</td><td>½ × ${nq(e.Q-3)} × ${fmt(d)}</td><td class="n up">+${fmt(nw)}</td></tr>
+       <tr class="sum"><td>After</td><td>½ × ${nq(e.Q)} × ${fmt(Math.abs(a0-e.P))}</td><td class="n">${fmt(after)}</td></tr></tbody></table>`;
+    }
+    draw2();
+  };
+  $(`#${c.id}-t`).addEventListener('input',e=>{st.t=e.target.value/100;upd2();});
+  $(`#${c.id}-view`).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.view=b.dataset.v;$(`#${c.id}-view`).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd2();}));
+  upd2();
+}
+CFG.forEach(build);
+
+$('#wtpForm').addEventListener('submit',e=>{
+  e.preventDefault();const v=Math.round(+$('#wtp').value);const o=$('#wtpOut');
+  if(!$('#wtp').value||v<0){o.hidden=false;o.textContent='Type an amount in pounds first.';return;}
+  o.hidden=false;
+  o.textContent=v>60?`At £60 you'd buy, and you'd get £${v-60} of extra value on top of what you pay. That £${v-60} is your consumer surplus.`:v===60?`You'd only just buy at £60, with nothing extra to spare. Your consumer surplus is £0: you're the marginal buyer.`:`At £60 you wouldn't buy, so you're not in this market yet. If the price fell to £${v} or less, you'd join it.`;
+});
+
+const SC=[
+ {t:'A new automated factory opens',x:'Robots cut the cost of making each pair.',k:'S',to:0,
+  why:'Supply shifts right. Price falls to £40 and 4 pairs are sold. Consumers pay less and more of them buy. Producers gain too, even at a lower price: their costs fell by more than the price did, and they sell more.'},
+ {t:'The price of rubber soars',x:'Every pair now costs more to make.',k:'S',to:60,
+  why:'Supply shifts left. Price rises to £80 but only 2 pairs are sold. Consumers pay more and some are priced out. Producers lose too: the higher price does not cover their higher costs, and they sell fewer.'},
+ {t:'A footballer scores in them',x:'The trainers go viral after a cup final.',k:'D',to:150,
+  why:'Demand shifts right. Price rises to £70 and 4 pairs are sold. Producers get a higher price and sell more. Consumers gain too: buyers now value the trainers more, and more of them buy.'},
+ {t:'A recession hits',x:'Incomes fall, and trainers are a normal good.',k:'D',to:90,
+  why:'Demand shifts left. Price falls to £50 and only 2 pairs are sold. Producers get a lower price and sell less. Consumers lose too: they value the trainers less and fewer buy.'}
+];
+const base=(Da,Sa)=>{const Q=(Da-Sa)/30,P=Da-20*Q;return{Q,P,CS:.5*Q*(Da-P),PS:.5*Q*(P-Sa)};};
+const B=base(120,30);let checked=0,right=0;
+$('#scen').innerHTML=SC.map((s,i)=>`<article class="card" id="sc${i}">
+  <h3>${s.t}</h3><p class="tag">${s.x}</p>
+  <div class="pick"><span class="cs-t"><b>CS</b></span><div class="opts" data-m="CS"><button aria-pressed="false" data-v="up">Goes up</button><button aria-pressed="false" data-v="down">Goes down</button></div>
+  <span class="ps-t"><b>PS</b></span><div class="opts" data-m="PS"><button aria-pressed="false" data-v="up">Goes up</button><button aria-pressed="false" data-v="down">Goes down</button></div></div>
+  <div><button class="btn chk" disabled>Check on the diagram</button></div>
+  <div class="mini" hidden></div><div class="res" hidden></div></article>`).join('');
+SC.forEach((s,i)=>{
+  const card=$('#sc'+i),pick={},chk=card.querySelector('.chk');
+  const Da=s.k==='D'?s.to:120,Sa=s.k==='S'?s.to:30,A=base(Da,Sa);
+  const ans={CS:A.CS>B.CS?'up':'down',PS:A.PS>B.PS?'up':'down'};
+  card.querySelectorAll('.opts').forEach(o=>o.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    if(chk.dataset.done)return;pick[o.dataset.m]=b.dataset.v;o.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));chk.disabled=!(pick.CS&&pick.PS);
+  })));
+  chk.addEventListener('click',()=>{
+    chk.dataset.done=1;chk.hidden=true;
+    card.querySelectorAll('.opts').forEach(o=>{const m=o.dataset.m;o.querySelectorAll('button').forEach(b=>{if(b.dataset.v===ans[m])b.classList.add('right');else if(b.dataset.v===pick[m])b.classList.add('wrong');});});
+    const n=(pick.CS===ans.CS)+(pick.PS===ans.PS);right+=n;checked+=2;
+    $('#score').textContent=`${right} of ${checked} predictions right so far`+(checked<8?'':'. All done!');
+    const mini=card.querySelector('.mini'),res=card.querySelector('.res');mini.hidden=false;res.hidden=false;
+    chart(mini,{q:6,p:160},g=>{
+      const D=q=>Da-20*q,S=q=>Sa+10*q;
+      let x=g.poly([[0,Da],[0,A.P],[A.Q,A.P]],'c-area')+g.poly([[0,Math.max(Sa,0)],[0,A.P],[A.Q,A.P]],'p-area');
+      x+=s.k==='D'?g.line(q=>120-20*q,'old','D₁',4.6)+g.line(D,'main','D₂',s.to>120?5.6:3.6)+g.line(S,'other','S',5.2)
+                  :g.line(q=>30+10*q,'old','S₁',5)+g.line(S,'main','S₂',s.to>30?4.6:5.6)+g.line(D,'other','D',4.6);
+      x+=g.hl(A.P,A.Q)+g.vl(A.Q,A.P)+g.dot(3,60,'hollow')+g.dot(A.Q,A.P);
+      x+=g.text(.12,A.P+(Da-A.P)*.3,'CS',0,4,'start','lbl cs-l')+g.text(.12,A.P-(A.P-Sa)*.45,'PS',0,4,'start','lbl');
+      return x;
+    },{qLabel:'Quantity'})();
+    const arrow=(a,b)=>`${fmt(a)} → ${fmt(b)}`;
+    res.innerHTML=`<div class="nums"><span class="cs-t">CS ${arrow(B.CS,A.CS)}</span><span class="ps-t">PS ${arrow(B.PS,A.PS)}</span></div><p>${n===2?'<b>Both right.</b> ':n===1?'<b>One right.</b> ':'<b>Not this time.</b> '}${s.why}</p>`;
+    if(checked===8)$('#takeaway').hidden=false;
+  });
+});
+
+const tabs=[...document.querySelectorAll('.tabs button')];
+const show=p=>{if(!['consumer','producer','predict'].includes(p))p='consumer';tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.page').forEach(pg=>pg.hidden=pg.id!=='pg-'+p);};
+tabs.forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.p;}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.go;window.scrollTo(0,0);}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+
+<script data-goatcounter="https://rgsg-exchange.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

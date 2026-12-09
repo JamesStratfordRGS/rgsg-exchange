@@ -1,0 +1,269 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Source+Serif+4:wght@400&display=swap">
+<style id="rgsg-back-style">.rgsg-back{border-top:5px solid #1D4A36;border-bottom:1px solid #DCD1BA;background:#FAF6EC;font-family:"Source Serif 4",Georgia,serif;font-size:15px;line-height:1.4;position:relative;z-index:20}
+.rgsg-back div{max-width:1200px;margin:0 auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rgsg-back a{color:#1D4A36;text-decoration:none;font-family:"EB Garamond",Garamond,serif;font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.rgsg-back a:hover{text-decoration:underline;text-underline-offset:3px}.rgsg-back a:focus-visible{outline:2px solid #A8191F;outline-offset:3px}
+.rgsg-back span{color:#5E574B;font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em}.rgsg-back span b{color:#A8191F;font-weight:400}</style>
+</head><body>
+<nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-1.html">← The RGSG Exchange</a><span>Economics · Theme 1 · <b>§ 1.2</b></span></div></nav>
+
+<title>Price Mechanism Bakery</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and scholarly (RGSG Exchange house style)
+   IDEA the village bakery counter, watched in slow motion one step at a time
+   PICTURE the live supply and demand diagram beside a counter strip of loaves and families
+   COLOUR cream ground, ink, dark green (incentive), red (signal), gold (rationing)
+   TYPE Source Serif 4 headings + Source Sans 3 text
+   LAYOUT laptop: diagram left, story step right, counter strip under both; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2e4,#121a15);--paper:light-dark(#fffcf4,#1a251f);--ink:light-dark(#1b1b18,#efe9da);--muted:light-dark(#5e5c53,#b3ad9e);--line:light-dark(#ddd3bb,#34443a);--green:light-dark(#1d5236,#76c497);--red:light-dark(#a01f2b,#f08088);--gold:light-dark(#b07d0c,#e5b64a);--soft:light-dark(#efe8d4,#1f2c25);--loaf:light-dark(#c98b3c,#d9a25a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:clamp(24px,2.6vw,30px)}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(24px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--green);color:#fffcf4}
+.top h1{color:#fffcf4}.top p{color:#e3eadf;margin:6px 0 0;max-width:62ch}
+.alt{background:var(--soft)}
+.head2{margin-bottom:18px;max-width:72ch}
+.lede{color:var(--muted);margin-top:6px}
+.match{display:grid;gap:12px}
+.mrow{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}
+@media(max-width:720px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button,.btn,.seg button{font:600 15px "Source Sans 3",sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:8px;padding:8px 13px;min-height:42px;cursor:pointer}
+.opts button:hover,.seg button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.opts button.right{background:var(--green);border-color:var(--green);color:#fffcf4}
+.opts button.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.mrow .fb{grid-column:1/-1;font-size:15px;color:var(--muted);margin:0}
+.done{margin-top:14px;font-weight:600}
+.btn{background:var(--green);border-color:var(--green);color:#fffcf4;font-size:16px;padding:10px 18px;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:9px;overflow:hidden;margin-bottom:18px;flex-wrap:wrap}
+.seg button{border:0;border-radius:0;font-size:16px;padding:10px 16px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px}
+.fig{position:relative;height:clamp(320px,40vw,420px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stepcard{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-height:300px;display:flex;flex-direction:column}
+.stepno{color:var(--muted);font-size:15px;font-weight:600}
+.badge{display:inline-block;font-weight:700;font-size:14px;color:#fffcf4;border-radius:5px;padding:2px 9px;margin:8px 0 6px;align-self:flex-start}
+.b-signal{background:var(--red)}.b-ration{background:var(--gold)}.b-incent{background:var(--green)}
+.stepcard h3{margin-top:4px}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 10px}
+.facts div span{display:block;color:var(--muted);font-size:14px}
+.facts b{font:700 26px "Source Serif 4",serif;font-variant-numeric:tabular-nums}
+.note{border-top:1px solid var(--line);padding-top:10px;margin-top:4px;font-size:16px}
+.nav{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.counter{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:12px}
+.crow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr)}}
+.crow>span{font-weight:600}
+.toks{display:flex;flex-wrap:wrap;gap:6px}
+.loaf{width:34px;height:22px;border-radius:12px 12px 6px 6px;background:var(--loaf);position:relative}
+.loaf::after{content:"";position:absolute;inset:6px 8px auto;height:2px;border-top:2px solid color-mix(in srgb,var(--paper) 55%,transparent);border-bottom:0;box-shadow:0 5px 0 -0px color-mix(in srgb,var(--paper) 40%,transparent)}
+.loaf.unsold{outline:2.5px solid var(--red);outline-offset:2px}
+.fam{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 12px "Source Sans 3",sans-serif;border:2px solid var(--green);background:var(--green);color:#fffcf4}
+.fam.new{background:transparent;color:var(--green);border-style:dashed}
+.fam.none{background:transparent;color:var(--red);border-color:var(--red)}
+.fam.potato{background:var(--gold);border-color:var(--gold)}
+.fam.tempt{background:var(--green);box-shadow:0 0 0 3px var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .fam{width:18px;height:18px;font-size:0;border-width:2px}
+.legend .loaf{width:22px;height:14px}
+.tip{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px}
+svg text{font-family:"Source Sans 3",sans-serif}
+.ax{stroke:var(--ink);stroke-width:1.5}
+.tk{fill:var(--muted);font-size:13px}
+.axt{fill:var(--ink);font-size:14px;font-weight:600}
+.cv{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.old{stroke:var(--muted);stroke-width:2.5;stroke-dasharray:7 5}
+.guide{stroke:var(--ink);stroke-width:1.3;stroke-dasharray:4 4}
+.lbl{font-size:14px;fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.crv{font-size:16px;font-weight:700}
+.dot{fill:var(--ink)}.hollow{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.gapline{stroke:var(--red);stroke-width:6;stroke-linecap:round}
+.gapt{fill:var(--red)}
+.arr-g{stroke:var(--green);stroke-width:4;fill:none}.arr-y{stroke:var(--gold);stroke-width:4;fill:none}.arr-k{stroke:var(--muted);stroke-width:3;fill:none}
+.tri{fill:var(--gold);fill-opacity:.16}
+</style>
+
+<header class="band top"><div class="wrap">
+  <h1>The village bakery</h1>
+  <p>The price mechanism in slow motion: how signalling, rationing and incentives move a market from one equilibrium to the next.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <div class="head2"><h2>First, match the functions</h2><p class="lede">Pick the function of price that each description belongs to.</p></div>
+  <div class="match" id="match"></div>
+  <p class="done" id="matchDone" hidden>All three matched. Now watch them happen in the bakery below.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="head2"><h2>One day in the bakery, slowed right down</h2><p class="lede">Step through the story. Pick a story first: a rise in demand that causes a shortage, or a fall in costs that causes a surplus.</p></div>
+  <div class="seg" role="group" aria-label="Story" id="storySeg">
+    <button aria-pressed="true" data-s="A">Story 1: new families arrive</button>
+    <button aria-pressed="false" data-s="B">Story 2: a new oven</button>
+  </div>
+  <div class="two">
+    <div class="panel"><div class="fig" id="fig" role="img" aria-label="Supply and demand diagram for bread"></div></div>
+    <div class="stepcard" aria-live="polite">
+      <div class="stepno" id="stepNo"></div>
+      <span class="badge" id="badge" hidden></span>
+      <h3 id="stepTitle"></h3>
+      <div class="facts"><div><span>Price per loaf</span><b id="fP"></b></div><div><span>Loaves baked</span><b id="fS"></b></div><div><span>Loaves wanted</span><b id="fD"></b></div></div>
+      <p id="stepText"></p>
+      <p class="note" id="stepNote" hidden></p>
+      <div class="nav"><button class="btn ghost" id="back">← Back</button><button class="btn" id="next">Next →</button><div class="dots" id="dots"></div></div>
+    </div>
+  </div>
+  <div class="counter">
+    <div class="crow"><span>On the shelf</span><div class="toks" id="loaves"></div></div>
+    <div class="crow"><span>Families</span><div class="toks" id="fams"></div></div>
+    <div class="legend"><span><i class="fam"></i>Bought a loaf</span><span><i class="fam new"></i>Just arrived</span><span><i class="fam none"></i>Went without</span><span><i class="fam potato"></i>Switched to potatoes</span><span><i class="fam tempt"></i>Tempted in by the lower price</span><span><i class="loaf unsold"></i>Unsold loaf</span></div>
+  </div>
+  <div class="tip">
+    <h3>Exam tip</h3>
+    <p>Rationing belongs in a story where the price <b>rises</b> because of a shortage. When the price <b>falls</b> because of a surplus, nobody is priced out, so it is fine to tell the story with signalling and incentives only.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const DEFS=[
+ {f:'Signalling',d:'A shortage or surplus at the current price tells buyers and sellers that something has changed, so the price moves. The new price shows where resources are wanted.'},
+ {f:'Rationing',d:'When a good is scarce, a rising price chokes off some demand, so the good goes to the people most willing and able to pay for it.'},
+ {f:'Incentive',d:'A change in price changes behaviour. A higher price makes it more profitable to produce more, so firms extend supply. A lower price makes it better value to buy, so demand extends.'}
+];
+const order=[2,0,1];
+$('#match').innerHTML=order.map(i=>`<div class="mrow" data-a="${DEFS[i].f}"><p style="margin:0">${DEFS[i].d}</p><div class="opts">${DEFS.map(x=>`<button>${x.f}</button>`).join('')}</div><p class="fb" hidden></p></div>`).join('');
+let matched=0;
+document.querySelectorAll('.mrow').forEach(r=>r.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  if(r.dataset.ok)return;const fb=r.querySelector('.fb');fb.hidden=false;
+  if(b.textContent===r.dataset.a){b.classList.add('right');r.dataset.ok=1;fb.textContent='Correct.';matched++;if(matched===3)$('#matchDone').hidden=false;}
+  else{b.classList.add('wrong');fb.textContent='Not quite. Try another.';}
+})));
+
+const D1=q=>(14-q)/2,D2=q=>(17-q)/2,S1=q=>(q-2)/4,S2=q=>(q-5)/4;
+const money=p=>'£'+p.toFixed(2);
+const STORIES={
+ A:[
+  {t:'A normal day',P:2,S:10,D:10,x:'The village bakery sells bread at £2.00 a loaf. Ten families want a loaf each day, and the baker bakes exactly ten. Every loaf sells and nobody goes without: the market is in equilibrium.',
+   loaves:{n:10},fams:'g'.repeat(10)},
+  {t:'Overnight, three families move in',P:2,S:10,D:'?',x:'Demand shifts right from D₁ to D₂: at every price, three more loaves are wanted. But the baker doesn\'t know about the new families yet, so he bakes his usual ten loaves at £2.00.',
+   loaves:{n:10},fams:'g'.repeat(10)+'nnn'},
+  {t:'A queue at the door',b:['Signalling','signal'],P:2,S:10,D:13,x:'Thirteen families want bread at £2.00, but there are only ten loaves. Three families go home empty-handed: a shortage of 3. The queue signals to the baker that bread is in demand, so tomorrow he raises the price.',
+   note:'On the diagram, the signal is the horizontal gap between supply and demand at the old price: the base of the triangle.',loaves:{n:10},fams:'g'.repeat(10)+'xxx'},
+  {t:'Some families switch to potatoes',b:['Rationing','ration'],P:2.5,S:10,D:12,x:'At £2.50, bread is rationed to the families most willing and able to pay. One family decides bread is no longer worth it and buys potatoes instead. Quantity demanded contracts along D₂ from 13 to 12.',
+   loaves:{n:10},fams:'g'.repeat(10)+'xx'+'p'},
+  {t:'The baker bakes more',b:['Incentive','incent'],P:2.5,S:12,D:12,x:'The higher price makes extra loaves more profitable, which gives the baker an incentive to produce more. He gets up earlier and extends supply along S from 10 to 12 loaves.',
+   loaves:{n:12},fams:'g'.repeat(12)+'p'},
+  {t:'A new equilibrium',P:2.5,S:12,D:12,x:'At £2.50 the baker bakes 12 loaves and 12 families buy one. The market clears again. Compared with the start, the price is higher and two more families are buying bread: three arrived, and one switched to potatoes.',
+   loaves:{n:12},fams:'g'.repeat(12)+'p'}
+ ],
+ B:[
+  {t:'A normal day',P:2,S:10,D:10,x:'The village bakery sells bread at £2.00 a loaf. Ten families want a loaf each day, and the baker bakes exactly ten. The market is in equilibrium.',
+   loaves:{n:10},fams:'g'.repeat(10)},
+  {t:'The baker buys a new oven',P:2,S:13,D:'?',x:'The new oven cuts the cost of baking each loaf, so supply shifts right from S₁ to S₂. At £2.00 the baker now bakes thirteen loaves. Nothing has changed for the villagers.',
+   loaves:{n:13},fams:'g'.repeat(10)},
+  {t:'Unsold bread at closing time',b:['Signalling','signal'],P:2,S:13,D:10,x:'Only ten families buy. Three loaves are left on the shelf: a surplus of 3. The unsold bread signals to the baker that his price is too high, so tomorrow he cuts it.',
+   note:'The signal is again the horizontal gap at the old price, but this time supply is bigger than demand.',loaves:{n:13,u:3},fams:'g'.repeat(10)},
+  {t:'Bargain bread',b:['Incentive','incent'],P:1.5,S:13,D:11,x:'At £1.50, bread is better value. That is an incentive for consumers: one more family starts buying bread each day. Quantity demanded extends along D from 10 to 11.',
+   loaves:{n:13,u:2},fams:'g'.repeat(10)+'t'},
+  {t:'The baker bakes less',b:['Incentive','incent'],P:1.5,S:11,D:11,x:'At the lower price, the last couple of loaves are no longer worth the baker\'s time and flour. Supply contracts along S₂ from 13 to 11 loaves.',
+   loaves:{n:11},fams:'g'.repeat(10)+'t'},
+  {t:'A new equilibrium',P:1.5,S:11,D:11,x:'At £1.50 the baker bakes 11 loaves and sells all 11. The market clears again, at a lower price and with one more family buying bread.',
+   note:'No rationing here. When the price falls, nobody is priced out, so it is fine to leave the rationing function out of this story.',loaves:{n:11},fams:'g'.repeat(10)+'t'}
+ ]
+};
+let story='A',step=0;
+
+const fig=$('#fig');
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');fig.appendChild(svg);
+const dom={q:18,p:4};
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(W<40)return;
+  const m={l:50,r:34,t:30,b:40};
+  const X=q=>m.l+q/dom.q*(W-m.l-m.r),Y=p=>H-m.b-p/dom.p*(H-m.t-m.b);
+  const line=(f,cls,lab,lq)=>{const c=f(0),k=f(1)-c;const qa=(0-c)/k,qb=(dom.p-c)/k;const a=Math.max(0,Math.min(qa,qb)),b=Math.min(dom.q,Math.max(qa,qb));return `<line class="${cls}" x1="${X(a)}" y1="${Y(f(a))}" x2="${X(b)}" y2="${Y(f(b))}"/>`+(lab?`<text class="lbl crv" x="${X(lq)+8}" y="${Y(f(lq))+5}">${lab}</text>`:'');};
+  const dot=(q,p,c='dot')=>`<circle class="${c}" cx="${X(q)}" cy="${Y(p)}" r="6"/>`;
+  const guide=(q,p)=>`<line class="guide" x1="${X(0)}" x2="${X(q)}" y1="${Y(p)}" y2="${Y(p)}"/><line class="guide" x1="${X(q)}" x2="${X(q)}" y1="${Y(0)}" y2="${Y(p)}"/>`;
+  const arrow=(q0,p0,q1,p1,cls,mk)=>`<line class="${cls}" x1="${X(q0)}" y1="${Y(p0)}" x2="${X(q1)}" y2="${Y(p1)}" marker-end="url(#${mk})"/>`;
+  const txt=(q,p,s,dx,dy,cls='lbl',a='start')=>`<text class="${cls}" x="${X(q)+dx}" y="${Y(p)+dy}" text-anchor="${a}">${s}</text>`;
+  let s=`<defs>${['g','y','k'].map(c=>`<marker id="m${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--${c==='g'?'green':c==='y'?'gold':'muted'})"/></marker>`).join('')}</defs>`;
+  s+=`<line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(dom.q)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${m.t-6}"/>`;
+  for(let p=.5;p<=dom.p;p+=.5)s+=`<text class="tk" x="${X(0)-8}" y="${Y(p)+4}" text-anchor="end">£${p.toFixed(2)}</text>`;
+  for(let q=2;q<=dom.q;q+=W<480?4:2)s+=`<text class="tk" x="${X(q)}" y="${Y(0)+18}" text-anchor="middle">${q}</text>`;
+  s+=`<text class="axt" x="${X(0)-8}" y="${m.t-12}">Price</text><text class="axt" x="${X(dom.q)}" y="${Y(0)+34}" text-anchor="end">Loaves per day</text>`;
+  const st=step;
+  if(story==='A'){
+    if(st>=5)s+=`<polygon class="tri" points="${X(10)},${Y(2)} ${X(13)},${Y(2)} ${X(12)},${Y(2.5)}"/>`;
+    s+=line(S1,'cv','S',16);
+    if(st>=1){s+=line(D1,'old','D₁',7.6)+line(D2,'cv','D₂',11);if(st===1)s+=arrow(8,3,10.6,3,'arr-k','mk');}
+    else s+=line(D1,'cv','D',7.6);
+    if(st===0)s+=guide(10,2);
+    if(st>=2){s+=`<line class="guide" x1="${X(0)}" x2="${X(13)}" y1="${Y(2)}" y2="${Y(2)}"/><line class="gapline" x1="${X(10)}" x2="${X(13)}" y1="${Y(2)}" y2="${Y(2)}"/>`+txt(11.5,2,'Shortage of 3',0,24,'lbl gapt','middle');}
+    if(st>=3){s+=`<line class="guide" x1="${X(0)}" x2="${X(12)}" y1="${Y(2.5)}" y2="${Y(2.5)}"/>`+arrow(13,2,12.25,2.38,'arr-y','my');}
+    if(st>=4)s+=arrow(10,2,11.6,2.4,'arr-g','mg');
+    s+=dot(10,2,st>=1?'hollow':'dot');
+    if(st>=2)s+=dot(13,2,'hollow');
+    if(st>=5)s+=guide(12,2.5)+dot(12,2.5)+txt(12,2.5,'New equilibrium',-10,-12,'lbl','end');
+    if(st===0)s+=txt(10,2,'Equilibrium',-10,-12,'lbl','end');
+  }else{
+    if(st>=5)s+=`<polygon class="tri" points="${X(10)},${Y(2)} ${X(13)},${Y(2)} ${X(11)},${Y(1.5)}"/>`;
+    s+=line(D1,'cv','D',7.6);
+    if(st>=1){s+=line(S1,'old','S₁',15)+line(S2,'cv','S₂',17);if(st===1)s+=arrow(10,2.9,12.4,2.9,'arr-k','mk');}
+    else s+=line(S1,'cv','S',16);
+    if(st===0)s+=guide(10,2);
+    if(st>=2){s+=`<line class="guide" x1="${X(0)}" x2="${X(13)}" y1="${Y(2)}" y2="${Y(2)}"/><line class="gapline" x1="${X(10)}" x2="${X(13)}" y1="${Y(2)}" y2="${Y(2)}"/>`+txt(11.5,2,'Surplus of 3',0,-14,'lbl gapt','middle');}
+    if(st>=3){s+=`<line class="guide" x1="${X(0)}" x2="${X(11)}" y1="${Y(1.5)}" y2="${Y(1.5)}"/>`+arrow(10,2,10.8,1.6,'arr-g','mg');}
+    if(st>=4)s+=arrow(13,2,11.4,1.6,'arr-g','mg');
+    s+=dot(10,2,st>=1?'hollow':'dot');
+    if(st>=2)s+=dot(13,2,'hollow');
+    if(st>=5)s+=guide(11,1.5)+dot(11,1.5)+txt(11,1.5,'New equilibrium',-10,20,'lbl','end');
+    if(st===0)s+=txt(10,2,'Equilibrium',-10,-12,'lbl','end');
+  }
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+const FC={g:'fam',n:'fam new',x:'fam none',p:'fam potato',t:'fam tempt'};
+const FT={g:'Bought a loaf',n:'Just arrived',x:'Went without',p:'Switched to potatoes',t:'Tempted in by the lower price'};
+function render(){
+  const S=STORIES[story],c=S[step];
+  $('#stepNo').textContent=`Step ${step+1} of ${S.length}`;
+  const bd=$('#badge');if(c.b){bd.hidden=false;bd.textContent=c.b[0]+' function';bd.className='badge b-'+c.b[1];}else bd.hidden=true;
+  $('#stepTitle').textContent=c.t;$('#stepText').textContent=c.x;
+  const n=$('#stepNote');n.hidden=!c.note;n.textContent=c.note||'';
+  $('#fP').textContent=money(c.P);$('#fS').textContent=c.S;$('#fD').textContent=c.D;
+  $('#back').disabled=step===0;$('#next').disabled=step===S.length-1;
+  $('#dots').innerHTML=S.map((_,i)=>`<i class="${i===step?'on':''}"></i>`).join('');
+  const L=c.loaves;$('#loaves').innerHTML=Array.from({length:L.n},(_,i)=>`<span class="loaf${L.u&&i>=L.n-L.u?' unsold':''}" title="${L.u&&i>=L.n-L.u?'Unsold':'Loaf'}"></span>`).join('');
+  $('#fams').innerHTML=[...c.fams].map((k,i)=>`<span class="${FC[k]}" title="${FT[k]}">${i+1}</span>`).join('');
+  draw();
+}
+$('#next').addEventListener('click',()=>{step++;render();});
+$('#back').addEventListener('click',()=>{step--;render();});
+document.querySelectorAll('#storySeg button').forEach(b=>b.addEventListener('click',()=>{story=b.dataset.s;step=0;document.querySelectorAll('#storySeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
+addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight'&&step<5){step++;render();}if(e.key==='ArrowLeft'&&step>0){step--;render();}});
+render();
+}
+</script>
+
+<script data-goatcounter="https://rgsg-exchange.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

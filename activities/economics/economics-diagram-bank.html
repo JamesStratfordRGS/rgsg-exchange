@@ -1,0 +1,524 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Source+Serif+4:wght@400&display=swap">
+<style id="rgsg-back-style">.rgsg-back{border-top:5px solid #1D4A36;border-bottom:1px solid #DCD1BA;background:#FAF6EC;font-family:"Source Serif 4",Georgia,serif;font-size:15px;line-height:1.4;position:relative;z-index:20}
+.rgsg-back div{max-width:1200px;margin:0 auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rgsg-back a{color:#1D4A36;text-decoration:none;font-family:"EB Garamond",Garamond,serif;font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.rgsg-back a:hover{text-decoration:underline;text-underline-offset:3px}.rgsg-back a:focus-visible{outline:2px solid #A8191F;outline-offset:3px}
+.rgsg-back span{color:#5E574B;font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em}.rgsg-back span b{color:#A8191F;font-weight:400}</style>
+</head><body>
+<nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-revision.html">← The RGSG Exchange</a><span>Economics · <b>Revision resources</b></span></div></nav>
+
+<title>Economics Diagram Bank</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday revision tool, scholarly RGSG Exchange look
+   IDEA a printed diagram bank: each card a textbook figure that builds itself line by line
+   PICTURE the diagrams themselves, large, revealed step by step after students sketch
+   COLOUR cream ground, ink, dark green and red, gold for welfare and gain areas
+   TYPE Libre Baskerville headings + Source Sans 3 text
+   LAYOUT laptop: theme tabs, section jump links, two-column card grid; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e4,#101a14);--paper:light-dark(#fffdf6,#18241c);--ink:light-dark(#151515,#eef0ea);--muted:light-dark(#5e5c53,#a9b3aa);--line:light-dark(#d8d0bc,#2d3b31);--green:light-dark(#0f4a2e,#6cc293);--red:light-dark(#a3121c,#f07c84);--gold:light-dark(#b8860b,#e4b54a);--soft:light-dark(#efe8d4,#1c2a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:22px 0}
+.site{font:400 15px "Libre Baskerville",Georgia,serif;color:var(--red)}
+h1{font:700 clamp(28px,3.6vw,42px)/1.1 "Libre Baskerville",Georgia,serif;margin:2px 0 4px;color:var(--green)}
+.intro{color:var(--muted);margin:0 0 14px;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:3px double var(--green)}
+.tabs button{font:700 16px "Source Sans 3",sans-serif;border:1px solid var(--line);border-bottom:0;background:var(--soft);color:var(--ink);padding:10px 16px;border-radius:6px 6px 0 0;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.tabs small{font-weight:400;opacity:.8;margin-left:6px}
+.jump{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 4px;font-size:15px}
+.jump a{color:var(--red);font-weight:600}
+h2{font:700 22px "Libre Baskerville",Georgia,serif;color:var(--green);margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 span{color:var(--muted);font:600 15px "Source Sans 3",sans-serif;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.ref{font:700 13px "Source Sans 3",sans-serif;color:var(--red)}
+.card h3{font:700 18px/1.25 "Libre Baskerville",Georgia,serif;margin:0}
+.prompt{margin:0;background:var(--soft);border-left:3px solid var(--red);padding:8px 10px;font-size:15.5px}
+.prompt b{color:var(--red)}
+.fig{position:relative;border:1px solid var(--line);background:var(--paper)}
+.fig svg{aspect-ratio:500/340}
+.fig svg{display:block;width:100%;height:auto}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:color-mix(in srgb,var(--paper) 88%,transparent);text-align:center;padding:16px}
+.cover p{margin:0;font:700 17px "Libre Baskerville",Georgia,serif}
+.cover span{color:var(--muted);font-size:14px}
+.btn{font:700 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:6px;cursor:pointer;border:1.5px solid var(--green);background:var(--green);color:#fff}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.tabs button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cap{margin:0;font-size:15px;min-height:2.9em}
+.cap b{color:var(--green)}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ctrl .sp{flex:1}
+details{border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;font-weight:700;color:var(--green);font-size:15px;min-height:32px;display:flex;align-items:center}
+details ul{margin:4px 0 2px;padding-left:20px;font-size:15px}
+footer{color:var(--muted);font-size:14px;padding-block:30px}
+svg text{font-family:"Source Sans 3",sans-serif}
+.axis{stroke:var(--ink);stroke-width:1.6;fill:none}
+.al{fill:var(--ink);font-size:13px;font-weight:700}
+.k{stroke:var(--ink);stroke-width:2.6;fill:none;stroke-linecap:round}
+.n{stroke:var(--red);stroke-width:2.6;fill:none;stroke-linecap:round}
+.s{stroke:var(--green);stroke-width:2.6;fill:none;stroke-linecap:round}
+.o{stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.g{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+.br{stroke:var(--red);stroke-width:5;stroke-linecap:round}
+.brg{stroke:var(--green);stroke-width:5;stroke-linecap:round}
+.ag{fill:var(--green);fill-opacity:.24;stroke:none}
+.ar{fill:var(--red);fill-opacity:.24;stroke:none}
+.ay{fill:var(--gold);fill-opacity:.42;stroke:none}
+.ak{fill:var(--ink);fill-opacity:.08;stroke:none}
+.t,.tl,.tk{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.t{fill:var(--ink);font-size:13px;font-weight:600}
+.tl{font-size:13.5px;font-weight:700;fill:var(--ink)}
+.nt{fill:var(--red)}.st{fill:var(--green)}.ot{fill:var(--muted)}
+.tk{fill:var(--ink);font-size:12px;font-weight:600}
+.dot{fill:var(--ink)}
+.arr{stroke:var(--ink);stroke-width:2;fill:none}
+.box{fill:var(--paper);stroke:var(--ink);stroke-width:1.8}
+.boxg{fill:var(--green);fill-opacity:.14;stroke:var(--green);stroke-width:1.8}
+.bt{fill:var(--ink);font-size:13px;font-weight:700}
+.mk{fill:var(--ink)}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="site">The RGSG Exchange</div>
+  <h1>Economics Diagram Bank</h1>
+  <p class="intro">Every key Edexcel A Level diagram, set as a task. Read the prompt and sketch it on paper first. Then reveal it one step at a time and check it against the examiner checklist.</p>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+</header>
+<main id="main"></main>
+<footer>Diagrams are drawn to show the shape and labels examiners expect, not exact data.</footer>
+</div>
+
+<script>
+{
+/* ---------- drawing helpers (fixed 420 x 340 viewBox) ---------- */
+const FULL={x0:62,y0:300,w:334,h:268};
+const PL={x0:40,y0:300,w:170,h:240},PR={x0:280,y0:300,w:170,h:240};
+let F=FULL;
+const X=x=>F.x0+x/10*F.w,Y=y=>F.y0-y/10*F.h;
+const r1=v=>Math.round(v*10)/10;
+const ax=(xl='Quantity',yl='Price',f=FULL)=>{F=f;const big=f===FULL;return `<path class="axis" d="M${X(0)} ${Y(10.25)}V${Y(0)}H${X(10.3)}"/><text class="al" x="${big?6:f.x0-30}" y="${big?16:f.y0-f.h-22}">${yl}</text><text class="al" x="${X(10.3)}" y="${f.y0+(big?32:30)}" text-anchor="end">${xl}</text>`;};
+const I=(a,b)=>{const[x1,y1,x2,y2]=a,[x3,y3,x4,y4]=b;const d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4);const t=((x1-x3)*(y3-y4)-(y1-y3)*(x3-x4))/d;return[x1+t*(x2-x1),y1+t*(y2-y1)];};
+const yAt=(l,x)=>l[1]+(l[3]-l[1])*(x-l[0])/(l[2]-l[0]);
+const xAt=(l,y)=>l[0]+(l[2]-l[0])*(y-l[1])/(l[3]-l[1]);
+const sh=(l,dx,dy=0)=>[l[0]+dx,l[1]+dy,l[2]+dx,l[3]+dy];
+function clip(l){let[x1,y1,x2,y2]=l;const pts=[];const add=(x,y)=>{if(x>=-1e-6&&x<=10.0001&&y>=-1e-6&&y<=10.0001)pts.push([x,y]);};
+  add(x1,y1);add(x2,y2);
+  if(x2!==x1){for(const xb of[0,10]){const t=(xb-x1)/(x2-x1);if(t>0&&t<1)add(xb,y1+t*(y2-y1));}}
+  if(y2!==y1){for(const yb of[0,10]){const t=(yb-y1)/(y2-y1);if(t>0&&t<1)add(x1+t*(x2-x1),yb);}}
+  pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return pts.length>=2?[pts[0][0],pts[0][1],pts[pts.length-1][0],pts[pts.length-1][1]]:null;}
+const lab=(x,y,s,c='',dx=5,dy=4,a='start')=>s?`<text class="tl ${c}" x="${X(x)+dx}" y="${Y(y)+dy}" text-anchor="${a}">${s}</text>`:'';
+const tc=c=>c==='n'?'nt':c==='s'?'st':c==='o'?'ot':'';
+function ln(l,s,c='k',lp){const k=clip(l);if(!k)return'';const[a,b,cc,d]=k;const endHigh=l[3]>=l[1];let p=lp||[cc,d];return `<line class="${c}" x1="${X(a)}" y1="${Y(b)}" x2="${X(cc)}" y2="${Y(d)}"/>`+(s?lab(p[0],p[1],s,tc(c),lp&&lp[2]!=null?lp[2]:5,lp&&lp[3]!=null?lp[3]:(endHigh?4:-4),lp&&lp[4]||'start'):'');}
+const vl=(x,s,c='k',y0=0,y1=9.6)=>`<line class="${c}" x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}"/>`+lab(x,y1,s,tc(c),0,-6,'middle');
+const hz=(y,s,c='k',x0=0,x1=9.6)=>`<line class="${c}" x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}"/>`+lab(x1,y,s,tc(c),-2,-7,'end');
+function fp(f,a,b,s,c='k',lp){let d='';const n=80;let pen=false;for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=f(x);if(y<0||y>10||!isFinite(y)){pen=false;continue;}d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;}
+  let p=lp;if(!p){let xb=b;while(xb>a&&(f(xb)>10||f(xb)<0))xb-=(b-a)/n;p=[xb,f(xb)];}
+  return `<path class="${c}" d="${d}"/>`+(s?lab(p[0],p[1],s,tc(c),lp&&lp[2]!=null?lp[2]:5,lp&&lp[3]!=null?lp[3]:4,lp&&lp[4]||'start'):'');}
+function cv(pts,s,c='k',lp){let d=`M${X(pts[0][0])} ${Y(pts[0][1])}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+  const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=`C${X(c1[0])} ${Y(c1[1])} ${X(c2[0])} ${Y(c2[1])} ${X(p2[0])} ${Y(p2[1])}`;}
+  const e=lp||pts[pts.length-1];return `<path class="${c}" d="${d}"/>`+(s?lab(e[0],e[1],s,tc(c),lp&&lp[2]!=null?lp[2]:5,lp&&lp[3]!=null?lp[3]:4,lp&&lp[4]||'start'):'');}
+const area=(pts,c='ag')=>`<polygon class="${c}" points="${pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/>`;
+const rect=(x0,y0,x1,y1,c='ay')=>area([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],c);
+function farea(f,g,a,b,c){const pts=[];for(let i=0;i<=40;i++){const x=a+(b-a)*i/40;pts.push([x,f(x)]);}for(let i=40;i>=0;i--){const x=a+(b-a)*i/40;pts.push([x,g(x)]);}return area(pts,c);}
+function gd(x,y,xl,yl,c='g'){let s='';if(xl!==null)s+=`<line class="${c}" x1="${X(x)}" y1="${Y(y)}" x2="${X(x)}" y2="${Y(0)}"/>`;if(yl!==null)s+=`<line class="${c}" x1="${X(0)}" y1="${Y(y)}" x2="${X(x)}" y2="${Y(y)}"/>`;
+  if(xl)s+=`<text class="tk" x="${X(x)}" y="${Y(0)+15}" text-anchor="middle">${xl}</text>`;if(yl)s+=`<text class="tk" x="${X(0)-5}" y="${Y(y)+4}" text-anchor="end">${yl}</text>`;return s;}
+const tx=(x,y,s,o={})=>`<text class="${o.c||'t'}" x="${X(x)+(o.dx||0)}" y="${Y(y)+(o.dy||0)}" text-anchor="${o.a||'start'}">${s}</text>`;
+const dot=(x,y,s,dx=6,dy=-6,a='start')=>`<circle class="dot" cx="${X(x)}" cy="${Y(y)}" r="4"/>`+(s?tx(x,y,s,{dx,dy,a}):'');
+const arw=(x1,y1,x2,y2,c='arr')=>`<line class="${c}" x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" marker-end="url(#ah)"/>`;
+const hbr=(x1,x2,y,s,c='br',dy=16)=>`<line class="${c}" x1="${X(x1)}" y1="${Y(y)}" x2="${X(x2)}" y2="${Y(y)}"/>`+tx((x1+x2)/2,y,s,{a:'middle',dy,c:'t '+(c==='br'?'nt':'st')});
+const vbr=(x,y1,y2,s,c='br',dx=8,a='start')=>`<line class="${c}" x1="${X(x)}" y1="${Y(y1)}" x2="${X(x)}" y2="${Y(y2)}"/>`+tx(x,(y1+y2)/2,s,{dx,dy:4,a,c:'t '+(c==='br'?'nt':'st')});
+function root(h,a,b){let fa=h(a);for(let i=0;i<60;i++){const m=(a+b)/2,fm=h(m);if((fa<0)===(fm<0)){a=m;fa=fm;}else b=m;}return(a+b)/2;}
+/* absolute-coordinate helpers for flow diagrams */
+const bx=(x,y,w,h,s,c='box')=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`+s.split('|').map((t,i,a)=>`<text class="bt" x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*16}" text-anchor="middle">${t}</text>`).join('');
+const pa=(d,c='arr')=>`<path class="${c}" d="${d}" marker-end="url(#ah)"/>`;
+const at=(x,y,s,a='middle',c='t')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+
+/* ---------- the diagrams ---------- */
+const TH={1:'Theme 1: Markets and market failure',2:'Theme 2: The UK economy',3:'Theme 3: Business behaviour',4:'Theme 4: A global perspective'};
+const SEC={'1.1':'Nature of economics','1.2':'How markets work','1.3':'Market failure','1.4':'Government intervention',
+'2.2':'Aggregate demand','2.3':'Aggregate supply','2.4':'National income','2.5':'Economic growth','2.6':'Macroeconomic objectives and policies',
+'3.1':'Business growth','3.2':'Business objectives','3.3':'Revenues, costs and profits','3.4':'Market structures','3.5':'Labour market',
+'4.1':'International economics','4.2':'Poverty and inequality','4.3':'Emerging and developing economies','4.5':'Role of the state'};
+const DG=[];
+const add=(r,t,p,c,s)=>DG.push({r,t,p,c,s});
+
+/* ===== THEME 1 ===== */
+{const P=[[0,8.5],[3,8],[5.5,6.5],[7.5,3.8],[8.5,0]];const A=()=>ax('Food','Cars');
+add('1.1.4','PPF: efficiency and spare capacity','Draw a <b>PPF</b> for an economy making cars and food. Mark a point with <b>unemployed resources</b>, an <b>efficient</b> point and an <b>unattainable</b> point.',
+['Both axes labelled with a good','Concave (bowed-out) frontier','Point inside: unemployed or inefficiently used resources','Point on the curve: productively efficient','Point outside: unattainable with current resources'],
+[['Label each axis with one of the two goods.',A()],['The PPF shows the maximum combinations when all resources are fully and efficiently used.',cv(P,'PPF','k',[7,5,8,0])],['A point inside the curve: resources are unemployed or used inefficiently.',dot(3,3,'A: spare capacity')],['A point on the curve is productively efficient.',dot(5.5,6.5,'B: efficient')],['A point outside the curve cannot be reached with current resources.',dot(7.8,7.2,'C: unattainable')]]);
+add('1.1.4','PPF: opportunity cost','Use a PPF to show the <b>opportunity cost</b> of producing more food.',
+['Movement along the PPF between two points','Gain in food shown on the x-axis','Cars given up shown on the y-axis as the opportunity cost','Increasing opportunity cost because the curve is concave'],
+[['Draw the PPF.',A()+cv(P,'PPF','k',[7,5,8,0])],['Start at A, with lots of cars and little food.',dot(3,8,'A',6,-8)+gd(3,8,'F1','C1')],['Move along the curve to B to make more food.',dot(5.5,6.5,'B',6,-8)+gd(5.5,6.5,'F2','C2')+arw(3.3,7.9,5.2,6.7)],['The cars given up (C1 to C2) are the opportunity cost of the extra food (F1 to F2).',vbr(0.15,8,6.5,'Opportunity cost','br',6)+hbr(3,5.5,0.15,'Extra food','brg',-8)]]);
+add('1.1.4','PPF: economic growth','Show <b>economic growth</b> on a PPF after an increase in the quantity or quality of resources.',
+['Original PPF labelled PPF1','Outward shift to PPF2','Arrows showing the shift','Cause stated, e.g. more capital, better technology or more labour'],
+[['Draw the original PPF.',A()+cv(P,'PPF1','k',[5.5,6.5,-8,14,'end'])],['More or better resources raise productive potential: the whole PPF shifts out.',cv(P.map(([x,y])=>[x*1.14,y*1.14]),'PPF2','n')],['Both goods can now be produced in greater quantities.',arw(5.6,6.6,6.3,7.4,'arr')+arw(7.6,3.9,8.6,4.4)]]);
+add('1.1.4','PPF: uneven growth','New farming technology improves food production only. Show the <b>uneven shift</b> of the PPF.',
+['PPF1 drawn','PPF2 pivots out along the food axis only','Car intercept unchanged','Explanation: technology affects one good only'],
+[['Draw the original PPF.',A()+cv(P,'PPF1','k',[5.5,6.5,-8,14,'end'])],['Maximum car output is unchanged, so the curve stays anchored on the car axis.',dot(0,8.5,'Same maximum cars',8,-6)],['Maximum food output rises: the PPF pivots outwards along the food axis.',cv([[0,8.5],[3.6,8],[6.6,6.4],[8.9,3.6],[9.9,0]],'PPF2','n')+arw(8.6,0.4,9.6,0.4)]]);}
+
+{const D=[0,9.5,8.5,1],S=[0,1,8.5,9.5],A=x=>ax('Quantity',x||'Price');
+const ev=(a,b)=>I(a,b);
+{const D2=sh(D,1.5),e1=ev(D,S),e2=ev(D2,S);
+add('1.2.6','Demand shift: a rising population','The population of a town rises. Draw the effect on the <b>market for bread</b>.',
+['Axes labelled Price and Quantity','D1 and S with equilibrium P1, Q1','Demand shifts right to D2','New equilibrium P2, Q2: price and quantity rise','Extension of supply along S'],
+[['Start in equilibrium at P1, Q1.',A()+ln(D,'D1')+ln(S,'S')+gd(...e1,'Q1','P1')+dot(...e1)],['More people want bread at every price: demand shifts right to D2.',ln(D2,'D2','n')+arw(xAt(D,3.2)+.2,3.2,xAt(D2,3.2)-.2,3.2)],['Excess demand at P1 pushes the price up to P2.',gd(...e2,'Q2','P2')+dot(...e2)],['Supply extends along S: price and quantity both rise.',arw(e1[0]+.15,e1[1]+.15,e2[0]-.15,e2[1]-.15)]]);}
+{const S2=sh(S,-1.5),e1=ev(D,S),e2=ev(D,S2);
+add('1.2.6','Supply shift: rising costs','The world price of cocoa rises sharply. Draw the effect on the <b>market for chocolate</b>.',
+['S1 shifts left to S2 (higher costs)','Demand unchanged','Price rises from P1 to P2','Quantity falls from Q1 to Q2','Contraction of demand along D'],
+[['Start in equilibrium.',A()+ln(D,'D')+ln(S,'S1')+gd(...e1,'Q1','P1')+dot(...e1)],['Higher costs mean less is supplied at every price: supply shifts left.',ln(S2,'S2','n')+arw(xAt(S,8)-.2,8,xAt(S2,8)+.2,8)],['Excess demand at P1 pushes the price up to P2.',gd(...e2,'Q2','P2')+dot(...e2)],['Demand contracts along D: price rises, quantity falls.',arw(e1[0]-.15,e1[1]+.15,e2[0]+.15,e2[1]-.15)]]);}
+{const D2=sh(D,2.2),S2=sh(S,0.8),e1=ev(D,S),e2=ev(D2,S2);
+add('1.2.6','Double shift','Government grants raise demand for electric cars, while battery costs fall. Draw <b>both shifts</b>.',
+['Demand shifts right (grants)','Supply shifts right (lower costs)','Quantity definitely rises','Price change depends on the relative size of the shifts','Each shift labelled with its cause'],
+[['Start in equilibrium.',A()+ln(D,'D1')+ln(S,'S1')+gd(...e1,'Q1','P1')+dot(...e1)],['Grants make EVs cheaper to own: demand shifts right.',ln(D2,'D2','n')],['Cheaper batteries cut costs: supply shifts right too.',ln(S2,'S2','n')],['Quantity rises for certain. Here demand shifted more, so price rises slightly; if supply shifted more, price would fall.',gd(...e2,'Q2','P2')+dot(...e2)]]);}
+{const Dl=[0,9.5,9.5,0],Sl=[0,2.5,7.5,10],S2=[0,1,9,10],e1=I(Dl,Sl),e2=I(Dl,S2);
+add('1.2.8','Consumer and producer surplus after a shift','A new technology cuts the cost of making headphones. Show what happens to <b>consumer and producer surplus</b>.',
+['CS: area below demand, above price','PS: area above supply, below price','Supply shifts right, price falls, quantity rises','New CS larger; new PS also larger in this case'],
+[['Before: CS is above the price and below demand, and PS is below the price and above supply.',A()+area([[0,9.5],[0,e1[1]],e1],'ag')+area([[0,2.5],[0,e1[1]],e1],'ar')+ln(Dl,'D')+ln(Sl,'S1')+gd(...e1,'Q1','P1')+tx(.6,7.1,'CS')+tx(.6,4.5,'PS')],
+ ['Supply shifts right, so the price falls to P2.',A()+area([[0,9.5],[0,e1[1]],e1],'ag')+area([[0,2.5],[0,e1[1]],e1],'ar')+ln(Dl,'D')+ln(Sl,'S1','o')+ln(S2,'S2','n')+gd(...e2,'Q2','P2')+gd(...e1,'Q1','P1'),1],
+ ['After: CS grows because buyers pay less and more of them buy. PS is now the area above S2.',A()+area([[0,9.5],[0,e2[1]],e2],'ag')+area([[0,1],[0,e2[1]],e2],'ar')+ln(Dl,'D')+ln(Sl,'S1','o')+ln(S2,'S2','n')+gd(...e2,'Q2','P2')+tx(.6,6.8,'New CS')+tx(.6,3.6,'New PS'),1]]);}
+add('1.2.3','Perfectly elastic and inelastic demand','Draw a demand curve with <b>PED = 0</b> and one with <b>PED = ∞</b>, with an example of each.',
+['Vertical demand curve: PED = 0 (e.g. life-saving medicine)','Horizontal demand curve: PED = ∞ (e.g. one firm in perfect competition)','Both clearly labelled'],
+[['Perfectly inelastic: quantity demanded does not change whatever the price.',A()+vl(3,'D: PED = 0','k',0,9.4)+tx(3,2,'e.g. insulin',{dx:8})],['Perfectly elastic: any price rise loses every customer.',hz(6,'D: PED = ∞','n',0,9.6)+tx(6,6,'e.g. a wheat farmer',{dy:-22})]]);
+{const S1=[1,1,9,9],S2=sh(S1,-2),Di=[4.2,9.5,5.8,0.5],De=[0.5,6.5,9.5,3.5],ei=I(Di,S2),ee=I(De,S2);
+add('1.2.3','How elasticity changes the price effect','Show why a fall in supply raises the price far more when <b>demand is inelastic</b>.',
+['Steep (inelastic) and flat (elastic) demand through the same point','Same leftward supply shift','Big price rise, small quantity fall for inelastic demand','Small price rise, big quantity fall for elastic demand'],
+[['Draw an inelastic and an elastic demand curve through the same equilibrium.',A()+ln(Di,'D inelastic','k',[5.8,0.5,6,-2])+ln(De,'D elastic')+ln(S1,'S1')+gd(5,5,'Q1','P1')],['Supply falls by the same amount in both cases.',ln(S2,'S2','n')],['With inelastic demand, the price jumps and quantity barely falls.',gd(...ei,'','P2')+dot(...ei)],['With elastic demand, the price barely rises and quantity falls a lot.',gd(...ee,'Q3','P3')+dot(...ee)]]);}
+const taxD=(name,Dx,good,el)=>{const S=[0.5,2,9.5,8],St=sh(S,0,3),e1=I(Dx,S),e2=I(Dx,St),pp=e2[1]-3;
+add('1.2.9','Indirect tax incidence: '+name,`A £3 per unit tax is placed on ${good}, which has <b>${el}</b> demand. Show the <b>tax incidence</b>.`,
+['Supply shifts up (left) by the tax per unit: S + tax','New price paid by consumers and price received by producers','Tax revenue rectangle','Split into consumer burden (above P1) and producer burden (below P1)',el==='price inelastic'?'Consumers bear most of the tax':'Producers bear most of the tax'],
+[['Start in equilibrium.',A()+ln(Dx,'D')+ln(S,'S')+gd(...e1,'Q1','P1')],['The tax adds £3 to costs at every output: supply shifts up by the tax.',ln(St,'S + tax','n')+vbr(7.6,yAt(S,7.6),yAt(St,7.6),'Tax','br',8)],['Consumers now pay P2; producers keep only P2 minus the tax.',gd(...e2,'Q2','P2')+gd(e2[0],pp,null,'P2 − tax')],['The rectangle is the government\'s tax revenue. Above P1 is the consumer burden, below P1 the producer burden.',rect(0,e1[1],e2[0],e2[1],'ay')+rect(0,pp,e2[0],e1[1],'ag')+tx(e2[0]/2,(e1[1]+e2[1])/2,'Consumer',{a:'middle',dy:4})+tx(e2[0]/2,(e1[1]+pp)/2,'Producer',{a:'middle',dy:4})]]);};
+taxD('cigarettes',[3.6,9.5,6.4,0.5],'cigarettes','price inelastic');
+taxD('chocolate bars',[0.5,6.5,9.5,3.5],'chocolate bars','price elastic');
+{const D=[0.5,9.5,9.5,0.5],S=[0.5,0.5,9.5,9.5],Ss=sh(S,0,-3),e1=I(D,S),e2=I(D,Ss),pr=e2[1]+3;
+add('1.2.9','Subsidy','The government pays bus companies a £3 <b>subsidy</b> per journey. Show the effect, including the cost to the government.',
+['Supply shifts down (right) by the subsidy','Consumers pay a lower price; producers receive that price plus the subsidy','Quantity rises','Government cost rectangle','Gains split between consumers and producers'],
+[['Start in equilibrium.',A()+ln(D,'D')+ln(S,'S')+gd(...e1,'Q1','P1')],['The subsidy cuts costs at every output: supply shifts down.',ln(Ss,'S + subsidy','n')],['Consumers pay P2; producers receive P2 plus the subsidy.',gd(...e2,'Q2','P2')+gd(e2[0],pr,null,'P2 + sub')],['The rectangle is the cost to the government, shared between lower prices for consumers and higher receipts for producers.',rect(0,e2[1],e2[0],pr,'ay')+tx(e2[0]/2,(e2[1]+pr)/2,'Government cost',{a:'middle',dy:4})]]);}
+}
+
+{const MPB=[0.5,9,9.5,1],MPC=[0.5,1,9.5,8];
+const ext=(o)=>{const msb=o.msb||MPB,msc=o.msc||MPC,m=I(MPB,MPC),q=I(msb,msc),wl=[q,[m[0],yAt(msc,m[0])],[m[0],yAt(msb,m[0])]];
+ const xa=o.ax;const base=ax('Quantity','Costs, benefits');
+ add('1.3.2',o.t,o.p,o.c,[
+ ['Draw the private market: '+o.priv+'. The market settles where MPB = MPC.',base+ln(MPB,o.lb)+ln(MPC,o.lc)+gd(...m,'Qm','Pm')+dot(...m)],
+ [o.socCap,ln(o.msb?msb:msc,o.soc,'s',o.slp)+vbr(xa,yAt(MPB===msb?MPC:MPB,xa),yAt(o.msb?msb:msc,xa),'','brg')+tx(o.gl[0],o.gl[1],o.gap,{c:'t st'})],
+ ['The social optimum is where MSB = MSC, at Q*.',gd(...q,'Q*','P*')+dot(...q)],
+ ['The welfare loss triangle points towards the social optimum. '+o.end,area(wl,'ay')+tx((wl[0][0]+wl[1][0]+wl[2][0])/3,(wl[0][1]+wl[1][1]+wl[2][1])/3,'WL',{a:'middle',dy:4})]]);};
+ext({t:'Negative production externality',p:'A chemical factory pollutes a river used by fishermen. Draw the <b>negative production externality</b> and shade the <b>welfare loss</b>.',
+ msc:[0.5,1.8,7,9.6],lb:'MPB = MSB = D',lc:'MPC = S',soc:'MSC',priv:'demand is MPB = MSB, supply is MPC',socCap:'Add the external cost: MSC sits above MPC, and the gap is the external cost.',gap:'External cost',ax:6.6,gl:[6.75,9.3],slp:[7,9.6,-8,4,'end'],
+ end:'The market overproduces: Qm is greater than Q*.',c:['Axes: Costs, benefits and Quantity','MPB = MSB and MPC (= S) with Pm, Qm','MSC above MPC, gap labelled external cost','Social optimum Q*, P* where MSB = MSC','Welfare loss triangle between Q* and Qm, pointing to the optimum','Overproduction: Qm > Q*']});
+ext({t:'Positive consumption externality',p:'Vaccinations protect other people too. Draw the <b>positive consumption externality</b> and shade the <b>welfare loss</b>.',
+ msb:[0.5,9.4,9.5,3.2],lb:'MPB = D',lc:'MPC = MSC = S',soc:'MSB',priv:'demand is MPB, supply is MPC = MSC',socCap:'Add the external benefit: MSB sits above MPB, and the gap is the external benefit.',gap:'External benefit',ax:7.6,gl:[7.75,4.9],slp:[9.5,3.2,5,-6],
+ end:'The market underconsumes: Qm is less than Q*.',c:['MPB (= D) and MPC = MSC','MSB above MPB, gap labelled external benefit','Market equilibrium Qm and social optimum Q*','Welfare loss triangle between Qm and Q*','Underconsumption: Qm < Q*']});
+ext({t:'Negative consumption externality',p:'Heavy drinking causes costs for the NHS and police. Draw the <b>negative consumption externality</b> and shade the <b>welfare loss</b>.',
+ msb:[0.5,8.4,7,0.5],lb:'MPB = D',lc:'MPC = MSC = S',soc:'MSB',priv:'demand is MPB, supply is MPC = MSC',socCap:'MSB sits below MPB: the gap is the external cost of consumption.',gap:'External cost',ax:6,gl:[6.2,4.5],slp:[7,0.5,6,4],
+ end:'The market overconsumes: Qm is greater than Q*.',c:['MPB (= D) and MPC = MSC','MSB below MPB, gap labelled external cost','Qm and Q*','Welfare loss triangle between Q* and Qm','Overconsumption: Qm > Q*']});
+ext({t:'Positive production externality',p:'A firm trains apprentices who later work for other firms. Draw the <b>positive production externality</b>.',
+ msc:[0.5,0.6,9.5,5.4],lb:'MPB = MSB = D',lc:'MPC = S',soc:'MSC',priv:'demand is MPB = MSB, supply is MPC',socCap:'MSC sits below MPC: the gap is the external benefit of production.',gap:'External benefit',ax:7.5,gl:[7.65,3.4],slp:[9.5,5.4,5,8],
+ end:'The market underproduces: Qm is less than Q*.',c:['MPB = MSB and MPC','MSC below MPC, gap labelled external benefit','Qm and Q*','Welfare loss triangle between Qm and Q*','Underproduction: Qm < Q*']});
+{const S=MPC,D1=MPB,Dt=[0.5,7.4,8.5,0.6],m=I(D1,S),q=I(Dt,S);
+add('1.3.4','Information failure and an information campaign','Consumers overestimate the benefits of energy drinks because they have not read the health evidence. Show the <b>information failure</b> and the effect of an <b>information campaign</b>.',
+['Demand based on perceived benefits above demand with full information','Overconsumption: Qm > Q*','Welfare loss triangle','Information campaign shifts demand left towards Q*'],
+[['Consumers buy where perceived benefits meet supply.',ax('Quantity','Costs, benefits')+ln(D1,'D (perceived)','k',[0.5,9,8,-4])+ln(S,'S = MSC')+gd(...m,'Qm','Pm')],['With full information, the true benefit is lower.',ln(Dt,'D (full information)','s',[0.5,7.4,8,-4])],['The optimum is Q*; the shaded area is the welfare loss from overconsumption.',gd(...q,'Q*','P*')+area([q,[m[0],m[1]],[m[0],yAt(Dt,m[0])]],'ay')],['An information campaign closes the gap: demand shifts left towards Q*.',arw(xAt(D1,6)-.15,6,xAt(Dt,6)+.15,6,'arr')+tx(xAt(D1,6),6,'Information campaign',{dx:8,dy:4})]]);}
+
+{const D=[0.5,9.5,9.5,0.5],S=[0.5,0.5,9.5,9.5],Sc=sh(S,0,1),Sd=sh(S,0,3.5),e=I(D,S),ec=I(D,Sc),ed=I(D,Sd);
+add('1.4.1','Carbon tax: clean and dirty firms','A carbon tax is charged per tonne of CO₂. Show how it hits a <b>clean producer</b> and a <b>dirty producer</b> differently.',
+['Original supply S','Small upward shift for the clean firm (low emissions per unit)','Large upward shift for the dirty firm','Output falls far more for the dirty firm','Tax per unit linked to emissions'],
+[['Start with supply before the tax.',ax()+ln(D,'D')+ln(S,'S')+gd(...e,'Q1','P1')],['A clean firm emits little CO₂ per unit, so its costs rise only a little.',ln(Sc,'S clean + tax','s',[8.9,9.9,-4,14])+gd(...ec,'Qc',null)],['A dirty firm pays far more tax per unit: its supply shifts much further.',ln(Sd,'S dirty + tax','n',[6.5,10,-90,10])+gd(...ed,'Qd',null)],['The tax punishes pollution in proportion to emissions, giving firms an incentive to switch to cleaner production.',hbr(ed[0],e[0],0.25,'','br')]]);}
+{const D=[0.5,9,9.5,1.5];
+add('1.4.1','Tradable pollution permits','Draw the <b>market for permits</b>. Show how cutting the number of permits each year moves pollution towards the social optimum.',
+['Axes: Price of permits and Quantity of permits','Vertical supply: the government fixes the number of permits','Downward-sloping demand from polluting firms','Supply shifted left over time; price of permits rises','Higher price gives firms an incentive to cut emissions'],
+[['Firms demand permits to pollute. The government fixes the supply, so it is vertical.',ax('Quantity of permits','Price of permits')+ln(D,'D')+vl(7.5,'S1')+gd(7.5,yAt(D,7.5),'Q1','P1')],['Next year the government issues fewer permits.',vl(5.5,'S2','n')+gd(5.5,yAt(D,5.5),'Q2','P2')+arw(7.3,9,5.7,9)],['Cutting again moves pollution towards the social optimum, and the permit price keeps rising.',vl(3.6,'S3','n')+gd(3.6,yAt(D,3.6),'Q*','P3')+arw(5.3,9,3.8,9)]]);}
+{const MSC=[0.5,1.8,7,9.6],m=I(MPB,MPC),q=I(MPB,MSC),St=sh(MPC,0,5),t=I(MPB,St);
+add('1.4.2','Government failure: a tax set too high','The government overestimates the external cost of plastic bags and sets the <b>tax too high</b>. Show the <b>government failure</b>.',
+['Negative externality with MPB, MPC, MSC and Q*','Supply plus tax shifts above MSC','New quantity below Q*: underproduction','A new welfare loss triangle between Qt and Q*'],
+[['Start with the negative externality: the optimum is Q*.',ax('Quantity','Costs, benefits')+ln(MPB,'MPB = MSB')+ln(MPC,'MPC')+ln(MSC,'MSC','s')+gd(...q,'Q*','P*')+gd(...m,'Qm',null)],['The tax is bigger than the external cost: supply shifts above MSC.',ln(St,'MPC + tax','n',[3.4,yAt(St,3.4),8,14])],['Output falls to Qt, below the social optimum.',gd(...t,'Qt','Pt')+dot(...t)],['Now there is a welfare loss from underproduction: the policy has overshot.',area([q,[t[0],yAt(MPB,t[0])],[t[0],yAt(MSC,t[0])]],'ar')]]);}
+{const D=[0.5,9.5,9.5,0.5],S=[0.5,0.5,9.5,9.5],pm=3.3;
+add('1.4.1','Maximum price on rice','The government sets a <b>maximum price</b> on rice to help poor families. Show the effect.',
+['Maximum price set below equilibrium','Quantity supplied falls to Qs, quantity demanded rises to Qd','Shortage (excess demand) labelled','Consequences: queues, black markets, farmers grow less'],
+[['Start in equilibrium.',ax()+ln(D,'D')+ln(S,'S')+gd(5,5,'Qe','Pe')],['The maximum price is set below the equilibrium price.',hz(pm,'Max price','n')],['At this price, farmers supply less and families want more.',gd(xAt(S,pm),pm,'Qs',null)+gd(xAt(D,pm),pm,'Qd',null)],['The gap is a shortage: queues and black markets follow, and farmers may switch crops.',hbr(xAt(S,pm),xAt(D,pm),pm,'Shortage','br',-10)]]);}
+{const D=[0.5,9.5,9.5,0.5],S=[0.5,0.5,9.5,9.5],pm=6.7,qd=xAt(D,pm),qs=xAt(S,pm);
+add('1.4.1','Minimum price for pulses','The government guarantees farmers a <b>minimum price</b> for lentils. Show the effect and the cost of buying the surplus.',
+['Minimum price above equilibrium','Quantity supplied rises, quantity demanded falls','Surplus (excess supply) labelled','Government buys the surplus: cost rectangle','Problems: storage, waste, higher food prices'],
+[['Start in equilibrium.',ax()+ln(D,'D')+ln(S,'S')+gd(5,5,'Qe','Pe')],['The minimum price is set above equilibrium.',hz(pm,'Min price','n')],['Farmers supply more, but consumers buy less.',gd(qd,pm,'Qd',null)+gd(qs,pm,'Qs',null)],['The surplus must be bought and stored by the government: the shaded rectangle is the cost.',rect(qd,0,qs,pm,'ay')+hbr(qd,qs,pm,'Surplus','br',-10)]]);}
+{const MSB=[0.5,8.6,8,0.5],m=I(MPB,MPC),q=I(MSB,MPC),pm=yAt(MPB,q[0]);
+add('1.4.1','Minimum unit price for alcohol','Show how a <b>minimum unit price</b> for alcohol, set at the right level, moves consumption to the <b>social optimum</b>.',
+['Negative consumption externality: MPB, MSB, MPC = MSC','Market overconsumes at Qm','Minimum price set where demand gives Q*','Consumption falls to Q*: welfare loss removed','Contrast: a minimum price on a necessity just creates a surplus'],
+[['Alcohol is overconsumed: the market is at Qm, the optimum at Q*.',ax('Quantity','Costs, benefits')+ln(MPB,'MPB = D')+ln(MPC,'MPC = MSC')+ln(MSB,'MSB','s',[8,0.5,-4,-6])+gd(...m,'Qm',null)+area([q,[m[0],m[1]],[m[0],yAt(MSB,m[0])]],'ay')],['Set the minimum price where demand meets Q*.',hz(pm,'Min price','n')],['Drinkers cut back to Q*: the welfare loss disappears.',gd(q[0],pm,'Q*',null)+dot(q[0],pm)+arw(m[0]-.2,m[1]+.2,q[0]+.25,pm-.2)]]);}
+{const D=[0.5,9.5,9.5,0.5],S=[0.5,0.5,9.5,9.5],w=6.8;
+add('1.4.1','National minimum wage','Draw a <b>labour market</b> and show the effect of a <b>minimum wage</b> set above equilibrium. (Also Theme 3.6)',
+['Axes: Wage rate and Quantity of labour','Demand for labour and supply of labour','Minimum wage above equilibrium W*','Fewer workers demanded, more supplied','Excess supply of labour: unemployment'],
+[['The labour market clears at W*, Q*.',ax('Quantity of labour','Wage rate')+ln(D,'D (labour)')+ln(S,'S (labour)')+gd(5,5,'Q*','W*')],['A national minimum wage is set above W*.',hz(w,'NMW','n')],['Firms demand fewer workers; more people want to work.',gd(xAt(D,w),w,'Qd',null)+gd(xAt(S,w),w,'Qs',null)],['The gap is excess supply of labour: unemployment.',hbr(xAt(D,w),xAt(S,w),w,'Unemployment','br',-10)]]);}
+{const MSB=[0.5,8.6,8,0.5],m=I(MPB,MPC),q=I(MSB,MPC),dx=q[0]-xAt(MPB,q[1]),D2=sh(MPB,dx);
+add('1.4.1','Regulation: raising the drinking age','The legal drinking age rises to 21. Show how the <b>regulation shifts demand</b> towards the social optimum.',
+['Negative consumption externality set up','Fewer legal buyers: demand shifts left','New equilibrium closer to (or at) Q*','Welfare loss reduced'],
+[['Start with overconsumption at Qm.',ax('Quantity','Costs, benefits')+ln(MPB,'D1 = MPB')+ln(MPC,'S = MSC')+ln(MSB,'MSB','s',[8,0.5,-4,-6])+gd(...m,'Qm',null)+gd(...q,'Q*',null)],['Fewer people can legally buy alcohol, so demand shifts left.',ln(D2,'D2','n',[2.5,yAt(D2,2.5),-8,4,'end'])+arw(xAt(MPB,7)-.2,7,xAt(D2,7)+.2,7)],['Consumption falls to the social optimum.',dot(...q)]]);}
+{const MSB=[0.5,8.6,8,0.5],m=I(MPB,MPC),q=I(MSB,MPC),py=yAt(MPB,q[0]),dx=q[0]-xAt(MPC,py),S2=sh(MPC,dx);
+add('1.4.1','Regulation: licensing laws','Stricter licensing cuts the number of shops and bars allowed to sell alcohol. Show the <b>supply shift</b>.',
+['Overconsumption at Qm','Fewer licences: supply shifts left','Price rises and quantity falls towards Q*','Note: the MSB and MSC curves do not move'],
+[['Start with overconsumption at Qm.',ax('Quantity','Costs, benefits')+ln(MPB,'MPB = D')+ln(MPC,'S1 = MPC')+ln(MSB,'MSB','s',[8,0.5,-4,-6])+gd(...m,'Qm','P1')],['Fewer licences mean less is supplied at each price.',ln(S2,'S2','n')],['Price rises and quantity falls to Q*.',gd(q[0],py,'Q*','P2')+dot(q[0],py)]]);}
+}
+
+/* ===== THEME 2 ===== */
+{const A=()=>ax('Real GDP (Y)','Price level');const AD=[1,9,9,1],AS=[1,1,9,9];
+add('2.4.1','Circular flow of income','Draw the <b>circular flow of income</b> with all three injections and all three withdrawals.',
+['Households and firms','Spending flows to firms; income (wages, rent, interest, profit) flows to households','Withdrawals: saving, taxation, imports','Injections: investment, government spending, exports','Equilibrium when injections equal withdrawals'],
+[['Two sectors: households supply factors of production; firms produce goods and services.',bx(30,130,120,60,'Households','boxg')+bx(270,130,120,60,'Firms','boxg')],['Households spend on goods and services; firms pay incomes back.',pa('M150 145 Q210 95 270 145')+at(210,105,'Consumer spending (C)')+pa('M270 175 Q210 225 150 175')+at(210,228,'Income: wages, rent, interest, profit')],['Withdrawals leave the flow from households.',pa('M60 190 V270')+pa('M90 190 V270')+pa('M120 190 V270')+at(60,290,'Saving')+at(92,306,'Taxation')+at(124,290,'Imports')+at(90,325,'Withdrawals (S + T + M)','middle','t nt')],['Injections enter the flow to firms.',pa('M300 60 V130')+pa('M330 60 V130')+pa('M360 60 V130')+at(298,50,'I')+at(330,50,'G')+at(362,50,'X')+at(330,26,'Injections (I + G + X)','middle','t st')],['National income is in equilibrium when injections equal withdrawals.','']]);
+add('2.5.1','Macro PPF: capital and consumer goods','Draw a PPF with <b>capital goods</b> and <b>consumer goods</b>. Show why choosing more capital goods leads to faster growth.',
+['Axes: Capital goods and Consumer goods','Point A: more consumer goods now','Point B: more capital goods now','Future PPF shifts out further from B','Trade-off between consumption today and growth tomorrow'],
+[['Draw the PPF for the whole economy.',ax('Consumer goods','Capital goods')+cv([[0,7.5],[3,7],[5.2,5.6],[7,3.2],[7.8,0]],'PPF1','k',[5.2,5.6,-8,14,'end'])],['A puts more into consumer goods today; B puts more into capital goods.',dot(6.6,3.9,'A')+dot(3,7,'B')],['More capital at B raises future productive capacity much more.',cv([[0,9.6],[3.8,9],[6.7,7.2],[9,4.1],[10,0]],'PPF2 (after B)','n',[8.9,4.6,6,4])+cv([[0,8.1],[3.2,7.6],[5.6,6],[7.5,3.4],[8.4,0]],'PPF2 (after A)','o',[8.1,1.5,6,4])]]);
+{const AD2=sh(AD,1.5),e1=I(AD,AS),e2=I(AD2,AS);
+add('2.2.1','AD shift: rising consumer confidence','Consumer confidence rises sharply. Draw the effect on <b>AD/AS</b>.',
+['Axes: Price level and Real GDP','AD shifts right from AD1 to AD2','Price level and real output both rise','Cause linked to consumption (C)'],
+[['Start where AD meets SRAS.',A()+ln(AD,'AD1')+ln(AS,'SRAS')+gd(...e1,'Y1','PL1')],['Households spend more: consumption rises and AD shifts right.',ln(AD2,'AD2','n')+arw(xAt(AD,3)+.2,3,xAt(AD2,3)-.2,3)],['Real GDP rises from Y1 to Y2 and the price level rises: demand-pull pressure.',gd(...e2,'Y2','PL2')+dot(...e2)]]);}
+{const AS2=sh(AS,-1.5),e1=I(AD,AS),e2=I(AD,AS2);
+add('2.3.2','SRAS shift: an oil price shock','World oil prices double. Show the effect on <b>SRAS</b> and the economy.',
+['SRAS shifts left (up)','Price level rises: cost-push inflation','Real GDP falls','Stagflation risk noted'],
+[['Start in equilibrium.',A()+ln(AD,'AD')+ln(AS,'SRAS1')+gd(...e1,'Y1','PL1')],['Higher energy costs raise firms\' costs: SRAS shifts left.',ln(AS2,'SRAS2','n')],['Price level rises and real GDP falls: cost-push inflation with slower growth.',gd(...e2,'Y2','PL2')+dot(...e2)]]);}
+{const S2=sh(AS,4);
+add('2.3.3','Classical LRAS: long-run growth','Better education raises productivity. Show the effect using a <b>classical (vertical) LRAS</b>.',
+['Vertical LRAS at full-employment output','LRAS shifts right','Real GDP rises and price level falls','Cause: quality or quantity of factors of production'],
+[['In the long run, output is fixed at productive capacity: LRAS is vertical.',A()+ln(AD,'AD')+ln(AS,'SRAS1')+vl(5,'LRAS1')+gd(5,5,'Y1','PL1')],['Higher productivity raises productive capacity: LRAS shifts right.',vl(7,'LRAS2','n')+arw(5.2,8.5,6.8,8.5)],['SRAS follows; real GDP rises and the price level falls.',ln(S2,'SRAS2','n',[9,5,5,4])+gd(7,3,'Y2','PL2')+dot(7,3)]]);}
+{const K=x=>x<4?3:3+0.6*(x-4)**2/(8.2-x);const eq=c=>{const x=root(t=>c-t-K(t),0.5,8);return[x,K(x)];};
+const e1=eq(6.5),e2=eq(8),e3=eq(11.5),e4=eq(13.5);
+add('2.3.3','Keynesian AS','Draw the <b>Keynesian AS</b> curve. Show an AD increase in a recession and one near full capacity.',
+['Horizontal section: spare capacity','Upward-sloping section: bottlenecks','Vertical section at full employment (Yfe)','AD shift in the flat section: output up, prices unchanged','AD shift near Yfe: mostly inflation'],
+[['Draw the three sections: flat, rising, then vertical at full employment.',A()+fp(K,0,8.15,'AS')+tx(1.6,3,'Spare capacity',{dy:-8})+vl(7.65,'','g',0,10)+tx(7.65,0,'Yfe',{a:'middle',dy:15,c:'tk'})],['With spare capacity, higher AD raises output without raising prices.',ln([0,6.5,6.5,0],'AD1','k',[0,6.5,8,-4])+ln([0,8,8,0],'AD2','n',[0,8,8,-4])+gd(...e1,'Y1',null)+gd(...e2,'Y2',null)],['Near full capacity, the same rise in AD mostly raises the price level.',ln([1.5,10,10,1.5],'AD3')+ln([3.5,10,10,3.5],'AD4','n')+gd(...e3,null,'PL3')+gd(...e4,'','PL4')+dot(...e4)]]);}
+{const AD2=sh(AD,1),AD3=sh(AD,2.5),e1=I(AD,AS),e3=I(AD3,AS);
+add('2.4.4','The multiplier','The government spends £10bn on new hospitals. Show the <b>multiplier effect</b> on AD.',
+['Initial injection shifts AD1 to AD2','Further rounds of spending shift AD to AD3','Final rise in real GDP larger than the initial injection','Size depends on the MPC (or MPW)'],
+[['Start in equilibrium.',A()+ln(AD,'AD1')+ln(AS,'SRAS')+gd(...e1,'Y1',null)],['The £10bn injection shifts AD right.',ln(AD2,'AD2','o',[AD2[2],AD2[3],5,-2])],['Workers and suppliers spend part of their new income, so AD shifts further: the multiplier.',ln(AD3,'AD3','n')+arw(xAt(AD2,2.6)+.15,2.6,xAt(AD3,2.6)-.2,2.6)],['The final rise in real GDP is bigger than the original injection.',gd(...e3,'Y2',null)+dot(...e3)+hbr(e1[0],e3[0],0.3,'','brg')]]);}
+{
+add('2.5.2','Output gaps','Show a <b>negative output gap</b> and a <b>positive output gap</b> on AD/AS diagrams.',
+['LRAS at potential output (Yfe)','Negative gap: equilibrium below Yfe, with spare capacity','Positive gap: equilibrium beyond Yfe, with inflationary pressure','Gaps marked as horizontal distances'],
+[['Negative output gap: the economy produces below potential.',A()+vl(6,'LRAS')+ln([0,9,9,0],'AD')+ln(AS,'SRAS')+gd(4.5,4.5,'Y1',null)+gd(6,6,'Yfe',null)+hbr(4.5,6,0.3,'Negative gap','br',-10)],
+ ['Positive output gap: the economy produces beyond potential, so inflation builds.',A()+vl(6,'LRAS')+ln([4.5,10,10,4.5],'AD','n')+ln(AS,'SRAS')+gd(7.25,7.25,'Y2',null)+gd(6,6,'Yfe',null)+hbr(6,7.25,0.3,'Positive gap','brg',-10),1]]);}
+{const tr=x=>1.6+0.7*x,ac=x=>tr(x)+1.1*Math.sin(x*1.3);const z=Math.PI/1.3;
+add('2.5.3','The business cycle','Draw the <b>business cycle</b> around the trend rate of growth. Label each phase and the output gaps.',
+['Axes: Real GDP and Time','Straight trend growth line','Actual GDP fluctuating around the trend','Boom, downturn, recession (trough) and recovery labelled','Positive and negative output gaps shaded'],
+[['The trend line shows the long-run average rate of growth.',ax('Time','Real GDP')+ln([0,tr(0),9.8,tr(9.8)],'Trend','o')],['Actual GDP fluctuates around the trend.',fp(ac,0,9.8,'Actual GDP','k',[9.8,ac(9.8),-6,-12])],['Label the phases.',tx(1.2,ac(1.21),'Boom',{a:'middle',dy:-10})+tx(2.6,ac(2.6),'Downturn',{dx:6})+tx(3.62,ac(3.62),'Recession',{a:'middle',dy:18})+tx(5,ac(5),'Recovery',{a:'end',dx:-8})],['Above the trend is a positive output gap; below it, a negative gap.',farea(ac,tr,0,z,'ag')+farea(ac,tr,2*z,3*z,'ag')+farea(tr,ac,z,2*z,'ar')+farea(tr,ac,3*z,Math.min(4*z,9.8),'ar')]]);}
+{const ADn=[0,9,9,0],AD2=[0,12,10,2];
+add('2.6.2','Demand-side policy in a recession','The Bank of England cuts interest rates during a recession. Show the effect.',
+['Starting point: negative output gap','Lower interest rates raise C and I: AD shifts right','Real GDP rises towards Yfe','Price level rises a little'],
+[['The economy has a negative output gap.',A()+vl(6,'LRAS')+ln(ADn,'AD1')+ln(AS,'SRAS')+gd(4.5,4.5,'Y1','PL1')],['Cheaper borrowing raises consumption and investment: AD shifts right.',ln(AD2,'AD2','n')+arw(5.6,3.4,6.9,3.4)],['Real GDP rises to full capacity and the gap closes.',gd(6,6,'Yfe','PL2')+dot(6,6)]]);}
+{const K=x=>x<4?3:3+0.6*(x-4)**2/(8.2-x),K2=x=>K(x-1.5);const e1=(()=>{const x=root(t=>11.5-t-K(t),.5,8);return[x,K(x)];})(),e2=(()=>{const x=root(t=>11.5-t-K2(t),.5,9.6);return[x,K2(x)];})();
+add('2.6.3','Supply-side policy','The government invests in apprenticeships and infrastructure. Show the effect of the <b>supply-side policy</b>.',
+['AS (or LRAS) shifts right','Productive capacity rises (Yfe increases)','Real GDP rises and the price level falls or stays stable','Long time lag noted'],
+[['Start near full capacity.',A()+fp(K,0,8.15,'AS1')+ln([1.5,10,10,1.5],'AD')+gd(...e1,'Y1','PL1')],['Higher productivity raises capacity: the whole AS curve shifts right.',fp(K2,0,9.65,'AS2','n')],['Output rises and inflationary pressure falls.',gd(...e2,'Y2','PL2')+dot(...e2)]]);}
+{const K=x=>x<4?3:3+0.6*(x-4)**2/(8.2-x),K2=x=>K(x-1.5);const q=(c,f,b)=>{const x=root(t=>c-t-f(t),.5,b);return[x,f(x)];};const a=q(11.5,K,8),b=q(13.5,K,8),c=q(11.5,K2,9.6);
+add('2.6.4','Conflict: growth and inflation','Show why boosting growth with AD can conflict with low inflation, and why supply-side growth avoids it.',
+['Economy near full capacity','AD increase: small rise in output, large rise in price level (conflict)','Supply-side shift: output up without inflation','Evaluation: depends on spare capacity'],
+[['The economy is near full capacity.',A()+fp(K,0,8.15,'AS')+ln([1.5,10,10,1.5],'AD1')+gd(...a,'Y1','PL1')],['Demand-led growth: AD rises, but mostly pushes up prices.',ln([3.5,10,10,3.5],'AD2','n')+gd(...b,'Y2','PL2')+dot(...b)],['Supply-led growth instead: output rises and the price level falls.',A()+fp(K,0,8.15,'AS1','o')+fp(K2,0,9.65,'AS2','s')+ln([1.5,10,10,1.5],'AD1')+gd(...a,'Y1','PL1')+gd(...c,'Y3','PL3')+dot(...c),1]]);}
+{const L=x=>10*(x/10)**2.3;
+add('2.6.1','Lorenz curve and Gini coefficient','Draw a <b>Lorenz curve</b> and show how the <b>Gini coefficient</b> is calculated. (Also Theme 4.2)',
+['Axes: cumulative % of population and cumulative % of income','45° line of perfect equality','Lorenz curve bowed below it','Area A between the line and the curve; area B under the curve','Gini = A ÷ (A + B): 0 is perfect equality, 1 is perfect inequality'],
+[['Both axes run from 0 to 100%.',ax('Cumulative % of population','Cumulative % of income')+gd(10,10,'100%','100%')],['The diagonal is the line of perfect equality.',ln([0,0,10,10],'Line of equality','k',[6.2,6.2,-6,-8,'end'])],['The Lorenz curve shows the actual distribution: the further it bows, the more unequal.',fp(L,0,10,'Lorenz curve','n',[8,L(8),6,10])],['Gini = A ÷ (A + B).',farea(x=>x,L,0,10,'ay')+farea(L,()=>0,0,10,'ag')+tx(5.6,4.2,'A',{a:'middle'})+tx(7.8,1.6,'B',{a:'middle'})]]);}
+{const k=x=>1.4+7.2*Math.exp(-((x-4.3)**2)/5.5);
+add('2.6.4','Kuznets curve (inequality)','Draw the <b>Kuznets curve</b> for inequality and explain its shape.',
+['Axes: Inequality (Gini) and GDP per capita','Inverted U shape','Rising inequality as workers move from farms to industry','Falling inequality later as education, welfare and wages spread','Evaluation: not every country follows it'],
+[['Inequality first rises as an economy industrialises.',ax('GDP per capita','Inequality (Gini)')+fp(k,0.2,4.3,'')],['Later it falls as education, welfare states and higher wages spread the gains.',fp(k,4.3,9.8,'Kuznets curve','k',[8.2,k(8.2),6,-8])+tx(4.3,k(4.3),'Peak inequality',{a:'middle',dy:-10})],['Use it in evaluation: growth may raise inequality at first, but not forever.','']]);
+add('2.6.4','Environmental Kuznets curve','Draw the <b>environmental Kuznets curve</b>.',
+['Axes: Environmental damage and GDP per capita','Inverted U','Damage rises during industrialisation','Damage falls with cleaner technology, regulation and demand for a clean environment','Evaluation: carbon emissions may not follow it'],
+[['Early growth relies on heavy industry and fossil fuels: damage rises.',ax('GDP per capita','Environmental damage')+fp(k,0.2,4.3,'')+tx(1.4,k(1.4),'Industrialisation',{dy:-10})],['Richer countries regulate, switch to services and demand cleaner air.',fp(k,4.3,9.8,'EKC','s',[8.6,k(8.6),6,-8])+tx(6.6,k(6.6),'Cleaner technology, regulation',{dy:-14})]]);}
+}
+
+/* ===== THEME 3 ===== */
+{const AC=q=>0.18*(q-6)**2+3.5,MC=q=>0.27*(q-3)**2+1.07,AVC=q=>0.15*(q-4.6)**2+1.76;const A=(yl='Costs, revenue')=>ax('Output',yl);
+add('3.3.2','Short-run cost curves','Draw the short-run <b>MC, AC and AVC</b> curves for a firm.',
+['MC cuts AVC and AC at their minimum points','AC above AVC; the gap is AFC, which narrows as output rises','U-shapes explained by diminishing marginal returns'],
+[['Average cost is U-shaped.',A('Costs')+fp(AC,0.9,9.6,'AC')],['Average variable cost sits below AC; the gap (AFC) narrows as output rises.',fp(AVC,0.8,9.6,'AVC')],['Marginal cost cuts AVC and AC at their lowest points.',fp(MC,0.8,8.1,'MC','n')+dot(4.6,AVC(4.6))+dot(6,AC(6))]]);
+{const L=q=>q<4.5?3+0.28*(q-4.5)**2:q<6.5?3:3+0.28*(q-6.5)**2;
+add('3.3.3','Economies and diseconomies of scale','Draw the <b>long-run average cost</b> curve and show economies of scale, diseconomies of scale and the minimum efficient scale.',
+['Axes: Average cost and Output','LRAC falls (economies of scale), then flattens, then rises (diseconomies)','Minimum efficient scale (MES) marked','Examples of each'],
+[['Draw the LRAC curve.',A('Average cost')+fp(L,0.3,9.9,'LRAC')],['Falling LRAC: economies of scale, such as bulk buying.',tx(1.8,L(1.8),'Economies of scale',{dx:10,dy:-8})],['The MES is the lowest output at which average cost is minimised.',gd(4.5,3,'MES',null)+dot(4.5,3)],['Rising LRAC: diseconomies, such as poor communication.',tx(8.6,L(8.6),'Diseconomies',{a:'end',dx:-10,dy:-6})]]);}
+add('3.3.1','Average and marginal revenue','Draw <b>AR and MR</b> for a firm with a downward-sloping demand curve. Mark the elastic and inelastic sections.',
+['AR = D, downward sloping','MR twice as steep, cutting the x-axis halfway','Elastic above MR = 0, inelastic below','Unit elasticity where MR = 0 (total revenue maximised)'],
+[['AR is the demand curve.',A('Revenue')+ln([0,9,9,0],'AR = D')],['MR falls twice as fast and hits zero halfway along.',ln([0,9,4.5,0],'MR','n',[4.5,0,6,-6])],['Where MR = 0, PED = 1 and total revenue is at its maximum.',gd(4.5,4.5,'TR max','')+tx(2,7,'PED > 1 (elastic)',{dx:8})+tx(6.6,2.4,'PED < 1 (inelastic)',{dx:4})]]);
+{const MR=q=>9-2*q,Q=root(q=>MR(q)-MC(q),1,6);
+add('3.3.4','Profit maximisation: MC = MR','Use MC and MR to show why a firm maximises profit where <b>MC = MR</b>.',
+['MR and MC curves','Output Q where MC = MR','Left of Q: MR > MC, so more output adds profit','Right of Q: MC > MR, so more output cuts profit'],
+[['Draw MR and MC.',A()+ln([0,9,4.5,0],'MR')+fp(MC,0.8,7.5,'MC','n')],['Profit is maximised where MC = MR.',gd(Q,MR(Q),'Q',null)+dot(Q,MR(Q))],['Before Q, each extra unit adds more revenue than cost; after Q, it adds more cost.',farea(MR,MC,1.2,Q,'ag')+tx(1.6,4.6,'MR > MC',{c:'t st'})+tx(Q+0.6,MC(Q+0.6),'MC > MR: cut output',{dx:8,c:'t nt'})]]);}
+{const AR=q=>9.5-0.7*q,MR=q=>9.5-1.4*q,Qp=root(q=>MR(q)-MC(q),1,8),Qr=9.5/1.4,Qs=root(q=>AR(q)-AC(q),6,9.8);
+add('3.2.1','Profit, revenue and sales maximisation','Show the output for <b>profit maximisation</b>, <b>revenue maximisation</b> and <b>sales maximisation</b> on one diagram.',
+['Profit max: MC = MR','Revenue max: MR = 0','Sales max: AR = AC (normal profit)','Output rises from profit to revenue to sales max; price falls'],
+[['Draw AR, MR, MC and AC.',A()+ln([0,9.5,13.57,0],'AR')+ln([0,9.5,6.79,0],'MR')+fp(MC,0.8,7.7,'MC','n')+fp(AC,1.2,9.8,'AC','k',[1.2,AC(1.2),-6,4,'end'])],['Profit maximisation: MC = MR.',gd(Qp,AR(Qp),'Qπ',null)],['Revenue maximisation: MR = 0.',gd(Qr,AR(Qr),'Qr',null)],['Sales maximisation: AR = AC, the highest output without a loss.',gd(Qs,AR(Qs),'Qs',null)+dot(Qs,AR(Qs))]]);}
+{const pc=(P,t,p,cap,c)=>{const Q=root(q=>MC(q)-P,3.1,9.5),ac=AC(Q);
+add('3.4.2',t,p,c,[['A price-taker faces a horizontal demand curve: AR = MR = P.',A()+hz(P,'AR = MR')+gd(0,P,null,'P')],['Draw MC and AC.',fp(MC,0.8,8.1,'MC','n')+fp(AC,1.2,9.8,'AC','k',[1.2,AC(1.2),-6,4,'end'])],['The firm produces where MC = MR.',gd(Q,P,'Q',null)+dot(Q,P)],[cap,(Math.abs(P-ac)>0.05?rect(0,Math.min(P,ac),Q,Math.max(P,ac),P>ac?'ag':'ar')+gd(Q,ac,null,'AC'):'')]]);};
+pc(5.5,'Perfect competition: short-run supernormal profit','Draw a firm in <b>perfect competition</b> making <b>supernormal profit</b> in the short run.','Price is above AC at Q: the shaded area is supernormal profit, which attracts new firms.',['AR = MR = P horizontal','MC and AC','Output where MC = MR','Supernormal profit rectangle (P − AC) × Q','New firms enter in the long run']);
+pc(3,'Perfect competition: short-run loss','Draw a firm in <b>perfect competition</b> making a <b>loss</b> in the short run.','AC is above price at Q: the shaded area is the loss. Some firms leave in the long run.',['AR = MR = P below AC','Output where MC = MR','Loss rectangle (AC − P) × Q','Firm stays open in the short run if price covers AVC']);
+pc(3.5,'Perfect competition: long-run equilibrium','Draw the <b>long-run equilibrium</b> for a firm in perfect competition.','Price equals minimum AC: only normal profit. The firm is productively (min AC) and allocatively (P = MC) efficient.',['AR = MR = P at minimum AC','MC = MR = AC = AR at one point','Normal profit only','Productively and allocatively efficient']);}
+{const AR=q=>9.5-0.7*q,MR=q=>9.5-1.4*q,Q=root(q=>MR(q)-MC(q),1,8),P=AR(Q),C=AC(Q),Qc=root(q=>AR(q)-MC(q),4,9);
+add('3.4.5','Monopoly','Draw a <b>profit-maximising monopoly</b>. Shade the supernormal profit and the welfare loss.',
+['Downward-sloping AR and steeper MR','Output where MC = MR; price read up to AR','Supernormal profit rectangle','Welfare loss compared with the competitive output (P = MC)'],
+[['The monopolist faces the market demand curve.',A()+ln([0,9.5,13.57,0],'AR = D')+ln([0,9.5,6.79,0],'MR')],['Add MC and AC.',fp(MC,0.8,7.7,'MC','n')+fp(AC,1.2,9.8,'AC','k',[1.2,AC(1.2),-6,4,'end'])],['Produce where MC = MR, and charge the price on AR.',gd(Q,P,'Qm','Pm')+gd(Q,MR(Q),null,null)],['Price is above AC: supernormal profit.',rect(0,C,Q,P,'ag')+gd(Q,C,null,'AC')+tx(Q/2,(P+C)/2,'Profit',{a:'middle',dy:4})],['A competitive market would produce where P = MC. The gold triangle is the welfare loss.',farea(AR,MC,Q,Qc,'ay')+gd(Qc,AR(Qc),'Qc',null)]]);}
+{const LAC=q=>2+6/(q+0.4),LMC=q=>2+2.4/(q+0.4)**2,AR=q=>9-1.0*q,MR=q=>9-2*q,Q=root(q=>MR(q)-LMC(q),0.5,4.4),P=AR(Q),C=LAC(Q);
+add('3.4.5','Natural monopoly','Draw a <b>natural monopoly</b>, such as a water network.',
+['LRAC falls over the whole range of market demand','LRMC below LRAC','One firm can supply the whole market at lower cost than several','Profit-maximising output where MC = MR'],
+[['Huge fixed costs mean LRAC keeps falling.',A()+fp(LAC,0.5,9.8,'LRAC')],['LRMC lies below LRAC throughout.',fp(LMC,0.5,9.8,'LRMC','n',[9.6,LMC(9.6),-4,14,'end'])],['Market demand ends while LRAC is still falling, so one firm is cheapest.',ln([0,9,9,0],'AR')+ln([0,9,4.5,0],'MR')],['Profit maximised at MC = MR, so regulation is often needed.',gd(Q,P,'Q','P')+rect(0,C,Q,P,'ag')]]);}
+{const AR=q=>8-0.55*q,MR=q=>8-1.1*q,Q=root(q=>MR(q)-MC(q),1,7),P=AR(Q),C=AC(Q);
+add('3.4.3','Monopolistic competition: short run','Draw a firm in <b>monopolistic competition</b> making supernormal profit in the short run.',
+['Relatively elastic (flat) AR with MR below','MC = MR output','Price above AC: supernormal profit','Low barriers: new firms will enter'],
+[['Many firms selling slightly different products: AR slopes gently.',A()+ln([0,8,14.5,0],'AR')+ln([0,8,7.27,0],'MR')],['Add MC and AC.',fp(MC,0.8,7.7,'MC','n')+fp(AC,1.2,9.8,'AC','k',[1.2,AC(1.2),-6,4,'end'])],['At MC = MR, price is above AC: supernormal profit.',gd(Q,P,'Q','P')+rect(0,C,Q,P,'ag')+gd(Q,C,null,'AC')]]);}
+{const AR=q=>7.1-0.72*q,MR=q=>7.1-1.44*q;
+add('3.4.3','Monopolistic competition: long run','Draw the <b>long-run equilibrium</b> for a firm in monopolistic competition.',
+['New entry shifts AR left until it is tangent to AC','MC = MR at the same output','Price = AC: normal profit','Not productively or allocatively efficient (excess capacity)'],
+[['New firms enter and take customers until only normal profit is left.',A()+fp(AC,1.2,9.8,'AC','k',[1.2,AC(1.2),-6,4,'end'])+ln([0,7.1,9.86,0],'AR')+ln([0,7.1,4.93,0],'MR')],['At MC = MR, AR just touches AC: normal profit.',fp(MC,0.8,7.7,'MC','n')+gd(4,AR(4),'Q','P = AC')+dot(4,AR(4))],['Output is below the minimum of AC: excess capacity.',gd(6,AC(6),'Min AC',null)+hbr(4,6,9.2,'Excess capacity','br',-10)]]);}
+{const AR1=[0,7.25,5,6],AR2=[5,6,10,1];
+add('3.4.4','Oligopoly: kinked demand curve','Draw the <b>kinked demand curve</b> and explain price rigidity.',
+['Kink at the current price','Elastic above the kink (rivals do not follow a rise)','Inelastic below (rivals match a cut)','Discontinuity (vertical gap) in MR','MC can move within the gap without changing price'],
+[['Above the price, rivals won\'t follow a rise: demand is elastic.',A()+ln(AR1)+tx(1.5,7,'Elastic',{dy:-8})],['Below the price, rivals match a cut: demand is inelastic.',ln(AR2,'AR')+dot(5,6)+gd(5,6,'Q','P')],['MR has a vertical gap at the kink.',ln([0,7.25,5,4.75],'')+`<line class="k" stroke-dasharray="3 3" x1="${X(5)}" y1="${Y(4.75)}" x2="${X(5)}" y2="${Y(1)}"/>`+ln([5,1,5.5,0],'MR','k',[5.5,0,6,-4])],['MC can rise from MC1 to MC2 and the price stays at P.',fp(MC,0.8,6.2,'MC1','n')+fp(q=>MC(q)+1.4,0.8,5.9,'MC2','n')]]);}
+add('3.4.4','Game theory: payoff matrix','Two supermarkets choose a <b>high or low price</b>. Draw a payoff matrix and find the <b>Nash equilibrium</b>.',
+['2 × 2 matrix with both firms\' strategies','Payoffs for each firm in each box','Dominant strategy identified for each firm','Nash equilibrium: both price low','Prisoner\'s dilemma: both would gain by colluding on high prices'],
+(()=>{const cell=(c,r,txt,cls='box')=>bx(170+c*130,90+r*95,130,95,txt,cls);const g=at(235,70,'Firm B: High price','middle','bt')+at(365,70,'Firm B: Low price','middle','bt')+at(162,142,'Firm A:','end','bt')+at(162,158,'High','end','bt')+at(162,237,'Firm A:','end','bt')+at(162,253,'Low','end','bt');
+return[['Set out both firms\' choices. Profits in £m: (Firm A, Firm B).',g+cell(0,0,'10, 10')+cell(1,0,'3, 14')+cell(0,1,'14, 3')+cell(1,1,'5, 5')],['Firm A does better pricing low whatever B does (14 > 10 and 5 > 3): low is dominant.',at(260,300,'A: low is dominant','middle','t nt')],['The same is true for B, so both price low: the Nash equilibrium.',cell(1,1,'5, 5','boxg')+at(260,316,'Nash equilibrium: (Low, Low)','middle','t st')],['Both would earn more at (High, High): the incentive to collude.',cell(0,0,'10, 10','boxg')+at(260,332,'Prisoner\'s dilemma: collusion pays','middle','t')]];})());
+{const mk=(f,a,b)=>{F=f;return ax('Q','P',f)};
+const A1=q=>9-1.2*q,M1=q=>9-2.4*q,B1=q=>5-0.4*q,M2=q=>5-0.8*q,qa=7/2.4,qb=3/0.8;
+add('3.4.5','Third-degree price discrimination','A train company charges peak and off-peak fares. Draw <b>price discrimination</b> in two markets.',
+['Two markets side by side with the same MC','Inelastic market: higher price','Elastic market: lower price','Each output where MC = MR in that market','Conditions: market power, separate markets, different PEDs, no resale'],
+[['Peak travellers have inelastic demand; off-peak travellers have elastic demand.',mk(PL)+tx(5,10.6,'Peak (inelastic)',{a:'middle',c:'bt'})+fp(A1,0,7.5,'AR','k',[5,A1(5),6,0])+fp(M1,0,3.75,'MR','k',[3.75,0,4,-4])+mk(PR)+tx(5,10.6,'Off-peak (elastic)',{a:'middle',c:'bt'})+fp(B1,0,10,'AR','k',[2,B1(2),6,-6])+fp(M2,0,6.25,'MR','k',[6.25,0,4,-4])],
+ ['Marginal cost is the same in both markets.',(F=PL,hz(2,'MC','n'))+(F=PR,hz(2,'MC','n'))],
+ ['Set MC = MR in each market and read the price off AR.',(F=PL,gd(qa,A1(qa),'Qp','Pp')+dot(qa,A1(qa)))+(F=PR,gd(qb,B1(qb),'Qo','Po')+dot(qb,B1(qb)))]]);}
+{
+add('3.4.1','Productive and allocative efficiency','Use a perfectly competitive firm in long-run equilibrium to show <b>productive</b> and <b>allocative efficiency</b>.',
+['Productive efficiency: output at the minimum of AC (MC = AC)','Allocative efficiency: P = MC','Both met in perfect competition in the long run','Contrast: monopoly meets neither'],
+[['Draw MC and AC.',A()+fp(MC,0.8,8.1,'MC','n')+fp(AC,1.2,9.8,'AC','k',[1.2,AC(1.2),-6,4,'end'])],['Productive efficiency: producing at the lowest point of AC.',dot(6,3.5,'Min AC',8,14)+gd(6,3.5,'Q','')],['Allocative efficiency: price equals marginal cost.',hz(3.5,'P = AR = MR')+tx(6,3.5,'P = MC',{dx:-10,dy:-12,a:'end',c:'t st'})]]);
+add('3.4.1','X-inefficiency','Show <b>X-inefficiency</b> for a monopoly with no competitive pressure.',
+['Lowest possible AC curve','Firm operating above it (on a higher cost curve)','Gap labelled X-inefficiency','Cause: no competitive pressure, so slack management and waste'],
+[['AC1 shows the lowest possible costs.',A('Costs')+fp(AC,0.9,9.8,'AC1')],['Without competition, the firm\'s costs drift up.',fp(q=>AC(q)+1.6,0.9,9.3,'AC2','n')+dot(5,AC(5)+1.6,'Actual cost',8,-6)],['The gap is X-inefficiency: wasted resources.',vbr(5,AC(5),AC(5)+1.6,'X-inefficiency','br',-8,'end')]]);
+add('3.4.1','Dynamic efficiency','Show <b>dynamic efficiency</b>: a firm reinvests supernormal profit in research and new technology.',
+['LRAC falls over time (shifts down)','Caused by investment in R&D, innovation and new processes','Supernormal profits help fund it','Benefit to consumers: lower prices or better products'],
+[['Draw today\'s average cost curve.',A('Costs')+fp(q=>0.12*(q-5.5)**2+5,0.3,9.8,'LRAC1')],['Investment in R&D lowers costs: LRAC shifts down.',fp(q=>0.12*(q-5.5)**2+2.8,0.3,9.8,'LRAC2','s')+arw(5.5,4.8,5.5,3.05)]]);}
+{const D=[0.5,9.5,9.5,0.5],S=[0.5,0.5,9.5,9.5],D2=sh(D,1.5),e=I(D2,S);
+add('3.5.3','Wage determination','The NHS needs more nurses. Show the effect on the <b>labour market for nurses</b>.',
+['Axes: Wage rate and Quantity of labour','Demand for labour = MRP','Supply of labour','Demand shifts right: wage and employment rise'],
+[['Wages are set where the demand for and supply of labour meet.',ax('Quantity of labour','Wage rate')+ln(D,'D = MRP')+ln(S,'S labour')+gd(5,5,'Q1','W1')],['Demand for nurses rises: the demand for labour shifts right.',ln(D2,'D2','n')],['Wages and employment both rise.',gd(...e,'Q2','W2')+dot(...e)]]);}
+{const ACL=[0,1,10,7],MCL=[0,1,7.5,10],MRP=[0,9,10,1],m=I(MCL,MRP),wm=yAt(ACL,m[0]),c=I(ACL,MRP);
+add('3.5.3','Monopsony','A large employer is the only big buyer of labour in a town. Draw <b>monopsony</b>.',
+['ACL = supply of labour; MCL above and steeper','Employment where MCL = MRP','Wage read down to ACL, below the competitive wage','Fewer workers and lower wages than in a competitive market'],
+[['The monopsonist must raise the wage for everyone to hire one more worker, so MCL is above ACL.',ax('Quantity of labour','Wage rate')+ln(ACL,'ACL = S')+ln(MCL,'MCL','n')],['Add MRP, the demand for labour.',ln(MRP,'MRP = D')],['It hires where MCL = MRP and pays only the wage on ACL.',gd(m[0],m[1],'',null)+dot(m[0],m[1])+gd(m[0],wm,'Qm','Wm')+dot(m[0],wm)],['A competitive market would employ more at a higher wage.',gd(...c,'Qc','Wc')+dot(...c)]]);}
+{const AR=q=>9.5-0.7*q,MR=q=>9.5-1.4*q,Q=root(q=>MR(q)-MC(q),1,8),P=AR(Q),AC2=q=>AC(q)+1.2;
+add('3.3.4','A change in fixed costs','Business rates rise. Show the effect of a <b>rise in fixed costs</b> on a profit-maximising firm.',
+['AC shifts up, MC does not move','MC = MR still at the same output','Price and output unchanged','Supernormal profit falls'],
+[['Start at profit maximisation.',A()+ln([0,9.5,13.57,0],'AR')+ln([0,9.5,6.79,0],'MR')+fp(MC,0.8,7.7,'MC','n')+fp(AC,1.2,9.8,'AC1','k',[1.2,AC(1.2),-6,4,'end'])+gd(Q,P,'Q','P')+rect(0,AC(Q),Q,P,'ag')],['Fixed costs don\'t change marginal cost, so only AC shifts up.',fp(AC2,1.2,9.3,'AC2','o',[1.2,AC2(1.2),-6,4,'end'])],['MC = MR at the same output and price; profit shrinks.',rect(0,AC2(Q),Q,P,'ay')+gd(Q,AC2(Q),null,'AC2')]]);}
+{const AR=q=>9.5-0.7*q,MR=q=>9.5-1.4*q,MC2=q=>MC(q)+1.4,AC2=q=>AC(q)+1.4,Q=root(q=>MR(q)-MC(q),1,8),Q2=root(q=>MR(q)-MC2(q),1,8);
+add('3.3.4','A change in variable costs','Raw material prices rise. Show the effect of a <b>rise in variable costs</b>.',
+['MC and AC both shift up','New output where MC2 = MR: lower','Price rises','Profit falls'],
+[['Start at profit maximisation.',A()+ln([0,9.5,13.57,0],'AR')+ln([0,9.5,6.79,0],'MR')+fp(MC,0.8,7.7,'MC1','n')+fp(AC,1.2,9.8,'AC1','k',[1.2,AC(1.2),-6,4,'end'])+gd(Q,AR(Q),'Q1','P1')],['Higher variable costs shift both MC and AC up.',fp(MC2,0.8,7.2,'MC2','n',[7.2,MC2(7.2),-6,0,'end'])+fp(AC2,1.2,9.3,'AC2','o',[1.2,AC2(1.2),-6,4,'end'])],['MC2 = MR at a lower output and higher price.',gd(Q2,AR(Q2),'Q2','P2')+dot(Q2,AR(Q2))]]);}
+{const AR=q=>9.5-0.7*q,MR=q=>9.5-1.4*q,AR2=q=>12.5-0.8*q,MR2=q=>12.5-1.6*q,Q=root(q=>MR(q)-MC(q),1,8),Q2=root(q=>MR2(q)-MC(q),1,8);
+add('3.1.2','A merger increases market power','Two rival firms merge. Show how <b>greater market power</b> changes the firm\'s revenue curves and profit.',
+['AR and MR shift out (more customers)','AR and MR become steeper: demand more price inelastic','New MC = MR output and higher price','Larger supernormal profit area'],
+[['Before the merger.',A()+ln([0,9.5,13.57,0],'AR1')+ln([0,9.5,6.79,0],'MR1')+fp(MC,0.8,7.7,'MC','n')+fp(AC,1.2,9.8,'AC','k',[1.2,AC(1.2),-6,4,'end'])+gd(Q,AR(Q),'Q1','P1')],['The merged firm gains customers and faces fewer substitutes: AR and MR shift out and get steeper.',fp(AR2,0,10,'AR2','s',[8.5,AR2(8.5),6,-2])+fp(MR2,0,7.8,'MR2','s',[7.8,0,6,-4])],['Price rises and supernormal profit grows.',gd(Q2,AR2(Q2),'Q2','P2')+rect(0,AC(Q2),Q2,AR2(Q2),'ag')]]);}
+}
+
+/* ===== THEME 4 ===== */
+{
+add('4.1.2','Absolute advantage','Country A can make 8m tonnes of wheat or 4m cars; Country B can make 4m tonnes of wheat or 8m cars. Show <b>absolute advantage</b>.',
+['Both PPFs drawn on the same axes (or side by side)','A has an absolute advantage in wheat','B has an absolute advantage in cars','Both gain by specialising and trading'],
+[['Draw Country A\'s PPF.',ax('Wheat (m tonnes)','Cars (m)')+ln([0,4,8,0],'Country A','k',[8,0,4,-6])+gd(0,4,null,'4')+gd(8,0,'8',null)],['Draw Country B\'s PPF.',ln([0,8,4,0],'Country B','n',[1.4,5.2,6,-6])+gd(0,8,null,'8')+gd(4,0,'4',null)],['A makes more wheat, B makes more cars: each has an absolute advantage, so each specialises.',tx(8,0,'A: wheat',{a:'end',dx:-4,dy:-16,c:'t'})+tx(0,8,'B: cars',{dx:8,dy:-4,c:'t nt'})]]);
+add('4.1.2','Comparative advantage and gains from trade','Country A can make 10 wheat or 8 cars; Country B can make 4 wheat or 2 cars. Show <b>comparative advantage</b> and the <b>gains from trade</b>.',
+['Both PPFs with intercepts','Opportunity costs: A 1 wheat = 0.8 cars; B 1 wheat = 0.5 cars','B has the comparative advantage in wheat, A in cars','Trading line between the two opportunity costs','Consumption outside the PPF'],
+[['Draw both PPFs: A is better at both goods.',ax('Wheat','Cars')+ln([0,8,10,0],'A')+ln([0,2,4,0],'B','n',[4,0,4,-6])],['Opportunity cost of 1 wheat: 0.8 cars in A, only 0.5 cars in B. B has the comparative advantage in wheat.',tx(5,4,'A: 1 wheat = 0.8 cars',{dx:8})+tx(2,1,'B: 1 wheat = 0.5 cars',{dx:6,dy:-8,c:'t nt'})],['B specialises in wheat and trades at 1 wheat = 0.65 cars.',ln([0,2.6,4,0],'Trade line','s',[0,2.6,6,-4])+dot(4,0)],['B can now consume outside its own PPF: the gain from trade.',dot(2,1.3,'C')+arw(2,1,2,1.25)]]);
+{const Dd=[0.5,9.5,9.5,0.5],Sd=[0.5,0.5,9.5,9.5],pw=2.5,pt=4,q1=pw,q2=10-pw,q3=pt,q4=10-pt;
+add('4.1.4','Tariff','The UK puts a tariff on imported steel. Show the effects, including <b>government revenue</b> and the <b>welfare loss</b>.',
+['Domestic D and S with world price Pw','World price plus tariff','Domestic output rises, consumption falls, imports fall','Tariff revenue rectangle','Two welfare loss triangles'],
+[['At the world price, domestic firms supply Q1 and consumers buy Q2; imports fill the gap.',ax()+ln(Dd,'D domestic')+ln(Sd,'S domestic')+hz(pw,'Pw')+gd(q1,pw,'Q1',null)+gd(q2,pw,'Q2',null)+hbr(q1,q2,pw,'Imports','brg',-8)],['The tariff raises the price to Pw + t.',hz(pt,'Pw + tariff','n')+gd(q3,pt,'Q3',null)+gd(q4,pt,'Q4',null)],['Imports shrink to Q3 to Q4. The gold rectangle is tariff revenue.',rect(q3,pw,q4,pt,'ay')],['The red triangles are the welfare loss: inefficient domestic production and lost consumption.',area([[q1,pw],[q3,pw],[q3,pt]],'ar')+area([[q4,pt],[q4,pw],[q2,pw]],'ar')]]);
+add('4.1.4','Import quota','The government limits clothing imports with a <b>quota</b>. Show the effect.',
+['World price and domestic D and S','Quota limits imports to a fixed quantity','Domestic price rises until the import gap equals the quota','Quota rent goes to foreign firms or licence holders (not the government)'],
+[['Free trade at the world price.',ax()+ln(Dd,'D domestic')+ln(Sd,'S domestic')+hz(pw,'Pw')+gd(q1,pw,'Q1',null)+gd(q2,pw,'Q2',null)],['With imports capped, supply above Pw is domestic supply plus the quota.',ln([q1+2,pw,9.5,9.5-2],'S + quota','n',[7.5,5.5,6,4])],['Price rises to Pq, where the gap between D and S equals the quota.',gd(q3,pt,'Q3',null)+gd(q4,pt,'Q4','Pq')],['The rectangle is the quota rent, earned by whoever holds the import licences.',rect(q3,pw,q4,pt,'ay')]]);
+add('4.1.4','Subsidy to domestic producers','The government subsidises domestic steelmakers. Show the effect on output and imports.',
+['World price unchanged','Domestic supply shifts right','Domestic output rises, imports fall','Consumption unchanged at Pw','Cost to the government'],
+[['Free trade at the world price.',ax()+ln(Dd,'D domestic')+ln(Sd,'S1')+hz(pw,'Pw')+gd(q1,pw,'Q1',null)+gd(q2,pw,'Q2',null)],['The subsidy cuts domestic costs: supply shifts right.',ln(sh(Sd,1.8),'S2 (subsidy)','n',[9.5,7.7,-4,14])],['Domestic output rises to Q3; imports fall to Q3 to Q2. Consumers still pay Pw.',gd(q1+1.8,pw,'Q3',null)+hbr(q1+1.8,q2,pw,'Imports','brg',-8)]]);
+{const pp=3,pwt=4.5,pw2=2;
+add('4.1.5','Trade creation and trade diversion','The UK joins a customs union. Before, it imported from the cheapest world producer with a tariff. Now it imports tariff-free from a higher-cost partner. Show <b>trade creation</b> and <b>trade diversion</b>.',
+['World price Pw, world price plus tariff, partner price Pp','Before: price Pw + t','After: price falls to Pp; imports rise','Trade creation triangles (gains)','Trade diversion rectangle (cost of importing from a less efficient producer)'],
+[['Before joining, imports come from the world at Pw plus the tariff.',ax()+ln(Dd,'D')+ln(Sd,'S')+hz(pw2,'Pw (world)','o')+hz(pwt,'Pw + tariff')+gd(pwt,pwt,'Q1',null)+gd(10-pwt,pwt,'Q2',null)],['In the union, imports come tariff-free from the partner at Pp.',hz(pp,'Pp (partner)','n')+gd(pp,pp,'Q3',null)+gd(10-pp,pp,'Q4',null)],['Trade creation: cheaper imports replace costly domestic output, and consumers buy more.',area([[pp,pp],[pwt,pp],[pwt,pwt]],'ag')+area([[10-pwt,pwt],[10-pwt,pp],[10-pp,pp]],'ag')],['Trade diversion: the old imports now come from a higher-cost partner instead of the world.',rect(pwt,pw2,10-pwt,pp,'ar')]]);}
+}
+{const D=[0.5,9,9.5,1],S=[0.5,1,9.5,9],D2=sh(D,1.5),S2=sh(S,1.5),e=I(D,S),e2=I(D2,S),e3=I(D,S2);
+const A=()=>ax('Quantity of £','Price of £ ($ per £)');
+add('4.1.8','Appreciation of the pound','The Bank of England raises interest rates. Show the effect on the <b>value of the pound</b>.',
+['Axes: Price of £ in $ and Quantity of £','Higher interest rates attract hot money: demand for £ rises','D£ shifts right','The pound appreciates'],
+[['The exchange rate is set by the demand for and supply of pounds.',A()+ln(D,'D£')+ln(S,'S£')+gd(...e,'Q1','$1.25')],['Higher rates attract savings into the UK: demand for pounds rises.',ln(D2,'D£2','n')],['The pound appreciates.',gd(...e2,'Q2','$1.35')+dot(...e2)]]);
+add('4.1.8','Depreciation of the pound','UK consumers buy far more imports. Show the effect on the <b>value of the pound</b>.',
+['Buying imports means selling pounds: S£ shifts right','The pound depreciates','Exports become cheaper, imports dearer'],
+[['Start in equilibrium.',A()+ln(D,'D£')+ln(S,'S£')+gd(...e,'Q1','$1.25')],['To buy imports, people sell pounds: the supply of pounds rises.',ln(S2,'S£2','n')],['The pound depreciates.',gd(...e3,'Q2','$1.15')+dot(...e3)]]);}
+add('4.1.8','The J-curve','The pound depreciates. Draw the <b>J-curve</b> for the current account.',
+['Axes: Current account balance and Time','Zero line','Balance worsens at first (inelastic demand for imports and exports in the short run)','Improves later as PED rises: Marshall-Lerner condition'],
+[['Start with a current account deficit.',ax('Time','Current account balance')+hz(5,'0 (balance)','o',0,9.8)+gd(1.5,3.8,'Depreciation',null)],['At first the deficit gets worse: contracts are fixed and demand is price inelastic.',cv([[0.2,3.8],[1.5,3.8],[2.6,2.6],[3.6,2.9],[5.2,5],[7,6.8],[9.6,7.9]],'Current account','n',[9.6,7.9,-10,-10,'end'])],['Later, buyers switch and the balance improves: the J shape.',tx(2.6,2.6,'Worsens',{a:'middle',dy:18})+tx(7,6.8,'Improves',{a:'end',dx:-6,dy:-10})]]);
+{const L=x=>9*Math.sin(Math.PI*x/10)**1.2;
+add('4.5.2','The Laffer curve','Draw the <b>Laffer curve</b> and explain what happens if tax rates are above the revenue-maximising rate.',
+['Axes: Tax revenue and Tax rate (0 to 100%)','Revenue zero at 0% and 100%','Peak at t*','Above t*: cutting the rate raises revenue (incentives to work, less avoidance)','Evaluation: nobody knows where t* is'],
+[['Revenue is zero at 0% and at 100% (nobody works for nothing).',ax('Tax rate','Tax revenue')+gd(10,0,'100%',null)+tx(0,0,'0%',{dy:15,a:'middle',c:'tk'})],['Revenue rises, peaks at t*, then falls.',fp(L,0,10,'Laffer curve','k',[7.5,L(7.5),6,-4])+gd(5,9,'t*','Max')],['Above t*, a tax cut can raise revenue by improving incentives.',dot(7.6,L(7.6))+arw(7.4,L(7.4)+.3,6,L(6)+.2)]]);}
+{
+add('4.3.3','Harrod-Domar model','Draw the <b>Harrod-Domar</b> model and show the savings gap.',
+['Savings → investment → capital stock → output and income → savings','Savings gap: low incomes mean low savings','Filling the gap: aid, FDI, remittances, microfinance','Evaluation: assumes capital is used productively'],
+[['Higher savings fund investment.',bx(150,20,120,44,'Savings')+bx(290,120,120,44,'Investment')+pa('M270 44 Q330 50 345 118')],['Investment adds to the capital stock, which raises output and income.',bx(150,250,120,44,'Capital stock')+bx(10,120,120,44,'Output and income')+pa('M345 166 Q330 260 272 268')+pa('M150 270 Q80 260 70 168')],['Higher income creates more savings: a virtuous circle.',pa('M70 118 Q80 50 148 42')],['In poor countries, low incomes mean low savings: the savings gap. Aid, FDI and remittances can fill it.',at(210,160,'Savings gap','middle','t nt')+at(210,180,'filled by aid, FDI, remittances','middle','t')]]);
+add('4.3.2','The poverty cycle','Draw the <b>poverty cycle</b> (cycle of underdevelopment).',
+['Low income → low savings → low investment → low productivity → low income','Arrows making a closed loop','Where policy can break the cycle'],
+[['Start with low income.',bx(150,20,120,44,'Low income')],['Low income leaves little to save, so investment stays low.',bx(290,120,120,44,'Low savings')+bx(150,250,120,44,'Low investment')+pa('M270 44 Q330 50 345 118')+pa('M345 166 Q330 260 272 268')],['Low investment keeps productivity low, so incomes stay low.',bx(10,120,120,44,'Low productivity')+pa('M150 270 Q80 260 70 168')+pa('M70 118 Q80 50 148 42')],['Aid, FDI, education or microfinance can break the cycle at any link.',at(210,165,'Break the cycle:','middle','t st')+at(210,183,'aid, FDI, education','middle','t')]]);}
+{const D=[4,9.5,6,0.5],S=[4.4,0.5,5.6,9.5],S2=sh(S,-0.7),e=I(D,S),e2=I(D,S2);
+add('4.3.2','Primary product dependency: volatile prices','A drought cuts the coffee harvest. Show why <b>commodity prices are so volatile</b>.',
+['Very steep (inelastic) demand and supply','Small supply shift','Large rise in price','Link to unstable export earnings for primary-product-dependent countries'],
+[['Demand and supply for coffee are both very price inelastic.',ax()+ln(D,'D','k',[6,0.5,6,-4])+ln(S,'S1','k',[5.6,9.5,6,10])+gd(...e,'Q1','P1')],['A poor harvest shifts supply left by a small amount.',ln(S2,'S2','n',[S2[2],S2[3],-26,10])],['The price soars: export earnings and farm incomes swing wildly year to year.',gd(...e2,'','P2')+dot(...e2)+vbr(0.3,e[1],e2[1],'Big price rise','br',8)]]);}
+add('4.3.2','Prebisch-Singer hypothesis','Draw how the <b>terms of trade</b> of primary-product exporters change over time.',
+['Axes: Terms of trade index and Time','Falling long-run trend','Cause: low income elasticity of demand for primary products versus manufactured goods','Implication: diversify the economy'],
+[['The terms of trade compare export prices with import prices.',ax('Time','Terms of trade (index)')+gd(0,8,null,'100')],['For primary-product exporters, they fall over the long run.',fp(x=>8.2-0.55*x+0.5*Math.sin(2.2*x),0,9.8,'Terms of trade','n',[9.8,2.9,-4,-14,'end'])+arw(1,7.6,8.8,3.2,'arr')],['Demand for food and raw materials grows slowly as incomes rise (low YED), while demand for manufactures grows fast.','']]);
+{const Ls=x=>x<6?3:3+0.9*(x-6)**1.3;const M=[[0,7,4.4,0],[0,8.5,6.6,0],[0,9.6,9.4,0.3]];
+add('4.3.3','Lewis dual-sector model','Draw the <b>Lewis model</b>: surplus labour moves from agriculture to industry.',
+['Horizontal labour supply at a subsistence wage (surplus rural labour)','MRP of industry shifts right as profits are reinvested','Employment in industry rises without wages rising','Lewis turning point where surplus labour runs out and wages rise'],
+[['Surplus farm labour is available at the subsistence wage.',ax('Labour in industry','Wage')+fp(Ls,0,9.8,'S labour','k',[9.2,Ls(9.2),-8,-4,'end'])+gd(0,3,null,'Ws')],['Industry hires where MRP meets supply.',ln(M[0],'MRP1')+gd(xAt(M[0],3),3,'L1',null)],['Profits are reinvested: MRP shifts right and employment rises at the same wage.',ln(M[1],'MRP2','n')+gd(xAt(M[1],3),3,'L2',null)],['Once surplus labour runs out (the Lewis turning point), wages rise.',ln(M[2],'MRP3','n')+dot(6,3,'Lewis turning point',6,-8)]]);}
+{const D=[0.5,9.5,9.5,0.5],S=[0.5,0.5,9.5,9.5],pmax=6.5,pmin=3.5,Sg=sh(S,4),Sb=sh(S,-4);
+add('4.3.3','Buffer stock scheme','Draw a <b>buffer stock scheme</b> for cocoa. Show what happens in a good harvest and a bad harvest.',
+['Maximum and minimum price band','Good harvest: supply shifts right; agency buys the surplus at the minimum price','Bad harvest: supply shifts left; agency sells stock at the maximum price','Evaluation: costly storage; the band must be set near the long-run equilibrium'],
+[['The agency keeps prices between a floor and a ceiling.',ax()+rect(0,pmin,9.6,pmax,'ak')+ln(D,'D')+ln(S,'S')+hz(pmax,'Max price')+hz(pmin,'Min price')],['Good harvest: price would fall below the floor, so the agency buys the surplus.',ln(Sg,'S good','s',[4.6,0.6,8,4])+hbr(xAt(D,pmin),xAt(Sg,pmin),pmin,'Agency buys','brg',16)],['Bad harvest: price would rise above the ceiling, so the agency sells from its stock.',ln(Sb,'S bad','n',[5.5,9.5,-4,-6])+hbr(xAt(Sb,pmax),xAt(D,pmax),pmax,'Agency sells','br',16)]]);}
+{const AD=[1,9,9,1],AS=[1,1,9,9],AD2=sh(AD,1.2),e=I(AD2,AS),S2=sh(AS,3.2),e3=I(AD2,S2);
+add('4.3.3','Infrastructure for development','A developing country builds new roads and power stations. Show the <b>short-run and long-run effects</b>.',
+['Short run: government spending raises AD','Long run: better infrastructure raises productivity, so LRAS shifts right','Growth without lasting inflation','Time lag noted'],
+[['Start in equilibrium.',ax('Real GDP','Price level')+ln(AD,'AD1')+ln(AS,'SRAS1')+vl(5,'LRAS1')+gd(5,5,'Y1','PL1')],['Short run: construction spending raises AD.',ln(AD2,'AD2','n')+gd(...e,'',null)],['Long run: the roads and power raise productive capacity.',vl(7.4,'LRAS2','s')+ln(S2,'SRAS2','s',[9,5.8,4,6])+gd(...e3,'Y2','PL2')+dot(...e3)]]);}
+{const L1=x=>10*(x/10)**2.6,L2=x=>10*(x/10)**1.6;
+add('4.2.2','Lorenz curve: the effect of redistribution','A government introduces more progressive taxes and benefits. Show the effect on the <b>Lorenz curve</b>.',
+['Line of equality','Original Lorenz curve','New Lorenz curve closer to the line of equality','Gini coefficient falls'],
+[['Draw the line of equality and the original Lorenz curve.',ax('Cumulative % of population','Cumulative % of income')+ln([0,0,10,10],'Equality','k',[6.2,6.2,-6,-8,'end'])+fp(L1,0,10,'L1','n',[8,L1(8),6,10])],['Redistribution moves the curve towards equality.',fp(L2,0,10,'L2','s',[6.4,L2(6.4),6,10])+arw(6.5,2.8,5.9,4.2)],['Area A shrinks, so the Gini coefficient falls.',farea(x=>x,L2,0,10,'ay')]]);}
+}
+
+/* ---------- render ---------- */
+const themeOf=r=>r[0];const secOf=r=>r.split('.').slice(0,2).join('.');
+const defs='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>';
+const tabs=document.getElementById('tabs'),main=document.getElementById('main');
+tabs.innerHTML=[1,2,3,4].map(t=>`<button role="tab" data-t="${t}" aria-selected="false">Theme ${t}<small>${DG.filter(d=>themeOf(d.r)==t).length} diagrams</small></button>`).join('');
+main.innerHTML=[1,2,3,4].map(t=>{const ds=DG.map((d,i)=>[d,i]).filter(([d])=>themeOf(d.r)==t);const secs=[...new Set(ds.map(([d])=>secOf(d.r)))].sort((a,b)=>parseFloat(a.split('.')[1])-parseFloat(b.split('.')[1]));
+ return `<section class="theme" data-t="${t}" hidden><nav class="jump">${secs.map(s=>`<a href="#s${s.replace('.','-')}">${s} ${SEC[s]}</a>`).join('')}</nav>`+
+ secs.map(s=>`<h2 id="s${s.replace('.','-')}">${s} ${SEC[s]}<span>${ds.filter(([d])=>secOf(d.r)===s).length} diagrams</span></h2><div class="grid">`+ds.filter(([d])=>secOf(d.r)===s).map(([d,i])=>`
+ <article class="card" data-i="${i}"><div class="ref">Spec ${d.r}</div><h3>${d.t}</h3><p class="prompt">${d.p}</p>
+ <div class="fig"><svg viewBox="0 0 500 340" role="img" aria-label="${d.t}">${defs.replace('id="ah"',`id="ah${i}"`)}<g class="layers"></g></svg>
+ <div class="cover"><p>Sketch it on paper first</p><span>Then check your version step by step.</span><div class="ctrl"><button class="btn go">Reveal step by step</button><button class="btn ghost all">Show it all</button></div></div></div>
+ <p class="cap" aria-live="polite"></p>
+ <div class="ctrl"><button class="btn ghost prev">← Back</button><button class="btn next">Next step →</button><span class="sp"></span><button class="btn ghost reset">Hide</button></div>
+ <details><summary>What earns the marks</summary><ul>${d.c.map(x=>`<li>${x}</li>`).join('')}</ul></details></article>`).join('')+'</div>').join('')+'</section>';}).join('');
+document.querySelectorAll('.card').forEach(card=>{
+ const d=DG[+card.dataset.i],ci=card.dataset.i,flow=!d.s.some(x=>x[1].includes('class="axis"'))&&!d.t.startsWith('Game'),g=card.querySelector('.layers'),cap=card.querySelector('.cap'),cover=card.querySelector('.cover'),prev=card.querySelector('.prev'),next=card.querySelector('.next');let k=-1;
+ const bar=prev.parentNode;const render=()=>{if(k<0){g.innerHTML='';cap.textContent='';cover.hidden=false;bar.hidden=true;cap.hidden=true;return;}
+  cover.hidden=true;bar.hidden=false;cap.hidden=false;let start=0;for(let i=0;i<=k;i++)if(d.s[i][2])start=i;
+  g.innerHTML=(flow?'<g transform="translate(40 0)">':'<g>')+d.s.slice(start,k+1).map(s=>s[1]).join('').replaceAll('url(#ah)',`url(#ah${ci})`)+'</g>';
+  cap.innerHTML=`<b>Step ${k+1} of ${d.s.length}.</b> ${d.s[k][0]}`;prev.disabled=k===0;next.disabled=k===d.s.length-1;};
+ card.querySelector('.go').onclick=()=>{k=0;render();};card.querySelector('.all').onclick=()=>{k=d.s.length-1;render();};
+ prev.onclick=()=>{k--;render();};next.onclick=()=>{k++;render();};card.querySelector('.reset').onclick=()=>{k=-1;render();};render();});
+const show=t=>{if(!['1','2','3','4'].includes(t))t='1';tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));main.querySelectorAll('.theme').forEach(s=>s.hidden=s.dataset.t!==t);};
+tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{location.hash='theme'+b.dataset.t;});
+const route=()=>{const h=location.hash.slice(1);if(h.startsWith('theme'))show(h.slice(5));else if(h.startsWith('s')){show(h[1]);const el=document.getElementById(h);el&&el.scrollIntoView();}else show('1');};
+addEventListener('hashchange',route);route();
+window.__DG=DG;
+}
+</script>
+
+<script data-goatcounter="https://rgsg-exchange.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
