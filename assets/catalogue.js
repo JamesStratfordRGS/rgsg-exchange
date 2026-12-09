@@ -109,10 +109,22 @@ window.EXCHANGE = {
     { subject: "economics", theme: 1, section: "1.3", title: "Negative Externalities", type: "Diagram",
       desc: "Spot production and consumption externalities, build and read the diagrams, then build a 12-mark answer.",
       file: "activities/economics/negative-externalities.html" },
+    { subject: "economics", theme: 1, section: "1.2", title: "The Village Bakery", type: "Story",
+      desc: "Match the three functions of price, then watch a village bakery move from one equilibrium to the next.",
+      file: "activities/economics/price-mechanism-bakery.html" },
+    { subject: "economics", theme: 1, section: "1.2", title: "Consumer and Producer Surplus", type: "Diagram",
+      desc: "Build the surplus triangles buyer by buyer and firm by firm, then predict what happens when the curves shift.",
+      file: "activities/economics/consumer-producer-surplus.html" },
+    { subject: "economics", theme: 1, section: "1.4", title: "The Pollution Permit Game", type: "Simulation",
+      desc: "Decide whether each car factory cuts pollution or trades permits, then see where production goes five years later.",
+      file: "activities/economics/pollution-permits-simulation.html" },
      
     { subject: "economics", theme: 2, section: "2.1", title: "Who's out of work?", type: "Diagram",
       desc: "Five people, five stories. Name each type of unemployment, pick the right diagram and show it.",
       file: "activities/economics/whos-out-of-work.html" },
+    { subject: "economics", theme: 2, section: "2.4", title: "Circular Flow Builder", type: "Simulation",
+      desc: "Build the circular flow of income step by step, then change injections and withdrawals and watch national income move.",
+      file: "activities/economics/circular-flow-builder.html" },
     { subject: "economics", theme: 2, section: "2.6", title: "Fiscal Policy Card Sort", type: "Card sort",
       desc: "Sort government revenue and spending into groups, then rank them by size against the real figures.",
       file: "activities/economics/fiscal-policy-card-sort.html" },
@@ -129,6 +141,9 @@ window.EXCHANGE = {
     { subject: "economics", theme: 3, section: "3.4", title: "Third-degree price discrimination", type: "Diagram",
       desc: "Use a cinema to learn the three conditions, then build the price discrimination diagram.",
       file: "activities/economics/third-degree-price-discrimination.html" },
+    { subject: "economics", theme: 3, section: "3.6", title: "Regulating Mergers", type: "Card sort",
+      desc: "Sort the ways government intervenes, meet the CMA, then test merger rules against real UK cases and exam questions.",
+      file: "activities/economics/regulating-mergers.html" },
 
     { subject: "economics", theme: 4, section: "4.1", title: "International competitiveness", type: "Gap fill",
       desc: "Fill the gaps on the price, non-price and institutional factors that make a country's exports competitive.",
@@ -182,7 +197,12 @@ window.EXCHANGE = {
   revision: [
     { subject: "economics", title: "Revision Fruit Machine", type: "Definitions and diagrams",
       desc: "Pick your themes, pull the lever, then define every term and draw every diagram that lands. 504 definitions and 120 diagrams.",
-      file: "activities/economics/economics-fruit-machine.html" }
-    // { subject: "business", title: "...", type: "...", desc: "...", file: "activities/business/..." }
+      file: "activities/economics/economics-fruit-machine.html" },
+    { subject: "economics", title: "Diagram Bank", type: "Diagrams",
+      desc: "83 key diagrams across all four themes. Sketch each one first, then reveal it step by step and check it.",
+      file: "activities/economics/economics-diagram-bank.html" },
+    { subject: "business", title: "Revision Fruit Machine", type: "Definitions and diagrams",
+      desc: "Pick your themes, pull the lever, then define every term and tackle every diagram task that lands.",
+      file: "activities/business/business-fruit-machine.html" }
   ]
 };
