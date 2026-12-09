@@ -27,3 +27,21 @@ Interactive revision tools for A Level Economics and Business (Edexcel 9EC0 and 
 3. Go to **Settings → Pages**. Under *Build and deployment*, choose
    **Deploy from a branch**, branch **main**, folder **/ (root)**. Save.
 4. After a minute the site is live at `https://<your-username>.github.io/rgsg-exchange/`.
+
+## About us, feedback form and visitor stats
+
+- `about.html` is the About us page. Its text lives in `assets/site.js` (search for "about").
+- **Feedback form:** paste your Microsoft Form link into `feedback: ""` at the top of
+  `assets/catalogue.js`. The "Suggest an activity" links then appear at the top of every page,
+  in the footer and on the About page.
+- **Visitor stats (GoatCounter):** every page ends with a GoatCounter line using the code
+  `rgsg-exchange`. Sign up at goatcounter.com with that code and see the stats at
+  https://rgsg-exchange.goatcounter.com. When you add a new activity, paste the same line
+  just before `</body>`:
+  `<script data-goatcounter="https://rgsg-exchange.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`
+
+## Getting found on Google
+
+`sitemap.xml` lists every page and `robots.txt` points to it. In Google Search Console, add
+`https://jamesstratfordrgs.github.io/rgsg-exchange/`, verify it, then submit `sitemap.xml`.
+Add new activity pages to `sitemap.xml` when you add them.

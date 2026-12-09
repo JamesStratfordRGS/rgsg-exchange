@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jamesstratfordrgs.github.io/rgsg-exchange/sitemap.xml
