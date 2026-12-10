@@ -95,7 +95,12 @@ details>div{padding:0 16px 14px}
 .sort .bin i{display:block;font-size:13.5px;color:var(--mute);font-style:normal;margin-bottom:8px}
 .sort .drop{display:flex;flex-direction:column;gap:6px}
 .card{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:8px 11px;font-size:15px;line-height:1.35;cursor:grab;text-align:left;min-height:44px}
+.card .tt{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:4px;margin-right:7px;background:var(--g);color:#fffdf7;vertical-align:1px}
+.card.t3{background:var(--rf);border-color:var(--r)}
+.card.t3 .tt{background:var(--r)}
 .card.sel{outline:3px solid var(--r)}
+.stage2{border-left:5px solid var(--r);background:var(--rf);border-radius:8px;padding:12px 16px;margin-bottom:12px}
+.stage2 p{margin:0}
 .card.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
 .card.no{border-color:var(--no);box-shadow:inset 4px 0 0 var(--no)}
 </style>
@@ -106,7 +111,7 @@ details>div{padding:0 16px 14px}
   <p class="lede">In Lower Sixth (Theme 1, 1.4.1) you met a toolkit of ways government can fix market failure: taxes, subsidies, price controls, regulation, state provision and information. Theme 3 brings the whole toolkit back to deal with <em>firms</em> that have too much power. Over the next few lessons you'll meet merger control, price caps, profit caps, performance targets and policies to make markets more contestable. Only some of these are <em>regulation</em> in the strict sense.</p>
 
   <h3>Card sort 1: what kind of tool is it?</h3>
-  <p>Put each real UK policy where it fits best. Click a card, then click a box (or drag it). Then press <b>Check</b>.</p>
+  <p>Start with the <b>Theme 1</b> tools you already know (marked <b>T1</b>). Put each real UK policy where it fits best: click a card, then click a box (or drag it). Then press <b>Check</b>. When you're done, add the new <b>Theme 3</b> tools.</p>
   <div class="sort" id="sort1"></div>
 
   <div class="box key">
@@ -390,12 +395,14 @@ document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',(
 $('#unlock').addEventListener('click',()=>{maxOpen=4;store.set('max',4);show(+store.get('cur',0))});
 
 /* ---------- sort component ---------- */
-function makeSort(el,bins,items){
+function makeSort(el,bins,items,opt){
+  opt=opt||{};let stage=opt.stage2?1:2;
+  const vis=i=>!items[i].st||items[i].st<=stage;
   const order=shuffle(items.map((_,i)=>i));
   const place=items.map(()=>null);let sel=null,dragI=null;
-  el.innerHTML=`<div class="pool" data-b="pool" aria-label="Cards to sort"></div><div class="bins">${bins.map(b=>`<div class="bin" data-b="${b.id}" tabindex="0" role="button"><b>${esc(b.label)}</b><i>${esc(b.hint||'')}</i><div class="drop"></div></div>`).join('')}</div>
-  <div class="row"><button class="btn" data-a="check">Check</button><button class="btn alt" data-a="reveal">Show answers</button><button class="btn alt" data-a="reset">Reset</button><span class="score"></span></div><div class="fb"></div>`;
-  const cards=items.map((it,i)=>{const c=document.createElement('button');c.className='card';c.draggable=true;c.textContent=it.t;c.dataset.i=i;
+  el.innerHTML=`${opt.stage2?`<div class="stage2" hidden><p>${opt.stage2.note}</p></div>`:''}<div class="pool" data-b="pool" aria-label="Cards to sort"></div><div class="bins">${bins.map(b=>`<div class="bin" data-b="${b.id}" data-st="${b.st||1}" tabindex="0" role="button"><b>${esc(b.label)}</b><i>${esc(b.hint||'')}</i><div class="drop"></div></div>`).join('')}</div>
+  <div class="row"><button class="btn" data-a="check">Check</button><button class="btn alt" data-a="reveal">Show answers</button><button class="btn alt" data-a="reset">Reset</button>${opt.stage2?`<button class="btn go" data-a="next">${esc(opt.stage2.button)}</button>`:''}<span class="score"></span></div><div class="fb"></div>`;
+  const cards=items.map((it,i)=>{const c=document.createElement('button');c.className='card'+(it.tag==='T3'?' t3':'');c.draggable=true;c.innerHTML=(it.tag?`<span class="tt">${it.tag}</span>`:'')+esc(it.t);c.dataset.i=i;
     c.addEventListener('click',e=>{e.stopPropagation();if(sel===i){sel=null}else sel=i;paint()});
     c.addEventListener('dragstart',e=>{dragI=i;try{e.dataTransfer.setData('text/plain',i)}catch(_){}});
     return c});
@@ -408,15 +415,17 @@ function makeSort(el,bins,items){
     z.addEventListener('dragleave',()=>z.classList.remove('hot'));
     z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('hot');drop(z.dataset.b)});
   });
-  function paint(){order.forEach(i=>zone(place[i]||'pool').appendChild(cards[i]));cards.forEach((c,i)=>c.classList.toggle('sel',sel===i))}
+  function paint(){order.forEach(i=>{cards[i].hidden=!vis(i);zone(place[i]||'pool').appendChild(cards[i])});cards.forEach((c,i)=>c.classList.toggle('sel',sel===i));
+    el.querySelectorAll('.bin').forEach(b=>b.hidden=+b.dataset.st>stage)}
   el.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==='next'){stage=2;e.target.hidden=true;$('.stage2',el).hidden=false;cards.forEach(c=>c.classList.remove('ok','no'));$('.fb',el).innerHTML='';$('.score',el).textContent='';paint();return}
     if(a==='reset'){place.fill(null);sel=null;cards.forEach(c=>c.classList.remove('ok','no'));$('.fb',el).innerHTML='';$('.score',el).textContent='';paint();return}
-    if(a==='reveal')items.forEach((it,i)=>place[i]=it.ok[0]);
-    paint();let right=0;const notes=[];
-    items.forEach((it,i)=>{const c=cards[i];c.classList.remove('ok','no');if(!place[i])return;const good=it.ok.includes(place[i]);c.classList.add(good?'ok':'no');if(good)right++;
+    if(a==='reveal')items.forEach((it,i)=>{if(vis(i))place[i]=it.ok[0]});
+    paint();let right=0,n=0;const notes=[];
+    items.forEach((it,i)=>{const c=cards[i];c.classList.remove('ok','no');if(!vis(i))return;n++;if(!place[i])return;const good=it.ok.includes(place[i]);c.classList.add(good?'ok':'no');if(good)right++;
       if(it.fb&&(!good||a==='reveal'||it.ok.length>1))notes.push(`<p><span class="${good?'okt':'not'}">${good?'✓':'✗'}</span> <b>${esc(it.t)}</b>: ${it.fb}</p>`)});
-    const left=place.filter(p=>!p).length;
-    $('.score',el).innerHTML=`<b>${right} / ${items.length}</b> correct${left?` · ${left} not yet placed`:''}`;
+    const left=items.filter((_,i)=>vis(i)&&!place[i]).length;
+    $('.score',el).innerHTML=`<b>${right} / ${n}</b> correct${left?` · ${left} not yet placed`:''}`;
     $('.fb',el).innerHTML=notes.join('');
   });
   paint();
@@ -448,25 +457,26 @@ makeSort($('#sort1'),[
   {id:'s',label:'Stick',hint:'Makes the bad choice more expensive'},
   {id:'r',label:'Rule',hint:'The law says you must or must not'},
   {id:'p',label:'Provide or inform',hint:'Government supplies it or tells people'},
-  {id:'o',label:'Open up competition',hint:'Makes it easier for new firms to enter and compete'}],[
-  {t:'Boiler Upgrade Scheme grant towards a heat pump',ok:['c'],fb:'A subsidy: it lowers the cost of a good with positive externalities.'},
-  {t:'Government money paid to bus firms so single fares stay capped',ok:['c'],fb:'A subsidy to producers that keeps the price low and raises usage.'},
-  {t:'Soft Drinks Industry Levy ("sugar tax")',ok:['s'],fb:'An indirect tax that raises the cost of a demerit good. Firms reformulated to avoid it.'},
-  {t:'Landfill tax on each tonne of waste',ok:['s'],fb:'A tax that internalises the external cost of landfill.'},
-  {t:'ULEZ daily charge for older, polluting cars in London',ok:['s'],fb:'A charge, so it works through price, like a tax on a negative externality.'},
-  {t:'Tradable pollution permits (UK Emissions Trading Scheme)',ok:['s','c'],fb:'Both answers are fine. Firms that pollute more must buy permits (stick), and firms that cut emissions can sell spare ones (carrot). It is a market-based hybrid.'},
-  {t:'Ban on smoking in enclosed public places',ok:['r'],fb:'A direct legal ban: classic regulation.'},
-  {t:'Scotland\'s minimum unit price for alcohol',ok:['r'],fb:'A legal minimum price is a rule: selling below it is illegal. It\'s the Theme 1 "maximum and minimum prices" method.'},
-  {t:'Ofgem\'s energy price cap',ok:['r'],fb:'A legal maximum price set by a regulator. You\'ll meet this again in 3.6.1(b) price regulation.'},
-  {t:'CMA blocks two supermarkets from merging',ok:['r'],fb:'Regulation of market structure. This is today\'s topic.'},
-  {t:'Ofwat\'s RPI − X cap on how fast water bills can rise',ok:['r'],fb:'A price cap set by a regulator. The X factor forces the firm to cut costs to keep its profit, so it copies the pressure of competition. Coming up in 3.6.1(b).'},
-  {t:'A limit on the rate of return (profit) a regulated monopoly may earn',ok:['r'],fb:'A profit cap is a rule. The downside: if profit is capped, the firm has little reason to cut costs.'},
-  {t:'Letting new train companies run services on routes once served by a single operator',ok:['o'],fb:'Lowering barriers to entry makes the market more contestable. The threat of entry keeps prices down without the state setting them.'},
-  {t:'Selling a state-owned firm and removing the legal barriers that protected it (privatisation and deregulation)',ok:['o'],fb:'Exposes the firm to market forces and rivals. Think of Royal Mail or BT.'},
-  {t:'Street lighting paid for by the local council',ok:['p'],fb:'A public good: non-excludable and non-rival, so the state provides it.'},
-  {t:'Free NHS vaccinations',ok:['p'],fb:'State provision of a merit good that is under-consumed.'},
-  {t:'NHS "Better Health" campaign on healthy eating',ok:['p'],fb:'Provision of information, which tackles an information gap.'}
-]);
+  {id:'o',label:'Open up competition',hint:'Makes it easier for new firms to enter and compete',st:2}],[
+  {tag:'T1',t:'Boiler Upgrade Scheme grant towards a heat pump',ok:['c'],fb:'A subsidy: it lowers the cost of a good with positive externalities.'},
+  {tag:'T1',t:'Government money paid to bus firms so single fares stay capped',ok:['c'],fb:'A subsidy to producers that keeps the price low and raises usage.'},
+  {tag:'T1',t:'Soft Drinks Industry Levy ("sugar tax")',ok:['s'],fb:'An indirect tax that raises the cost of a demerit good. Firms reformulated to avoid it.'},
+  {tag:'T1',t:'Landfill tax on each tonne of waste',ok:['s'],fb:'A tax that internalises the external cost of landfill.'},
+  {tag:'T1',t:'ULEZ daily charge for older, polluting cars in London',ok:['s'],fb:'A charge, so it works through price, like a tax on a negative externality.'},
+  {tag:'T1',t:'Tradable pollution permits (UK Emissions Trading Scheme)',ok:['s','c'],fb:'Both answers are fine. Firms that pollute more must buy permits (stick), and firms that cut emissions can sell spare ones (carrot). It is a market-based hybrid.'},
+  {tag:'T1',t:'Ban on smoking in enclosed public places',ok:['r'],fb:'A direct legal ban: classic regulation.'},
+  {tag:'T1',t:'Scotland\'s minimum unit price for alcohol',ok:['r'],fb:'A legal minimum price is a rule: selling below it is illegal. It\'s the Theme 1 "maximum and minimum prices" method.'},
+  {tag:'T1',t:'Street lighting paid for by the local council',ok:['p'],fb:'A public good: non-excludable and non-rival, so the state provides it.'},
+  {tag:'T1',t:'Free NHS vaccinations',ok:['p'],fb:'State provision of a merit good that is under-consumed.'},
+  {tag:'T1',t:'NHS "Better Health" campaign on healthy eating',ok:['p'],fb:'Provision of information, which tackles an information gap.'},
+  {tag:'T3',st:2,t:'CMA blocks two supermarkets from merging',ok:['r'],fb:'Regulation of market structure. This is today\'s topic.'},
+  {tag:'T3',st:2,t:'Ofgem\'s energy price cap',ok:['r'],fb:'A legal maximum price set by a regulator: the Theme 1 maximum price idea, used on a powerful industry. Coming up in 3.6.1(b).'},
+  {tag:'T3',st:2,t:'Ofwat\'s RPI − X cap on how fast water bills can rise',ok:['r'],fb:'A price cap set by a regulator. The X factor forces the firm to cut costs to keep its profit, so it copies the pressure of competition.'},
+  {tag:'T3',st:2,t:'A limit on the rate of return (profit) a regulated monopoly may earn',ok:['r'],fb:'A profit cap is a rule. The downside: if profit is capped, the firm has little reason to cut costs.'},
+  {tag:'T3',st:2,t:'Punctuality targets that train operators must meet or be fined',ok:['r'],fb:'Performance targets are rules about quality, policed by a regulator.'},
+  {tag:'T3',st:2,t:'Letting new train companies run services on routes once served by a single operator',ok:['o'],fb:'Lowering barriers to entry makes the market more contestable. The threat of entry keeps prices down without the state setting them.'},
+  {tag:'T3',st:2,t:'Selling a state-owned firm and removing the legal barriers that protected it (privatisation and deregulation)',ok:['o'],fb:'Exposes the firm to market forces and rivals. Think of Royal Mail or BT.'}
+],{stage2:{button:'Add the Theme 3 policies →',note:'<b>New: Theme 3 policies</b> (in red, marked <b>T3</b>). These are the tools you\'ll study for dealing with powerful firms. Where do you <em>think</em> each one fits? Make your guess, then press <b>Check</b>. One needs a new box: <b>Open up competition</b>.'}});
 makeMCQ($('#q1'),'Which of these is regulation rather than a market-based (price) method?',
   ['A 20p per litre increase in fuel duty','A legal limit on the sulphur content of fuel','A subsidy for electric car chargers','Selling permits to emit carbon'],1,
   'A legal limit is a command backed by law. The others all work by changing the price firms or consumers face.');
