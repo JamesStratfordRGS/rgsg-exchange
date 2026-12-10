@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monopsony and the Minimum Wage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+:root{--bg:#FAF6EC;--surface:#FFFDF7;--sunk:#F1EBDC;--line:#DCD1BA;--ink:#1A1714;--muted:#5E574B;--green:#1D4A36;--red:#A8191F;--blue:#2B4C7E;--amber:#8A5A12}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif}
+h1,h2,h3,h4{font-family:"EB Garamond",Garamond,Georgia,serif;color:var(--green);line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(2rem,4.5vw,2.9rem)}h2{font-size:1.7rem}h3{font-size:1.35rem}
+p{margin:0 0 .8em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.rgsg-back{border-top:5px solid #1D4A36;border-bottom:1px solid #DCD1BA;background:#FAF6EC;font-size:15px;line-height:1.4}
+.rgsg-back div{max-width:1200px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rgsg-back a{color:#1D4A36;text-decoration:none;font-family:"EB Garamond",Garamond,serif;font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.rgsg-back a:hover{text-decoration:underline;text-underline-offset:3px}
+.rgsg-back span{color:#5E574B;font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em}.rgsg-back span b{color:#A8191F;font-weight:400}
+header.top{max-width:1200px;margin:0 auto;padding:26px 20px 6px}
+.kick{font-variant:small-caps;letter-spacing:.1em;color:var(--red);font-size:1rem;text-transform:lowercase;margin:0}
+.lede{color:var(--muted);font-size:1.08rem;max-width:70ch}
+nav.tabs{max-width:1200px;margin:10px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav.tabs button{background:transparent;border:1px solid transparent;border-bottom:none;padding:9px 16px;border-radius:6px 6px 0 0;color:var(--muted);font-weight:600;min-height:44px}
+nav.tabs button[aria-selected=true]{background:var(--surface);border-color:var(--line);color:var(--green);margin-bottom:-1px}
+main{max-width:1200px;margin:0 auto;padding:22px 20px 70px}
+.page[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:16px}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.split{grid-template-columns:1fr}}
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px}
+.chartbox svg{width:100%;height:auto;display:block}
+.chartbox svg text{paint-order:stroke;stroke:#FFFDF7;stroke-width:4px;stroke-linejoin:round}
+.btn{border:1px solid var(--green);background:var(--green);color:#FFFDF7;border-radius:6px;padding:9px 16px;min-height:44px;font-weight:600}
+.btn.alt{background:transparent;color:var(--green)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:.92rem;color:var(--muted)}
+.note{background:#F3EFE3;border-left:4px solid var(--amber);border-radius:6px;padding:10px 14px;font-size:.96rem;margin:10px 0}
+.note.green{border-left-color:var(--green)}
+.note.red{border-left-color:var(--red)}
+.tablewrap{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums}
+table.t th,table.t td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+table.t th{font-family:"EB Garamond",serif;font-size:1rem;color:var(--green);line-height:1.15}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td.hl{background:#F5EAD6;font-weight:700}
+table.t input{width:70px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:4px;text-align:right;background:#fff}
+table.t input.ok{border-color:#1D6B3F;background:#E2EFE5}
+table.t input.no{border-color:var(--red);background:#F6E1DF}
+.yn{display:inline-flex;gap:4px}
+.yn button{border:1px solid var(--line);background:var(--sunk);border-radius:5px;padding:3px 9px;min-height:34px;font-size:.88rem}
+.yn button[aria-pressed=true]{background:var(--green);color:#FFFDF7;border-color:var(--green)}
+.yn button.no{background:#F6E1DF;border-color:var(--red);color:var(--ink)}
+.slider{margin:12px 0}
+.slider label{display:flex;justify-content:space-between;font-weight:600;font-size:.97rem;gap:8px}
+.slider label span{font-weight:400;color:var(--muted)}
+.slider input{width:100%;accent-color:var(--red);height:32px}
+.slider .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:-4px}
+.stepnum{font-variant:small-caps;letter-spacing:.08em;color:var(--red);text-transform:lowercase;font-size:1rem}
+.dots{display:flex;gap:6px;margin:4px 0 12px}
+.dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--green)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.kpis div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kpis .l{display:block;font-size:.82rem;color:var(--muted)}
+.kpis .v{font-family:"EB Garamond",serif;font-size:1.45rem}
+.kpis .v small{font-family:"Source Serif 4",serif;font-size:.8rem;margin-left:4px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:8px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}
+details>div{padding:0 16px 12px}
+.facts{margin:6px 0 0;padding-left:1.2em}.facts li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-3.html">← The RGSG Exchange</a><span>Economics · Theme 3 · <b>§ 3.5</b></span></div></nav>
+
+<header class="top">
+  <p class="kick">Labour market simulation</p>
+  <h1>Monopsony and the Minimum Wage</h1>
+  <p class="lede">Why does a firm that is the only big employer in town pay less and hire fewer people? Build the answer from first principles, then see why a minimum wage can raise pay <i>and</i> jobs.</p>
+</header>
+
+<nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-p="0" aria-selected="true">1 · A small employer</button>
+  <button role="tab" data-p="1" aria-selected="false">2 · The only employer in town</button>
+  <button role="tab" data-p="2" aria-selected="false">3 · Add a minimum wage</button>
+</nav>
+
+<main>
+<!-- ================= PAGE 0: wage taker ================= -->
+<section class="page" id="p0">
+  <div class="card">
+    <h2>Start here: a café that takes the wage as given</h2>
+    <p>You run a small café in a big town. Thousands of firms hire people like your staff, and the going rate is set by the whole market. You are tiny, so you can hire as many workers as you like <b>at the market wage</b>, and nobody will work for you for less. You are a <b>wage taker</b>.</p>
+    <p>This is how most firms hire most of the time, which is why textbooks usually just assume a firm's cost of labour is the market wage.</p>
+  </div>
+  <div class="split">
+    <div>
+      <div class="chartbox"><svg id="c0" viewBox="0 0 600 430" role="img" aria-label="Bar chart of each worker's marginal revenue product against a flat market wage"></svg></div>
+      <div class="card" style="margin-top:12px">
+        <div class="slider"><label for="mw">Market wage <span id="mwv"></span></label><input type="range" id="mw" min="7" max="15" step="0.5" value="10"><div class="ends"><span>£7</span><span>£15</span></div></div>
+        <p class="small" style="margin:0">Change the market wage. Your café can't change it, but it can respond to it.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Who should you hire?</h3>
+      <p class="small">MRP is the extra revenue each worker brings in per hour. Decide whether to hire each worker, then press Check.</p>
+      <div class="tablewrap"><table class="t" id="tab0"></table></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="chk0">Check</button></div>
+      <div id="fb0"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>The first principle</h3>
+    <p>Look at the <b>extra cost</b> column. Whether it is your 2nd or your 8th worker, each one adds exactly the market wage to the wage bill. So for a wage taker:</p>
+    <p class="note green" style="font-size:1.05rem"><b>Average cost of labour (ACL) = marginal cost of labour (MCL) = the wage.</b> Both are the same <b>horizontal</b> line. The firm hires until MRP falls to the wage.</p>
+    <p style="margin:0">This firm isn't in perfect competition in the market for coffee. It simply has <b>no power over the wage</b>, which is far more common in labour markets than market power over prices is in product markets. The next page shows a firm that does have that power.</p>
+    <div class="row" style="margin-top:12px"><button class="btn red" data-go="1">Next: the only employer in town →</button></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 1: monopsony ================= -->
+<section class="page" id="p1" hidden>
+  <div class="card">
+    <h2>Now you're the only big employer in town</h2>
+    <p>A huge distribution centre opens in a small town, and it's the only large employer for miles. It needs hundreds of workers. Now its hiring <b>does</b> move the wage.</p>
+    <p>At £7 an hour, only about 100 people are willing to work. To attract the next 100, people who would otherwise stay at home, study, or commute to the next town, it must offer £8. To attract another 100, £9, and so on. This is the <b>upward-sloping supply of labour</b> to the firm.</p>
+    <p class="note">In reality workers don't each name their own price. But to grow from 300 to 400 staff, the firm has to raise its advertised wage, and it can't pay new starters more than the people already doing the same job. <b>So a higher wage for the new workers means a higher wage for everyone.</b></p>
+  </div>
+  <div class="card">
+    <h3>Fill in the marginal cost of labour</h3>
+    <p class="small">Work out the <b>extra cost per extra worker</b> for each block of 100: (new wage bill − old wage bill) ÷ 100. The first row is done for you.</p>
+    <div class="tablewrap"><table class="t" id="tab1"></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="chk1">Check my answers</button><button class="btn alt" id="show1">Show the answers</button></div>
+    <div id="fb1"></div>
+  </div>
+  <div class="split" id="diag1">
+    <div class="chartbox"><svg id="c1" viewBox="0 0 600 450" role="img" aria-label="Monopsony labour market diagram, built step by step"></svg></div>
+    <div class="card">
+      <span class="stepnum" id="m1num"></span><div class="dots" id="m1dots"></div>
+      <h3 id="m1title"></h3><div id="m1text"></div>
+      <div class="row"><button class="btn alt" id="m1back">← Back</button><button class="btn" id="m1next">Next →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2: minimum wage ================= -->
+<section class="page" id="p2" hidden>
+  <div class="card">
+    <h2>What does a minimum wage do here?</h2>
+    <p>In a competitive labour market, a minimum wage above equilibrium causes unemployment. In a monopsony the answer can be very different. Move the slider and watch employment.</p>
+  </div>
+  <div class="split">
+    <div class="chartbox"><svg id="c2" viewBox="0 0 600 450" role="img" aria-label="Monopsony diagram with a minimum wage"></svg></div>
+    <div class="card">
+      <div class="slider"><label for="nmw">Minimum wage <span id="nmwv"></span></label><input type="range" id="nmw" min="8" max="20" step="0.01" value="8"><div class="ends"><span>£8</span><span>£20</span></div></div>
+      <div class="row"><button class="btn alt" id="setNLW">Set it to the UK National Living Wage (£12.71)</button></div>
+      <div class="kpis">
+        <div><span class="l">Wage paid</span><span class="v" id="kW"></span></div>
+        <div><span class="l">Workers hired</span><span class="v" id="kL"></span></div>
+        <div><span class="l">Unemployed</span><span class="v" id="kU"></span></div>
+      </div>
+      <div id="mwNote"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Think like an economist</h3>
+    <details><summary>1. Why can a minimum wage raise employment in a monopsony?</summary><div><p>Before the minimum wage, hiring an extra worker meant raising pay for everyone, so the MCL was well above the wage and the firm held back. With a minimum wage, the firm already pays every worker that rate, so up to the point where the supply curve reaches it, <b>hiring one more worker costs just the minimum wage</b>. The MCL becomes flat at the minimum wage, the reason for holding back disappears, and the firm hires more.</p></div></details>
+    <details><summary>2. Where is the “best” minimum wage in this model?</summary><div><p>Where supply meets MRP: the <b>competitive wage</b> (£13.50 here). Employment is at its highest, 750 workers, and the monopsony's power to hold wages down is fully removed. Above that, the firm hires only up to where MRP equals the minimum wage, so jobs start to fall. The problem for policymakers is that nobody knows exactly where that point is for each industry and region.</p></div></details>
+    <details><summary>3. Where might we find monopsony in the UK?</summary><div><p>The NHS as the main employer of nurses and junior doctors; a big warehouse, factory or supermarket in a small town; and care homes funded by councils, which have buying power over care providers. Monopsony power can also come from workers who find it hard to move jobs: lack of transport, childcare, or not knowing about better-paid jobs elsewhere.</p></div></details>
+    <details><summary>4. How does the evidence fit?</summary><div><p>A famous study by Card and Krueger (1994) found that a minimum wage rise in New Jersey did not reduce jobs in fast-food restaurants compared with neighbouring Pennsylvania, which is consistent with monopsony. In the UK, the National Living Wage has risen to <b>£12.71</b> an hour from April 2026, and the government aims to keep it at no less than two-thirds of median earnings. The Low Pay Commission, which advises on the rate, watches closely for job losses. As this model shows, a rate that helps in one market may be too high in another.</p></div></details>
+    <details><summary>5. A one-line evaluation sentence you could use in an essay</summary><div><p><i>“However, the effect of a higher minimum wage on employment depends on how much monopsony power employers have: where a firm such as a large warehouse is the main employer in a town, a moderate rise could increase both wages and employment, but if it is set above the competitive wage, employment will fall.”</i></p></div></details>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+function el(tag,a,p,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e}
+const gbp=v=>"£"+(Math.round(v*100)/100).toFixed(2).replace(/\.00$/,"");
+/* ================= PAGE 0 ================= */
+const MRP0=[30,25,20,16,13,11,9,7];let hire0=Array(8).fill(null);
+function draw0(){
+  const w=+$('#mw').value,svg=$('#c0');svg.innerHTML="";
+  const L=58,T=16,PW=500,PH=340,Y=v=>T+PH*(1-v/32),bw=PW/8;
+  el('line',{x1:L,y1:T,x2:L,y2:T+PH,stroke:"#1A1714","stroke-width":1.6},svg);el('line',{x1:L,y1:T+PH,x2:L+PW,y2:T+PH,stroke:"#1A1714","stroke-width":1.6},svg);
+  for(let v=0;v<=30;v+=5){el('text',{x:L-8,y:Y(v)+4,"text-anchor":"end","font-size":12,fill:"#5E574B"},svg,"£"+v)}
+  el('text',{x:L-8,y:T-2,"text-anchor":"end","font-size":13,"font-weight":600},svg,"£/hour");
+  el('text',{x:L+PW,y:T+PH+40,"text-anchor":"end","font-size":13,"font-weight":600},svg,"Number of workers");
+  MRP0.forEach((m,i)=>{const hire=m>=w;el('rect',{x:L+i*bw+8,y:Y(m),width:bw-16,height:Y(0)-Y(m),fill:hire?"#1D4A36":"#DCD1BA",opacity:hire?.75:1},svg);
+    el('text',{x:L+i*bw+bw/2,y:T+PH+18,"text-anchor":"middle","font-size":13},svg,i+1);
+    el('text',{x:L+i*bw+bw/2,y:Y(m)-5,"text-anchor":"middle","font-size":12,fill:"#5E574B"},svg,"£"+m)});
+  el('line',{x1:L,x2:L+PW,y1:Y(w),y2:Y(w),stroke:"#A8191F","stroke-width":3},svg);
+  el('text',{x:L+PW-4,y:Y(w)-8,"text-anchor":"end","font-size":14,"font-weight":700,fill:"#A8191F"},svg,`W = ACL = MCL = ${gbp(w)}`);
+  el('text',{x:L+PW-4,y:Y(w)+18,"text-anchor":"end","font-size":12,fill:"#A8191F"},svg,"(supply of labour to this café)");
+  el('text',{x:L+PW-4,y:T+12,"text-anchor":"end","font-size":13,fill:"#1D4A36","font-weight":700},svg,"Bars = MRP of each worker");
+}
+function table0(){
+  const w=+$('#mw').value;let rows=`<tr><th>Worker</th><th>Wage</th><th>Total wage bill</th><th>Extra cost of this worker (MCL)</th><th>MRP</th><th>Hire?</th></tr>`;
+  MRP0.forEach((m,i)=>{rows+=`<tr><td>${i+1}</td><td>${gbp(w)}</td><td>${gbp(w*(i+1))}</td><td class="hl">${gbp(w)}</td><td>£${m}</td><td><span class="yn" data-i="${i}"><button data-v="1" aria-pressed="${hire0[i]===true}">Yes</button><button data-v="0" aria-pressed="${hire0[i]===false}">No</button></span></td></tr>`});
+  $('#tab0').innerHTML=rows;
+}
+$('#tab0').addEventListener('click',e=>{const b=e.target.closest('.yn button');if(!b)return;hire0[+b.parentElement.dataset.i]=b.dataset.v==="1";table0();$('#fb0').innerHTML=""});
+$('#chk0').addEventListener('click',()=>{const w=+$('#mw').value;let ok=0,un=0;
+  MRP0.forEach((m,i)=>{const right=m>=w;if(hire0[i]===null)un++;else if(hire0[i]===right)ok++;
+    const sp=$(`#tab0 .yn[data-i="${i}"]`);if(hire0[i]!==null&&hire0[i]!==right)sp.querySelector(`[data-v="${hire0[i]?1:0}"]`).classList.add('no')});
+  const n=MRP0.filter(m=>m>=w).length;
+  $('#fb0').innerHTML=`<p class="note ${ok===8?"green":""}"><b>${ok} of 8 right.</b>${un?` ${un} not decided yet.`:""} ${ok===8?`Hire <b>${n} workers</b>. Each one brings in at least as much as the ${gbp(w)} they cost; the next would bring in less. The firm hires where <b>MRP = MCL</b>.`:`Hire a worker if their MRP is at least the extra cost of hiring them.`}</p>`});
+$('#mw').addEventListener('input',()=>{$('#mwv').textContent=gbp(+$('#mw').value);hire0=Array(8).fill(null);$('#fb0').innerHTML="";draw0();table0()});
+$('#mwv').textContent="£10";draw0();table0();
+/* ================= model for monopsony ================= */
+// S (=ACL): W = 6 + L ; MCL: W = 6 + 2L ; MRP: W = 21 - L   (L in hundreds)
+const S=l=>6+l,MCL=l=>6+2*l,MRP=l=>21-l;
+const LM=5,WM=S(5),LC=7.5,WC=S(7.5);
+const VW=600,VH=450,GL=64,GT=18,GW=470,GH=370,LMAX=12,WMAX=24;
+const X=l=>GL+Math.max(0,Math.min(LMAX,l))/LMAX*GW,Y=w=>GT+(1-Math.max(0,Math.min(WMAX,w))/WMAX)*GH;
+function axes(svg){el('line',{x1:GL,y1:GT,x2:GL,y2:GT+GH,stroke:"#1A1714","stroke-width":1.6},svg);el('line',{x1:GL,y1:GT+GH,x2:GL+GW+10,y2:GT+GH,stroke:"#1A1714","stroke-width":1.6},svg);
+  el('text',{x:GL-8,y:GT+2,"text-anchor":"end","font-size":13,"font-weight":600},svg,"Wage (£)");
+  el('text',{x:GL+GW+10,y:GT+GH+44,"text-anchor":"end","font-size":13,"font-weight":600},svg,"Number of workers");
+  for(let l=2;l<=LMAX;l+=2)el('text',{x:X(l),y:GT+GH+34,"text-anchor":"middle","font-size":11,fill:"#8a8272"},svg,l*100)}
+function fline(svg,f,l0,l1,col,w,dash){const pts=[];for(let l=l0;l<=l1+1e-9;l+=0.05){const v=f(l);if(v>=0&&v<=WMAX)pts.push(X(l).toFixed(1)+","+Y(v).toFixed(1))}
+  if(pts.length>1)el('path',{d:"M"+pts.join("L"),fill:"none",stroke:col,"stroke-width":w||3,"stroke-dasharray":dash||""},svg)}
+function tl(svg,x,y,t,col,a,sz){return el('text',{x,y,"font-size":sz||14,"font-weight":700,fill:col,"text-anchor":a||"start"},svg,t)}
+function hd(svg,l,w,t,col){el('line',{x1:GL,x2:X(l),y1:Y(w),y2:Y(w),stroke:"#5E574B","stroke-dasharray":"4 4"},svg);if(t)tl(svg,GL-6,Y(w)+5,t,col||"#1A1714","end",13)}
+function vd(svg,l,w,t,col){el('line',{x1:X(l),x2:X(l),y1:Y(w),y2:GT+GH,stroke:"#5E574B","stroke-dasharray":"4 4"},svg);if(t)tl(svg,X(l),GT+GH+18,t,col||"#1A1714","middle",13)}
+function dot(svg,l,w,c){el('circle',{cx:X(l),cy:Y(w),r:5,fill:c||"#1A1714"},svg)}
+/* ================= PAGE 1 table ================= */
+const ROWS=[1,2,3,4,5,6,7,8];
+function table1(){let r=`<tr><th>Workers</th><th>Wage needed to attract them (ACL)</th><th>Total wage bill per hour</th><th>Extra cost per extra worker (MCL)</th><th>MRP of these workers</th></tr>`;
+  ROWS.forEach(l=>{const w=S(l),tc=w*l*100,mcl=2*l+5;
+    r+=`<tr><td>${l*100}</td><td>£${w}</td><td>£${tc.toLocaleString('en-GB')}</td><td>${l===1?`<b>£7</b>`:`£<input inputmode="decimal" data-l="${l}" data-a="${mcl}" aria-label="MCL for ${l*100} workers">`}</td><td>£${(21.5-l).toFixed(2).replace(/\.00$/,"").replace(/\.50$/,".50")}</td></tr>`});
+  $('#tab1').innerHTML=r}
+table1();
+$('#chk1').addEventListener('click',()=>{let ok=0,n=0;$('#tab1').querySelectorAll('input').forEach(i=>{n++;const v=parseFloat(i.value.replace("£",""));i.classList.remove('ok','no');if(isNaN(v))return;if(Math.abs(v-+i.dataset.a)<0.01){ok++;i.classList.add('ok')}else i.classList.add('no')});
+  $('#fb1').innerHTML=`<p class="note ${ok===n?"green":""}"><b>${ok} of ${n} right.</b> ${ok===n?"":"Hint for 300 workers: the bill rises from £1,600 to £2,700, an extra £1,100 for 100 workers, so £11 per extra worker."}</p>`+(ok===n?explain1():"")});
+$('#show1').addEventListener('click',()=>{$('#tab1').querySelectorAll('input').forEach(i=>{i.value=i.dataset.a;i.classList.remove('no');i.classList.add('ok')});$('#fb1').innerHTML=explain1()});
+function explain1(){return `<p class="note green"><b>Why is MCL so much higher than the wage?</b> Take the step from 500 to 600 workers. The new 100 workers each get £12. But the 500 already employed also get a £1 rise, adding £500 more, or £5 per new worker. So each extra worker really costs £12 + £5 = <b>£17</b>, not £12. That's why the <b>MCL curve rises twice as steeply as the supply (ACL) curve</b>.</p>
+<p class="note">Now compare MCL with MRP. The firm keeps hiring while each block brings in more than it costs: up to <b>500 workers</b>, where MRP (£16.50) is still above MCL (£15). For the next block, MCL (£17) is above MRP (£15.50), so it stops there. Scroll down to draw the diagram.</p>`}
+/* ================= PAGE 1 diagram steps ================= */
+const ST=[
+ {t:"Supply of labour = average cost of labour",x:`<p>Plot the wage needed to attract each number of workers. This is the <b>supply of labour</b> to the firm. Because everyone gets the same wage, it is also the <b>average cost of labour (ACL)</b>.</p><p>Compare page 1: for the small café this line was flat. Here it slopes up, because the firm is the whole market.</p>`},
+ {t:"Add the marginal cost of labour",x:`<p>From your table, <b>MCL</b> rises twice as steeply as ACL, because each wage rise must be paid to all existing workers too. MCL lies <b>above</b> the supply curve.</p>`},
+ {t:"Add MRP: the demand for labour",x:`<p>The firm's demand for labour is the <b>marginal revenue product (MRP)</b> of each worker. It slopes down because of diminishing marginal returns.</p>`},
+ {t:"The monopsony hires where MCL = MRP",x:`<p>Profit-maximising rule: hire until the extra cost of a worker equals the extra revenue. That is where <b>MCL = MRP</b>, at <b>${LM*100} workers</b>.</p><p>But the firm doesn't pay MRP. It only pays what it takes to attract 500 workers: read <b>down to the supply curve</b>, giving a wage of <b>£${WM}</b>. Each worker adds £16 of revenue but is paid £11.</p>`},
+ {t:"Compare with a competitive market",x:`<p>If lots of firms competed for these workers, the wage would be set where <b>supply = MRP</b>: <b>£${WC.toFixed(2)}</b> and <b>${LC*100} workers</b>.</p><p>So monopsony means <b>lower wages and lower employment</b>. The shaded triangle is the <b>deadweight loss</b>: jobs worth more to the firm than workers need to be paid, which never happen.</p>`}
+];
+let m1=0;$('#m1dots').innerHTML=ST.map(()=>"<i></i>").join("");
+function draw1(){const svg=$('#c1');svg.innerHTML="";axes(svg);const s=m1;
+  if(s>=4){el('polygon',{points:`${X(LM)},${Y(MRP(LM))} ${X(LC)},${Y(WC)} ${X(LM)},${Y(WM)}`,fill:"#8A5A12",opacity:.35},svg)}
+  fline(svg,S,0,LMAX,"#1D4A36");tl(svg,X(12)+4,Y(S(12))+5,"S = ACL","#1D4A36","start",13);
+  if(s>=1){fline(svg,MCL,0,9,"#A8191F");tl(svg,X(9)+6,Y(MCL(9))+4,"MCL","#A8191F")}
+  if(s>=2){fline(svg,MRP,0,LMAX,"#2B4C7E");tl(svg,X(12)-4,Y(MRP(12))-8,"MRP = D","#2B4C7E","end",13)}
+  if(s>=3){vd(svg,LM,MCL(LM),"Lm");dot(svg,LM,MCL(LM),"#A8191F");hd(svg,LM,WM,"Wm","#A8191F");dot(svg,LM,WM);
+    el('line',{x1:X(LM),x2:X(LM),y1:Y(MCL(LM)),y2:Y(WM)-6,stroke:"#A8191F","stroke-width":2.5,"marker-end":"url(#ah)"},svg)}
+  if(s>=4){hd(svg,LC,WC,"Wc","#1D4A36");vd(svg,LC,WC,"Lc","#1D4A36");dot(svg,LC,WC,"#1D4A36")}
+  if(s===0){[1,3,5,7].forEach(l=>dot(svg,l,S(l),"#1D4A36"))}
+  if(s===1){[2,4,6].forEach(l=>{dot(svg,l,MCL(l)-1,"#A8191F")})}
+  const d=el('defs',{},svg),mk=el('marker',{id:"ah",viewBox:"0 0 10 10",refX:"6",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto"},d);el('path',{d:"M0,0L10,5L0,10z",fill:"#A8191F"},mk);
+}
+function render1(){const s=ST[m1];$('#m1num').textContent=`Step ${m1+1} of ${ST.length}`;[...$('#m1dots').children].forEach((d,i)=>d.classList.toggle('on',i<=m1));
+  $('#m1title').textContent=s.t;$('#m1text').innerHTML=s.x;$('#m1back').disabled=m1===0;$('#m1next').textContent=m1===ST.length-1?"Next: minimum wage →":"Next →";draw1()}
+$('#m1next').addEventListener('click',()=>{if(m1<ST.length-1){m1++;render1()}else setTab(2)});
+$('#m1back').addEventListener('click',()=>{if(m1>0){m1--;render1()}});
+render1();
+/* ================= PAGE 2 minimum wage ================= */
+function outcome(nmw){
+  if(nmw<=WM)return {w:WM,l:LM,supply:LM,zone:0};
+  if(nmw<=WC)return {w:nmw,l:nmw-6,supply:nmw-6,zone:1};
+  if(nmw<21)return {w:nmw,l:21-nmw,supply:nmw-6,zone:2};
+  return {w:nmw,l:0,supply:Math.min(LMAX,nmw-6),zone:3};
+}
+function draw2(){
+  const nmw=+$('#nmw').value,o=outcome(nmw),svg=$('#c2');svg.innerHTML="";axes(svg);
+  fline(svg,S,0,LMAX,"#1D4A36",2.5);tl(svg,X(12)+4,Y(S(12))+5,"S = ACL","#1D4A36","start",13);
+  fline(svg,MCL,0,9,"#A8191F",2,o.zone?"6 5":"");tl(svg,X(9)+6,Y(MCL(9))+4,"MCL","#A8191F");
+  fline(svg,MRP,0,LMAX,"#2B4C7E",2.5);tl(svg,X(12)-4,Y(MRP(12))-8,"MRP = D","#2B4C7E","end",13);
+  if(o.zone){const k=Math.min(LMAX,nmw-6);
+    el('line',{x1:X(0),x2:X(k),y1:Y(nmw),y2:Y(nmw),stroke:"#8A5A12","stroke-width":4},svg);
+    el('line',{x1:X(k),x2:X(k),y1:Y(nmw),y2:Y(Math.min(WMAX,MCL(k))),stroke:"#8A5A12","stroke-width":2,"stroke-dasharray":"3 3"},svg);
+    tl(svg,X(0.15),Y(nmw)-8,`Minimum wage £${nmw.toFixed(2)}: new ACL = MCL`,"#8A5A12","start",13);
+    if(o.zone===2&&o.l>0){el('line',{x1:X(o.l),x2:X(o.supply),y1:Y(nmw)+14,y2:Y(nmw)+14,stroke:"#A8191F","stroke-width":2},svg);
+      tl(svg,(X(o.l)+X(o.supply))/2,Y(nmw)+30,"Unemployment","#A8191F","middle",12)}}
+  else{hd(svg,LM,WM,"Wm","#A8191F")}
+  if(o.l>0){vd(svg,o.l,o.w,"");dot(svg,o.l,o.w,"#8A5A12")}
+  el('line',{x1:X(LC),x2:X(LC),y1:Y(WC),y2:GT+GH,stroke:"#1D4A36","stroke-dasharray":"2 4"},svg);tl(svg,X(LC),GT+GH+18,"Lc","#1D4A36","middle",12);tl(svg,X(LM),GT+GH+18,"Lm","#A8191F","middle",12);
+  // kpis
+  $('#nmwv').textContent="£"+nmw.toFixed(2);
+  const dl=Math.round((o.l-LM)*100);
+  $('#kW').innerHTML=gbp(o.w);$('#kL').innerHTML=Math.round(o.l*100)+`<small style="color:${dl>0?"#1D6B3F":dl<0?"#A8191F":"#5E574B"}">${dl>0?"+"+dl:dl<0?dl:"no change"}</small>`;
+  $('#kU').textContent=o.zone>=2?Math.round((o.supply-o.l)*100):"0";
+  const N=[`<p class="note">The minimum wage is <b>below the monopsony wage of £11</b>, so it has no effect. The firm already pays more than this.</p>`,
+   `<p class="note green"><b>Wages and jobs both rise.</b> The firm must pay everyone £${nmw.toFixed(2)} anyway, so hiring one more worker now costs only £${nmw.toFixed(2)}: MCL is flat. It hires until the supply curve reaches the minimum wage. ${Math.abs(nmw-12.71)<0.01?"<br>This is the UK's National Living Wage from April 2026: in this market it would raise employment.":""}${Math.abs(nmw-WC)<0.13?"<br><b>Maximum employment:</b> you've hit the competitive wage.":""}</p>`,
+   `<p class="note red"><b>Too high.</b> Above the competitive wage (£13.50), the firm hires only until MRP equals the minimum wage. Employment ${o.l<LM?"is now <b>below</b> even the monopsony level":"is falling back towards the monopsony level"}, and more people want work than there are jobs.</p>`,
+   `<p class="note red">The minimum wage is above every worker's MRP, so the firm hires nobody. An extreme case, but it shows there is a limit.</p>`];
+  $('#mwNote').innerHTML=N[o.zone];
+}
+$('#nmw').addEventListener('input',draw2);$('#setNLW').addEventListener('click',()=>{$('#nmw').value=12.71;draw2()});
+draw2();
+/* ---------- tabs ---------- */
+function setTab(n){document.querySelectorAll('.page').forEach((p,i)=>p.hidden=i!==n);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===n));scrollTo({top:0})}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(+b.dataset.p)});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>setTab(+b.dataset.go)));
+}
+</script>
+<script data-goatcounter="https://rgsg-exchange.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

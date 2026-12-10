@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tariffs: Who Really Wins?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+:root{--bg:#FAF6EC;--surface:#FFFDF7;--sunk:#F1EBDC;--line:#DCD1BA;--ink:#1A1714;--muted:#5E574B;--green:#1D4A36;--red:#A8191F;--blue:#2B4C7E;--amber:#8A5A12}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif}
+h1,h2,h3,h4{font-family:"EB Garamond",Garamond,Georgia,serif;color:var(--green);line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(2rem,4.5vw,2.9rem)}h2{font-size:1.7rem}h3{font-size:1.35rem}
+p{margin:0 0 .8em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.rgsg-back{border-top:5px solid #1D4A36;border-bottom:1px solid #DCD1BA;background:#FAF6EC;font-size:15px;line-height:1.4}
+.rgsg-back div{max-width:1200px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rgsg-back a{color:#1D4A36;text-decoration:none;font-family:"EB Garamond",Garamond,serif;font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.rgsg-back a:hover{text-decoration:underline;text-underline-offset:3px}
+.rgsg-back span{color:#5E574B;font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em}.rgsg-back span b{color:#A8191F;font-weight:400}
+header.top{max-width:1200px;margin:0 auto;padding:26px 20px 6px}
+.kick{font-variant:small-caps;letter-spacing:.1em;color:var(--red);font-size:1rem;text-transform:lowercase;margin:0}
+.lede{color:var(--muted);font-size:1.08rem;max-width:70ch}
+nav.tabs{max-width:1200px;margin:10px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav.tabs button{background:transparent;border:1px solid transparent;border-bottom:none;padding:9px 16px;border-radius:6px 6px 0 0;color:var(--muted);font-weight:600;min-height:44px}
+nav.tabs button[aria-selected=true]{background:var(--surface);border-color:var(--line);color:var(--green);margin-bottom:-1px}
+main{max-width:1200px;margin:0 auto;padding:22px 20px 70px}
+.page[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:16px}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.split{grid-template-columns:1fr}}
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px}
+.chartbox svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.btn{border:1px solid var(--green);background:var(--green);color:#FFFDF7;border-radius:6px;padding:9px 16px;min-height:44px;font-weight:600}
+.btn.alt{background:transparent;color:var(--green)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:.92rem;color:var(--muted)}
+.stepnum{font-variant:small-caps;letter-spacing:.08em;color:var(--red);text-transform:lowercase;font-size:1rem}
+.dots{display:flex;gap:6px;margin:4px 0 12px}
+.dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--green)}
+.slider{margin:12px 0}
+.slider label{display:flex;justify-content:space-between;font-weight:600;font-size:.97rem;gap:8px}
+.slider label span{font-weight:400;color:var(--muted)}
+.slider input{width:100%;accent-color:var(--red);height:32px}
+.slider .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:-4px}
+table.res{width:100%;border-collapse:collapse;font-size:.93rem}
+table.res th,table.res td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right}
+table.res th:first-child,table.res td:first-child{text-align:left}
+table.res th{font-family:"EB Garamond",serif;font-size:1.02rem;color:var(--green)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.quiz button{background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:40px;font-size:.95rem}
+.quiz button.ok{background:#E2EFE5;border-color:#1D6B3F}
+.quiz button.no{background:#F6E1DF;border-color:var(--red)}
+.quiz .q{margin:12px 0 4px;font-weight:600}
+.quiz .fb{font-size:.94rem;color:var(--muted);min-height:1.2em}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.presets button{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;text-align:left;font-size:.95rem}
+.presets button[aria-pressed=true]{border:2px solid var(--green);background:#EAF1EC}
+.presets b{display:block;font-family:"EB Garamond",serif;font-size:1.08rem;color:var(--green)}
+.bars{margin-top:8px}
+.bars .b{display:grid;grid-template-columns:150px 1fr 56px;gap:8px;align-items:center;font-size:.92rem;margin:5px 0}
+.bars .track{height:16px;background:var(--sunk);border-radius:3px;position:relative}
+.bars .track i{position:absolute;top:0;bottom:0;border-radius:3px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+.note{background:#F3EFE3;border-left:4px solid var(--amber);border-radius:6px;padding:10px 14px;font-size:.96rem;margin:10px 0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:8px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}
+details>div{padding:0 16px 12px}
+.case{border-top:5px solid var(--green)}
+.case.bad{border-top-color:var(--red)}
+.case.mid{border-top-color:var(--amber)}
+.verdict{display:inline-block;font-variant:small-caps;letter-spacing:.08em;text-transform:lowercase;font-size:.95rem;padding:2px 10px;border-radius:4px;background:#E2EFE5;color:var(--green);margin-bottom:6px}
+.case.bad .verdict{background:#F6E1DF;color:var(--red)}
+.case.mid .verdict{background:#F5EAD6;color:var(--amber)}
+.facts{margin:6px 0 0;padding-left:1.2em}
+.facts li{margin:4px 0}
+#tip{position:fixed;z-index:50;max-width:290px;background:var(--ink);color:#FFFDF7;border-radius:6px;padding:9px 12px;font-size:.9rem;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#tip.on{opacity:1}
+#tip b{color:#F2C9C5}
+svg .hot{cursor:help}
+.sum2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.sum2>div{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:8px;padding:14px 16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-4.html">← The RGSG Exchange</a><span>Economics · Theme 4 · <b>§ 4.1</b></span></div></nav>
+
+<header class="top">
+  <p class="kick">International trade simulation</p>
+  <h1>Tariffs: Who Really Wins?</h1>
+  <p class="lede">Build the international trade diagram step by step, see the gains from free trade, then add a tariff. After that, change the market and find out when the textbook story holds, and when it doesn't.</p>
+</header>
+
+<nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-p="0" aria-selected="true">1 · Draw the diagram</button>
+  <button role="tab" data-p="1" aria-selected="false">2 · Different markets</button>
+  <button role="tab" data-p="2" aria-selected="false">3 · The US tariffs</button>
+</nav>
+
+<main>
+<!-- ================= PAGE 1 ================= -->
+<section class="page" id="p0">
+  <div class="split">
+    <div class="chartbox"><svg id="c1" viewBox="0 0 600 450" role="img" aria-label="International trade diagram, built step by step"></svg></div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="stepnum" id="s1num"></span>
+        <div class="dots" id="s1dots"></div>
+        <h3 id="s1title"></h3>
+        <div id="s1text"></div>
+        <div class="slider" id="s1slide" hidden>
+          <label for="t1">Tariff per unit <span id="t1v">£0</span></label>
+          <input type="range" id="t1" min="0" max="25" step="1" value="0">
+          <div class="ends"><span>Free trade</span><span>Prohibitive</span></div>
+        </div>
+        <div class="row" style="margin-top:6px"><button class="btn alt" id="s1back">← Back</button><button class="btn" id="s1next">Next →</button></div>
+      </div>
+      <div class="card" id="s1res" hidden></div>
+    </div>
+  </div>
+  <div class="card quiz" id="quiz1" hidden>
+    <h3>Check: name the areas</h3>
+    <p class="small">Use the numbered areas on the diagram. Set a tariff of about £10 first so all four areas are clear.</p>
+    <div id="quizq"></div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page" id="p1" hidden>
+  <p>The textbook diagram assumes there are domestic firms ready to expand. Pick a market, then change the sliders and watch who gains and who loses.</p>
+  <div class="presets" id="presets"></div>
+  <div class="split">
+    <div>
+      <div class="chartbox"><svg id="c2" viewBox="0 0 600 450" role="img" aria-label="International trade diagram with a tariff"></svg></div>
+      <div class="card" style="margin-top:12px" id="story"></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="slider"><label for="sT">Tariff per unit <span id="sTv"></span></label><input type="range" id="sT" min="0" max="40" step="1"><div class="ends"><span>None</span><span>High</span></div></div>
+        <div class="slider"><label for="sPw">World price <span id="sPwv"></span></label><input type="range" id="sPw" min="10" max="60" step="1"><div class="ends"><span>Cheap imports</span><span>Dear imports</span></div></div>
+        <div class="slider"><label for="sC">Domestic firms' costs <span id="sCv"></span></label><input type="range" id="sC" min="0" max="95" step="1"><div class="ends"><span>Low (strong local industry)</span><span>High (supply shifts left)</span></div></div>
+        <div class="slider"><label for="sD">Elasticity of domestic supply <span id="sDv"></span></label><input type="range" id="sD" min="0" max="100" step="1"><div class="ends"><span>Inelastic</span><span>Elastic</span></div></div>
+        <div class="slider"><label for="sB">Elasticity of domestic demand <span id="sBv"></span></label><input type="range" id="sB" min="0" max="100" step="1"><div class="ends"><span>Inelastic</span><span>Elastic</span></div></div>
+      </div>
+      <div class="card" id="res2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 3 ================= -->
+<section class="page" id="p2" hidden>
+  <div class="card">
+    <h2>Did America's tariffs work?</h2>
+    <p>President Trump argued that tariffs would bring factories and jobs back to the United States: first in 2018, then on a much bigger scale from April 2025. Use what you learned on page 2 to explain three very different results. One diagram is not enough for every market.</p>
+  </div>
+
+  <div class="card case">
+    <span class="verdict">Case 1 · it worked, at a price</span>
+    <h3>Washing machines, 2018</h3>
+    <div class="split">
+      <div><div class="chartbox"><svg id="c3a" viewBox="0 0 600 450" role="img" aria-label="Washing machine market with a tariff"></svg></div>
+        <div class="row" style="margin-top:8px"><button class="btn red" id="wmT">Add the tariff</button></div></div>
+      <div>
+        <p>In January 2018 the US put tariffs of 20–50% on imported washing machines. Here the textbook story held: <b>domestic supply could respond</b>. Samsung and LG built factories in the US to get inside the tariff wall, and production moved there.</p>
+        <ul class="facts">
+          <li>Around <b>1,800</b> US jobs were created.</li>
+          <li>Washing machine prices rose by about <b>12%</b>, and so did prices of dryers, which had no tariff.</li>
+          <li>Consumers paid about <b>$1.5 billion</b> a year more, but the government collected only about <b>$82 million</b> in tariff revenue.</li>
+          <li>That works out at more than <b>$800,000 a year for each job</b> created.</li>
+        </ul>
+        <p class="small" style="margin-top:8px">Source: Flaaen, Hortaçsu and Tintelnot, <i>American Economic Review</i> (2020).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card case mid">
+    <span class="verdict">Case 2 · no factory boom</span>
+    <h3>Clothing, toys and electronics, 2025</h3>
+    <div class="split">
+      <div><div class="chartbox"><svg id="c3b" viewBox="0 0 600 450" role="img" aria-label="Market where domestic supply is far above the world price"></svg></div>
+        <div class="slider"><label for="phT">Tariff per unit <span id="phTv"></span></label><input type="range" id="phT" min="0" max="60" step="1" value="0"><div class="ends"><span>None</span><span>Very high</span></div></div><p id="phMsg" style="font-weight:700;margin:0"></p></div>
+      <div>
+        <p>For goods the US stopped making decades ago, there is barely a domestic supply curve to move along. The factories, skilled workers and component suppliers are in Asia, so US costs are far above the world price. <b>Domestic supply is very inelastic and far to the left.</b></p>
+        <p>Move the slider. Unless the tariff is bigger than the whole cost gap, US firms still can't compete: there is no extra domestic output and no jobs. Consumers pay more, imports fall a little, and the government collects revenue.</p>
+        <ul class="facts">
+          <li>The US lost about <b>89,000</b> manufacturing jobs between April 2025 and February 2026 (Bureau of Labor Statistics).</li>
+          <li>The picture was mixed: metals and transport equipment gained jobs in 2026, while food, furniture and plastics lost them. Economists also point to other causes, such as automation and the AI data centre boom.</li>
+          <li>Tariffs did raise a lot of <b>revenue</b>, which fits the diagram when domestic supply is inelastic.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card case bad">
+    <span class="verdict">Case 3 · retaliation</span>
+    <h3>US soybeans: the other side of the trade war</h3>
+    <div class="split">
+      <div><div class="chartbox"><svg id="c3c" viewBox="0 0 600 450" role="img" aria-label="US soybean market before and after Chinese retaliation"></svg></div>
+        <div class="row" style="margin-top:8px"><button class="btn red" id="soyBtn">China retaliates</button></div></div>
+      <div>
+        <p>Tariffs invite retaliation, and China targeted American farmers. This needs a <b>different diagram</b>: the US soybean market, where demand includes Chinese buyers.</p>
+        <p>China put tariffs on US soybeans, but not on Brazilian ones. Soybeans from Brazil are a near-perfect substitute, so Chinese buyers switched: <b>trade diversion</b>. Demand for US soybeans shifts left, so the price, output and farmers' revenue all fall.</p>
+        <ul class="facts">
+          <li>In 2025 China bought no US soybeans from May to the end of October, buying from Brazil and Argentina instead.</li>
+          <li>US soybean exports to China fell by about <b>80%</b>, from 26.5 million tonnes in 2024 to 5.8 million tonnes in 2025.</li>
+          <li>The government had to step in: more than <b>$22 billion</b> of farm aid in the first trade war, and a promised <b>$12 billion</b> in 2025. Tariff revenue ended up paying subsidies.</li>
+          <li>A deal in late October 2025 had China agreeing to buy 12 million tonnes, but Brazil had already won much of the market.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Two reasons the plan struggled</h3>
+    <div class="sum2">
+      <div><h4>1 · Supply couldn't respond</h4><p style="margin:0">Where US domestic supply is inelastic, or costs are far above the world price, a tariff mostly raises prices and revenue. The producer surplus gain and the jobs the textbook promises don't appear.</p></div>
+      <div><h4>2 · Retaliation hit exporters</h4><p style="margin:0">Other countries put tariffs on US exports. Buyers switched to rival suppliers, so demand for goods like soybeans fell. One country's protected jobs can be paid for by job losses in its export industries.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Think like an economist</h3>
+    <p>Answer each question in your own words, then open it to compare.</p>
+    <details><summary>1. Why did tariffs create jobs in washing machines but not in clothing?</summary><div><p>It depends on the <b>price elasticity and position of domestic supply</b>. Washing machine makers could build US factories quickly, so domestic supply was elastic and the tariff was big enough to close the cost gap. Clothing needs cheap labour and supply chains the US no longer has, so domestic costs are far above the world price plus the tariff. Output barely changes, and the tariff becomes a tax on consumers.</p></div></details>
+    <details><summary>2. Who really paid the washing machine tariff?</summary><div><p>US consumers. Prices rose by about the size of the tariff, and domestic producers raised their prices too, because they now faced less competition (area 1 is a transfer from consumers to producers). Even dryers rose in price, because they are complements and are often sold in pairs. The consumer cost of about $1.5 billion was far bigger than the revenue of about $82 million.</p></div></details>
+    <details><summary>3. Why can't the standard tariff diagram show retaliation?</summary><div><p>It is a <b>partial equilibrium</b> diagram of one import market. Retaliation hits a different market, the one for a country's exports, so you need a second diagram, where demand for exports shifts left. A full evaluation of a tariff has to look beyond the protected industry.</p></div></details>
+    <details><summary>4. Why did China find it so easy to switch to Brazil?</summary><div><p>Soybeans are a homogeneous commodity, so Brazilian beans are a near-perfect substitute. Demand for <i>US</i> soybeans in particular is therefore very price elastic: a tariff that makes them a little dearer moves buyers elsewhere. The switch may also be long-lasting, because Brazil expanded production and built trading links with Chinese buyers.</p></div></details>
+    <details><summary>5. Is a tariff a good way to raise employment? (A 25-mark style judgement)</summary><div><p>A strong judgement says <b>it depends</b>, and says on what:</p>
+      <ul class="facts"><li><b>Elasticity of domestic supply</b>: is there spare capacity, or a local industry that can grow?</li><li><b>Size of the cost gap</b>: is the tariff big enough to make domestic production competitive?</li><li><b>Time period</b>: factories take years to build, and firms may wait to see if the tariff will last.</li><li><b>Retaliation</b>: losses in export industries such as farming.</li><li><b>Downstream costs</b>: tariffs on steel raise costs for US carmakers and other firms that use it.</li><li><b>Cost per job</b>: even where jobs appear, consumers may pay far more than the jobs are worth.</li></ul></div></details>
+  </div>
+</section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), NS="http://www.w3.org/2000/svg";
+/* ---------- tooltip ---------- */
+const tip=$('#tip');
+function showTip(e,html){tip.innerHTML=html;tip.classList.add('on');moveTip(e)}
+function moveTip(e){const r=e.currentTarget&&e.currentTarget.getBoundingClientRect?e.currentTarget.getBoundingClientRect():null;
+  let x=e.clientX,y=e.clientY;if((x==null||x===0)&&r){x=r.left+r.width/2;y=r.top}
+  const w=tip.offsetWidth,h=tip.offsetHeight;x=Math.min(window.innerWidth-w-8,Math.max(8,x-w/2));y=y-h-14<8?y+20:y-h-14;
+  tip.style.left=x+"px";tip.style.top=y+"px"}
+function hideTip(){tip.classList.remove('on')}
+function bindTip(node,html){node.classList.add('hot');node.setAttribute('tabindex','0');node.setAttribute('aria-label',html.replace(/<[^>]+>/g,''));
+  node.addEventListener('pointerenter',e=>showTip(e,html));node.addEventListener('pointermove',moveTip);node.addEventListener('pointerleave',hideTip);
+  node.addEventListener('focus',e=>showTip(e,html));node.addEventListener('blur',hideTip);
+  node.addEventListener('click',e=>{showTip(e,html);clearTimeout(node._t);node._t=setTimeout(hideTip,4000)})}
+document.addEventListener('scroll',hideTip,{passive:true});
+/* ---------- model ---------- */
+function calc(m){
+  const Qd=P=>Math.max(0,(m.a-P)/m.b), Qs=P=>P<=m.c?0:(P-m.c)/m.d;
+  const iQs=(p0,p1)=>p1<=m.c?0:((p1-m.c)**2-(Math.max(p0,m.c)-m.c)**2)/(2*m.d);
+  let Qe,Pe; if(m.c>=m.a){Qe=0;Pe=m.a}else{Qe=(m.a-m.c)/(m.b+m.d);Pe=m.a-m.b*Qe}
+  const exporter=m.Pw>=Pe;
+  const Pt=Math.min(m.Pw+m.T,Pe), Te=Math.max(0,Pt-m.Pw);
+  const Q1=Qs(m.Pw),Q4=Qd(m.Pw),Q2=Qs(Pt),Q3=Qd(Pt);
+  const ps=iQs(m.Pw,Pt), cs=Te*(Q4+Q3)/2, rev=Te*(Q3-Q2), dwlP=Te*Q2-ps, dwlC=(Q4-Q3)*Te/2;
+  const gCS=(Pe-m.Pw)*(Q4+Qe)/2, lPS=iQs(m.Pw,Pe);
+  return {Qd,Qs,Qe,Pe,exporter,Pt,Te,Q1,Q2,Q3,Q4,ps,cs,rev,dwlP,dwlC,dwl:dwlP+dwlC,gCS,lPS,gain:gCS-lPS,prohib:m.T>0&&m.Pw+m.T>=Pe};
+}
+/* ---------- drawing ---------- */
+const VW=600,VH=450,L=58,R=96,T=18,B=52,PW=VW-L-R,PH=VH-T-B;
+const X=q=>L+Math.max(0,Math.min(100,q))/100*PW, Y=p=>T+(1-Math.max(0,Math.min(100,p))/100)*PH;
+function el(tag,a,p,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e}
+function poly(svg,pts,fill,op,title){if(pts.length<3)return null;return el('polygon',{points:pts.map(([q,p])=>X(q).toFixed(1)+","+Y(p).toFixed(1)).join(" "),fill,opacity:op||.55},svg)}
+function axes(svg,cur){
+  el('line',{x1:L,y1:T,x2:L,y2:T+PH,stroke:"#1A1714","stroke-width":1.6},svg);
+  el('line',{x1:L,y1:T+PH,x2:L+PW+20,y2:T+PH,stroke:"#1A1714","stroke-width":1.6},svg);
+  el('text',{x:L-8,y:T+4,"text-anchor":"end","font-size":14,fill:"#1A1714","font-weight":600},svg,"P ("+cur+")");
+  el('text',{x:L+PW+20,y:T+PH+40,"text-anchor":"end","font-size":14,fill:"#1A1714","font-weight":600},svg,"Quantity");
+}
+function lineLab(svg,x,y,main,sub,col,anchor){const t=el('text',{x,y,"font-size":15,fill:col,"font-weight":700,"text-anchor":anchor||"start"},svg);
+  el('tspan',{},t,main);if(sub)el('tspan',{"font-size":11,dy:4},t,sub);return t}
+function vdot(svg,q,p,lab,col){el('line',{x1:X(q),x2:X(q),y1:Y(p),y2:T+PH,stroke:col||"#5E574B","stroke-dasharray":"4 4","stroke-width":1.2},svg);
+  if(lab)el('text',{x:X(q),y:T+PH+18,"text-anchor":"middle","font-size":13,fill:col||"#1A1714"},svg,lab)}
+function hdot(svg,q,p,lab){el('line',{x1:L,x2:X(q),y1:Y(p),y2:Y(p),stroke:"#5E574B","stroke-dasharray":"4 4","stroke-width":1.2},svg);
+  if(lab)el('text',{x:L-6,y:Y(p)+4,"text-anchor":"end","font-size":13,fill:"#1A1714"},svg,lab)}
+function badge(svg,q,p,n,col){const g=el('g',{},svg);el('circle',{cx:X(q),cy:Y(p),r:11,fill:"#FFFDF7",stroke:col,"stroke-width":2},g);
+  el('text',{x:X(q),y:Y(p)+5,"text-anchor":"middle","font-size":13,"font-weight":700,fill:col},g,n);return g}
+const COL={a1:"#C9A227",a2:"#A8191F",a3:"#2B4C7E",a4:"#A8191F",gain:"#3C8A5A"};
+const AREA_TIPS={
+ 1:"<b>Area 1: extra producer surplus.</b> Domestic firms sell more, at a higher price. This is a transfer from consumers to domestic producers.",
+ 2:"<b>Area 2: deadweight loss (production).</b> Domestic firms now make units that could have been imported more cheaply: inefficient production.",
+ 3:"<b>Area 3: government tariff revenue.</b> The tariff per unit × the quantity still imported. A transfer from consumers to the government.",
+ 4:"<b>Area 4: deadweight loss (consumption).</b> Consumers who would have bought at the world price no longer buy at the higher price."};
+const PW_TIP="<b>Why is world supply horizontal?</b> This country is small compared with the whole world market, so it is a <b>price taker</b>. However much it buys, it can get it at the world price without pushing that price up. World supply is perfectly elastic at Pw.";
+function draw(svg,m,o){
+  svg.innerHTML="";const r=calc(m),cur=o.cur||"£",tag=o.tag||"domestic";axes(svg,cur);
+  const c=r, aEnd=Math.min(100,m.a/m.b), sEnd=Math.min(100,(100-m.c)/m.d);
+  // free trade gain
+  if(o.gain&&!r.exporter){poly(svg,[[r.Q1,m.Pw],[r.Q4,m.Pw],[r.Qe,r.Pe]],COL.gain,.45);
+    const g=badge(svg,(r.Q1+r.Q4+r.Qe)/3,(2*m.Pw+r.Pe)/3,"✓",COL.gain);
+    bindTip(g,"<b>Net gain from free trade.</b> Consumers gain more surplus than domestic producers lose.")}
+  // tariff areas
+  if(o.tariff&&!r.exporter&&r.Te>0.05){const Pt=r.Pt,Pw=m.Pw;
+    const ps=m.c<Pt?(m.c>Pw?[[0,m.c],[r.Q2,Pt],[0,Pt]]:[[0,Pw],[r.Q1,Pw],[r.Q2,Pt],[0,Pt]]):[];
+    const d2=m.c<Pt?(m.c>Pw?[[0,m.c],[0,Pw],[r.Q2,Pw],[r.Q2,Pt]]:[[r.Q1,Pw],[r.Q2,Pw],[r.Q2,Pt]]):[];
+    const A=[[1,ps,COL.a1],[2,d2,COL.a2],[3,[[r.Q2,Pw],[r.Q3,Pw],[r.Q3,Pt],[r.Q2,Pt]],COL.a3],[4,[[r.Q3,Pt],[r.Q4,Pw],[r.Q3,Pw]],COL.a4]];
+    for(const [n,pts,col] of A){const pg=poly(svg,pts,col,n===3?.4:.42);if(!pg)continue;bindTip(pg,AREA_TIPS[n])}
+    const lab=(n,q,p,w)=>{if(w>3)bindTip(badge(svg,q,p,n,A[n-1][2]),AREA_TIPS[n])};
+    if(ps.length)lab(1,Math.max(3,r.Q2*0.35),(Pw+Pt)/2,X(r.Q2)-L+40);
+    if(d2.length)lab(2,r.Q1+(r.Q2-r.Q1)*0.66,Pw+(Pt-Pw)*0.32,X(r.Q2)-X(r.Q1)+20);
+    lab(3,(r.Q2+r.Q3)/2,(Pw+Pt)/2,X(r.Q3)-X(r.Q2));
+    lab(4,r.Q3+(r.Q4-r.Q3)*0.34,Pw+(Pt-Pw)*0.32,X(r.Q4)-X(r.Q3)+20);
+  }
+  // demand & supply
+  if(o.dd){el('line',{x1:X(0),y1:Y(m.a),x2:X(aEnd),y2:Y(m.a-m.b*aEnd),stroke:"#A8191F","stroke-width":3},svg);
+    const lq=Math.min(aEnd,96);lineLab(svg,X(lq)-4,Y(m.a-m.b*lq)-10,"D",tag,"#A8191F","end")}
+  if(o.sd&&m.c<100){el('line',{x1:X(0),y1:Y(m.c),x2:X(sEnd),y2:Y(m.c+m.d*sEnd),stroke:"#1D4A36","stroke-width":3},svg);
+    lineLab(svg,X(sEnd)+(sEnd>=99?-4:6),Y(m.c+m.d*sEnd)+(sEnd>=99?-10:14),"S",tag,"#1D4A36",sEnd>=99?"end":"start")}
+  if(o.eq&&r.Qe>0){hdot(svg,r.Qe,r.Pe,"Pe");vdot(svg,r.Qe,r.Pe,o.free?"":"Qe");el('circle',{cx:X(r.Qe),cy:Y(r.Pe),r:4,fill:"#1A1714"},svg)}
+  // world price
+  if(o.pw){el('line',{x1:L,x2:L+PW+6,y1:Y(m.Pw),y2:Y(m.Pw),stroke:"#2B4C7E","stroke-width":3},svg);
+    el('text',{x:L-6,y:Y(m.Pw)+4,"text-anchor":"end","font-size":13,fill:"#2B4C7E","font-weight":700},svg,"Pw");
+    const g=el('g',{},svg);lineLab(g,L+PW+10,Y(m.Pw)+5,"S","world","#2B4C7E");
+    el('circle',{cx:L+PW+80,cy:Y(m.Pw)-1,r:9,fill:"#2B4C7E"},g);el('text',{x:L+PW+80,y:Y(m.Pw)+4,"text-anchor":"middle","font-size":12,fill:"#FFFDF7","font-weight":700,"font-style":"italic"},g,"i");
+    el('rect',{x:L,y:Y(m.Pw)-10,width:PW+96,height:20,fill:"transparent"},g);bindTip(g,PW_TIP)}
+  if(o.tariff&&r.Te>0.05&&!r.exporter){el('line',{x1:L,x2:L+PW+6,y1:Y(r.Pt),y2:Y(r.Pt),stroke:"#8A5A12","stroke-width":3},svg);
+    el('text',{x:L-6,y:Y(r.Pt)+4,"text-anchor":"end","font-size":13,fill:"#8A5A12","font-weight":700},svg,r.prohib?"Pe":"Pw+t");
+    if(!r.prohib)lineLab(svg,L+PW+10,Y(r.Pt)+5,"S","world+tariff","#8A5A12")}
+  // quantities
+  if(o.free&&!r.exporter){const t=o.tariff&&r.Te>0.05;
+    const Qs=t?[[r.Q1,"Q1",m.Pw],[r.Q2,"Q2",r.Pt],[r.Q3,"Q3",r.Pt],[r.Q4,"Q4",m.Pw]]:[[r.Q1,"Q1",m.Pw],[r.Q4,"Q2",m.Pw]];
+    let last=-99;for(const [q,lab,p] of Qs){if(q<0.5)continue;vdot(svg,q,p,q-last>4?lab:"");last=q}
+    const yb=T+PH-14;const from=t?r.Q2:r.Q1,to=t?r.Q3:r.Q4;
+    if(to-from>2){el('line',{x1:X(from)+2,x2:X(to)-2,y1:yb,y2:yb,stroke:"#2B4C7E","stroke-width":2,"marker-start":"url(#ar)","marker-end":"url(#ar)"},svg);
+      el('rect',{x:(X(from)+X(to))/2-30,y:yb-17,width:60,height:16,fill:"#FFFDF7",opacity:.85},svg);
+      el('text',{x:(X(from)+X(to))/2,y:yb-4,"text-anchor":"middle","font-size":12.5,fill:"#2B4C7E","font-weight":700},svg,"Imports")}}
+  const defs=el('defs',{},svg);const mk=el('marker',{id:"ar",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"6",markerHeight:"6",orient:"auto-start-reverse"},defs);el('path',{d:"M0,0L10,5L0,10z",fill:"#2B4C7E"},mk);
+  return r;
+}
+const fm=v=>Math.round(v).toLocaleString('en-GB');
+function resultsTable(r,m,cur){
+  const free=calc({...m,T:0});
+  const pc=(a,b)=>b<0.5?"–":(a>=b?"+":"−")+Math.round(Math.abs(a-b)/b*100)+"%";
+  if(r.exporter)return `<p class="note">At this world price the country would <b>export</b> the good, not import it, so an import tariff has no effect. Lower the world price.</p>`;
+  return `<table class="res"><tr><th></th><th>Free trade</th><th>With tariff</th><th>Change</th></tr>
+  <tr><td>Price consumers pay</td><td>${cur}${fm(m.Pw)}</td><td>${cur}${fm(r.Pt)}</td><td>${pc(r.Pt,m.Pw)}</td></tr>
+  <tr><td>Domestic output <span class="small">(a guide to jobs)</span></td><td>${fm(free.Q1)}</td><td>${fm(r.Q2)}</td><td>${free.Q1<0.5&&r.Q2<0.5?"none":free.Q1<0.5?"new":pc(r.Q2,free.Q1)}</td></tr>
+  <tr><td>Imports</td><td>${fm(free.Q4-free.Q1)}</td><td>${fm(r.Q3-r.Q2)}</td><td>${pc(r.Q3-r.Q2,free.Q4-free.Q1)}</td></tr></table>
+  <table class="res" style="margin-top:10px"><tr><th>Who gains, who loses</th><th></th><th>Value</th></tr>
+  <tr><td><span class="sw" style="background:${COL.a1}"></span>Producers gain</td><td>area 1</td><td>+${fm(r.ps)}</td></tr>
+  <tr><td><span class="sw" style="background:${COL.a3}"></span>Government revenue</td><td>area 3</td><td>+${fm(r.rev)}</td></tr>
+  <tr><td>Consumers lose</td><td>1+2+3+4</td><td>−${fm(r.cs)}</td></tr>
+  <tr><td><span class="sw" style="background:${COL.a2}"></span><b>Deadweight loss</b></td><td>2+4</td><td><b>−${fm(r.dwl)}</b></td></tr></table>
+  ${r.prohib?`<p class="note">This tariff is <b>prohibitive</b>: imports have stopped, so there is no revenue and the market is back at the closed-economy price.</p>`:""}`;
+}
+function bars(r){
+  if(r.exporter)return "";
+  const items=[["Producers gain",r.ps,COL.a1],["Government revenue",r.rev,COL.a3],["Consumers lose",-r.cs,"#5E574B"],["Deadweight loss",-r.dwl,COL.a2]];
+  const mx=Math.max(1,...items.map(i=>Math.abs(i[1])));
+  return `<div class="bars">${items.map(([n,v,c])=>`<div class="b"><span>${n}</span><span class="track"><i style="left:0;width:${Math.abs(v)/mx*100}%;background:${c}"></i></span><span class="v">${v>=0?"+":"−"}${fm(Math.abs(v))}</span></div>`).join("")}</div>`;
+}
+/* ================= PAGE 1 ================= */
+const M1={a:100,b:1,c:10,d:0.8,Pw:30,T:0};
+const STEPS=[
+ {t:"Start with domestic demand",o:{dd:1},x:`<p>Draw an ordinary downward-sloping demand curve, but label it <b>D domestic</b>. It shows how much this country's consumers want to buy at each price.</p><p>We add the word <i>domestic</i> because foreign producers are about to arrive, and we need to tell the two apart.</p>`},
+ {t:"Add domestic supply",o:{dd:1,sd:1,eq:1},x:`<p><b>S domestic</b> shows how much this country's own firms will produce at each price.</p><p>Without trade, the market clears at <b>Pe</b> and <b>Qe</b>. This is the <i>closed economy</i>: everything consumed is made at home.</p>`},
+ {t:"Add the world price",o:{dd:1,sd:1,eq:1,pw:1},x:`<p>Now draw a <b>horizontal</b> line at the world price, <b>Pw</b>. It is below Pe because other countries can make the good more cheaply, for example through lower costs or economies of scale.</p><p><b>Hover over or tap the blue line</b> to see why it is horizontal.</p>`},
+ {t:"Open up to free trade",o:{dd:1,sd:1,eq:1,pw:1,free:1},x:`<p>No one will pay more than Pw, so the domestic price falls to the world price.</p><p>Read across from Pw. Domestic firms now only produce <b>Q1</b>, but consumers want <b>Q2</b>. The gap between Q1 and Q2 is filled by <b>imports</b>.</p>`},
+ {t:"The gains from trade",o:{dd:1,sd:1,eq:1,pw:1,free:1,gain:1},x:null},
+ {t:"Now add a tariff",o:{dd:1,sd:1,pw:1,free:1,tariff:1},x:`<p>A <b>tariff</b> is a tax on imports. Move the slider: the price consumers pay rises from Pw to <b>Pw + t</b>.</p><p>Domestic firms expand from Q1 to Q2, consumers cut back from Q4 to Q3, and imports shrink. (Q2 from the last step is now labelled Q4.) <b>Hover over or tap each numbered area</b> to see what it shows.</p>`}
+];
+let s1=0;
+const r0=calc(M1);
+STEPS[4].x=`<p>Consumers pay less and buy more, so <b>consumer surplus rises</b> (by ${fm(r0.gCS)}). Domestic producers sell less at a lower price, so <b>producer surplus falls</b> (by ${fm(r0.lPS)}).</p><p>Consumers gain more than producers lose. The green triangle is the <b>net welfare gain from free trade</b> (${fm(r0.gain)}). In theory, free trade makes the country better off.</p>`;
+$('#s1dots').innerHTML=STEPS.map(()=>"<i></i>").join("");
+function render1(){
+  const st=STEPS[s1];
+  $('#s1num').textContent=`Step ${s1+1} of ${STEPS.length}`;
+  [...$('#s1dots').children].forEach((d,i)=>d.classList.toggle('on',i<=s1));
+  $('#s1title').textContent=st.t;$('#s1text').innerHTML=st.x;
+  $('#s1back').disabled=s1===0;$('#s1next').hidden=s1===STEPS.length-1;
+  const last=s1===STEPS.length-1;$('#s1slide').hidden=!last;$('#quiz1').hidden=!last;$('#s1res').hidden=!last;
+  const m={...M1,T:last?+$('#t1').value:0};
+  const r=draw($('#c1'),m,st.o);
+  $('#t1v').textContent="£"+m.T;
+  if(last)$('#s1res').innerHTML=`<h3>Tariff of £${m.T} per unit</h3>`+(m.T===0?`<p class="small">Move the slider to add a tariff.</p>`:resultsTable(r,m,"£"));
+}
+$('#s1next').addEventListener('click',()=>{if(s1<STEPS.length-1){s1++;render1()}});
+$('#s1back').addEventListener('click',()=>{if(s1>0){s1--;render1()}});
+$('#t1').addEventListener('input',render1);
+const QZ=[["Which area is government tariff revenue?",3,"Revenue = tariff per unit × the quantity still imported (Q2 to Q3)."],
+ ["Which area is the extra producer surplus for domestic firms?",1,"Domestic firms sell more (Q1 to Q2) at a higher price. This comes out of consumer surplus."],
+ ["Which area is lost because inefficient domestic firms replace cheaper imports?",2,"The production deadweight loss: these units cost more to make at home than to import."],
+ ["Which area is lost because consumers buy less?",4,"The consumption deadweight loss: Q3 to Q4 are no longer bought."]];
+$('#quizq').innerHTML=QZ.map(([q],i)=>`<p class="q">${i+1}. ${q}</p><div class="row" data-i="${i}">${[1,2,3,4].map(n=>`<button data-n="${n}">Area ${n}</button>`).join("")}</div><p class="fb" id="fb${i}"></p>`).join("");
+$('#quizq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const rw=b.parentElement,i=+rw.dataset.i,ok=+b.dataset.n===QZ[i][1];
+  rw.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
+  $('#fb'+i).innerHTML=ok?"<b>Correct.</b> "+QZ[i][2]:"Not quite. Hover over the areas on the diagram and try again."});
+/* ================= PAGE 2 ================= */
+const dFromS=v=>3*Math.pow(0.1,v/100), sFromD=d=>Math.round(Math.log(d/3)/Math.log(0.1)*100); // slope: 3 (inelastic) → 0.3 (elastic)
+const PRESETS=[
+ {k:"steel",n:"UK steel",sub:"Protecting jobs",m:{a:100,b:1,c:10,d:0.8,Pw:30,T:10},
+  s:`<h3>UK steel: the textbook case</h3><p>Britain still has steelworks with spare capacity, so domestic supply can respond. A tariff lets UK firms expand from Q1 to Q2, protecting jobs, while imports fall.</p>`,
+  q:"Who really gains, and is there a hidden cost?",a:`<p>Steelmakers and their workers gain (area 1), and the government gains revenue (area 3). Consumers pay for both, and the deadweight losses are lost to everyone. There is a hidden cost too: steel is an input, so UK carmakers and construction firms face higher costs and become less competitive. Protecting jobs in one industry can cost jobs in another.</p>`},
+ {k:"cars",n:"Supercars",sub:"A developing country",m:{a:100,b:3,c:95,d:0.5,Pw:40,T:30},
+  s:`<h3>Supercars in a developing country</h3><p>There is no domestic supercar industry: the domestic supply curve starts far above the world price, so even a big tariff creates no domestic output. The demand comes from a small number of rich buyers.</p>`,
+  q:"So why would a government use this tariff?",a:`<p>To raise <b>revenue</b>. With no domestic producers, area 1 and area 2 disappear, and the tariff becomes a tax on luxury imports, paid by wealthy buyers. For a developing country with a narrow tax base this can be a sensible, progressive way to raise money. It just won't create jobs. Try lowering domestic costs to see what it would take.</p>`},
+ {k:"food",n:"Rice or bread",sub:"A food staple",m:{a:100,b:2.6,c:20,d:1.6,Pw:30,T:15},
+  s:`<h3>A food staple in a lower-income country</h3><p>Demand for a staple food is <b>price inelastic</b>: families keep buying it even when the price rises. Local farmers exist, but their supply is inelastic because land and water take time to expand.</p>`,
+  q:"Who bears the cost of this tariff?",a:`<p>Consumers, and the poorest most of all. Because demand is inelastic, imports barely fall and consumers keep paying the higher price. Food takes up a much bigger share of a poor household's income, so the tariff is <b>regressive</b>. Farmers gain, but output rises only a little because supply is inelastic. The government might be raising revenue or chasing food security, but at an equity cost.</p>`},
+ {k:"own",n:"Your own market",sub:"Start from the textbook",m:{a:100,b:1,c:10,d:0.8,Pw:30,T:0},
+  s:`<h3>Build your own story</h3><p>Try these:</p><ul class="facts"><li>Push domestic costs up until there is no domestic production at all. What is the tariff for now?</li><li>Make domestic supply very elastic. Who gains most?</li><li>Raise the tariff until imports stop. What happens to government revenue?</li></ul>`,q:"",a:""}
+];
+let M2={...PRESETS[0].m},cur2=0;
+$('#presets').innerHTML=PRESETS.map((p,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><b>${p.n}</b>${p.sub}</button>`).join("");
+function setPreset(i){cur2=i;M2={...PRESETS[i].m};
+  $('#presets').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  $('#sT').value=M2.T;$('#sPw').value=M2.Pw;$('#sC').value=M2.c;$('#sD').value=sFromD(M2.d);$('#sB').value=sFromD(M2.b);
+  const p=PRESETS[i];$('#story').innerHTML=p.s+(p.q?`<details><summary>${p.q}</summary><div>${p.a}</div></details>`:"");
+  render2()}
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPreset(+b.dataset.i)});
+function render2(){
+  M2.T=+$('#sT').value;M2.Pw=+$('#sPw').value;M2.c=+$('#sC').value;M2.d=dFromS(+$('#sD').value);M2.b=dFromS(+$('#sB').value);
+  const word=v=>v<25?"very inelastic":v<45?"inelastic":v<60?"unit-ish":v<80?"elastic":"very elastic";
+  $('#sTv').textContent="£"+M2.T;$('#sPwv').textContent="£"+M2.Pw;$('#sCv').textContent=M2.c<M2.Pw?"below the world price":M2.c<M2.Pw+M2.T?"between Pw and Pw+t":"above Pw+t: no local output";
+  $('#sDv').textContent=word(+$('#sD').value);$('#sBv').textContent=word(+$('#sB').value);
+  const r=draw($('#c2'),M2,{dd:1,sd:1,pw:1,free:1,tariff:1,eq:0});
+  let extra="";
+  if(!r.exporter&&M2.T>0){
+    if(r.Q2<0.5)extra=`<p class="note">No domestic firm can produce at ${"£"+fm(r.Pt)}, so the tariff creates <b>no jobs</b>. It works purely as a tax: consumers pay more and the government collects revenue.</p>`;
+    else if(r.ps<r.rev*0.3)extra=`<p class="note">Producers gain very little compared with the government. The tariff is mostly a <b>revenue-raising</b> tax.</p>`;}
+  $('#res2').innerHTML=`<h3>Results</h3>`+resultsTable(r,M2,"£")+bars(r)+extra;
+}
+['#sT','#sPw','#sC','#sD','#sB'].forEach(s=>$(s).addEventListener('input',render2));
+setPreset(0);
+/* ================= PAGE 3 ================= */
+const WM={a:100,b:1.1,c:22,d:0.55,Pw:32,T:0};let wmOn=false;
+function renderWM(){WM.T=wmOn?10:0;draw($('#c3a'),WM,{dd:1,sd:1,pw:1,free:1,tariff:1,cur:"$",tag:"US"});$('#wmT').textContent=wmOn?"Remove the tariff":"Add the tariff"}
+$('#wmT').addEventListener('click',()=>{wmOn=!wmOn;renderWM()});
+const PH3={a:100,b:1,c:80,d:0.6,Pw:28,T:0};
+function renderPH(){PH3.T=+$('#phT').value;$('#phTv').textContent="$"+PH3.T;
+  const r=draw($('#c3b'),PH3,{dd:1,sd:1,pw:1,free:1,tariff:1,cur:"$",tag:"US"});
+  const msg=PH3.T===0?"Free trade: almost everything is imported":r.Q2<0.5?"Tariff smaller than the cost gap: no US output":"Tariff now bigger than the cost gap";
+  $('#phMsg').textContent=msg;$('#phMsg').style.color=r.Q2<0.5?"#A8191F":"#1D4A36"}
+$('#phT').addEventListener('input',renderPH);
+let soyOn=false;
+function renderSoy(){
+  const svg=$('#c3c');svg.innerHTML="";axes(svg,"$");
+  const S=q=>10+0.6*q, D1=q=>92-0.8*q, D2=q=>68-0.8*q;
+  const q1=82/1.4,p1=S(q1),q2=58/1.4,p2=S(q2);
+  if(soyOn){el('rect',{x:X(0),y:Y(p1),width:X(q1)-X(0),height:Y(0)-Y(p1),fill:"#F2C9C5",opacity:.7},svg);
+    el('rect',{x:X(0),y:Y(p2),width:X(q2)-X(0),height:Y(0)-Y(p2),fill:"#1D4A36",opacity:.25},svg);
+    bindTip(el('rect',{x:X(q2),y:Y(p1),width:X(q1)-X(q2),height:Y(0)-Y(p1),fill:"transparent"},svg),"<b>Lost revenue for US farmers.</b> They sell less, at a lower price.");
+    el('text',{x:X(q2/2),y:Y(p2/2),"text-anchor":"middle","font-size":13,"font-weight":700,fill:"#1D4A36"},svg,"Revenue after")}
+  else{el('rect',{x:X(0),y:Y(p1),width:X(q1)-X(0),height:Y(0)-Y(p1),fill:"#1D4A36",opacity:.22},svg);
+    el('text',{x:X(q1/2),y:Y(p1/2),"text-anchor":"middle","font-size":13,"font-weight":700,fill:"#1D4A36"},svg,"Farmers' revenue")}
+  el('line',{x1:X(0),y1:Y(S(0)),x2:X(100),y2:Y(S(100)),stroke:"#1D4A36","stroke-width":3},svg);lineLab(svg,X(100)+6,Y(S(100))+14,"S","US farmers","#1D4A36");
+  el('line',{x1:X(0),y1:Y(D1(0)),x2:X(100),y2:Y(D1(100)),stroke:"#A8191F","stroke-width":3,opacity:soyOn?.45:1},svg);
+  const g1=lineLab(svg,X(100)+6,Y(D1(100))+4,"D","US + China","#A8191F");
+  bindTip(g1,"<b>Demand for US soybeans</b> = demand from US users + export demand from buyers such as China.");
+  hdot(svg,q1,p1,"P1");vdot(svg,q1,p1,"Q1");el('circle',{cx:X(q1),cy:Y(p1),r:4,fill:"#1A1714"},svg);
+  if(soyOn){el('line',{x1:X(0),y1:Y(D2(0)),x2:X(85),y2:Y(D2(85)),stroke:"#A8191F","stroke-width":3,"stroke-dasharray":"8 5"},svg);
+    const g2=lineLab(svg,X(85)+6,Y(D2(85))+4,"D","after retaliation","#A8191F");
+    bindTip(g2,"<b>Trade diversion.</b> Chinese buyers switch to Brazilian soybeans, so demand for US soybeans shifts left.");
+    hdot(svg,q2,p2,"P2");vdot(svg,q2,p2,"Q2");el('circle',{cx:X(q2),cy:Y(p2),r:4,fill:"#1A1714"},svg);
+    const ax=X(70),ay1=Y(D1(70)),ay2=Y(D2(70));
+    const defs=el('defs',{},svg);const mk=el('marker',{id:"ar2",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"6",markerHeight:"6",orient:"auto"},defs);el('path',{d:"M0,0L10,5L0,10z",fill:"#A8191F"},mk);
+    el('line',{x1:ax+10,y1:ay1+4,x2:X(52)+10,y2:ay1+4,stroke:"#A8191F","stroke-width":2,"marker-end":"url(#ar2)"},svg);
+    const drop=Math.round((1-(p2*q2)/(p1*q1))*100);
+    el('text',{x:L+PW/2,y:T+16,"text-anchor":"middle","font-size":14,"font-weight":700,fill:"#A8191F"},svg,`Price, output and revenue fall (revenue −${drop}%)`)}
+  $('#soyBtn').textContent=soyOn?"Before retaliation":"China retaliates";
+}
+$('#soyBtn').addEventListener('click',()=>{soyOn=!soyOn;renderSoy()});
+/* ---------- tabs ---------- */
+function setTab(n){document.querySelectorAll('.page').forEach((p,i)=>p.hidden=i!==n);
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===n));hideTip();window.scrollTo({top:0})}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(+b.dataset.p)});
+render1();renderWM();renderPH();renderSoy();
+}
+</script>
+<script data-goatcounter="https://rgsg-exchange.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

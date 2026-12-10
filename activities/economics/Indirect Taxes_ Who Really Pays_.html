@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indirect Taxes: Who Really Pays?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+:root{--bg:#FAF6EC;--surface:#FFFDF7;--sunk:#F1EBDC;--line:#DCD1BA;--ink:#1A1714;--muted:#5E574B;--green:#1D4A36;--red:#A8191F;--blue:#2B4C7E;--amber:#8A5A12}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif}
+h1,h2,h3,h4{font-family:"EB Garamond",Garamond,Georgia,serif;color:var(--green);line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(2rem,4.5vw,2.9rem)}h2{font-size:1.7rem}h3{font-size:1.35rem}
+p{margin:0 0 .8em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.rgsg-back{border-top:5px solid #1D4A36;border-bottom:1px solid #DCD1BA;background:#FAF6EC;font-size:15px;line-height:1.4}
+.rgsg-back div{max-width:1200px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rgsg-back a{color:#1D4A36;text-decoration:none;font-family:"EB Garamond",Garamond,serif;font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.rgsg-back a:hover{text-decoration:underline;text-underline-offset:3px}
+.rgsg-back span{color:#5E574B;font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em}.rgsg-back span b{color:#A8191F;font-weight:400}
+header.top{max-width:1200px;margin:0 auto;padding:26px 20px 6px}
+.kick{font-variant:small-caps;letter-spacing:.1em;color:var(--red);font-size:1rem;text-transform:lowercase;margin:0}
+.lede{color:var(--muted);font-size:1.08rem;max-width:70ch}
+nav.tabs{max-width:1200px;margin:10px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav.tabs button{background:transparent;border:1px solid transparent;border-bottom:none;padding:9px 16px;border-radius:6px 6px 0 0;color:var(--muted);font-weight:600;min-height:44px}
+nav.tabs button[aria-selected=true]{background:var(--surface);border-color:var(--line);color:var(--green);margin-bottom:-1px}
+main{max-width:1200px;margin:0 auto;padding:22px 20px 70px}
+.page[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:16px}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.split{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px}
+.chartbox svg{width:100%;height:auto;display:block}
+.btn{border:1px solid var(--green);background:var(--green);color:#FFFDF7;border-radius:6px;padding:9px 16px;min-height:44px;font-weight:600}
+.btn.alt{background:transparent;color:var(--green)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:.92rem;color:var(--muted)}
+.stepnum{font-variant:small-caps;letter-spacing:.08em;color:var(--red);text-transform:lowercase;font-size:1rem}
+.dots{display:flex;gap:6px;margin:4px 0 12px}
+.dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--green)}
+.slider{margin:12px 0}
+.slider label{display:flex;justify-content:space-between;font-weight:600;font-size:.97rem;gap:8px}
+.slider label span{font-weight:400;color:var(--muted)}
+.slider input{width:100%;accent-color:var(--red);height:32px}
+.slider .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:-4px}
+.slider.locked{opacity:.4}
+.note{background:#F3EFE3;border-left:4px solid var(--amber);border-radius:6px;padding:10px 14px;font-size:.96rem;margin:10px 0}
+.note.green{border-left-color:var(--green)}
+/* sorts */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:10px;border:1px dashed var(--line);border-radius:8px;background:var(--bg);margin-bottom:12px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:.95rem;min-height:40px;text-align:left;cursor:grab;touch-action:manipulation}
+.chip[aria-pressed=true]{outline:3px solid var(--red);outline-offset:1px}
+.chip.ok{background:#E2EFE5;border-color:#1D6B3F}
+.chip.no{background:#F6E1DF;border-color:var(--red)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.bin{border:2px solid var(--line);border-radius:8px;background:var(--surface);min-height:130px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.bin h4{font-size:1.1rem;margin:0 0 4px}
+.bin.over,.bin.target{border-color:var(--green);background:#EEF4EF}
+.sortfb{margin-top:10px;font-size:.97rem}
+/* incidence */
+.split-bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:6px 0 2px;border:1px solid var(--line)}
+.split-bar div{flex:none;display:flex;align-items:center;justify-content:center;color:#FFFDF7;font-weight:700;font-size:.92rem;transition:width .25s;white-space:nowrap;overflow:hidden}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kpis div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kpis .l{display:block;font-size:.82rem;color:var(--muted)}
+.kpis .v{font-family:"EB Garamond",serif;font-size:1.45rem}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.presets button{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:40px;font-size:.93rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:8px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}
+details>div{padding:0 16px 12px}
+.toggle{display:inline-flex;border:1px solid var(--green);border-radius:6px;overflow:hidden;margin:6px 0}
+.toggle button{background:transparent;border:none;padding:7px 12px;min-height:40px;color:var(--green);font-weight:600}
+.toggle button[aria-pressed=true]{background:var(--green);color:#FFFDF7}
+#tip{position:fixed;z-index:50;max-width:290px;background:var(--ink);color:#FFFDF7;border-radius:6px;padding:9px 12px;font-size:.9rem;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}#tip b{color:#F2C9C5}
+svg .hot{cursor:help}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-1.html">← The RGSG Exchange</a><span>Economics · Theme 1 · <b>§ 1.4</b></span></div></nav>
+
+<header class="top">
+  <p class="kick">Interactive walkthrough</p>
+  <h1>Indirect Taxes: Who Really Pays?</h1>
+  <p class="lede">What makes a tax “indirect”, why governments use them, how to draw one, and how elasticity decides who really bears the burden.</p>
+</header>
+
+<nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-p="0" aria-selected="true">1 · What and why</button>
+  <button role="tab" data-p="1" aria-selected="false">2 · Draw the diagram</button>
+  <button role="tab" data-p="2" aria-selected="false">3 · Incidence and elasticity</button>
+</nav>
+
+<main>
+<!-- ================= PAGE 0 ================= -->
+<section class="page" id="p0">
+  <div class="card">
+    <h2>Why is it called “indirect”?</h2>
+    <div class="two">
+      <div><h4>Direct tax</h4><p style="margin:0">A tax on <b>income or wealth</b>, paid straight to the government by the person it is levied on. You can't pass your income tax on to someone else. <i>Example: income tax.</i></p></div>
+      <div><h4>Indirect tax</h4><p style="margin:0">A tax on <b>spending</b> on goods and services. The seller hands the money to HMRC, but can pass some or all of it on to buyers through higher prices. The tax reaches consumers <i>indirectly</i>, through the price. <i>Example: VAT.</i></p></div>
+    </div>
+    <p class="note green" style="margin-bottom:0">The key idea for this whole activity: <b>who hands the money to the government is not always who bears the cost.</b> That is the question of <b>tax incidence</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Sort 1 · Direct or indirect?</h3>
+    <p class="small">Drag each tax into a box, or tap a tax and then tap a box. Then press Check.</p>
+    <div class="sort" id="sortA"></div>
+  </div>
+
+  <div class="card">
+    <h3>Sort 2 · Why do governments use indirect taxes?</h3>
+    <p class="small">Each tax has a main purpose. Put it in the best box. Many taxes do more than one job, so read the feedback after you check.</p>
+    <div class="sort" id="sortB"></div>
+  </div>
+  <div class="row"><button class="btn red" data-go="1">Next: draw the diagram →</button></div>
+</section>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="page" id="p1" hidden>
+  <div class="split">
+    <div class="chartbox"><svg id="c1" viewBox="0 0 600 470" role="img" aria-label="Supply and demand diagram showing an indirect tax, built step by step"></svg></div>
+    <div>
+      <div class="card">
+        <span class="stepnum" id="s1num"></span>
+        <div class="dots" id="s1dots"></div>
+        <h3 id="s1title"></h3>
+        <div id="s1text"></div>
+        <div id="s1extra"></div>
+        <div class="row" style="margin-top:6px"><button class="btn alt" id="s1back">← Back</button><button class="btn" id="s1next">Next →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page" id="p2" hidden>
+  <div class="card">
+    <h2>Who pays depends on elasticity</h2>
+    <p>One of the best ways to add depth or evaluation to an answer about an indirect tax is to ask how <b>elastic</b> demand and supply are for this product. It decides who bears the tax, how much revenue it raises, and whether it actually changes behaviour.</p>
+  </div>
+  <div class="split">
+    <div>
+      <div class="chartbox"><svg id="c2" viewBox="0 0 600 470" role="img" aria-label="Tax incidence diagram with adjustable elasticities"></svg></div>
+    </div>
+    <div>
+      <div class="card">
+        <span class="stepnum" id="stageLab">Stage 1 · the exam version</span>
+        <div class="slider"><label for="eD">Price elasticity of demand <span id="eDv"></span></label><input type="range" id="eD" min="0" max="100" value="50"><div class="ends"><span>Inelastic (steep)</span><span>Elastic (flat)</span></div></div>
+        <div class="slider locked" id="eSwrap"><label for="eS">Price elasticity of supply <span id="eSv"></span></label><input type="range" id="eS" min="0" max="100" value="50" disabled><div class="ends"><span>Inelastic (steep)</span><span>Elastic (flat)</span></div></div>
+        <div class="presets" id="presets"></div>
+        <p style="margin:8px 0 2px;font-weight:600">Who bears the £20 tax?</p>
+        <div class="split-bar"><div id="barC" style="background:#A8191F"></div><div id="barP" style="background:#2B4C7E"></div></div>
+        <div class="kpis">
+          <div><span class="l">Fall in quantity</span><span class="v" id="kQ"></span></div>
+          <div><span class="l">Tax revenue</span><span class="v" id="kR"></span></div>
+          <div><span class="l">Consumer price</span><span class="v" id="kP"></span></div>
+        </div>
+        <div id="stageNote"></div>
+        <div class="row" style="margin-top:10px"><button class="btn red" id="unlock">Show the full truth: unlock PES →</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Think like an economist</h3>
+    <details><summary>1. A government wants to cut sugary drink consumption. Why might a tax disappoint it?</summary><div><p>If demand is <b>price inelastic</b> (habit, few close substitutes, small share of income), consumers bear most of the tax but keep buying. Quantity falls only a little, so the tax raises plenty of revenue but does little to change behaviour. Revenue and behaviour change pull against each other: the more inelastic demand is, the better a tax is at raising money and the worse it is at cutting consumption. (The UK's Soft Drinks Industry Levy got round this by taxing producers on sugar content, so many firms reformulated their drinks.)</p></div></details>
+    <details><summary>2. Why is it not quite right to say “demand is inelastic, so consumers pay most of the tax”?</summary><div><p>What matters is demand's elasticity <b>relative to supply</b>. The side of the market that is <b>less elastic</b> bears more of the tax, because it is less able to walk away. If supply is even more inelastic than demand (for example, a crop that is already grown, or a fixed stock of housing), producers can bear most of the tax even though demand is inelastic.</p></div></details>
+    <details><summary>3. Why might the incidence change over time?</summary><div><p>Both elasticities tend to rise with time. Consumers find substitutes and change habits; firms can leave the industry or switch to making other goods. So a tax that falls mainly on one side in the short run may be shared differently in the long run.</p></div></details>
+    <details><summary>4. A one-line evaluation sentence you could use in an essay</summary><div><p><i>“However, the impact of the tax depends on the relative price elasticities of demand and supply: if demand for cigarettes is more inelastic than supply, consumers will bear most of the burden and consumption will fall only slightly, so the tax may raise revenue more than it reduces smoking.”</i></p></div></details>
+  </div>
+</section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+/* ---------- tooltip ---------- */
+const tip=$('#tip');
+function moveTip(e){const t=e.currentTarget;let x=e.clientX,y=e.clientY;if(!x&&t&&t.getBoundingClientRect){const r=t.getBoundingClientRect();x=r.left+r.width/2;y=r.top}
+  const w=tip.offsetWidth,h=tip.offsetHeight;x=Math.min(innerWidth-w-8,Math.max(8,x-w/2));y=y-h-14<8?y+20:y-h-14;tip.style.left=x+"px";tip.style.top=y+"px"}
+function showTip(e,h){tip.innerHTML=h;tip.classList.add('on');moveTip(e)}
+function hideTip(){tip.classList.remove('on')}
+function bindTip(n,h){n.classList.add('hot');n.setAttribute('tabindex','0');n.setAttribute('aria-label',h.replace(/<[^>]+>/g,''));
+  n.addEventListener('pointerenter',e=>showTip(e,h));n.addEventListener('pointermove',moveTip);n.addEventListener('pointerleave',hideTip);
+  n.addEventListener('focus',e=>showTip(e,h));n.addEventListener('blur',hideTip);
+  n.addEventListener('click',e=>{showTip(e,h);clearTimeout(n._t);n._t=setTimeout(hideTip,4000)})}
+addEventListener('scroll',hideTip,{passive:true});
+/* ---------- card sort ---------- */
+function makeSort(root,bins,items){
+  let sel=null;
+  root.innerHTML=`<div class="pool" data-bin=""></div><div class="bins">${bins.map(b=>`<div class="bin" data-bin="${b.k}"><h4>${b.n}</h4></div>`).join("")}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-a="check">Check</button><button class="btn alt" data-a="reset">Reset</button></div><div class="sortfb"></div>`;
+  const pool=root.querySelector('.pool');
+  const shuffled=items.map((it,i)=>({...it,i})).sort(()=>Math.random()-.5);
+  for(const it of shuffled){const c=document.createElement('button');c.className='chip';c.textContent=it.t;c.dataset.i=it.i;c.draggable=true;c.setAttribute('aria-pressed','false');pool.appendChild(c)}
+  const clearSel=()=>{root.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));root.querySelectorAll('.bin,.pool').forEach(b=>b.classList.remove('target'));sel=null};
+  const place=(chip,target)=>{chip.classList.remove('ok','no');target.appendChild(chip);clearSel()};
+  root.addEventListener('click',e=>{
+    const chip=e.target.closest('.chip');
+    if(chip){e.stopPropagation();if(sel===chip){clearSel();return}clearSel();sel=chip;chip.setAttribute('aria-pressed','true');root.querySelectorAll('.bin').forEach(b=>b.classList.add('target'));return}
+    const bin=e.target.closest('.bin,.pool');if(bin&&sel){place(sel,bin);return}
+    const a=e.target.closest('[data-a]');if(!a)return;
+    if(a.dataset.a==="reset"){root.querySelectorAll('.chip').forEach(c=>{c.classList.remove('ok','no');pool.appendChild(c)});root.querySelector('.sortfb').innerHTML="";return}
+    let ok=0,placed=0,fb=[];
+    root.querySelectorAll('.chip').forEach(c=>{const it=items[+c.dataset.i],b=c.parentElement.dataset.bin;c.classList.remove('ok','no');
+      if(!b)return;placed++;if(b===it.b){ok++;c.classList.add('ok')}else{c.classList.add('no');if(it.f)fb.push(`<li><b>${it.t}:</b> ${it.f}</li>`)}});
+    const left=items.length-placed;
+    root.querySelector('.sortfb').innerHTML=`<p style="margin:0"><b>${ok} of ${items.length} correct.</b>${left?` ${left} still to place.`:""}${ok===items.length?" Excellent.":""}</p>${fb.length?`<ul style="margin:6px 0 0;padding-left:1.2em">${fb.join("")}</ul>`:""}`;
+  });
+  root.addEventListener('dragstart',e=>{const c=e.target.closest('.chip');if(!c)return;sel=c;e.dataTransfer.setData('text/plain',c.dataset.i);e.dataTransfer.effectAllowed='move'});
+  root.addEventListener('dragover',e=>{const b=e.target.closest('.bin,.pool');if(b){e.preventDefault();b.classList.add('over')}});
+  root.addEventListener('dragleave',e=>{const b=e.target.closest('.bin,.pool');if(b)b.classList.remove('over')});
+  root.addEventListener('drop',e=>{const b=e.target.closest('.bin,.pool');if(!b||!sel)return;e.preventDefault();b.classList.remove('over');place(sel,b)});
+}
+makeSort($('#sortA'),[{k:"d",n:"Direct tax"},{k:"i",n:"Indirect tax"}],[
+ {t:"Income tax",b:"d"},{t:"VAT",b:"i",f:"Charged on spending: firms add it to the price."},{t:"Corporation tax",b:"d",f:"A tax on firms' profits, which are income, so it is direct."},
+ {t:"Fuel duty",b:"i",f:"Charged per litre of petrol or diesel sold."},{t:"National Insurance",b:"d",f:"A tax on earnings, so it is direct."},{t:"Tobacco duty",b:"i"},
+ {t:"Inheritance tax",b:"d",f:"A tax on wealth, so it is direct."},{t:"Alcohol duty",b:"i"},{t:"Air passenger duty",b:"i",f:"Charged per flight ticket sold, so it is on spending."},
+ {t:"Capital gains tax",b:"d",f:"A tax on the gain in an asset's value, so it is direct."},{t:"Soft Drinks Industry Levy",b:"i",f:"Charged on producers per litre of sugary drink."},{t:"Council tax",b:"d",f:"Paid directly by households on their property, not on spending."}]);
+makeSort($('#sortB'),[{k:"r",n:"Raise revenue"},{k:"m",n:"Discourage a demerit good"},{k:"x",n:"Make polluters pay (negative externality)"},{k:"p",n:"Protect domestic producers"}],[
+ {t:"VAT at 20% on most goods and services",b:"r",f:"VAT is one of the government's biggest sources of revenue and is not aimed at any one product."},
+ {t:"Duty on cigarettes",b:"m",f:"Smokers underestimate the harm to themselves (information failure). It also tackles some externalities and raises revenue."},
+ {t:"Levy on sugary soft drinks",b:"m",f:"Aimed at over-consumption of sugar, which harms the drinker's health."},
+ {t:"Landfill tax per tonne of waste",b:"x",f:"Landfill imposes costs on third parties, such as pollution and lost land."},
+ {t:"Plastic packaging tax",b:"x",f:"Plastic waste harms third parties and the environment."},
+ {t:"Tariff on imported steel",b:"p",f:"A tariff is an indirect tax on imports. It raises their price so domestic firms can compete."},
+ {t:"Insurance premium tax",b:"r",f:"Insurance is not a demerit good and causes no pollution. The tax exists to raise money."},
+ {t:"Duty on spirits and beer",b:"m",f:"Alcohol is a classic demerit good. It also creates negative externalities, such as crime and NHS costs."},
+ {t:"Tax on carbon emissions",b:"x",f:"Makes polluters pay the external cost of climate change: a Pigouvian tax."}]);
+/* ---------- drawing ---------- */
+const VW=600,VH=470,L=70,T=24,SZ=380; // square plot so slope 1 = 45°
+const X=q=>L+Math.max(0,Math.min(100,q))/100*SZ,Y=p=>T+(1-Math.max(0,Math.min(100,p))/100)*SZ;
+function el(tag,a,p,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e}
+function axes(svg){el('line',{x1:L,y1:T,x2:L,y2:T+SZ,stroke:"#1A1714","stroke-width":1.6},svg);el('line',{x1:L,y1:T+SZ,x2:L+SZ+20,y2:T+SZ,stroke:"#1A1714","stroke-width":1.6},svg);
+  el('text',{x:L-10,y:T+4,"text-anchor":"end","font-size":14,"font-weight":600},svg,"P (£)");el('text',{x:L+SZ+20,y:T+SZ+42,"text-anchor":"end","font-size":14,"font-weight":600},svg,"Quantity")}
+// line through (50,50) with slope s, clipped to box
+function seg(s,shift){shift=shift||0;const pts=[];const f=q=>50+shift+s*(q-50);
+  for(let q=0;q<=100;q+=0.5){const p=f(q);if(p>=0&&p<=100)pts.push([q,p])}return pts}
+function pline(svg,pts,col,w,dash){if(pts.length<2)return;el('path',{d:"M"+pts.map(([q,p])=>X(q).toFixed(1)+","+Y(p).toFixed(1)).join("L"),fill:"none",stroke:col,"stroke-width":w||3,"stroke-dasharray":dash||""},svg)}
+function lab(svg,pts,end,txt,col,dx,dy){const [q,p]=end?pts[pts.length-1]:pts[0];return el('text',{x:X(q)+(dx||6),y:Y(p)+(dy||4),"font-size":15,"font-weight":700,fill:col},svg,txt)}
+function hd(svg,q,p,t,col){el('line',{x1:L,x2:X(q),y1:Y(p),y2:Y(p),stroke:"#5E574B","stroke-dasharray":"4 4"},svg);if(t)el('text',{x:L-8,y:Y(p)+5,"text-anchor":"end","font-size":14,fill:col||"#1A1714","font-weight":600},svg,t)}
+function vd(svg,q,p,t){el('line',{x1:X(q),x2:X(q),y1:Y(p),y2:T+SZ,stroke:"#5E574B","stroke-dasharray":"4 4"},svg);if(t)el('text',{x:X(q),y:T+SZ+20,"text-anchor":"middle","font-size":14,"font-weight":600},svg,t)}
+function rect(svg,q0,q1,p0,p1,fill,op){return el('rect',{x:X(q0),y:Y(Math.max(p0,p1)),width:X(q1)-X(q0),height:Math.abs(Y(p0)-Y(p1)),fill,opacity:op||.5},svg)}
+function dot(svg,q,p){el('circle',{cx:X(q),cy:Y(p),r:4.5,fill:"#1A1714"},svg)}
+const TAX=20;
+function solve(b,d,t){const Q2=50-t/(b+d);return {Q2,P2:50+b*(50-Q2),P3:50+b*(50-Q2)-t}}
+/* ================= PAGE 1 walkthrough ================= */
+let adv=false; // ad valorem toggle on last step
+const STEPS=[
+ {t:"Start with the market before the tax",x:`<p>Draw demand and supply as normal. The market clears at price <b>P1</b> and quantity <b>Q1</b>.</p><p>Imagine this is the market for cigarettes, with no tax yet.</p>`},
+ {t:"The tax raises firms' costs",x:`<p>The government charges a <b>specific tax</b> of £20 per unit. The firm must hand £20 to HMRC for every unit it sells, so it now needs £20 more for each unit to be willing to supply it.</p><p>Supply shifts <b>vertically upwards by the amount of the tax</b>, to <b>S + tax</b>. The two supply curves are parallel. <b>Hover over or tap the red arrow.</b></p>`},
+ {t:"Find the new equilibrium",x:`<p>The new market price is where demand meets S + tax: price <b>P2</b>, quantity <b>Q2</b>.</p><p>Notice that the price consumers pay has risen, but by <b>less than the £20 tax</b>. Consumers have paid only part of it.</p>`},
+ {t:"Find what producers keep",x:`<p>From Q2, read straight down to the <b>original</b> supply curve. That price, <b>P3</b>, is what the producer keeps after paying the tax: P2 minus the £20.</p><p>The vertical gap from P3 to P2 is always the tax per unit.</p>`},
+ {t:"Shade revenue and incidence",x:`<p>Tax revenue = tax per unit × Q2. It is the whole rectangle from P3 to P2.</p><ul style="padding-left:1.2em;margin:0 0 .8em"><li><b style="color:#A8191F">Consumer incidence</b> (P1 to P2): the part of the tax consumers pay through higher prices.</li><li><b style="color:#2B4C7E">Producer incidence</b> (P3 to P1): the part producers absorb.</li></ul><p>Hover over or tap each area. Here the burden is shared equally, because the curves are equally steep. Page 3 shows why that changes.</p>`},
+ {t:"Specific vs ad valorem",x:`<p>A <b>specific</b> tax is a fixed amount per unit, such as fuel duty per litre, so supply shifts up in parallel.</p><p>An <b>ad valorem</b> tax is a percentage of the price, such as VAT at 20%. It adds more to dearer units, so the curves <b>diverge</b>: supply pivots upwards.</p>`,tog:1}
+];
+let s1=0;$('#s1dots').innerHTML=STEPS.map(()=>"<i></i>").join("");
+function draw1(){
+  const svg=$('#c1');svg.innerHTML="";axes(svg);const st=s1,b=1,d=1,r=solve(b,d,TAX);
+  const D=seg(-b),S=seg(d),S2=seg(d,TAX);
+  if(st>=4){
+    const c=rect(svg,0,r.Q2,50,r.P2,"#A8191F",.35),p=rect(svg,0,r.Q2,r.P3,50,"#2B4C7E",.35);
+    bindTip(c,"<b>Consumer incidence</b> = (P2 − P1) × Q2. The share of the tax paid by consumers through a higher price.");
+    bindTip(p,"<b>Producer incidence</b> = (P1 − P3) × Q2. The share of the tax absorbed by producers, who keep less per unit.");
+    el('text',{x:X(r.Q2/2),y:Y((50+r.P2)/2)+5,"text-anchor":"middle","font-size":14,"font-weight":700,fill:"#A8191F"},svg,"Consumers");
+    el('text',{x:X(r.Q2/2),y:Y((50+r.P3)/2)+5,"text-anchor":"middle","font-size":14,"font-weight":700,fill:"#2B4C7E"},svg,"Producers");
+    el('rect',{x:X(0)-1,y:Y(r.P2),width:X(r.Q2)-X(0)+2,height:Y(r.P3)-Y(r.P2),fill:"none",stroke:"#1A1714","stroke-width":1.5},svg);
+    const dw=el('polygon',{points:`${X(r.Q2)},${Y(r.P2)} ${X(50)},${Y(50)} ${X(r.Q2)},${Y(r.P3)}`,fill:"#8A5A12",opacity:.35},svg);
+    bindTip(dw,"<b>Deadweight loss.</b> Trades between Q2 and Q1 that no longer happen. (Ignore externalities here.)");
+  }
+  pline(svg,D,"#A8191F");lab(svg,D,true,"D","#A8191F",6,-6);
+  pline(svg,S,"#1D4A36");lab(svg,S,true,"S","#1D4A36",6,10);
+  if(st===0||st>=1){hd(svg,50,50,"P1");vd(svg,50,50,st>=2?"Q1":"Q1");dot(svg,50,50)}
+  if(st>=1){
+    if(st===5&&adv){const S3=[];for(let q=0;q<=100;q+=.5){const p=(50+d*(q-50))*1.4;if(p>=0&&p<=100&&50+d*(q-50)>=0)S3.push([q,p])}
+      pline(svg,S3,"#1D4A36",3,"8 5");lab(svg,S3,true,"S + VAT","#1D4A36",-70,-6)}
+    else{pline(svg,S2,"#1D4A36",3,"8 5");lab(svg,S2,true,"S + tax","#1D4A36",-74,-6)}
+    if(st<=3||st===5&&!adv){const ax=X(70),y0=Y(50+d*20),y1=Y(50+d*20+TAX);
+      const g=el('g',{},svg);el('line',{x1:ax,x2:ax,y1:y0-2,y2:y1+8,stroke:"#A8191F","stroke-width":3,"marker-end":"url(#ah)"},g);
+      el('text',{x:ax+8,y:(y0+y1)/2+5,"font-size":13,"font-weight":700,fill:"#A8191F"},g,"£20 tax");
+      el('rect',{x:ax-12,y:y1,width:70,height:y0-y1,fill:"transparent"},g);
+      bindTip(g,"<b>Why vertical?</b> At every quantity, firms now need £20 more per unit to cover the tax. So the whole supply curve moves up by exactly the tax.")}
+    if(st===5&&adv){[30,60,85].forEach(q=>{const p0=50+d*(q-50),p1=p0*1.4;if(p1>100)return;el('line',{x1:X(q),x2:X(q),y1:Y(p0),y2:Y(p1)+6,stroke:"#A8191F","stroke-width":2.5,"marker-end":"url(#ah)"},svg)});
+      el('text',{x:X(32),y:Y(20),"font-size":13,"font-weight":700,fill:"#A8191F"},svg,"Gap grows as price rises")}
+  }
+  if(st>=2&&!(st===5&&adv)){hd(svg,r.Q2,r.P2,"P2");vd(svg,r.Q2,r.P2,"Q2");dot(svg,r.Q2,r.P2)}
+  if(st>=3&&!(st===5&&adv)){hd(svg,r.Q2,r.P3,"P3");el('line',{x1:X(r.Q2),x2:X(r.Q2),y1:Y(r.P2),y2:Y(r.P3),stroke:"#1A1714","stroke-width":2},svg);dot(svg,r.Q2,r.P3)}
+  const defs=el('defs',{},svg);const mk=el('marker',{id:"ah",viewBox:"0 0 10 10",refX:"6",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto"},defs);el('path',{d:"M0,0L10,5L0,10z",fill:"#A8191F"},mk);
+}
+function render1(){const s=STEPS[s1];$('#s1num').textContent=`Step ${s1+1} of ${STEPS.length}`;
+  [...$('#s1dots').children].forEach((d,i)=>d.classList.toggle('on',i<=s1));$('#s1title').textContent=s.t;$('#s1text').innerHTML=s.x;
+  $('#s1extra').innerHTML=s.tog?`<div class="toggle" id="tg"><button data-v="0" aria-pressed="${!adv}">Specific (£ per unit)</button><button data-v="1" aria-pressed="${adv}">Ad valorem (%)</button></div>`:"";
+  if(s.tog)$('#tg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;adv=b.dataset.v==="1";render1()});
+  $('#s1back').disabled=s1===0;$('#s1next').textContent=s1===STEPS.length-1?"Next: incidence →":"Next →";draw1()}
+$('#s1next').addEventListener('click',()=>{if(s1<STEPS.length-1){s1++;render1()}else setTab(2)});
+$('#s1back').addEventListener('click',()=>{if(s1>0){s1--;render1()}});
+/* ================= PAGE 2 incidence ================= */
+const slope=v=>5*Math.pow(0.04,v/100); // 5 (steep) → 0.2 (flat)
+const word=v=>v<20?"very inelastic":v<42?"inelastic":v<58?"middling":v<80?"elastic":"very elastic";
+let full=false;
+const PRE=[["Cigarettes",15,72],["Petrol",25,60],["Restaurant meals",80,45],["Fresh strawberries (picked today)",70,8]];
+function draw2(){
+  const b=slope(+$('#eD').value),d=full?slope(+$('#eS').value):1,r=solve(b,d,TAX);
+  const svg=$('#c2');svg.innerHTML="";axes(svg);
+  const D=seg(-b),S=seg(d),S2=seg(d,TAX);
+  rect(svg,0,r.Q2,50,r.P2,"#A8191F",.35);rect(svg,0,r.Q2,r.P3,50,"#2B4C7E",.35);
+  el('rect',{x:X(0)-1,y:Y(r.P2),width:X(r.Q2)-X(0)+2,height:Y(r.P3)-Y(r.P2),fill:"none",stroke:"#1A1714","stroke-width":1.5},svg);
+  pline(svg,D,"#A8191F");pline(svg,S,"#1D4A36");pline(svg,S2,"#1D4A36",3,"8 5");
+  const eD=D[D.length-1],eS=S[S.length-1],eS2=S2[S2.length-1];
+  el('text',{x:Math.min(X(eD[0])+6,VW-30),y:Y(eD[1])-6,"font-size":15,"font-weight":700,fill:"#A8191F"},svg,"D");
+  el('text',{x:Math.min(X(eS[0])+6,VW-30),y:Y(eS[1])+12,"font-size":15,"font-weight":700,fill:"#1D4A36"},svg,"S");
+  el('text',{x:Math.min(X(eS2[0])+6,VW-80),y:Y(eS2[1])-4,"font-size":14,"font-weight":700,fill:"#1D4A36"},svg,"S + tax");
+  hd(svg,50,50,"");vd(svg,50,50,"");hd(svg,r.Q2,r.P2,"");vd(svg,r.Q2,r.P2,"");hd(svg,r.Q2,r.P3,"P3");dot(svg,50,50);dot(svg,r.Q2,r.P2);
+  const close=r.P2-50<5,lt=(x,y,t,a)=>el('text',{x,y,"text-anchor":a,"font-size":14,"font-weight":600},svg,t);
+  lt(L-8,Y(r.P2)+5-(close?7:0),"P2","end");lt(L-8,Y(50)+5+(close?7:0),"P1","end");
+  const qc=50-r.Q2<6;lt(X(r.Q2)-(qc?3:0),T+SZ+20,"Q2",qc?"end":"middle");lt(X(50)+(qc?3:0),T+SZ+20,"Q1",qc?"start":"middle");
+  // metrics
+  const cs=b/(b+d),c=Math.round(cs*100);
+  $('#barC').style.width=c+"%";$('#barC').textContent=c>=14?`Consumers ${c}%`:"";
+  $('#barP').style.width=(100-c)+"%";$('#barP').textContent=100-c>=14?`Producers ${100-c}%`:"";
+  $('#kQ').textContent="−"+Math.round((50-r.Q2)/50*100)+"%";$('#kR').textContent="£"+Math.round(TAX*r.Q2)+"m";$('#kP').textContent="+£"+(r.P2-50).toFixed(1);
+  $('#eDv').textContent=word(+$('#eD').value);$('#eSv').textContent=full?word(+$('#eS').value):"held at 45°";
+  let n;
+  if(!full){n=c>=65?`Demand is <b>inelastic</b>, so consumers keep buying and producers can pass most of the tax on through a higher price. Quantity barely falls, so revenue is high, but the tax does little to change behaviour.`
+    :c<=35?`Demand is <b>elastic</b>, so consumers switch away if the price rises. Producers must absorb most of the tax. Quantity falls a lot, so revenue is lower, but behaviour changes.`
+    :`With demand and supply equally steep, the burden is shared roughly equally. Move the PED slider.`;
+    n=`<p class="note">${n}</p><p class="note green"><b>For most exam answers this is enough:</b> the more price inelastic demand is, the more of the tax falls on consumers, and the smaller the fall in quantity.</p>`}
+  else{const sd=+$('#eS').value,dd=+$('#eD').value;
+    n=c>=60?`Consumers bear more because demand is <b>less elastic than supply</b>.`:c<=40?`Producers bear more because supply is <b>less elastic than demand</b>${dd<45?", even though demand is inelastic":""}.`:`The two elasticities are similar, so the burden is shared.`;
+    n=`<p class="note">${n}</p><p class="note green"><b>The full truth:</b> the burden falls more heavily on whichever side of the market is <b>less elastic</b>. It is the <i>relative</i> elasticity of demand and supply that matters, not PED alone. Challenge: make producers pay 75% while demand is still inelastic.</p>`}
+  $('#stageNote').innerHTML=n;
+}
+$('#eD').addEventListener('input',draw2);$('#eS').addEventListener('input',draw2);
+function renderPresets(){$('#presets').innerHTML=full?PRE.map(([n],i)=>`<button data-i="${i}">${n}</button>`).join(""):"";}
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[+b.dataset.i];$('#eD').value=p[1];$('#eS').value=p[2];draw2()});
+$('#unlock').addEventListener('click',()=>{full=!full;$('#eS').disabled=!full;$('#eSwrap').classList.toggle('locked',!full);
+  $('#stageLab').textContent=full?"Stage 2 · the full truth":"Stage 1 · the exam version";
+  $('#unlock').textContent=full?"← Back to stage 1: PES fixed":"Show the full truth: unlock PES →";if(!full)$('#eS').value=50;renderPresets();draw2()});
+/* ---------- tabs ---------- */
+function setTab(n){document.querySelectorAll('.page').forEach((p,i)=>p.hidden=i!==n);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===n));hideTip();scrollTo({top:0})}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(+b.dataset.p)});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>setTab(+b.dataset.go)));
+render1();draw2();
+}
+</script>
+<script data-goatcounter="https://rgsg-exchange.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
