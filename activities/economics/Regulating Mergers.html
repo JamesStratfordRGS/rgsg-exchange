@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulating Mergers</title>
+<meta name="claude:search" content="An interactive A Level Economics lesson on government intervention to control mergers (Edexcel 3.6.1a). Students sort intervention methods into carrot, stick, rule, provide or open up competition, then into regulation and other kinds of intervention, meet the Competition and Markets Authority and the sector regulators, build chains of reasoning on why mergers are controlled, test merger thresholds and remedies against real UK cases, and practise 5 and 8 mark exam questions. Styled as a cream and dark green scholarly revision site with five tabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, scholarly revision handout; teacher's voice, plain and exact.
+   IDEA: a bound study booklet from The RGSG Exchange, one chapter per tab.
+   PICTURE: each tab's working task is the picture (sort boards, chain, flowchart).
+   COLOUR and TYPE: cream paper, RGS dark green and red accents, black ink; Libre Caslon headings, Source Sans body.
+   LAYOUT: one centred column up to 1040px, sticky tab rail, tasks full column width. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2e6,#14201a);--paper:light-dark(#fffdf7,#1b2a22);--ink:light-dark(#1b1b18,#efe9da);--mute:light-dark(#5d5a50,#b9b3a3);--g:light-dark(#173f2c,#8fc9a8);--gf:light-dark(#e3ece4,#22382c);--r:light-dark(#9b1c22,#f08a8f);--rf:light-dark(#f6e1df,#3a2224);--line:light-dark(#d9d0bb,#33483c);--ok:light-dark(#1d6b3f,#7fd3a0);--no:light-dark(#a3221f,#f19a96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.15;text-wrap:balance;margin:0 0 .5em;color:var(--g)}
+h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:21px;margin-top:1.6em}
+p{margin:0 0 1em;max-width:70ch}
+button,select,textarea{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cc{border:1px solid var(--line);border-left:5px solid var(--g);border-radius:8px;background:var(--paper);padding:14px 16px;margin:0 0 12px}
+.cc h4{margin:0 0 4px}.cc .yr{color:var(--mute);font-weight:400}
+.cc p{margin:0 0 8px}.cc .q{font-weight:600;margin:10px 0 6px}
+.cc .opts{display:flex;flex-direction:column;gap:6px}
+.cc .opts button{font:inherit;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:44px;cursor:pointer}
+.cc .opts button:disabled{cursor:default}
+.cc .opts button.ok{background:var(--gf);border-color:var(--ok);font-weight:600}
+.cc .opts button.no{background:var(--rf);border-color:var(--no)}
+.cc .fb{margin-top:8px;font-size:.96rem}
+.cc .fb b.okt{color:var(--ok)}.cc .fb b.not{color:var(--no)}
+.cctally{font-weight:600;margin:4px 0 12px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Source+Serif+4:wght@400&display=swap">
+<style id="rgsg-back-style">.rgsg-back{border-top:5px solid #1D4A36;border-bottom:1px solid #DCD1BA;background:#FAF6EC;font-family:"Source Serif 4",Georgia,serif;font-size:15px;line-height:1.4;position:relative;z-index:20}
+.rgsg-back div{max-width:1200px;margin:0 auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.rgsg-back a{color:#1D4A36;text-decoration:none;font-family:"EB Garamond",Garamond,serif;font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.rgsg-back a:hover{text-decoration:underline;text-underline-offset:3px}.rgsg-back a:focus-visible{outline:2px solid #A8191F;outline-offset:3px}
+.rgsg-back span{color:#5E574B;font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em}.rgsg-back span b{color:#A8191F;font-weight:400}</style>
+</head>
+<body>
+<nav class="rgsg-back" aria-label="The RGSG Exchange"><div><a href="../../economics-theme-3.html">← The RGSG Exchange</a><span>Economics · Theme 3 · <b>§ 3.6</b></span></div></nav>
+
+
+<style>
+.top{background:var(--g);color:#f7f2e6;padding:22px max(5vw,16px) 26px;border-bottom:4px solid var(--r)}
+.top .site{font-family:"Libre Caslon Text",serif;font-size:15px;opacity:.85;margin:0}
+.top h1{color:#fffdf7;font-size:clamp(32px,4.6vw,48px);margin:.25em 0 .2em}
+.top .spec{margin:0;font-size:16px;opacity:.9}
+.rail{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;max-width:1040px;margin:0 auto;padding:8px max(2vw,10px)}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--g);color:#fffdf7;border-color:var(--g)}
+.tabs button:disabled{opacity:.45;cursor:not-allowed}
+.tabs .n{font-family:"Libre Caslon Text",serif;margin-right:6px}
+main{max-width:1040px;margin:0 auto;padding:28px max(4vw,16px) 60px}
+.panel[hidden]{display:none}
+.lede{font-size:18px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:18px 0}
+.box.key{border-left:5px solid var(--g)}
+.box.news{border-left:5px solid var(--r)}
+.box h4{margin:0 0 .4em;font-size:17px;color:var(--g)}
+.small{font-size:14px;color:var(--mute)}
+.btn{border:1px solid var(--g);background:var(--g);color:#fffdf7;border-radius:6px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.alt{background:transparent;color:var(--g)}
+.btn.go{background:var(--r);border-color:var(--r);font-size:17px;padding:12px 22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.fb{margin-top:10px}
+.fb p{margin:.3em 0}
+.okt{color:var(--ok);font-weight:700}.not{color:var(--no);font-weight:700}
+details{background:var(--paper);border:1px solid var(--line);border-radius:8px;margin:10px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}
+details>div{padding:0 16px 14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.end{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+</style>
+
+<header class="top">
+  <p class="site">The RGSG Exchange · Edexcel A Level Economics · Theme 3</p>
+  <h1>Regulating mergers</h1>
+  <p class="spec">3.6.1 Government intervention · (a) Government intervention to control mergers</p>
+</header>
+
+<nav class="rail" aria-label="Lesson sections">
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="0"><span class="n">1</span>What is regulation?</button>
+    <button role="tab" data-t="1"><span class="n">2</span>Who regulates?</button>
+    <button role="tab" data-t="2"><span class="n">3</span>Why control mergers?</button>
+    <button role="tab" data-t="3"><span class="n">4</span>How the CMA does it</button>
+    <button role="tab" data-t="4"><span class="n">5</span>Exam practice</button>
+  </div>
+</nav>
+
+<main>
+
+<style>
+.sort .pool{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:12px;background:var(--paper);border:1px dashed var(--line);border-radius:8px}
+.sort .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:12px}
+.sort .bin{background:var(--gf);border:2px solid transparent;border-radius:8px;padding:10px;min-height:150px;cursor:pointer}
+.sort .bin.hot{border-color:var(--r)}
+.sort .bin b{display:block;font-family:"Libre Caslon Text",serif;color:var(--g);font-size:17px}
+.sort .bin i{display:block;font-size:13.5px;color:var(--mute);font-style:normal;margin-bottom:8px}
+.sort .drop{display:flex;flex-direction:column;gap:6px}
+.card{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:8px 11px;font-size:15px;line-height:1.35;cursor:grab;text-align:left;min-height:44px}
+.card .tt{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:4px;margin-right:7px;background:var(--g);color:#fffdf7;vertical-align:1px}
+.card.t3{background:var(--rf);border-color:var(--r)}
+.card.t3 .tt{background:var(--r)}
+.card.sel{outline:3px solid var(--r)}
+.stage2{border-left:5px solid var(--r);background:var(--rf);border-radius:8px;padding:12px 16px;margin-bottom:12px}
+.stage2 p{margin:0}
+.card.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.card.no{border-color:var(--no);box-shadow:inset 4px 0 0 var(--no)}
+</style>
+
+<!-- TAB 1 -->
+<section class="panel" id="p0">
+  <h2>What is regulation?</h2>
+  <p class="lede">In Lower Sixth (Theme 1, 1.4.1) you met a toolkit of ways government can fix market failure: taxes, subsidies, price controls, regulation, state provision and information. Theme 3 brings the whole toolkit back to deal with <em>firms</em> that have too much power. Over the next few lessons you'll meet merger control, price caps, profit caps, performance targets and policies to make markets more contestable. Only some of these are <em>regulation</em> in the strict sense.</p>
+
+  <h3>Card sort 1: what kind of tool is it?</h3>
+  <p>Start with the <b>Theme 1</b> tools you already know (marked <b>T1</b>). Put each real UK policy where it fits best: click a card, then click a box (or drag it). Then press <b>Check</b>. When you're done, add the new <b>Theme 3</b> tools.</p>
+  <div class="sort" id="sort1"></div>
+
+  <div class="box key">
+    <h4>Definition: regulation (the strict sense)</h4>
+    <p>Rules set by government, backed by law, that limit or direct what firms and consumers may do. A <b>regulator</b> (an independent public body) watches whether the rules are kept and can punish firms that break them. Unlike a tax or subsidy, regulation works by <em>command</em> rather than changing the price signal.</p>
+    <h4>In this chapter (the broader sense)</h4>
+    <p style="margin:0">Theme 3 uses “regulation” more loosely to mean <b>any way government intervenes to control firms and markets</b>. That includes strict regulation such as price caps and blocking mergers, and also other interventions such as promoting competition and contestability.</p>
+  </div>
+
+  <h3>Card sort 2: regulation, or another kind of intervention?</h3>
+  <p>Use the strict definition above. Which of these interventions are <b>regulation</b>, and which are <b>other ways</b> government intervenes? Watch out for the grey areas: the feedback explains them.</p>
+  <div class="sort" id="sort4"></div>
+
+  <h3>Quick check</h3>
+  <div id="q1"></div>
+
+  <h3>From Theme 1 to Theme 3: a new market failure</h3>
+  <p>In Theme 1 the failure was usually an <b>externality</b>: a third party was harmed. In Theme 3 the failure is <b>market power</b>. When one firm (or a few) controls a market it can act as a price maker. Recall the monopoly diagram:</p>
+  <div class="grid2">
+    <figure style="margin:0" class="box">
+      <svg viewBox="0 0 480 340" role="img" aria-label="Monopoly diagram: profit maximising at MR equals MC gives a higher price and lower output than the competitive outcome where demand equals MC, creating a deadweight loss triangle" style="width:100%;height:auto">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M60 20V300H460"/>
+        </g>
+        <polygon points="195.6,125 311.2,210 195.6,210" fill="var(--r)" opacity=".28"/>
+        <line x1="80" y1="40" x2="420" y2="290" stroke="var(--g)" stroke-width="3"/>
+        <line x1="80" y1="40" x2="250" y2="290" stroke="var(--g)" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <line x1="60" y1="210" x2="440" y2="210" stroke="var(--r)" stroke-width="3"/>
+        <g stroke="currentColor" stroke-dasharray="4 4" opacity=".7">
+          <line x1="60" y1="125" x2="195.6" y2="125"/><line x1="195.6" y1="125" x2="195.6" y2="300"/>
+          <line x1="311.2" y1="210" x2="311.2" y2="300"/>
+        </g>
+        <g font-family="Source Sans 3,sans-serif" font-size="15" fill="currentColor">
+          <text x="18" y="30">Price</text><text x="420" y="325">Quantity</text>
+          <text x="30" y="130">Pm</text><text x="30" y="215">Pc</text>
+          <text x="186" y="320">Qm</text><text x="302" y="320">Qc</text>
+          <text x="405" y="282" fill="var(--g)" font-weight="700">D = AR</text>
+          <text x="214" y="275" fill="var(--g)" font-weight="700">MR</text>
+          <text x="384" y="202" fill="var(--r)" font-weight="700">MC = AC</text>
+          <text x="228" y="196" font-size="13">DWL</text>
+        </g>
+      </svg>
+    </figure>
+    <div>
+      <p><b>Profit max (MR = MC)</b> gives output <b>Qm</b> and price <b>Pm</b>.</p>
+      <p>A competitive market would produce where price = MC, at <b>Qc</b> and <b>Pc</b>.</p>
+      <p>So the monopolist charges <b>more</b>, produces <b>less</b>, and P &gt; MC (<b>allocative inefficiency</b>). The shaded triangle is the <b>deadweight welfare loss</b>.</p>
+      <p class="small">A merger between rivals can create this kind of power overnight. That is why governments control mergers.</p>
+    </div>
+  </div>
+  <div id="q2"></div>
+
+  <div class="end"><span class="small">Next: who actually does the regulating?</span><button class="btn go" data-next="1">Continue to Who regulates? →</button></div>
+</section>
+
+<style>
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.prof div{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--g);border-radius:8px;padding:14px}
+.prof b{font-family:"Libre Caslon Text",serif;color:var(--g);display:block;margin-bottom:4px}
+.prof p{font-size:15.5px;margin:0}
+table.m{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+table.m th,table.m td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.m td:last-child{width:clamp(170px,34%,290px)}
+table.m th{font-family:"Libre Caslon Text",serif;color:var(--g);font-size:15px}
+table.m select{width:100%;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+table.m tr.ok td:last-child select{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+table.m tr.no td:last-child select{border-color:var(--no);box-shadow:inset 4px 0 0 var(--no)}
+table.m .why{font-size:14px;color:var(--mute);display:block;margin-top:4px}
+</style>
+
+<!-- TAB 2 -->
+<section class="panel" id="p1" hidden>
+  <h2>Who regulates? The CMA and the sector regulators</h2>
+  <p class="lede">UK competition policy aims to promote competition and efficiency in markets and to stop firms abusing market power. Two groups of people enforce it: the <b>Competition and Markets Authority</b> for the whole economy, and the <b>industry (sector) regulators</b> for particular markets.</p>
+
+  <div class="box key">
+    <h4>Competition and Markets Authority (CMA)</h4>
+    <p style="margin:0">Still called the CMA: there's no new name. It was set up by the Enterprise and Regulatory Reform Act 2013 and started work in April 2014, taking over from two older bodies, the <b>Office of Fair Trading (OFT)</b> and the <b>Competition Commission</b>. It is independent of ministers, but government sets its broad priorities.</p>
+  </div>
+
+  <h3>What does the CMA do? Match each job to its description</h3>
+  <p>The CMA has six main jobs. Read each description and choose the job it describes.</p>
+  <div id="matchJobs"></div>
+
+  <h3>Match the sector regulator to its industry</h3>
+  <p>Many former nationalised industries are natural monopolies, so they have their own regulator as well as the CMA. You'll need these for 3.6.1(b).</p>
+  <div id="match1"></div>
+
+  <h3>Anti-competitive or not? Name the practice</h3>
+  <p>These are made-up scenarios. Match each to the practice the CMA would call it.</p>
+  <div id="match2"></div>
+
+  <details>
+    <summary>Worked example: the CMA and Xbox subscriptions (2023)</summary>
+    <div>
+      <p>The CMA looked into how Microsoft ran its Xbox Game Pass and Xbox Live Gold subscriptions, which renewed automatically. It was worried some people were paying month after month without using them, or without understanding how to stop. Microsoft agreed to make the terms clearer, remind inactive members and offer a way to cancel and get money back, and to give clearer warning of price rises.</p>
+      <p><b>Think:</b> (1) What was the problem for consumers? (2) What did the CMA secure? (3) <i>Stretch:</i> why couldn't consumers fix this on their own? (Hint: asymmetric information, inertia, and one person has no bargaining power against Microsoft.)</p>
+      <p class="small">Source: <a href="https://www.gov.uk/government/news/cma-secures-changes-to-xbox-subscription-practices">CMA secures changes to Xbox subscription practices (GOV.UK)</a></p>
+    </div>
+  </details>
+
+  <div class="end"><button class="btn alt" data-next="0">← Back</button><button class="btn go" data-next="2">Continue to Why control mergers? →</button></div>
+</section>
+
+<style>
+.chain{display:flex;flex-direction:column;gap:0;margin:14px 0}
+.link{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.link.blank{background:var(--gf);border-style:dashed}
+.link select{width:100%;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-size:16px}
+.link.ok select{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.link.no select{border-color:var(--no);box-shadow:inset 4px 0 0 var(--no)}
+.arr{text-align:center;color:var(--r);font-size:20px;line-height:1.3}
+.flip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.flip details{margin:0}
+</style>
+
+<!-- TAB 3 -->
+<section class="panel" id="p2" hidden>
+  <h2>Why control mergers?</h2>
+  <p class="lede">A <b>merger</b> is when two firms join to form one. An <b>acquisition</b> (takeover) is when one firm buys another. The CMA treats both the same way. First, a Theme 3 (3.1.2) recap.</p>
+
+  <h3>Recap: what kind of integration?</h3>
+  <div class="sort" id="sort2"></div>
+
+  <h3>Build the chain: why might a horizontal merger harm consumers?</h3>
+  <p>Choose the missing links. A strong chain names the mechanism at each step and doesn't skip one.</p>
+  <div id="chain1"></div>
+
+  <h3>But mergers can be good too</h3>
+  <p>The CMA doesn't block most mergers. Click each card to see the possible benefits a regulator has to weigh up.</p>
+  <div class="flip">
+    <details><summary>Economies of scale</summary><div><p>A bigger firm can buy in bulk, use bigger plants and spread fixed costs, which lowers LRAC. If competition still forces it to <em>pass this on</em>, prices could fall.</p></div></details>
+    <details><summary>Rationalisation</summary><div><p>Removing duplicated head offices, depots or routes cuts waste. That improves productive efficiency.</p></div></details>
+    <details><summary>Funds for R&amp;D</summary><div><p>Higher supernormal profit can pay for investment and innovation: <b>dynamic efficiency</b>. That's the Schumpeterian argument.</p></div></details>
+    <details><summary>Rescuing a failing firm</summary><div><p>If the target would close anyway, the merger may save jobs and capacity. The CMA compares the merger with what would happen without it (the <b>counterfactual</b>).</p></div></details>
+    <details><summary>Competing globally</summary><div><p>A UK firm may need scale to compete with large foreign rivals. Then the relevant market is global, not UK-only.</p></div></details>
+    <details><summary>A stronger rival to a leader</summary><div><p>Two small firms merging (e.g. numbers 3 and 4 in a market) may challenge a dominant leader more effectively.</p></div></details>
+  </div>
+  <div class="box key" style="margin-top:16px">
+    <h4>The regulator's trade-off</h4>
+    <p style="margin:0">Merger control is a balancing act. Lower costs (productive and dynamic efficiency) are weighed against higher prices and less choice (allocative inefficiency). The CMA can count <b>relevant customer benefits</b>, such as lower prices or better quality that customers actually receive, when it decides.</p>
+  </div>
+  <div id="q3"></div>
+
+  <h3>Potential competition: why buy a tiny rival?</h3>
+  <p>The CMA cares about <em>future</em> competition as well as today's. A dominant firm may buy a small, fast-growing start-up before it becomes a threat. Economists call this a <b>killer acquisition</b>. In 2021 the CMA ordered Meta (Facebook) to sell <b>Giphy</b>, the GIF library it had bought. It found that Giphy had been building an advertising business that could have competed with Meta. Giphy was sold to Shutterstock in 2023.</p>
+  <div id="q4"></div>
+
+  <div class="end"><button class="btn alt" data-next="1">← Back</button><button class="btn go" data-next="3">Continue to How the CMA does it →</button></div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;counter-reset:s}
+.flow button{counter-increment:s;text-align:left;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--g);border-radius:8px;padding:12px;cursor:pointer;min-height:96px}
+.flow button::before{content:"Step " counter(s);display:block;font-size:13px;color:var(--mute)}
+.flow button b{font-family:"Libre Caslon Text",serif;color:var(--g);font-size:17px}
+.flow button[aria-pressed=true]{border-top-color:var(--r);background:var(--rf)}
+#flowtxt{min-height:110px}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.tests div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px}
+.tests b{font-family:"Libre Caslon Text",serif;color:var(--g);display:block}
+.tests .big{font-family:"Libre Caslon Text",serif;font-size:30px;color:var(--r);line-height:1.2;white-space:nowrap}
+.tests p{margin:.3em 0 0;font-size:15.5px}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.ev details{margin:0}
+.ev .s{color:var(--ok);font-weight:700}.ev .w{color:var(--no);font-weight:700}
+</style>
+
+<!-- TAB 4 -->
+<section class="panel" id="p3" hidden>
+  <h2>How does the CMA control mergers?</h2>
+  <p class="lede">The UK system is <b>voluntary</b>: firms don't <em>have</em> to notify the CMA. But the CMA monitors deals and can call one in, even after it has completed. It can order the firms to keep the businesses separate while it investigates.</p>
+
+  <h3>1. When can the CMA look at a merger?</h3>
+  <p>A deal has to meet at least one of these tests (thresholds as updated by the Digital Markets, Competition and Consumers Act 2024):</p>
+  <div class="tests">
+    <div><b>Turnover test</b><span class="big">£100m</span><p>The business being bought has UK turnover of at least £100m (raised from £70m).</p></div>
+    <div><b>Share of supply test</b><span class="big">25%</span><p>Together the firms supply at least 25% of a good or service in the UK (or a big part of it), and the merger adds to that share.</p></div>
+    <div><b>Hybrid test</b><span class="big">33% + £350m</span><p>One firm already has at least a 33% share and over £350m UK turnover, and the other has some UK link. It's aimed at <em>killer acquisitions</em>.</p></div>
+    <div><b>Small-merger safe harbour</b><span class="big">&lt; £10m</span><p>If <em>each</em> firm has UK turnover under £10m, the share of supply test can't be used.</p></div>
+  </div>
+
+  <h3>Would the CMA have jurisdiction?</h3>
+  <p>These deals are made up. Sort each by the test it meets, or "Not reviewable".</p>
+  <div class="sort" id="sort3"></div>
+
+  <h3>2. The process</h3>
+  <p>Click each step.</p>
+  <div class="flow" id="flow">
+    <button aria-pressed="false" data-f="0"><b>Notify or called in</b></button>
+    <button aria-pressed="false" data-f="1"><b>Phase 1</b></button>
+    <button aria-pressed="false" data-f="2"><b>Remedies offered?</b></button>
+    <button aria-pressed="false" data-f="3"><b>Phase 2</b></button>
+    <button aria-pressed="false" data-f="4"><b>Final outcome</b></button>
+  </div>
+  <div class="box" id="flowtxt"><p class="small" style="margin:0">Select a step to read about it.</p></div>
+
+  <div class="box key">
+    <h4>Key term: substantial lessening of competition (SLC)</h4>
+    <p style="margin:0">The legal test the CMA applies. It isn't "will this firm be big?" but "will this merger <b>reduce competition</b> enough to make customers worse off?" That shows up as higher prices, lower quality, less choice or less innovation.</p>
+  </div>
+
+  <h3>3. Remedies: structural or behavioural?</h3>
+  <div class="grid2">
+    <div class="box"><h4>Structural remedy</h4><p style="margin:0">Changes <b>who owns what</b>. The firms must sell off (divest) a business, site or brand to a new owner, so a competitor survives. It's a one-off fix with little monitoring needed, so the CMA <b>usually prefers</b> it.</p></div>
+    <div class="box"><h4>Behavioural remedy</h4><p style="margin:0">Changes <b>how the firm behaves</b> after the merger, e.g. price caps, investment promises or access for rivals. It needs ongoing <b>monitoring</b>, which brings back problems of asymmetric information and regulatory capture.</p></div>
+  </div>
+
+  <h3>What did the CMA decide?</h3>
+  <p class="small">Read each case, then pick the outcome you think really happened. Each option was a realistic possibility.</p>
+  <div id="cases3"></div>
+
+  <div class="box news">
+    <h4>In the news: a growth-first CMA</h4>
+    <p>Since 2025 the government has pushed the CMA to support <b>economic growth</b> and investment. The CMA promised faster, more predictable reviews (its "4Ps": pace, predictability, proportionality and process). It also said it would step back from global deals that other countries' regulators are already examining.</p>
+    <p style="margin:0">In January 2026 the government consulted on bigger changes. The most controversial would scrap the independent panel that decides Phase 2 cases and pass the decision to the CMA's board. Critics argue this could open the door to <b>lobbying and political influence</b>: a modern example of the risk of <b>regulatory capture</b>.</p>
+  </div>
+
+  <h3>4. Consequences and evaluation</h3>
+  <p>Use these in 8-mark and essay answers. Open each to see both sides: what <span style="color:var(--no);font-weight:700">weakens</span> and what <span style="color:var(--ok);font-weight:700">strengthens</span> the case for the CMA to step in.</p>
+  <div class="ev" id="ev"></div>
+
+  <div class="end"><button class="btn alt" data-next="2">← Back</button><button class="btn go" data-next="4">Continue to Exam practice →</button></div>
+</section>
+
+<style>
+.extract{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:8px;padding:18px 20px}
+.extract h4{font-family:"Libre Caslon Text",serif;margin:0 0 .5em;color:var(--g)}
+.extract p{font-size:16px}
+.eq{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0}
+.eq .qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.eq .qh b{font-family:"Libre Caslon Text",serif;font-size:18px}
+.eq .mk{white-space:nowrap;color:var(--r);font-weight:700}
+.eq textarea{width:100%;min-height:170px;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);resize:vertical;line-height:1.5}
+.eq .cl label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.eq .cl input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--g)}
+.eq .model{background:var(--gf);border-radius:6px;padding:14px 16px;margin-top:10px}
+.eq .model p{font-size:16px}
+.tag{font-size:12.5px;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--g);color:#fffdf7;margin-right:4px;white-space:nowrap}
+.tag.e{background:var(--r)}
+</style>
+
+<!-- TAB 5 -->
+<section class="panel" id="p4" hidden>
+  <h2>Exam practice</h2>
+  <p class="lede">Read the extract, write your answer, then use the checklist to mark it yourself before you look at the model answer. Your drafts are kept in this browser.</p>
+
+  <div class="extract">
+    <h4>Extract A: Greencore and Bakkavor</h4>
+    <p>In 2025 Greencore agreed to buy its rival Bakkavor in a deal worth about £1.2 billion. Both companies make chilled convenience food, such as sandwiches, ready meals, soups and sauces, that UK supermarkets sell under their own labels.</p>
+    <p>In its Phase 1 review the CMA found no competition concerns for about 99% of the combined group's revenue. However, it found that in <b>chilled soups and sauces</b> the two firms were among the few suppliers able to serve the big supermarkets. It warned that the deal could lead to higher prices at the till.</p>
+    <p style="margin:0">To avoid an in-depth Phase 2 investigation, Greencore offered to sell its Bristol chilled soups and sauces factory to another food manufacturer, Compleat. The CMA accepted this in December 2025, and the takeover completed in January 2026.</p>
+  </div>
+  <p class="small">Written for this activity from CMA case documents (<a href="https://www.gov.uk/cma-cases/greencore-slash-bakkavor-merger-inquiry">Greencore / Bakkavor merger inquiry, GOV.UK</a>).</p>
+
+  <div id="exam"></div>
+
+  <div class="end"><button class="btn alt" data-next="3">← Back</button><span class="small">Finished? Try 3.6.1(b): controlling monopolies, next.</span></div>
+</section>
+
+<p class="small" style="margin-top:40px">Facts checked December 2026. Thresholds from GOV.UK merger guidance; the 2026 reforms were proposals put out for consultation. <button class="btn alt" id="unlock" style="min-height:36px;padding:4px 10px;font-size:14px">Unlock all tabs</button></p>
+</main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('rgsg-merg-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('rgsg-merg-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- tabs ---------- */
+let maxOpen=store.get('max',0);
+const tabBtns=[...document.querySelectorAll('#tabs button')];
+function show(n){
+  if(n>maxOpen){maxOpen=n;store.set('max',maxOpen)}
+  tabBtns.forEach((b,i)=>{b.disabled=i>maxOpen;b.setAttribute('aria-selected',i===n)});
+  document.querySelectorAll('.panel').forEach((p,i)=>p.hidden=i!==n);
+  store.set('cur',n);window.scrollTo({top:0});
+}
+tabBtns.forEach(b=>b.addEventListener('click',()=>show(+b.dataset.t)));
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.next)));
+$('#unlock').addEventListener('click',()=>{maxOpen=4;store.set('max',4);show(+store.get('cur',0))});
+
+/* ---------- sort component ---------- */
+function makeSort(el,bins,items,opt){
+  opt=opt||{};let stage=opt.stage2?1:2;
+  const vis=i=>!items[i].st||items[i].st<=stage;
+  const order=shuffle(items.map((_,i)=>i));
+  const place=items.map(()=>null);let sel=null,dragI=null;
+  el.innerHTML=`${opt.stage2?`<div class="stage2" hidden><p>${opt.stage2.note}</p></div>`:''}<div class="pool" data-b="pool" aria-label="Cards to sort"></div><div class="bins">${bins.map(b=>`<div class="bin" data-b="${b.id}" data-st="${b.st||1}" tabindex="0" role="button"><b>${esc(b.label)}</b><i>${esc(b.hint||'')}</i><div class="drop"></div></div>`).join('')}</div>
+  <div class="row"><button class="btn" data-a="check">Check</button><button class="btn alt" data-a="reveal">Show answers</button><button class="btn alt" data-a="reset">Reset</button>${opt.stage2?`<button class="btn go" data-a="next">${esc(opt.stage2.button)}</button>`:''}<span class="score"></span></div><div class="fb"></div>`;
+  const cards=items.map((it,i)=>{const c=document.createElement('button');c.className='card'+(it.tag==='T3'?' t3':'');c.draggable=true;c.innerHTML=(it.tag?`<span class="tt">${it.tag}</span>`:'')+esc(it.t);c.dataset.i=i;
+    c.addEventListener('click',e=>{e.stopPropagation();if(sel===i){sel=null}else sel=i;paint()});
+    c.addEventListener('dragstart',e=>{dragI=i;try{e.dataTransfer.setData('text/plain',i)}catch(_){}});
+    return c});
+  const zone=b=>b==='pool'?$('.pool',el):$(`.bin[data-b="${b}"] .drop`,el);
+  function drop(b){const i=sel!==null?sel:dragI;if(i===null)return;place[i]=b==='pool'?null:b;sel=null;dragI=null;cards.forEach(c=>c.classList.remove('ok','no'));$('.fb',el).innerHTML='';$('.score',el).textContent='';paint()}
+  el.querySelectorAll('[data-b]').forEach(z=>{
+    z.addEventListener('click',()=>drop(z.dataset.b));
+    z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();drop(z.dataset.b)}});
+    z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('hot')});
+    z.addEventListener('dragleave',()=>z.classList.remove('hot'));
+    z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('hot');drop(z.dataset.b)});
+  });
+  function paint(){order.forEach(i=>{cards[i].hidden=!vis(i);zone(place[i]||'pool').appendChild(cards[i])});cards.forEach((c,i)=>c.classList.toggle('sel',sel===i));
+    el.querySelectorAll('.bin').forEach(b=>b.hidden=+b.dataset.st>stage)}
+  el.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==='next'){stage=2;e.target.hidden=true;$('.stage2',el).hidden=false;cards.forEach(c=>c.classList.remove('ok','no'));$('.fb',el).innerHTML='';$('.score',el).textContent='';paint();return}
+    if(a==='reset'){place.fill(null);sel=null;cards.forEach(c=>c.classList.remove('ok','no'));$('.fb',el).innerHTML='';$('.score',el).textContent='';paint();return}
+    if(a==='reveal')items.forEach((it,i)=>{if(vis(i))place[i]=it.ok[0]});
+    paint();let right=0,n=0;const notes=[];
+    items.forEach((it,i)=>{const c=cards[i];c.classList.remove('ok','no');if(!vis(i))return;n++;if(!place[i])return;const good=it.ok.includes(place[i]);c.classList.add(good?'ok':'no');if(good)right++;
+      if(it.fb&&(!good||a==='reveal'||it.ok.length>1))notes.push(`<p><span class="${good?'okt':'not'}">${good?'✓':'✗'}</span> <b>${esc(it.t)}</b>: ${it.fb}</p>`)});
+    const left=items.filter((_,i)=>vis(i)&&!place[i]).length;
+    $('.score',el).innerHTML=`<b>${right} / ${n}</b> correct${left?` · ${left} not yet placed`:''}`;
+    $('.fb',el).innerHTML=notes.join('');
+  });
+  paint();
+}
+
+/* ---------- select-matching component ---------- */
+function makeMatch(el,head,rows,opts){
+  opts=shuffle(opts);
+  el.innerHTML=`<table class="m"><thead><tr><th>${esc(head[0])}</th><th>${esc(head[1])}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr data-i="${i}"><td>${r.p}<span class="why" hidden></span></td><td><select aria-label="Answer for row ${i+1}"><option value="">Choose…</option>${(r.opts||opts).map(o=>`<option>${esc(o)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>
+  <div class="row"><button class="btn" data-a="c">Check</button><button class="btn alt" data-a="s">Show answers</button><span class="score"></span></div>`;
+  el.addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;let n=0;
+    el.querySelectorAll('tbody tr').forEach(tr=>{const r=rows[+tr.dataset.i],s=$('select',tr);if(a==='s')s.value=r.a;
+      tr.classList.remove('ok','no');if(!s.value)return;const g=s.value===r.a;if(g)n++;tr.classList.add(g?'ok':'no');
+      const w=$('.why',tr);if(r.why&&(g||a==='s')){w.hidden=false;w.innerHTML=r.why}else w.hidden=true});
+    $('.score',el).innerHTML=`<b>${n} / ${rows.length}</b> correct`});
+}
+
+/* ---------- MCQ ---------- */
+function makeMCQ(el,q,opts,a,ex){
+  el.innerHTML=`<div class="box"><p><b>${q}</b></p><div class="row" style="flex-direction:column;align-items:stretch">${opts.map((o,i)=>`<button class="card" data-o="${i}" style="cursor:pointer">${o}</button>`).join('')}</div><div class="fb"></div></div>`;
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const i=+b.dataset.o;
+    el.querySelectorAll('[data-o]').forEach(x=>x.classList.remove('ok','no'));b.classList.add(i===a?'ok':'no');
+    $('.fb',el).innerHTML=i===a?`<p><span class="okt">Correct.</span> ${ex}</p>`:`<p><span class="not">Not quite.</span> Have another go.</p>`});
+}
+
+/* ---------- TAB 1 content ---------- */
+makeSort($('#sort1'),[
+  {id:'c',label:'Carrot',hint:'Makes the good choice cheaper or rewarded'},
+  {id:'s',label:'Stick',hint:'Makes the bad choice more expensive'},
+  {id:'r',label:'Rule',hint:'The law says you must or must not'},
+  {id:'p',label:'Provide or inform',hint:'Government supplies it or tells people'},
+  {id:'o',label:'Open up competition',hint:'Makes it easier for new firms to enter and compete',st:2}],[
+  {tag:'T1',t:'Boiler Upgrade Scheme grant towards a heat pump',ok:['c'],fb:'A subsidy: it lowers the cost of a good with positive externalities.'},
+  {tag:'T1',t:'Government money paid to bus firms so single fares stay capped',ok:['c'],fb:'A subsidy to producers that keeps the price low and raises usage.'},
+  {tag:'T1',t:'Soft Drinks Industry Levy ("sugar tax")',ok:['s'],fb:'An indirect tax that raises the cost of a demerit good. Firms reformulated to avoid it.'},
+  {tag:'T1',t:'Landfill tax on each tonne of waste',ok:['s'],fb:'A tax that internalises the external cost of landfill.'},
+  {tag:'T1',t:'ULEZ daily charge for older, polluting cars in London',ok:['s'],fb:'A charge, so it works through price, like a tax on a negative externality.'},
+  {tag:'T1',t:'Tradable pollution permits (UK Emissions Trading Scheme)',ok:['s','c'],fb:'Both answers are fine. Firms that pollute more must buy permits (stick), and firms that cut emissions can sell spare ones (carrot). It is a market-based hybrid.'},
+  {tag:'T1',t:'Ban on smoking in enclosed public places',ok:['r'],fb:'A direct legal ban: classic regulation.'},
+  {tag:'T1',t:'Scotland\'s minimum unit price for alcohol',ok:['r'],fb:'A legal minimum price is a rule: selling below it is illegal. It\'s the Theme 1 "maximum and minimum prices" method.'},
+  {tag:'T1',t:'Street lighting paid for by the local council',ok:['p'],fb:'A public good: non-excludable and non-rival, so the state provides it.'},
+  {tag:'T1',t:'Free NHS vaccinations',ok:['p'],fb:'State provision of a merit good that is under-consumed.'},
+  {tag:'T1',t:'NHS "Better Health" campaign on healthy eating',ok:['p'],fb:'Provision of information, which tackles an information gap.'},
+  {tag:'T3',st:2,t:'CMA blocks two supermarkets from merging',ok:['r'],fb:'Regulation of market structure. This is today\'s topic.'},
+  {tag:'T3',st:2,t:'Ofgem\'s energy price cap',ok:['r'],fb:'A legal maximum price set by a regulator: the Theme 1 maximum price idea, used on a powerful industry. Coming up in 3.6.1(b).'},
+  {tag:'T3',st:2,t:'Ofwat\'s RPI − X cap on how fast water bills can rise',ok:['r'],fb:'A price cap set by a regulator. The X factor forces the firm to cut costs to keep its profit, so it copies the pressure of competition.'},
+  {tag:'T3',st:2,t:'A limit on the rate of return (profit) a regulated monopoly may earn',ok:['r'],fb:'A profit cap is a rule. The downside: if profit is capped, the firm has little reason to cut costs.'},
+  {tag:'T3',st:2,t:'Punctuality targets that train operators must meet or be fined',ok:['r'],fb:'Performance targets are rules about quality, policed by a regulator.'},
+  {tag:'T3',st:2,t:'Letting new train companies run services on routes once served by a single operator',ok:['o'],fb:'Lowering barriers to entry makes the market more contestable. The threat of entry keeps prices down without the state setting them.'},
+  {tag:'T3',st:2,t:'Selling a state-owned firm and removing the legal barriers that protected it (privatisation and deregulation)',ok:['o'],fb:'Exposes the firm to market forces and rivals. Think of Royal Mail or BT.'}
+],{stage2:{button:'Add the Theme 3 policies →',note:'<b>New: Theme 3 policies</b> (in red, marked <b>T3</b>). These are the tools you\'ll study for dealing with powerful firms. Where do you <em>think</em> each one fits? Make your guess, then press <b>Check</b>. One needs a new box: <b>Open up competition</b>.'}});
+makeMCQ($('#q1'),'Which of these is regulation rather than a market-based (price) method?',
+  ['A 20p per litre increase in fuel duty','A legal limit on the sulphur content of fuel','A subsidy for electric car chargers','Selling permits to emit carbon'],1,
+  'A legal limit is a command backed by law. The others all work by changing the price firms or consumers face.');
+makeMCQ($('#q2'),'Compared with a competitive market, a firm with monopoly power is likely to…',
+  ['charge a higher price and produce a higher output','charge a higher price and produce a lower output, with P &gt; MC','charge a lower price because of economies of scale, always','produce where P = MC'],1,
+  'It restricts output to Qm to push price up to Pm, so P &gt; MC and there is a deadweight loss. Economies of scale <em>might</em> offset this, which is a key evaluation point later.');
+
+makeSort($('#sort4'),[
+  {id:'r',label:'Regulation',hint:'A rule backed by law, enforced by a regulator'},
+  {id:'o',label:'Other intervention',hint:'Taxes, subsidies, provision, information, competition'}],[
+  {t:'Ban on smoking in enclosed public places',ok:['r'],fb:'A command backed by law: regulation in its purest form.'},
+  {t:'CMA blocks a merger',ok:['r'],fb:'A legal decision about market structure, enforced by the competition regulator. Today\'s topic.'},
+  {t:'Ofwat\'s RPI − X price cap on water bills',ok:['r'],fb:'A rule set and enforced by a sector regulator. You\'ll study it in 3.6.1(b).'},
+  {t:'Rate-of-return (profit) cap on a regulated monopoly',ok:['r'],fb:'A legal limit set by the regulator. It weakens the incentive to cut costs.'},
+  {t:'Performance targets for a regulated firm, e.g. punctuality for train operators',ok:['r'],fb:'Quality rules set and policed by a regulator.'},
+  {t:'Scotland\'s minimum unit price for alcohol',ok:['r','o'],fb:'A grey area. It is a legal rule, so it fits the strict definition, but in Theme 1 you met price controls as a separate tool from regulation.'},
+  {t:'Tradable pollution permits (UK Emissions Trading Scheme)',ok:['o','r'],fb:'A grey area. The law sets a cap on total emissions, but firms then trade permits, so the price mechanism does the work. Usually classed as a separate, market-based tool.'},
+  {t:'Soft Drinks Industry Levy (sugar tax)',ok:['o'],fb:'An indirect tax changes the price signal. Firms are still free to sell sugary drinks.'},
+  {t:'Boiler Upgrade Scheme grant for heat pumps',ok:['o'],fb:'A subsidy rewards a choice rather than commanding it.'},
+  {t:'Free NHS vaccinations',ok:['o'],fb:'State provision: government supplies the good itself.'},
+  {t:'Government campaign on healthy eating',ok:['o'],fb:'Information provision tackles an information gap. Nobody is forced to do anything.'},
+  {t:'Lowering barriers so new firms can challenge an incumbent (increasing contestability)',ok:['o'],fb:'Promotes competition rather than commanding firms. In Theme 3 it still counts as “regulation” in the broader sense.'},
+  {t:'Privatisation and deregulation of a state-owned firm',ok:['o'],fb:'Removes rules and state ownership so that market forces can work. The opposite of strict regulation.'}
+]);
+
+/* ---------- TAB 2 content ---------- */
+const jobs=['Reviews mergers','Stops cartels','Tackles abuse of dominance','Studies whole markets','Protects consumers','Regulates big tech'];
+makeMatch($('#matchJobs'),['What the CMA does','Job'],[
+  {p:'Checks whether two firms joining together could cause a "substantial lessening of competition". It can clear the deal, demand changes, or block it.',a:'Reviews mergers',why:'Today\'s focus: 3.6.1(a).'},
+  {p:'Investigates rival firms that secretly agree to fix prices, rig bids or share out customers. Fines can reach 10% of a firm\'s worldwide turnover.',a:'Stops cartels',why:'A cartel is a group of firms colluding instead of competing.'},
+  {p:'Acts when one firm with a very large market share exploits its position, e.g. charging excessive prices or squeezing out smaller rivals.',a:'Tackles abuse of dominance',why:'This is about one powerful firm\'s behaviour, not an agreement between several firms.'},
+  {p:'Looks at how a whole industry is working, e.g. vets, groceries or cloud computing, and can order changes across the market.',a:'Studies whole markets',why:'Market studies and investigations look at whole industries, not a single firm.'},
+  {p:'Since 2025 it can fine firms directly for treating customers unfairly, e.g. fake reviews or hidden fees.',a:'Protects consumers',why:'The Digital Markets, Competition and Consumers Act 2024 gave it these powers.'},
+  {p:'Its Digital Markets Unit can give the largest technology firms "strategic market status" and set conduct rules for them.',a:'Regulates big tech',why:'For example, Google in search and Apple and Google in mobile platforms.'}
+],jobs);
+const regs=['Water and sewerage','Gas and electricity','Telecoms, broadcasting and post','Railways','Financial services','Airlines and airports'];
+makeMatch($('#match1'),['Regulator','Industry'],[
+  {p:'<b>Ofwat</b>',a:'Water and sewerage',why:'Regional water monopolies in England and Wales, a natural monopoly.'},
+  {p:'<b>Ofgem</b>',a:'Gas and electricity',why:'Sets the energy price cap and regulates the network monopolies.'},
+  {p:'<b>Ofcom</b>',a:'Telecoms, broadcasting and post',why:'Mobile, broadband, TV, radio and Royal Mail.'},
+  {p:'<b>ORR</b> (Office of Rail and Road)',a:'Railways',why:'Regulates Network Rail and access to the track.'},
+  {p:'<b>FCA</b> (Financial Conduct Authority)',a:'Financial services',why:'Protects consumers and promotes competition in finance. (The Bank of England\'s PRA keeps banks safe.)'},
+  {p:'<b>CAA</b> (Civil Aviation Authority)',a:'Airlines and airports',why:'Includes regulating the charges that Heathrow can set.'}
+],regs);
+const prac=['Price fixing','Bid rigging','Market sharing','Information sharing','Abuse of dominance'];
+makeMatch($('#match2'),['Scenario (invented)','Practice'],[
+  {p:'Two builders\' merchants agree to raise plasterboard prices by 8% from Monday.',a:'Price fixing',why:'Rivals agreeing prices rather than competing on them.'},
+  {p:'Three roofing firms take turns deciding who will submit the lowest bid for council school contracts.',a:'Bid rigging',why:'The tender looks competitive but the winner is pre-arranged.'},
+  {p:'Two bus companies agree that one runs routes only north of the river and the other only south.',a:'Market sharing',why:'Each gets a local monopoly without having to win it.'},
+  {p:'Rival estate agents email each other their planned fees for next year.',a:'Information sharing',why:'Sharing future prices makes it easy to coordinate, even without a formal deal.'},
+  {p:'A dominant app store forces developers to use its own payment system and takes a 30% cut.',a:'Abuse of dominance',why:'One firm using its market power, rather than several firms agreeing.'}
+],prac);
+
+/* ---------- TAB 3 content ---------- */
+makeSort($('#sort2'),[
+  {id:'h',label:'Horizontal',hint:'Same industry, same stage of production'},
+  {id:'v',label:'Vertical',hint:'Same industry, different stage (backward or forward)'},
+  {id:'g',label:'Conglomerate',hint:'Unrelated industries'}],[
+  {t:'Sainsbury\'s and Asda (supermarkets)',ok:['h'],fb:'Two grocery retailers: direct rivals.'},
+  {t:'Vodafone and Three (mobile networks)',ok:['h'],fb:'Two network operators, which took the UK from four big networks to three.'},
+  {t:'Greencore and Bakkavor (chilled food makers)',ok:['h'],fb:'Both manufacture own-label convenience food.'},
+  {t:'Tesco buys Booker (food wholesaler)',ok:['v'],fb:'A retailer buying its supplier is backward vertical integration.'},
+  {t:'Heineken (brewer) buys hundreds of Punch pubs',ok:['v'],fb:'A brewer buying the outlets that sell its beer is forward vertical integration.'},
+  {t:'INEOS (chemicals) buys a stake in Manchester United',ok:['g'],fb:'There is no link between the two industries: diversification.'}
+]);
+
+(function(){
+  const el=$('#chain1');
+  const steps=[
+    {t:'Two of the largest firms in a market merge (horizontal integration).'},
+    {blank:1,a:'The merged firm\'s market share and the concentration ratio rise.',opts:['The merged firm\'s market share and the concentration ratio rise.','The merged firm becomes a price taker.','Barriers to entry fall, so new firms join.']},
+    {t:'Fewer close rivals means less competitive pressure, so demand for the merged firm\'s product becomes more price inelastic.'},
+    {blank:1,a:'It can raise price above MC and restrict output without losing many customers.',opts:['It must cut prices to keep customers.','It can raise price above MC and restrict output without losing many customers.','It will lower output and lower prices.']},
+    {blank:1,a:'Consumers pay more and get less choice; P > MC, so there is allocative inefficiency and a deadweight loss.',opts:['Consumer surplus rises because the firm is bigger.','Consumers pay more and get less choice; P > MC, so there is allocative inefficiency and a deadweight loss.','Productive efficiency is guaranteed because of economies of scale.']},
+    {t:'Over time, with less pressure to keep costs down, X-inefficiency may rise, and with no rival to beat, quality and innovation may fall.'}
+  ];
+  el.innerHTML='<div class="chain">'+steps.map((s,i)=>(i?'<div class="arr">↓</div>':'')+(s.blank?`<div class="link blank" data-i="${i}"><select aria-label="Missing link ${i}"><option value="">Choose the missing link…</option>${shuffle(s.opts).map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`:`<div class="link">${esc(s.t)}</div>`)).join('')+'</div><div class="row"><button class="btn" data-a="c">Check chain</button><button class="btn alt" data-a="s">Show answers</button><span class="score"></span></div>';
+  el.addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;let n=0,t=0;
+    el.querySelectorAll('.link.blank').forEach(l=>{const s=steps[+l.dataset.i],sel=$('select',l);t++;if(a==='s')sel.value=s.a;l.classList.remove('ok','no');if(!sel.value)return;const g=sel.value===s.a;if(g)n++;l.classList.add(g?'ok':'no')});
+    $('.score',el).innerHTML=`<b>${n} / ${t}</b> links correct`+(n===t?' · Now say it aloud as one paragraph.':'')});
+})();
+
+makeMCQ($('#q3'),'A merger would cut the merged firm\'s costs a lot, but the CMA expects prices to rise slightly. When is the CMA most likely to still clear it?',
+  ['When the firms promise to make more profit','When there is still enough competition, or low enough barriers to entry, to force the cost savings to be passed on to customers','When the merged firm would have more than 50% market share','Never: the CMA blocks every merger that could raise prices'],1,
+  'Cost savings only help consumers if something forces the firm to pass them on. That is competition or the threat of entry (contestability).');
+makeMCQ($('#q4'),'Why does the CMA look at a dominant firm buying a small start-up, when the start-up has almost no market share today?',
+  ['Because start-ups are usually inefficient','Because it might remove a future competitor, reducing potential competition and dynamic efficiency','Because small firms pay less tax','It doesn\'t: only the turnover test matters'],1,
+  'This is <b>potential competition</b>. Buying the start-up removes a future threat, which is why the hybrid test (33% share + £350m) was added in 2025.');
+
+/* ---------- TAB 4 content ---------- */
+makeSort($('#sort3'),[
+  {id:'t',label:'Turnover test',hint:'Target ≥ £100m UK turnover'},
+  {id:'s',label:'Share of supply test',hint:'≥ 25% combined, with an increase'},
+  {id:'h',label:'Hybrid test',hint:'≥ 33% share and > £350m, plus a UK link'},
+  {id:'n',label:'Not reviewable',hint:'No test met'}],[
+  {t:'A supermarket chain buys a rival with UK turnover of £400m.',ok:['t'],fb:'The target is over £100m, so the turnover test is met.'},
+  {t:'Two local bakeries, each with £3m UK turnover, merge to supply 40% of bread in their town.',ok:['n'],fb:'40% would pass the share test, but each firm is under £10m, so the safe harbour applies.'},
+  {t:'A search engine with 85% of UK searches and £5bn UK turnover buys a tiny AI start-up with some UK users.',ok:['h'],fb:'The acquirer passes 33% and £350m, and the target has a UK link. This is the killer-acquisition test.'},
+  {t:'A £50m-turnover cement firm buys a £20m rival; together they supply 30% of cement in Scotland.',ok:['s'],fb:'The target is under £100m, but the combined share is over 25% of a substantial part of the UK and the merger adds to it.'},
+  {t:'A £30m garden furniture maker buys a £40m software company. There is no overlap.',ok:['n'],fb:'The target is under £100m, there is no share overlap, and neither firm reaches 33% / £350m.'}
+]);
+
+const flow=[
+  '<b>Notify or called in.</b> Firms can notify the CMA before they merge, or the CMA\'s mergers intelligence team spots the deal and opens an inquiry. If the deal has already completed, the CMA can order the businesses to be kept separate (a "hold separate" order) so it can still be undone.',
+  '<b>Phase 1 (40 working days).</b> The CMA asks: is there a <em>realistic prospect</em> of a substantial lessening of competition (SLC)? Most deals are cleared here. Example: EVRi\'s purchase of DHL eCommerce UK was cleared at Phase 1 in September 2025.',
+  '<b>Remedies offered?</b> If Phase 1 finds an SLC, the firms can offer "undertakings in lieu" of a Phase 2 reference, usually selling the overlapping part. Greencore did this by selling its Bristol soups and sauces site.',
+  '<b>Phase 2 (24 weeks, extendable by 8).</b> An in-depth investigation, currently decided by an independent panel of experts. Now the question is whether an SLC is <em>more likely than not</em> (balance of probabilities).',
+  '<b>Final outcome.</b> The CMA can (1) clear the merger, (2) clear it with structural or behavioural remedies, or (3) block (prohibit) it, or order a completed merger to be unwound. Often the firms abandon the deal themselves when they see the result coming.'
+];
+$('#flow').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;
+  document.querySelectorAll('#flow button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#flowtxt').innerHTML='<p style="margin:0">'+flow[+b.dataset.f]+'</p>'});
+
+const CASES=[
+ {n:"Sainsbury's / Asda",y:"2019",
+  bg:"Sainsbury's and Asda were the UK's second and third largest supermarkets. Together they would have overtaken Tesco to become the UK's biggest grocery group. The firms promised to cut prices on everyday items by about 10%, funded by savings from buying in bulk.",
+  c:"Shoppers in many towns would lose one of their main choices of big supermarket, as well as online grocery delivery and supermarket petrol stations.",
+  o:["Cleared, because of the promised price cuts","Cleared, if the firms sold hundreds of overlapping stores to rivals","Blocked"],a:2,
+  why:"The CMA expected higher prices and lower quality in many areas. It would have needed so many stores sold, or a whole brand, that no remedy could work, so it blocked the deal. The promised price cuts didn't change that: there was no guarantee they would last once a competitor had gone."},
+ {n:"Evri / DHL eCommerce UK",y:"2025",
+  bg:"Evri (formerly Hermes) agreed to buy DHL's UK parcel delivery business. Both deliver parcels for online retailers.",
+  c:"Would online retailers face higher delivery prices with one fewer parcel firm to choose from?",
+  o:["Cleared at Phase 1, with no conditions","Cleared, if Evri sold some depots to a rival","Sent to an in-depth Phase 2 investigation and blocked"],a:0,
+  why:"Cleared at Phase 1 in September 2025. Retailers could still choose from several large parcel networks, such as Royal Mail, DPD, Yodel and Amazon's own delivery service, so there was no realistic prospect of a substantial lessening of competition."},
+ {n:"Greencore / Bakkavor",y:"2025",
+  bg:"Greencore agreed to buy Bakkavor for about £1.2 billion. Both make the chilled own-label food UK supermarkets sell, such as sandwiches, ready meals, soups and sauces.",
+  c:"In chilled soups and sauces, the two firms were among only a few suppliers able to serve the big supermarkets.",
+  o:["Cleared, because supermarkets have strong buying power","Cleared, if Greencore sold its Bristol soups and sauces factory","Blocked"],a:1,
+  why:"A structural remedy. Greencore sold its Bristol chilled soups and sauces factory to Compleat, removing the one area of overlap. The CMA accepted this in December 2025, avoiding a Phase 2 investigation, and the deal completed in January 2026."},
+ {n:"Vodafone / Three",y:"2024",
+  bg:"Vodafone and Three planned to merge their UK mobile businesses. This would cut the number of big mobile networks from four to three and create the largest operator by customers.",
+  c:"Fewer networks could mean higher prices, especially for budget customers and the smaller brands that rent space on these networks.",
+  o:["Blocked: four networks to three is too few","Cleared, if the firms promised to invest in 5G and cap some prices","Cleared, if the firms sold customers to a new fourth network"],a:1,
+  why:"Behavioural remedies. The firms committed to invest about £11bn in a joint 5G network over eight years, and to cap some tariffs and data plans for three years. The CMA judged that a stronger network could increase competition with BT/EE and Virgin Media O2. These promises need monitoring for years."},
+ {n:"Meta / Giphy",y:"2021",
+  bg:"Meta (Facebook) bought Giphy, the biggest library of GIFs used in apps like TikTok, Snapchat and X. It completed the purchase before the CMA had finished its review.",
+  c:"Meta could restrict rivals' access to GIFs. Giphy had also started an advertising business that could have competed with Meta.",
+  o:["Cleared: Giphy was small and free to use","Cleared, if Meta promised to keep Giphy open to rival apps","Meta ordered to sell Giphy"],a:2,
+  why:"The completed deal was unwound. This was the first time the CMA blocked a big tech deal, partly to protect future competition: a possible killer acquisition. Meta lost its appeal, and Giphy was sold to Shutterstock in 2023."},
+ {n:"Microsoft / Activision Blizzard",y:"2023",
+  bg:"Microsoft, which makes the Xbox, agreed to buy Activision Blizzard, maker of Call of Duty, for about $69 billion. It was one of the biggest tech deals ever.",
+  c:"Cloud gaming (streaming games over the internet) was a new, fast-growing market. Microsoft already led it, and owning Activision's games could let it shut rivals out.",
+  o:["Blocked for good","Cleared, after Microsoft promised to license its games to rival cloud services for ten years","Cleared, after Microsoft sold Activision's cloud streaming rights to Ubisoft"],a:2,
+  why:"A structural remedy, after a long fight. In April 2023 the CMA blocked the deal and rejected Microsoft's licensing promise as a behavioural remedy that would be hard to police. Microsoft then restructured the deal, selling the cloud streaming rights for Activision games (outside the EEA) to Ubisoft, and the CMA cleared it in October 2023."}
+];
+(function(el){let right=0,done=0;
+  el.innerHTML='<p class="cctally" id="cctally">0 of '+CASES.length+' answered</p>'+CASES.map((c,i)=>'<div class="cc" data-i="'+i+'"><h4>'+c.n+' <span class="yr">('+c.y+')</span></h4><p>'+c.bg+'</p><p><b>The worry:</b> '+c.c+'</p><p class="q">What do you think happened?</p><div class="opts">'+c.o.map((o,j)=>'<button data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="fb" aria-live="polite"></div></div>').join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b||b.disabled)return;
+    const card=b.closest('.cc'),c=CASES[+card.dataset.i],j=+b.dataset.j,ok=j===c.a;
+    card.querySelectorAll('.opts button').forEach((x,k)=>{x.disabled=true;if(k===c.a)x.classList.add('ok')});
+    if(!ok)b.classList.add('no');done++;if(ok)right++;
+    card.querySelector('.fb').innerHTML=(ok?'<b class="okt">Correct.</b> ':'<b class="not">Not this time.</b> ')+c.why;
+    document.getElementById('cctally').textContent=right+' right out of '+done+' answered'+(done===CASES.length?' (all done)':'');
+  });
+})($('#cases3'));
+
+const evs=[
+  ['Size of market share and barriers to entry','If barriers are low (a contestable market), new entrants limit any price rise, so intervention matters less.','Where entry needs huge sunk costs (mobile networks, supermarkets), a merger can lock in power for years.'],
+  ['Economies of scale vs higher prices','Blocking may sacrifice real cost savings and dynamic efficiency if the merged firm would invest and innovate.','Savings may be kept as profit rather than passed on, especially when there is little competition left.'],
+  ['The counterfactual','If the target would fail anyway, blocking saves no competition and may cost jobs.','Firms often exaggerate failing-firm claims to win approval.'],
+  ['Asymmetric information','Firms know their costs and plans far better than the CMA, so predictions about prices can be wrong. This is a limit of intervention.','Phase 2 gives the CMA powers to demand internal documents, which narrows the gap.'],
+  ['Behavioural remedies need monitoring','Promises such as price caps or investment pledges are hard to police and can be gamed. They need monitoring for years.','Structural remedies avoid this: once a site is sold, competition is restored.'],
+  ['Cost and delay','Long reviews create uncertainty that can deter investment in the UK, which is the reason for the 2025–26 growth push.','Most deals are cleared quickly at Phase 1; only a few go to Phase 2.'],
+  ['Global markets','For global tech deals the UK is a small market. Other regulators (EU, US) may act anyway, so UK action may add little.','The Microsoft / Activision case shows the CMA can still change the shape of a global deal.'],
+  ['Regulatory capture and political influence','If decisions move closer to government and lobbyists, they may favour firms over consumers (the 2026 Phase 2 proposals).','Independent panels and published reasons make capture harder.']
+];
+$('#ev').innerHTML=evs.map(e=>`<details><summary>${esc(e[0])}</summary><div><p><span class="w">Weakens the case for intervention:</span> ${esc(e[1])}</p><p style="margin:0"><span class="s">Strengthens the case for intervention:</span> ${esc(e[2])}</p></div></details>`).join('');
+
+/* ---------- TAB 5 exam ---------- */
+const qs=[
+  {id:'a',n:'Question 1',mk:'5 marks',q:'With reference to Extract A, explain why the CMA was concerned about the effect of the merger on the market for chilled soups and sauces.',
+   cl:['Defines a horizontal merger or a substantial lessening of competition','Uses the extract: Greencore and Bakkavor were among the few suppliers able to serve the big supermarkets','Explains the link: fewer suppliers means supermarkets have fewer alternatives, so the merged firm has more market power','Explains the consequence: the merged firm could raise prices to supermarkets, which are passed on to shoppers ("higher prices at the till")','Uses economic terms: price maker, P > MC, allocative inefficiency, or reduced choice'],
+   model:'<p>A horizontal merger joins two firms at the same stage of production in the same industry. The CMA was concerned that it would cause a <b>substantial lessening of competition</b> in chilled soups and sauces.</p><p>Extract A says Greencore and Bakkavor were among the <b>few suppliers</b> able to supply the big supermarkets with own-label chilled soups and sauces. If they merge, supermarkets lose one of their main alternatives, so the merged firm faces less competitive pressure and more price-inelastic demand. It could raise the prices it charges supermarkets, and these would be passed on to consumers as <b>higher prices at the till</b>, with less choice. Price would rise further above marginal cost, causing allocative inefficiency.</p>'},
+  {id:'b',n:'Question 2',mk:'5 marks',q:'Explain the difference between a structural and a behavioural remedy in merger control. Use an example of each.',
+   cl:['Defines a structural remedy: changes ownership, e.g. selling off part of the business','Defines a behavioural remedy: rules on the firm\'s future conduct, e.g. price caps or investment commitments','Gives a structural example (Greencore selling its Bristol site, or Microsoft selling cloud rights to Ubisoft)','Gives a behavioural example (Vodafone / Three: £11bn investment pledge and tariff caps)','Explains a difference in effect: structural is a one-off fix; behavioural needs ongoing monitoring'],
+   model:'<p>A <b>structural remedy</b> changes the structure of the market by making the merging firms sell part of the business to a new owner, so a competitor remains. For example, Greencore had to sell its Bristol chilled soups and sauces factory to Compleat before it could buy Bakkavor.</p><p>A <b>behavioural remedy</b> leaves ownership unchanged but places rules on how the merged firm behaves. For example, Vodafone and Three committed to invest around £11bn in their network and to cap some tariffs for three years.</p><p>The key difference is that a structural remedy restores competition straight away and needs little monitoring. A behavioural remedy must be policed for years, which suffers from asymmetric information, so the CMA usually prefers structural remedies.</p>'},
+  {id:'c',n:'Question 3',mk:'8 marks',q:'Examine the likely effects on consumers of the CMA allowing Greencore to buy Bakkavor, subject to the sale of the Bristol factory.',
+   cl:['<span class="tag">KAA</span> Benefit: economies of scale or rationalisation lower average costs, which <em>could</em> mean lower prices or better products','<span class="tag">KAA</span> Uses the extract: the Bristol sale removes the overlap, so competition in soups and sauces is protected','<span class="tag">KAA</span> Possible cost: in other product areas the merged firm may still gain buying or selling power over time','<span class="tag">KAA</span> Clear chain linking the merger to price, choice, quality or innovation for consumers','<span class="tag e">EV</span> Depends on: whether cost savings are passed on, which depends on the buying power of big supermarkets (countervailing power)','<span class="tag e">EV</span> Depends on: whether Compleat is a strong enough buyer to compete, or whether 99% of revenue really has no overlap'],
+   model:'<p><span class="tag">KAA</span> Combining the two firms should create <b>economies of scale</b>, such as bulk buying of ingredients and spreading fixed costs over more output, and lets duplicated sites be rationalised. This lowers long-run average costs. If competition forces these savings to be passed on, supermarkets and so consumers could see lower prices. Higher profits could also fund new product development, improving dynamic efficiency.</p><p><span class="tag">KAA</span> The main risk was in chilled soups and sauces, where the two firms were among the few suppliers. Because Greencore must sell its Bristol factory to Compleat, a separate competitor remains, so the merger should not reduce choice or raise prices in that market. Elsewhere the CMA found no overlap in about 99% of revenue, so consumer prices are unlikely to rise.</p><p><span class="tag e">EV</span> However, the gains for consumers depend on whether cost savings are passed on. Here that is quite likely, because the buyers are big supermarkets with strong <b>countervailing buying power</b>, who can switch suppliers or produce in-house.</p><p><span class="tag e">EV</span> The structural remedy only works if Compleat runs the Bristol site as an effective rival. If it lacks scale, the merged firm could still raise prices over time, so the overall effect on consumers is likely to be small and positive rather than large.</p>'}
+];
+const drafts=store.get('drafts',{});
+$('#exam').innerHTML=qs.map(q=>`<div class="eq" data-id="${q.id}"><div class="qh"><b>${q.n}</b><span class="mk">${q.mk}</span></div><p>${esc(q.q)}</p>
+  <textarea aria-label="Your answer to ${q.n}" placeholder="Write your answer here…">${esc(drafts[q.id]||'')}</textarea>
+  <div class="row"><button class="btn" data-x="cl">Mark it: show checklist</button><button class="btn alt" data-x="md">Show model answer</button></div>
+  <div class="cl" hidden><p class="small">Tick each point your answer clearly makes.${q.mk==='8 marks'?' For 8 marks: 6 KAA + 2 EV.':''}</p>${q.cl.map(c=>`<label><input type="checkbox"><span>${c}</span></label>`).join('')}<p class="tally small"></p></div>
+  <div class="model" hidden>${q.model}</div></div>`).join('');
+$('#exam').addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;drafts[e.target.closest('.eq').dataset.id]=e.target.value;store.set('drafts',drafts)});
+$('#exam').addEventListener('change',e=>{if(e.target.type!=='checkbox')return;const b=e.target.closest('.cl');const all=b.querySelectorAll('input'),on=[...all].filter(x=>x.checked).length;$('.tally',b).textContent=`${on} of ${all.length} points made.`+(on<all.length?' Add the missing ones before you look at the model.':' Great, now compare with the model.')});
+$('#exam').addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;const q=e.target.closest('.eq');const p=$(x==='cl'?'.cl':'.model',q);p.hidden=!p.hidden});
+
+/* start */
+show(Math.min(+store.get('cur',0),maxOpen));
+}
+</script>
+<script data-goatcounter="https://rgsg-exchange.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
