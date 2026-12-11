@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regulating Mergers</title>
-<meta name="claude:search" content="An interactive A Level Economics lesson on government intervention to control mergers (Edexcel 3.6.1a). Students sort intervention methods into carrot, stick, rule, provide or open up competition, then into regulation and other kinds of intervention, meet the Competition and Markets Authority and the sector regulators, build chains of reasoning on why mergers are controlled, test merger thresholds and remedies against real UK cases, and practise 5 and 8 mark exam questions. Styled as a cream and dark green scholarly revision site with five tabs.">
+<meta name="claude:search" content="An interactive A Level Economics lesson on government intervention to control mergers (Edexcel 3.6.1a). Students recap the Theme 1 interventions by sorting them by how they work (price, rule, or provide and inform), meet the Competition and Markets Authority and the sector regulators, build chains of reasoning on why mergers are controlled, test merger thresholds and remedies against real UK cases, and practise 5 and 8 mark exam questions. Styled as a cream and dark green scholarly revision site with five tabs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -110,6 +110,7 @@ details>div{padding:0 16px 14px}
 .card.t3{background:var(--rf);border-color:var(--r)}
 .card.t3 .tt{background:var(--r)}
 .card.sel{outline:3px solid var(--r)}
+.card .cd{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
 .stage2{border-left:5px solid var(--r);background:var(--rf);border-radius:8px;padding:12px 16px;margin-bottom:12px}
 .stage2 p{margin:0}
 .card.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
@@ -119,22 +120,17 @@ details>div{padding:0 16px 14px}
 <!-- TAB 1 -->
 <section class="panel" id="p0">
   <h2>What is regulation?</h2>
-  <p class="lede">In Lower Sixth (Theme 1, 1.4.1) you met a toolkit of ways government can fix market failure: taxes, subsidies, price controls, regulation, state provision and information. Theme 3 brings the whole toolkit back to deal with <em>firms</em> that have too much power. Over the next few lessons you'll meet merger control, price caps, profit caps, performance targets and policies to make markets more contestable. Only some of these are <em>regulation</em> in the strict sense.</p>
+  <p class="lede">In Lower Sixth (Theme 1) you learnt the ways government can step in to fix market failure. Before Theme 3, here's a quick reminder of that toolkit.</p>
 
-  <h3>Card sort 1: what kind of tool is it?</h3>
-  <p>Start with the <b>Theme 1</b> tools you already know (marked <b>T1</b>). Put each real UK policy where it fits best: click a card, then click a box (or drag it). Then press <b>Check</b>. When you're done, add the new <b>Theme 3</b> tools.</p>
+  <h3>Card sort: how does each intervention work?</h3>
+  <p>These are the Theme 1 interventions. Put each one in the box that describes how it works: click a card, then click a box (or drag it). Then press <b>Check</b>.</p>
   <div class="sort" id="sort1"></div>
 
   <div class="box key">
-    <h4>Definition: regulation (the strict sense)</h4>
-    <p>Rules set by government, backed by law, that limit or direct what firms and consumers may do. A <b>regulator</b> (an independent public body) watches whether the rules are kept and can punish firms that break them. Unlike a tax or subsidy, regulation works by <em>command</em> rather than changing the price signal.</p>
-    <h4>In this chapter (the broader sense)</h4>
-    <p style="margin:0">Theme 3 uses “regulation” more loosely to mean <b>any way government intervenes to control firms and markets</b>. That includes strict regulation such as price caps and blocking mergers, and also other interventions such as promoting competition and contestability.</p>
+    <h4>Definition: regulation</h4>
+    <p>Rules set by government, backed by law, that limit or direct what firms and consumers may do. A <b>regulator</b> (an independent public body) checks that the rules are kept and can punish firms that break them. Unlike a tax or subsidy, regulation works by <em>command</em> rather than by changing the price.</p>
+    <p style="margin:0" class="small">In Theme 3 you'll also hear "regulation" used more loosely, for any way government controls powerful firms.</p>
   </div>
-
-  <h3>Card sort 2: regulation, or another kind of intervention?</h3>
-  <p>Use the strict definition above. Which of these interventions are <b>regulation</b>, and which are <b>other ways</b> government intervenes? Watch out for the grey areas: the feedback explains them.</p>
-  <div class="sort" id="sort4"></div>
 
   <h3>Quick check</h3>
   <div id="q1"></div>
@@ -143,32 +139,32 @@ details>div{padding:0 16px 14px}
   <p>In Theme 1 the failure was usually an <b>externality</b>: a third party was harmed. In Theme 3 the failure is <b>market power</b>. When one firm (or a few) controls a market it can act as a price maker. Recall the monopoly diagram:</p>
   <div class="grid2">
     <figure style="margin:0" class="box">
-      <svg viewBox="0 0 480 340" role="img" aria-label="Monopoly diagram: profit maximising at MR equals MC gives a higher price and lower output than the competitive outcome where demand equals MC, creating a deadweight loss triangle" style="width:100%;height:auto">
+      <svg viewBox="0 0 480 340" role="img" aria-label="Monopoly diagram with an upward-sloping marginal cost curve: profit maximising at MR equals MC gives a higher price Pm and lower output Qm than the allocatively efficient point where demand meets MC at Pc and Qc, with the deadweight loss triangle between them" style="width:100%;height:auto">
         <g fill="none" stroke="currentColor" stroke-width="2">
           <path d="M60 20V300H460"/>
         </g>
-        <polygon points="195.6,125 311.2,210 195.6,210" fill="var(--r)" opacity=".28"/>
+        <path d="M205.2 132.1 L275.6 183.8 L275.6 183.8 L272.1 186.5 L268.6 189.2 L265.0 191.8 L261.5 194.3 L258.0 196.7 L254.5 199.0 L251.0 201.3 L247.4 203.5 L243.9 205.6 L240.4 207.7 L236.9 209.7 L233.4 211.6 L229.8 213.4 L226.3 215.2 L222.8 216.8 L219.3 218.4 L215.8 220.0 L212.2 221.4 L208.7 222.8 L205.2 224.1 Z" fill="var(--r)" opacity=".28"/>
         <line x1="80" y1="40" x2="420" y2="290" stroke="var(--g)" stroke-width="3"/>
         <line x1="80" y1="40" x2="250" y2="290" stroke="var(--g)" stroke-width="2.5" stroke-dasharray="7 5"/>
-        <line x1="60" y1="210" x2="440" y2="210" stroke="var(--r)" stroke-width="3"/>
+        <path d="M95.0 227.5 L102.5 229.6 L110.1 231.3 L117.6 232.8 L125.2 233.8 L132.7 234.5 L140.2 234.9 L147.8 235.0 L155.3 234.7 L162.9 234.0 L170.4 233.1 L178.0 231.7 L185.5 230.1 L193.0 228.1 L200.6 225.7 L208.1 223.0 L215.7 220.0 L223.2 216.7 L230.7 212.9 L238.3 208.9 L245.8 204.5 L253.4 199.8 L260.9 194.7 L268.5 189.3 L276.0 183.5 L283.5 177.4 L291.1 171.0 L298.6 164.2 L306.2 157.1 L313.7 149.6 L321.2 141.8 L328.8 133.7 L336.3 125.2 L343.9 116.4 L351.4 107.2 L359.0 97.7 L366.5 87.8 L374.0 77.6 L381.6 67.1 L389.1 56.2 L396.7 45.0" fill="none" stroke="var(--r)" stroke-width="3"/>
         <g stroke="currentColor" stroke-dasharray="4 4" opacity=".7">
-          <line x1="60" y1="125" x2="195.6" y2="125"/><line x1="195.6" y1="125" x2="195.6" y2="300"/>
-          <line x1="311.2" y1="210" x2="311.2" y2="300"/>
+          <line x1="60" y1="132.1" x2="205.2" y2="132.1"/><line x1="205.2" y1="132.1" x2="205.2" y2="300"/>
+          <line x1="60" y1="183.8" x2="275.6" y2="183.8"/><line x1="275.6" y1="183.8" x2="275.6" y2="300"/>
         </g>
         <g font-family="Source Sans 3,sans-serif" font-size="15" fill="currentColor">
           <text x="18" y="30">Price</text><text x="420" y="325">Quantity</text>
-          <text x="30" y="130">Pm</text><text x="30" y="215">Pc</text>
-          <text x="186" y="320">Qm</text><text x="302" y="320">Qc</text>
+          <text x="28" y="137.1">Pm</text><text x="28" y="188.8">Pc</text>
+          <text x="193.2" y="320">Qm</text><text x="269.6" y="320">Qc</text>
           <text x="405" y="282" fill="var(--g)" font-weight="700">D = AR</text>
           <text x="214" y="275" fill="var(--g)" font-weight="700">MR</text>
-          <text x="384" y="202" fill="var(--r)" font-weight="700">MC = AC</text>
-          <text x="228" y="196" font-size="13">DWL</text>
+          <text x="402.7" y="52" fill="var(--r)" font-weight="700">MC</text>
+          <text x="213.2" y="166" font-size="13">DWL</text>
         </g>
       </svg>
     </figure>
     <div>
       <p><b>Profit max (MR = MC)</b> gives output <b>Qm</b> and price <b>Pm</b>.</p>
-      <p>A competitive market would produce where price = MC, at <b>Qc</b> and <b>Pc</b>.</p>
+      <p>The allocatively efficient point is where price = MC (demand meets MC), at <b>Qc</b> and <b>Pc</b>.</p>
       <p>So the monopolist charges <b>more</b>, produces <b>less</b>, and P &gt; MC (<b>allocative inefficiency</b>). The shaded triangle is the <b>deadweight welfare loss</b>.</p>
       <p class="small">A merger between rivals can create this kind of power overnight. That is why governments control mergers.</p>
     </div>
@@ -414,7 +410,7 @@ function makeSort(el,bins,items,opt){
   const place=items.map(()=>null);let sel=null,dragI=null;
   el.innerHTML=`${opt.stage2?`<div class="stage2" hidden><p>${opt.stage2.note}</p></div>`:''}<div class="pool" data-b="pool" aria-label="Cards to sort"></div><div class="bins">${bins.map(b=>`<div class="bin" data-b="${b.id}" data-st="${b.st||1}" tabindex="0" role="button"><b>${esc(b.label)}</b><i>${esc(b.hint||'')}</i><div class="drop"></div></div>`).join('')}</div>
   <div class="row"><button class="btn" data-a="check">Check</button><button class="btn alt" data-a="reveal">Show answers</button><button class="btn alt" data-a="reset">Reset</button>${opt.stage2?`<button class="btn go" data-a="next">${esc(opt.stage2.button)}</button>`:''}<span class="score"></span></div><div class="fb"></div>`;
-  const cards=items.map((it,i)=>{const c=document.createElement('button');c.className='card'+(it.tag==='T3'?' t3':'');c.draggable=true;c.innerHTML=(it.tag?`<span class="tt">${it.tag}</span>`:'')+esc(it.t);c.dataset.i=i;
+  const cards=items.map((it,i)=>{const c=document.createElement('button');c.className='card'+(it.tag==='T3'?' t3':'');c.draggable=true;c.innerHTML=(it.tag?`<span class="tt">${it.tag}</span>`:'')+(it.d?`<b>${esc(it.t)}</b><span class="cd">${esc(it.d)}</span>`:esc(it.t));c.dataset.i=i;
     c.addEventListener('click',e=>{e.stopPropagation();if(sel===i){sel=null}else sel=i;paint()});
     c.addEventListener('dragstart',e=>{dragI=i;try{e.dataTransfer.setData('text/plain',i)}catch(_){}});
     return c});
@@ -465,54 +461,25 @@ function makeMCQ(el,q,opts,a,ex){
 
 /* ---------- TAB 1 content ---------- */
 makeSort($('#sort1'),[
-  {id:'c',label:'Carrot',hint:'Makes the good choice cheaper or rewarded'},
-  {id:'s',label:'Stick',hint:'Makes the bad choice more expensive'},
-  {id:'r',label:'Rule',hint:'The law says you must or must not'},
-  {id:'p',label:'Provide or inform',hint:'Government supplies it or tells people'},
-  {id:'o',label:'Open up competition',hint:'Makes it easier for new firms to enter and compete',st:2}],[
-  {tag:'T1',t:'Boiler Upgrade Scheme grant towards a heat pump',ok:['c'],fb:'A subsidy: it lowers the cost of a good with positive externalities.'},
-  {tag:'T1',t:'Government money paid to bus firms so single fares stay capped',ok:['c'],fb:'A subsidy to producers that keeps the price low and raises usage.'},
-  {tag:'T1',t:'Soft Drinks Industry Levy ("sugar tax")',ok:['s'],fb:'An indirect tax that raises the cost of a demerit good. Firms reformulated to avoid it.'},
-  {tag:'T1',t:'Landfill tax on each tonne of waste',ok:['s'],fb:'A tax that internalises the external cost of landfill.'},
-  {tag:'T1',t:'ULEZ daily charge for older, polluting cars in London',ok:['s'],fb:'A charge, so it works through price, like a tax on a negative externality.'},
-  {tag:'T1',t:'Tradable pollution permits (UK Emissions Trading Scheme)',ok:['s','c'],fb:'Both answers are fine. Firms that pollute more must buy permits (stick), and firms that cut emissions can sell spare ones (carrot). It is a market-based hybrid.'},
-  {tag:'T1',t:'Ban on smoking in enclosed public places',ok:['r'],fb:'A direct legal ban: classic regulation.'},
-  {tag:'T1',t:'Scotland\'s minimum unit price for alcohol',ok:['r'],fb:'A legal minimum price is a rule: selling below it is illegal. It\'s the Theme 1 "maximum and minimum prices" method.'},
-  {tag:'T1',t:'Street lighting paid for by the local council',ok:['p'],fb:'A public good: non-excludable and non-rival, so the state provides it.'},
-  {tag:'T1',t:'Free NHS vaccinations',ok:['p'],fb:'State provision of a merit good that is under-consumed.'},
-  {tag:'T1',t:'NHS "Better Health" campaign on healthy eating',ok:['p'],fb:'Provision of information, which tackles an information gap.'},
-  {tag:'T3',st:2,t:'CMA blocks two supermarkets from merging',ok:['r'],fb:'Regulation of market structure. This is today\'s topic.'},
-  {tag:'T3',st:2,t:'Ofgem\'s energy price cap',ok:['r'],fb:'A legal maximum price set by a regulator: the Theme 1 maximum price idea, used on a powerful industry. Coming up in 3.6.1(b).'},
-  {tag:'T3',st:2,t:'Ofwat\'s RPI − X cap on how fast water bills can rise',ok:['r'],fb:'A price cap set by a regulator. The X factor forces the firm to cut costs to keep its profit, so it copies the pressure of competition.'},
-  {tag:'T3',st:2,t:'A limit on the rate of return (profit) a regulated monopoly may earn',ok:['r'],fb:'A profit cap is a rule. The downside: if profit is capped, the firm has little reason to cut costs.'},
-  {tag:'T3',st:2,t:'Punctuality targets that train operators must meet or be fined',ok:['r'],fb:'Performance targets are rules about quality, policed by a regulator.'},
-  {tag:'T3',st:2,t:'Letting new train companies run services on routes once served by a single operator',ok:['o'],fb:'Lowering barriers to entry makes the market more contestable. The threat of entry keeps prices down without the state setting them.'},
-  {tag:'T3',st:2,t:'Selling a state-owned firm and removing the legal barriers that protected it (privatisation and deregulation)',ok:['o'],fb:'Exposes the firm to market forces and rivals. Think of Royal Mail or BT.'}
-],{stage2:{button:'Add the Theme 3 policies →',note:'<b>New: Theme 3 policies</b> (in red, marked <b>T3</b>). These are the tools you\'ll study for dealing with powerful firms. Where do you <em>think</em> each one fits? Make your guess, then press <b>Check</b>. One needs a new box: <b>Open up competition</b>.'}});
+  {id:'p',label:'Changes the price',hint:'Makes something cheaper or dearer, so people choose differently'},
+  {id:'r',label:'Sets a rule',hint:'The law says what firms or consumers must or must not do'},
+  {id:'g',label:'Government provides or informs',hint:'Supplies the good itself, or gives people information'}],[
+  {t:'Indirect taxes',d:'A tax on each unit sold, e.g. on cigarettes',ok:['p'],fb:'Raises the price of a good with external costs, so less is bought.'},
+  {t:'Subsidies',d:'Government pays producers for each unit',ok:['p'],fb:'Lowers the price of a good with external benefits, so more is bought.'},
+  {t:'Tradable pollution permits',d:'A cap on total pollution, with permits firms can buy and sell',ok:['p','r'],fb:'Both answers are fine. The cap is set by law, but polluting has a price, so firms that cut emissions save money.'},
+  {t:'Price controls',d:'A legal maximum or minimum price',ok:['r','p'],fb:'Both answers are fine. It is about price, but the price is set by law, so it works like a rule.'},
+  {t:'Regulation: licences',d:'e.g. a licence to sell alcohol or run a taxi',ok:['r'],fb:'Only firms that meet the rules are allowed to trade.'},
+  {t:'Regulation: minimum ages',d:'e.g. no selling alcohol or cigarettes to under-18s',ok:['r'],fb:'The law bans some sales outright.'},
+  {t:'Regulation: bans and limits',d:'e.g. no smoking indoors, legal limits on pollution',ok:['r'],fb:'A command backed by law, with penalties for breaking it.'},
+  {t:'State provision',d:'Government supplies the good, often free',ok:['g'],fb:'Used for public goods and merit goods that the market under-provides.'},
+  {t:'Information provision',d:'e.g. health campaigns, food labels',ok:['g'],fb:'Fixes an information gap, so people make better choices for themselves.'}
+]);
 makeMCQ($('#q1'),'Which of these is regulation rather than a market-based (price) method?',
   ['A 20p per litre increase in fuel duty','A legal limit on the sulphur content of fuel','A subsidy for electric car chargers','Selling permits to emit carbon'],1,
   'A legal limit is a command backed by law. The others all work by changing the price firms or consumers face.');
 makeMCQ($('#q2'),'Compared with a competitive market, a firm with monopoly power is likely to…',
   ['charge a higher price and produce a higher output','charge a higher price and produce a lower output, with P &gt; MC','charge a lower price because of economies of scale, always','produce where P = MC'],1,
   'It restricts output to Qm to push price up to Pm, so P &gt; MC and there is a deadweight loss. Economies of scale <em>might</em> offset this, which is a key evaluation point later.');
-
-makeSort($('#sort4'),[
-  {id:'r',label:'Regulation',hint:'A rule backed by law, enforced by a regulator'},
-  {id:'o',label:'Other intervention',hint:'Taxes, subsidies, provision, information, competition'}],[
-  {t:'Ban on smoking in enclosed public places',ok:['r'],fb:'A command backed by law: regulation in its purest form.'},
-  {t:'CMA blocks a merger',ok:['r'],fb:'A legal decision about market structure, enforced by the competition regulator. Today\'s topic.'},
-  {t:'Ofwat\'s RPI − X price cap on water bills',ok:['r'],fb:'A rule set and enforced by a sector regulator. You\'ll study it in 3.6.1(b).'},
-  {t:'Rate-of-return (profit) cap on a regulated monopoly',ok:['r'],fb:'A legal limit set by the regulator. It weakens the incentive to cut costs.'},
-  {t:'Performance targets for a regulated firm, e.g. punctuality for train operators',ok:['r'],fb:'Quality rules set and policed by a regulator.'},
-  {t:'Scotland\'s minimum unit price for alcohol',ok:['r','o'],fb:'A grey area. It is a legal rule, so it fits the strict definition, but in Theme 1 you met price controls as a separate tool from regulation.'},
-  {t:'Tradable pollution permits (UK Emissions Trading Scheme)',ok:['o','r'],fb:'A grey area. The law sets a cap on total emissions, but firms then trade permits, so the price mechanism does the work. Usually classed as a separate, market-based tool.'},
-  {t:'Soft Drinks Industry Levy (sugar tax)',ok:['o'],fb:'An indirect tax changes the price signal. Firms are still free to sell sugary drinks.'},
-  {t:'Boiler Upgrade Scheme grant for heat pumps',ok:['o'],fb:'A subsidy rewards a choice rather than commanding it.'},
-  {t:'Free NHS vaccinations',ok:['o'],fb:'State provision: government supplies the good itself.'},
-  {t:'Government campaign on healthy eating',ok:['o'],fb:'Information provision tackles an information gap. Nobody is forced to do anything.'},
-  {t:'Lowering barriers so new firms can challenge an incumbent (increasing contestability)',ok:['o'],fb:'Promotes competition rather than commanding firms. In Theme 3 it still counts as “regulation” in the broader sense.'},
-  {t:'Privatisation and deregulation of a state-owned firm',ok:['o'],fb:'Removes rules and state ownership so that market forces can work. The opposite of strict regulation.'}
-]);
 
 /* ---------- TAB 2 content ---------- */
 const jobs=['Reviews mergers','Stops cartels','Tackles abuse of dominance','Studies whole markets','Protects consumers','Regulates big tech'];
